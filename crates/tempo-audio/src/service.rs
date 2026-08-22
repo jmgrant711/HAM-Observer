@@ -1009,7 +1009,7 @@ fn build_wsjtx_server(enabled: bool, addr: &str) -> Option<WsjtxServer> {
             };
             match WsjtxServer::new(bind.parse().unwrap(), target) {
                 Ok(s) => {
-                    let _ = s.send_heartbeat(3, env!("CARGO_PKG_VERSION"), "Nexus");
+                    let _ = s.send_heartbeat(3, env!("CARGO_PKG_VERSION"), "Ham Observer");
                     Some(s)
                 }
                 Err(e) => {
@@ -3148,6 +3148,20 @@ impl RadioLoop {
         }
     }
 
+    /// Set mode over Hamlib, then on a QMX/QDX pin USB (`Q10;`) after DIGI-U so FT8
+    /// decodes. Hamlib `M PKTUSB` is FSK TX with leftover LSB RX until `Q1`.
+    fn command_mode(&self, rig: &mut Rig, md: &str, pb: i32) -> std::io::Result<()> {
+        let r = rig.set_mode(md, pb);
+        if r.is_ok() {
+            if let Some(cmd) = crate::rigmodels::qmx_q1_followup(md) {
+                if crate::rigmodels::is_qmx_family(self.applied.rig_model) {
+                    let _ = rig.send_raw(cmd);
+                }
+            }
+        }
+        r
+    }
+
     /// Reset the per-rig caches after a dual-radio HANDOFF adopted an already-connected Rig for a new
     /// active radio. Forces the retune block to re-assert the restored dial/mode (sentinel
     /// `last_dial`/`last_mode`) and the health / S-meter / DSP-func capabilities to re-probe for the
@@ -3182,7 +3196,7 @@ impl RadioLoop {
         // transmitted. Same root cause as the two retune paths — see the long note there.
         let mode_changed = !md.trim().is_empty() && md != self.last_mode;
         if !md.trim().is_empty() {
-            match rig.set_mode(&md, passband_for(&md)) {
+            match self.command_mode(rig, &md, passband_for(&md)) {
                 Ok(()) => {
                     self.last_mode = md;
                     self.rig_asserted = true;
@@ -3369,7 +3383,8 @@ impl RadioLoop {
         let Some(reported) = rig.read_mode() else {
             return; // no read path (VOX/serial) — nothing to verify against
         };
-        let reported = reported.trim();
+        let reported = crate::rigmodels::qmx_observe_mode(self.applied.rig_model, reported.trim());
+        let reported = reported.as_str();
         // Only a PLAUSIBLE mode word counts as evidence of an override: an error reply
         // ("RPRT -1"), an empty line, or line noise must never trigger a re-assert —
         // sending commands on garbage evidence is worse than trusting our own state.
@@ -3387,7 +3402,7 @@ impl RadioLoop {
         crate::civ::diag::note(&format!(
             "band-stack override: rig reports {reported:?} after the band change, re-asserting {md:?}"
         ));
-        if rig.set_mode(md, passband_for(md)).is_ok() {
+        if self.command_mode(rig, md, passband_for(md)).is_ok() {
             self.last_mode = md.to_string();
             // The corrective mode-set can shift a pitch-offset rig — re-push the dial so
             // the number stands in the DESTINATION mode's convention (same rule as the
@@ -4460,7 +4475,8 @@ impl RadioLoop {
                         // …and it is re-asserted WITHOUT re-commanding the width when neither the
                         // mode nor the band moved — see `retune_passband` for why that gate is not
                         // `mode_changed` alone (#67).
-                        match rig.set_mode(
+                        match self.command_mode(
+                            rig,
                             &md,
                             retune_passband(&md, mode_changed, self.last_dial, dial),
                         ) {
@@ -4539,7 +4555,7 @@ impl RadioLoop {
                     // applied, so a give-up never masquerades as success.
                     if mode_changed {
                         let sent_pb = retry_passband(&md, self.mode_fail_count);
-                        match rig.set_mode(&md, sent_pb) {
+                        match self.command_mode(rig, &md, sent_pb) {
                             Ok(()) => {
                                 self.last_mode = md.clone();
                                 self.rig_asserted = true; // a real assert — credit the latch
@@ -4552,7 +4568,12 @@ impl RadioLoop {
                                 // rig keeps its own say so — a refused width OUTRANKS the mode
                                 // note, because a cheerful "rig confirmed in PKTUSB" beside a
                                 // 6 kHz filter is exactly how this stayed mysterious.
-                                retune_note = width_reassert_after_default_rung(rig, &md, sent_pb)
+                                retune_note = width_reassert_after_default_rung(
+                                    rig,
+                                    &md,
+                                    sent_pb,
+                                    self.applied.rig_model,
+                                )
                                     .or_else(|| {
                                         Some(mode_set_note(rig, &md, self.applied.rig_model))
                                     });
@@ -4589,7 +4610,7 @@ impl RadioLoop {
                                     // the alternative is keying an SSTV image in whatever mode
                                     // the rig was left in — see `giveup_fallback`.
                                     let fallback = giveup_fallback(&md, saw_reject)
-                                        .filter(|base| rig.set_mode(base, -1).is_ok());
+                                        .filter(|base| self.command_mode(rig, base, -1).is_ok());
                                     if let Some(base) = fallback {
                                         self.last_mode = base.to_string();
                                     }
@@ -9176,7 +9197,17 @@ fn width_is_close_enough(got: i32, want: i32) -> bool {
     (got - want).abs() <= want / 4
 }
 
-fn width_reassert_after_default_rung(rig: &mut Rig, md: &str, sent_pb: i32) -> Option<String> {
+fn width_reassert_after_default_rung(
+    rig: &mut Rig,
+    md: &str,
+    sent_pb: i32,
+    model: u32,
+) -> Option<String> {
+    // QMX DIGI width is the radio's own 3.2 kHz; a Hamlib `M PKTUSB 3000` here
+    // would overwrite the Q1 USB bit the mode-set just sent.
+    if crate::rigmodels::is_qmx_family(model) {
+        return None;
+    }
     let want = passband_for(md);
     if want <= 0 {
         return None; // non-DATA: we sent NOCHANGE and have no width opinion to enforce
@@ -9326,8 +9357,14 @@ fn mode_set_note(rig: &mut Rig, md: &str, model: u32) -> String {
         return format!("sent {md} → rig raw mode {raw}");
     }
     match rig.read_mode() {
-        Some(m) if m.eq_ignore_ascii_case(md) => format!("rig confirmed in {md}"),
-        Some(m) => format!("set {md} but rig reports {m}"),
+        Some(m) => {
+            let m = crate::rigmodels::qmx_observe_mode(model, &m);
+            if m.eq_ignore_ascii_case(md) {
+                format!("rig confirmed in {md}")
+            } else {
+                format!("set {md} but rig reports {m}")
+            }
+        }
         None => format!("rig set to {md} (mode read-back unavailable)"),
     }
 }

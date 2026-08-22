@@ -80,7 +80,7 @@ function bridge(): InvokeFn {
   if (t?.core?.invoke) return t.core.invoke.bind(t.core)
   if (t?.invoke) return t.invoke.bind(t)
   throw new Error(
-    'Nexus: the Tauri IPC bridge is unavailable — the app must run inside the desktop shell.',
+    'Ham Observer: the Tauri IPC bridge is unavailable — the app must run inside the desktop shell.',
   )
 }
 
@@ -1318,6 +1318,11 @@ export async function setTxEnabled(enabled: boolean): Promise<AppSnapshot> {
 /** Set the TX audio drive level (0.0–1.0) — the "Pwr" slider. Returns the snapshot. */
 export async function setTxLevel(level: number): Promise<AppSnapshot> {
   return invoke<AppSnapshot>('set_tx_level', { level })
+}
+
+/** Cockpit CAT-mode pick (Hamlib token). Empty = Auto. */
+export async function setCatMode(mode: string): Promise<AppSnapshot> {
+  return invoke<AppSnapshot>('set_cat_mode', { mode })
 }
 
 /** Set the RX capture gain (≥1.0 multiplier on received audio before decode). Returns the snapshot. */

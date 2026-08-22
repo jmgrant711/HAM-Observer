@@ -27,12 +27,14 @@ mod manifest_gate;
 
 fn main() {
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    let libtempo_src = manifest
-        .join("../../libtempo")
-        .canonicalize()
-        .expect("locate tempo/libtempo");
+    let libtempo_src = cmake_native_path(
+        manifest
+            .join("../../libtempo")
+            .canonicalize()
+            .expect("locate tempo/libtempo"),
+    );
     check_state_manifest(&libtempo_src);
-    let out = PathBuf::from(env::var("OUT_DIR").unwrap());
+    let out = cmake_native_path(PathBuf::from(env::var("OUT_DIR").unwrap()));
 
     // Cross-compile branch: Linux (or any non-Windows) host -> Windows GNU target.
     // Everything Windows-cross-specific lives here so the native path is untouched.
@@ -44,6 +46,7 @@ fn main() {
 
     // ---- Native build (host == target): UNCHANGED from the original. ----------
     // Configure.
+    wipe_stale_cmake_cache(&out);
     let mut cfg = Command::new("cmake");
     cfg.args([
         "-S",
@@ -400,6 +403,34 @@ fn emit_rerun_glob(p: &std::path::Path) {
             println!("cargo:rerun-if-changed={}", c.display());
         }
     }
+}
+
+/// Windows `Path::canonicalize` returns a verbatim `\\?\C:\...` path. CMake 4 +
+/// Ninja then store that as `//?/C:/...`, gfortran's f951 opens `//file.f90`,
+/// and ninja's object dirs become `CMakeFiles/.../?/C_/Users/...`.
+fn cmake_native_path(p: PathBuf) -> PathBuf {
+    let s = p.to_string_lossy().into_owned();
+    let stripped = s
+        .strip_prefix(r"\\?\")
+        .or_else(|| s.strip_prefix("//?/"))
+        .unwrap_or(&s);
+    let stripped = stripped.strip_prefix(r"UNC\").unwrap_or(stripped);
+    PathBuf::from(stripped.replace('\\', "/"))
+}
+
+/// Drop a CMake cache that still has verbatim Windows paths from a previous
+/// configure, otherwise `-S` is ignored and ninja keeps the broken object dirs.
+fn wipe_stale_cmake_cache(out: &std::path::Path) {
+    let cache = out.join("CMakeCache.txt");
+    let stale = std::fs::read_to_string(&cache)
+        .map(|s| s.contains("//?/") || s.contains(r"\\?\"))
+        .unwrap_or(false);
+    if !stale {
+        return;
+    }
+    let _ = std::fs::remove_file(&cache);
+    let _ = std::fs::remove_file(out.join("build.ninja"));
+    let _ = std::fs::remove_dir_all(out.join("CMakeFiles"));
 }
 
 fn run(cmd: &mut Command) {

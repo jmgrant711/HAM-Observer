@@ -29,7 +29,7 @@ pub struct HrdLogQuery {
     pub callsign: String,
     /// The HRDLog account **upload code** (secret).
     pub code: String,
-    /// Client application name sent as `App` (e.g. "Nexus").
+    /// Client application name sent as `App` (e.g. "Ham Observer").
     pub app: String,
     /// Exactly one ADIF record ending in `<eor>`.
     pub adif: String,
@@ -154,7 +154,7 @@ mod tests {
         HrdLogQuery {
             callsign: "KD9TAW".into(),
             code: "secret code&1".into(),
-            app: "Nexus".into(),
+            app: "Ham Observer".into(),
             adif: "<call:4>W1AW<eor>".into(),
         }
     }
@@ -164,7 +164,7 @@ mod tests {
         let body = build_upload_body(&q());
         assert!(body.contains("Callsign=KD9TAW"));
         assert!(body.contains("Code=secret%20code%261")); // space + & encoded
-        assert!(body.contains("App=Nexus"));
+        assert!(body.contains("App=Ham%20Observer"));
         assert!(body.contains("ADIFData=%3Ccall%3A4%3EW1AW%3Ceor%3E")); // ADIF tags encoded
         assert!(!body.contains("secret code&1"));
     }

@@ -1065,6 +1065,8 @@ export interface RadioStatus {
   /** The rig's actual mode read back over CAT (e.g. "USB"/"LSB"/"FM"); display-only,
    * used to flag when the rig's mode knob disagrees with the commanded mode. */
   rigMode?: string | null
+  /** Operator CAT mode pick (`PKTUSB`/`USB`/`CW`…). Empty = Auto. */
+  catMode?: string
   /** A CAT read succeeded — dial/mode are the rig's own values, not the persisted seed. */
   rigConfirmed?: boolean
   /** Native Flex DAX audio is LIVE and carrying transmit audio, which means the radio's
@@ -1432,6 +1434,8 @@ export interface DecodeRow {
   workedBand?: boolean
   /** Sender's DXCC entity name (country), resolved from the callsign. */
   country?: string | null
+  /** US state or Canadian province (ADIF STATE), same hint as the roster State column. */
+  state?: string | null
   /** Sender resolves to a DXCC entity never worked on ANY band — a true all-time new one (ATNO). */
   newDxcc?: boolean
   /** Entity worked before, but never on THIS band — a new band-slot (dimmer than newDxcc). */

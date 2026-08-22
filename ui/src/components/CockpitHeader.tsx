@@ -18,6 +18,18 @@ import { pushToast } from '../toast'
 import { FrequencyReadout } from './FrequencyReadout'
 import { useWheelTune } from '../useWheelTune'
 import { t } from '../i18n'
+import { setCatMode } from '../api'
+
+/** Hamlib tokens the cockpit Mode picker may send. Labels are the radio's own names. */
+const CAT_MODE_PICKS: { value: string; label: string }[] = [
+  { value: '', label: 'Auto' },
+  { value: 'PKTUSB', label: 'DIGI-U' },
+  { value: 'PKTLSB', label: 'DIGI-L' },
+  { value: 'USB', label: 'USB' },
+  { value: 'LSB', label: 'LSB' },
+  { value: 'CW', label: 'CW' },
+  { value: 'CWR', label: 'CW-R' },
+]
 
 /** The header's annunciator plates — state, not prose: the CAT link's ✓/✗ pill and the three
  *  readings of the TX/RX pill. The pill is the PASSIVE rendering of the TX-enable latch below,
@@ -396,6 +408,27 @@ export function CockpitHeader({
             Stop TX
           </button>
         )}
+
+        <label
+          className="cockpit-catmode"
+          title={t('cockpit.header.catMode.title', { rig: radio.rigMode || '—' })}
+        >
+          <span>{t('cockpit.header.catMode.label')}</span>
+          <select
+            value={radio.catMode ?? ''}
+            disabled={!catOk || !!radio.txBusyReason || radio.transmitting || radio.tuning}
+            aria-label={t('cockpit.header.catMode.label')}
+            onChange={(e) => {
+              void setCatMode(e.target.value).then((s) => onSnap?.(s))
+            }}
+          >
+            {CAT_MODE_PICKS.map((p) => (
+              <option key={p.value || 'auto'} value={p.value}>
+                {p.value ? p.label : t('cockpit.header.catMode.auto')}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {catStatus ?? (
           <span

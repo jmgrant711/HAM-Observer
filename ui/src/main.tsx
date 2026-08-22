@@ -67,9 +67,9 @@ if (isTauri()) {
 // window reload: at this level there is no navigation left to fall back to.
 const reload = { label: t('crash.reload'), onClick: () => window.location.reload() }
 
-// The product name, not prose: it is the same six characters in every language, and a catalog
+// The product name, not prose: it is the same brand in every language, and a catalog
 // entry for it is an invitation to "localise" a brand. Same escape hatch as STATION_EXAMPLES.
-const APP_NAME = 'Nexus'
+const APP_NAME = 'Ham Observer'
 
 const tree = (
   <StrictMode>

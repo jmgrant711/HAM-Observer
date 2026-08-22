@@ -667,7 +667,7 @@ fn sync_aprs_is_feed(engine: &SharedEngine) {
         let login = tempo_core::aprs::is::login_line(
             &call,
             code,
-            "Nexus",
+            "HamObserver",
             env!("CARGO_PKG_VERSION"),
             &filter,
         );
@@ -9707,6 +9707,17 @@ fn set_msk144_period(state: State<'_, SharedEngine>, secs: u16) -> Result<AppSna
     Ok(eng.snapshot())
 }
 
+/// Cockpit CAT-mode pick (Hamlib token). Empty = Auto. Re-asserts on the next radio-loop tick.
+#[tauri::command(async)]
+fn set_cat_mode(state: State<'_, SharedEngine>, mode: String) -> Result<AppSnapshot, String> {
+    let mut eng = engine_lock(&state);
+    eng.set_cat_mode(mode);
+    if let Err(e) = eng.settings().save(&settings_path()) {
+        eprintln!("tempo: set_cat_mode save failed: {e}");
+    }
+    Ok(eng.snapshot())
+}
+
 /// Set the TX audio drive level (0.0-1.0).
 #[tauri::command(async)]
 fn set_tx_level(state: State<'_, SharedEngine>, level: f32) -> Result<AppSnapshot, String> {
@@ -12493,7 +12504,7 @@ const CLOUDLOG_KEYCHAIN_USER: &str = "cloudlog-key";
 
 /// Client name Nexus sends to HRDLog.net's `NewEntry.aspx` as `App` (aids their
 /// support / usage stats). Non-secret.
-const HRDLOG_APP_NAME: &str = "Nexus";
+const HRDLOG_APP_NAME: &str = "Ham Observer";
 
 /// Session-level kill-switch for ClubLog auto-push: set on a 403 (bad creds) so we
 /// stop re-POSTing every QSO (ClubLog IP-blocks repeated auth failures); reset when
@@ -17640,6 +17651,7 @@ fn build_app(d: BuildDeps) -> tauri::Result<tauri::App> {
             start_qso_recording,
             stop_qso_recording,
             set_tx_enabled,
+            set_cat_mode,
             set_tx_level,
             set_msk144_period,
             set_rx_gain,

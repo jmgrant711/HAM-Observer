@@ -267,6 +267,7 @@ impl AppState {
                 tx_po_w: None,
                 tx_comp_db: None,
                 rig_mode: None, // engine fills from CAT mode read-back (display-only)
+                cat_mode: String::new(),
                 sideband_override: None, // engine fills from the cockpit mode picker (transient)
                 phone_seg_lo: None, // engine fills from license privileges for the current band
                 phone_seg_hi: None,

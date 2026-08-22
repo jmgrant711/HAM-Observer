@@ -106,5 +106,53 @@ fn main() {
         }
     }
 
+    // Native MSYS2 Windows builds dynamically link gfortran/FFTW. Those DLLs must
+    // sit NEXT TO the exe; otherwise Windows loads Elmer/WSJT-X copies from PATH
+    // and the first FT8 decode heap-corrupts (0xc0000374). Official installers
+    // are Linux-cross and statically link, so they never needed this.
+    const MINGW_RT: [&str; 6] = [
+        "libgfortran-5.dll",
+        "libquadmath-0.dll",
+        "libstdc++-6.dll",
+        "libgcc_s_seh-1.dll",
+        "libwinpthread-1.dll",
+        "libfftw3f-3.dll",
+    ];
+    println!("cargo:rerun-if-changed=resources/mingw-runtime");
+    println!("cargo:rerun-if-env-changed=NEXUS_ALLOW_MISSING_MINGW_RUNTIME");
+    if radio && windows {
+        let gaps: Vec<String> = MINGW_RT
+            .iter()
+            .filter_map(|f| {
+                let path = std::path::Path::new("resources/mingw-runtime").join(f);
+                match std::fs::metadata(&path) {
+                    Err(_) => Some(format!("  {f} — MISSING")),
+                    Ok(m) if m.len() < HAMLIB_MIN_BYTES => {
+                        Some(format!("  {f} — only {} bytes (truncated?)", m.len()))
+                    }
+                    Ok(_) => None,
+                }
+            })
+            .collect();
+        if !gaps.is_empty() {
+            let release = std::env::var("PROFILE").as_deref() == Ok("release");
+            let allowed = std::env::var("NEXUS_ALLOW_MISSING_MINGW_RUNTIME").is_ok();
+            if release && !allowed {
+                panic!(
+                    "\nMinGW Fortran/FFTW runtime is INCOMPLETE — this native Windows build \
+                     dynamically links libgfortran/libfftw3f. Without matching UCRT64 DLLs \
+                     beside the exe, Windows loads Elmer or WSJT-X copies from PATH and the \
+                     first decode heap-corrupts the process:\n\n{}\n\n\
+                     Stage it with:  ./scripts/fetch-mingw-runtime.sh\n\
+                     Set NEXUS_ALLOW_MISSING_MINGW_RUNTIME=1 only for a link-check.\n",
+                    gaps.join("\n")
+                );
+            }
+            println!(
+                "cargo:warning=MinGW runtime incomplete — FT8 decode will crash if PATH has another libgfortran"
+            );
+        }
+    }
+
     tauri_build::build();
 }

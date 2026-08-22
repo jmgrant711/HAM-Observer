@@ -6707,9 +6707,21 @@ impl Engine {
     /// the canonical commanded sideband.
     pub fn observe_rig_mode(&mut self, mode: String) {
         let m = mode.trim();
-        if !m.is_empty() {
-            self.rig_mode = Some(m.to_string());
+        if m.is_empty() {
+            return;
         }
+        // QMX/QDX: Hamlib reports USB-side DIGI as PKTLSB/RTTY. Show PKTUSB so the
+        // cockpit mismatch pill agrees with FT8's USB-side digital, instead of
+        // crying wolf (`rig: PKTLSB`) on a working DIGI-U.
+        let mapped = if matches!(self.settings.rig_model, 2052 | 2057) {
+            match m.to_ascii_uppercase().as_str() {
+                "PKTLSB" | "RTTYR" | "DATA-L" | "PKT-L" | "RTTY" => "PKTUSB".to_string(),
+                _ => m.to_string(),
+            }
+        } else {
+            m.to_string()
+        };
+        self.rig_mode = Some(mapped);
     }
 
     /// Drop the last S-meter reading so the UI reverts to "—" — called when CAT goes
@@ -9225,6 +9237,22 @@ impl Engine {
     /// takes effect live (the "Pwr" slider — trim until ALC is just zero).
     pub fn set_tx_level(&mut self, level: f32) {
         self.settings.tx_level = level.clamp(0.0, 1.0);
+    }
+
+    /// Cockpit CAT-mode pick. Empty = Auto. Re-asserts dial+mode on the next radio-loop tick.
+    pub fn set_cat_mode(&mut self, mode: String) {
+        const ALLOWED: &[&str] = &[
+            "", "PKTUSB", "PKTLSB", "USB", "LSB", "CW", "CWR", "RTTY", "PKTFM", "FM",
+        ];
+        let m = mode.trim().to_ascii_uppercase();
+        if m.is_empty() {
+            self.settings.cat_mode.clear();
+        } else if ALLOWED.iter().any(|a| *a == m) {
+            self.settings.cat_mode = m;
+        } else {
+            return;
+        }
+        self.immediate_retune = true;
     }
 
     /// Set the RX capture gain (≥1.0 multiplier on received audio before decode). Headroom for a
@@ -13846,6 +13874,7 @@ impl Engine {
         s.radio.tx_po_w = self.rig_tx_po_w;
         s.radio.tx_comp_db = self.rig_tx_comp_db;
         s.radio.rig_mode = self.rig_mode.clone();
+        s.radio.cat_mode = self.settings.cat_mode.clone();
         s.radio.sideband_override = self.sideband_override.clone();
         // Phone sub-band the operator may legally use on the CURRENT band + class — the band-strip
         // shades it. None for no-phone-privilege / Open / off-plan bands (then the strip shows none).
@@ -14164,6 +14193,14 @@ impl Engine {
                         .and_then(|c| self.app.inbox.roster.get(c))
                         .and_then(|h| h.grid.as_deref())
                 }));
+                // Same (call, heard grid) the roster State column uses — so Band Activity
+                // and Roster cannot name different subdivisions for one station.
+                let state = from.as_deref().and_then(|c| {
+                    self.station
+                        .state_resolve
+                        .as_ref()
+                        .and_then(|resolve| resolve(c, grid.filter(|g| !g.is_empty())))
+                });
                 DecodeRow {
                     lotw_user: self.station.lotw_user(from.as_deref()),
                     from,
@@ -14181,6 +14218,7 @@ impl Engine {
                     worked,
                     worked_band,
                     country: entity,
+                    state,
                     new_dxcc,
                     new_band,
                     confirmed_band,
@@ -14223,6 +14261,7 @@ impl Engine {
                 worked: false,
                 worked_band: false,
                 country: None,
+                state: None,
                 new_dxcc: false,
                 new_band: false,
                 confirmed_band: false,
@@ -19079,6 +19118,26 @@ mod tests {
         );
     }
 
+    #[test]
+    fn qmx_pktlsb_readback_displays_as_usb_side_digital() {
+        let mut e = Engine::new("W9FST", "DM43", 0);
+        e.settings.rig_model = 2057;
+        e.set_rig_confirmed(true);
+        e.observe_rig_mode("PKTLSB".into());
+        let s = e.snapshot();
+        assert_eq!(
+            s.radio.rig_mode.as_deref(),
+            Some("PKTUSB"),
+            "Hamlib PKTLSB on a QMX is DIGI-U, not a mismatch against USB"
+        );
+        // An IC-7300 PKTLSB is really LSB-side DATA — do not remap.
+        let mut icom = Engine::new("W9XYZ", "EN61", 0);
+        icom.settings.rig_model = 3073;
+        icom.set_rig_confirmed(true);
+        icom.observe_rig_mode("PKTLSB".into());
+        assert_eq!(icom.snapshot().radio.rig_mode.as_deref(), Some("PKTLSB"));
+    }
+
     /// THE GENERAL-COVERAGE LISTEN (tester report, 1.2.2, FTdx10 — it reads as Yaesu-only
     /// because an IC-9700 cannot reach an unnamed dial: 2 m, 70 cm and 23 cm are all named).
     ///
@@ -23412,6 +23471,16 @@ mod tests {
             st.state.as_deref(),
             Some("VT"),
             "state is stamped from the SAME resolver the needed board uses — no lookup here"
+        );
+        let row = snap
+            .recent_decodes
+            .iter()
+            .find(|r| r.from.as_deref() == Some("W9XYZ"))
+            .expect("the decoded station is in Band Activity");
+        assert_eq!(
+            row.state.as_deref(),
+            Some("VT"),
+            "Band Activity carries the same STATE the roster does"
         );
     }
 

@@ -501,7 +501,7 @@ describe('Satellites — logging the contact you just made', () => {
     expect(
       note.textContent,
       'the note frames this as an upload-only matter — it is not',
-    ).toMatch(/Nexus.s own satellite totals/i)
+    ).toMatch(/Ham Observer.s own satellite totals/i)
     // AND the two things that make "add the fields yourself" actionable rather
     // than a shrug. Both are pinned in Rust at their real sites — TQSL's
     // pair validation (see `Engine::log_qso`) and the award fold

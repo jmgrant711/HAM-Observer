@@ -107,6 +107,8 @@ npm --prefix "$REPO/ui" ci
 ok "ui dependencies installed (Tauri's beforeBuildCommand runs the build)"
 bash "$REPO/scripts/fetch-hamlib.sh"     # bundle rigctld so CAT needs no separate install
 ok "Hamlib staged (bundled into the installer)"
+bash "$REPO/scripts/fetch-mingw-runtime.sh"
+ok "MinGW Fortran/FFTW runtime staged next to the exe"
 
 # 6 — Build / run ------------------------------------------------------------
 cd "$REPO/src-tauri"

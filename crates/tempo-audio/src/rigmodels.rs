@@ -471,6 +471,47 @@ pub(crate) fn is_slow_serial_rig(model: u32) -> bool {
 /// - Anything not in the list at all, including every future model — absent means silent, which
 ///   is the safe direction.
 #[cfg_attr(not(feature = "device"), allow(dead_code))] // caller lives in service.rs (device)
+/// QRP Labs QMX (2057) and QCX/QDX (2052) — Kenwood-flavoured CAT with a DIGI
+/// split Hamlib does not model. `M PKTUSB` is FSK/`MD6` (digital TX lives here);
+/// USB vs LSB receive is a separate session bit (`Q1`).
+#[cfg_attr(not(feature = "device"), allow(dead_code))] // caller lives in service.rs (device)
+pub fn is_qmx_family(model: u32) -> bool {
+    matches!(model, 2052 | 2057)
+}
+
+/// Follow-up after a Hamlib mode-set on a QMX/QDX.
+///
+/// QMX `Q1` is the USB/LSB session bit (0 = USB, 1 = LSB) and is independent of
+/// `MD`. Hamlib `M PKTUSB` lands on FSK/`MD6` — digital TX works — while leftover
+/// LSB leaves FT8 silent. `Q90` turns IQ off (the USB codec then carries demodulated
+/// audio, not I/Q). Each string **ends with a GET** (`Q1;` / `Q9;`) so rigctld `w`
+/// sees a `;` reply; a Kenwood SET with no response would otherwise miss the
+/// deadline and drop the CAT socket.
+#[cfg_attr(not(feature = "device"), allow(dead_code))] // caller lives in service.rs (device)
+pub(crate) fn qmx_q1_followup(md: &str) -> Option<&'static str> {
+    match md.trim().to_ascii_uppercase().as_str() {
+        "PKTUSB" | "DATA-U" | "PKT-U" => Some("Q10;Q90;Q1;"),
+        "PKTLSB" | "DATA-L" | "PKT-L" => Some("Q11;Q1;"),
+        _ => None,
+    }
+}
+
+/// Hamlib's QMX `m` names are inverted vs RF: DIGI-U (USB-side digital, `MD9` or
+/// FSK + `Q1` USB) reports as `PKTLSB` / `RTTYR`. Map those back to `PKTUSB` so
+/// the cockpit mismatch pill does not cry wolf on a correctly-set USB-side DIGI.
+#[cfg_attr(not(feature = "device"), allow(dead_code))] // caller lives in service.rs (device)
+pub fn qmx_observe_mode(model: u32, hamlib: &str) -> String {
+    let trimmed = hamlib.trim();
+    if !is_qmx_family(model) {
+        return trimmed.to_string();
+    }
+    match trimmed.to_ascii_uppercase().as_str() {
+        "PKTLSB" | "RTTYR" | "DATA-L" | "PKT-L" | "RTTY" => "PKTUSB".to_string(),
+        _ => trimmed.to_string(),
+    }
+}
+
+#[cfg_attr(not(feature = "device"), allow(dead_code))] // caller lives in service.rs (device)
 pub(crate) fn raw_mode_query(model: u32) -> Option<&'static str> {
     // Yaesu `newcat.c` (backend version 20241118.x in the bundled Hamlib 4.7.0): FT-450,
     // FT-950, FT-2000, FTDX-9000, FTDX-5000, FTDX-1200, FT-991/991A, FT-891, FTDX-3000,
@@ -1056,5 +1097,36 @@ mod tests {
                 "model {m} ({name}) decodes to unexpected backend {backend}"
             );
         }
+    }
+
+    #[test]
+    fn qmx_family_is_the_two_qrp_labs_kenwood_models() {
+        assert!(is_qmx_family(2057));
+        assert!(is_qmx_family(2052));
+        assert!(!is_qmx_family(2028)); // TS-480
+        assert!(!is_qmx_family(0));
+    }
+
+    #[test]
+    fn qmx_digi_u_followup_sets_usb_and_iq_off_and_ends_with_a_get() {
+        let cmd = qmx_q1_followup("PKTUSB").expect("DIGI-U follow-up");
+        assert!(cmd.starts_with("Q10;"), "USB session bit: {cmd}");
+        assert!(cmd.contains("Q90;"), "IQ off: {cmd}");
+        assert!(cmd.ends_with("Q1;"), "must GET so rigctld w sees a reply: {cmd}");
+        assert_eq!(qmx_q1_followup("PKTLSB"), Some("Q11;Q1;"));
+        assert_eq!(qmx_q1_followup("USB"), None);
+        assert_eq!(qmx_q1_followup("CW"), None);
+    }
+
+    #[test]
+    fn qmx_observe_treats_hamlib_pktlsb_as_usb_side_digital() {
+        assert_eq!(qmx_observe_mode(2057, "PKTLSB"), "PKTUSB");
+        assert_eq!(qmx_observe_mode(2057, "RTTYR"), "PKTUSB");
+        assert_eq!(qmx_observe_mode(2057, "RTTY"), "PKTUSB");
+        assert_eq!(qmx_observe_mode(2057, "PKTUSB"), "PKTUSB");
+        assert_eq!(qmx_observe_mode(2057, "USB"), "USB");
+        // Other radios keep Hamlib's names — PKTLSB really is LSB-side DATA there.
+        assert_eq!(qmx_observe_mode(3073, "PKTLSB"), "PKTLSB");
+        assert_eq!(qmx_observe_mode(0, "PKTLSB"), "PKTLSB");
     }
 }

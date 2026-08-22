@@ -73,7 +73,7 @@ pub fn login_line(call: &str, code: Option<u16>, app: &str, version: &str, filte
         Some(c) => c.to_string(),
         None => READ_ONLY_PASS.to_string(),
     };
-    let app = sanitize_token(app, "Nexus");
+    let app = sanitize_token(app, "HamObserver");
     let version = sanitize_token(version, "0");
     let mut s = format!(
         "user {} pass {} vers {} {}",
@@ -475,16 +475,16 @@ mod tests {
 
     #[test]
     fn login_line_read_only_needs_no_passcode() {
-        let s = login_line("kd9taw", None, "Nexus", "0.21.1", "r/41.90/-87.60/150");
+        let s = login_line("kd9taw", None, "HamObserver", "0.21.1", "r/41.90/-87.60/150");
         assert_eq!(
             s,
-            "user KD9TAW pass -1 vers Nexus 0.21.1 filter r/41.90/-87.60/150\r\n"
+            "user KD9TAW pass -1 vers HamObserver 0.21.1 filter r/41.90/-87.60/150\r\n"
         );
     }
 
     #[test]
     fn login_line_with_a_passcode_and_no_filter() {
-        let s = login_line("KD9TAW", Some(passcode("KD9TAW")), "Nexus", "0.21.1", "  ");
+        let s = login_line("KD9TAW", Some(passcode("KD9TAW")), "HamObserver", "0.21.1", "  ");
         assert!(s.starts_with("user KD9TAW pass "));
         assert!(!s.contains("filter"), "no filter term when none is set");
         assert!(s.ends_with("\r\n"));

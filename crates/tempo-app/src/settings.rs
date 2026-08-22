@@ -800,6 +800,10 @@ pub struct Settings {
     /// (A rig without a DATA submode is handled by the radio loop's bounded set_mode
     /// retry — it tries once, the rig rejects it, and it gives up.)
     pub set_rig_mode: bool,
+    /// Operator CAT mode pick from the cockpit (Hamlib token: `PKTUSB`, `USB`, `CW`…).
+    /// Empty = Auto (the section policy: PKTUSB for Digital, including QMX/QDX DIGI-U).
+    #[serde(default)]
+    pub cat_mode: String,
     /// The active operating mode (Digital / Phone / CW) — the per-section rig-mode
     /// policy. Digital obeys the rig; Phone/CW force USB-LSB / CW. See [`rig_mode`].
     pub operating_mode: OperatingMode,
@@ -2767,6 +2771,7 @@ impl Default for Settings {
             icom_data_mode: 1,
             data_modes_plain_ssb: false,
             set_rig_mode: true, // force the DATA submode for digital, so sections set the rig
+            cat_mode: String::new(),
             operating_mode: OperatingMode::Digital, // digital obeys; phone/CW force
             license_class: LicenseClass::Open, // no TX lockout until the operator declares a class
             cw_keyer: CwKeyerBackend::Cat, // rig keyer via send_morse (zero hardware)
@@ -3806,12 +3811,23 @@ impl Settings {
         {
             return "FM".to_string(); // FM voice (10 m FM segment, VHF/UHF simplex + repeaters)
         }
+        let manual = self.cat_mode.trim();
+        if !manual.is_empty() {
+            return manual.to_ascii_uppercase();
+        }
+        // QMX/QDX (2057/2052) take this same PKTUSB token. Hamlib `M PKTUSB` is FSK/MD6
+        // (digital TX); the radio loop then sends `Q10;` so RX is USB-side — DIGI-U.
         // WHICH SIDE the section policy below works on. Two different questions,
         // deliberately not unified: Digital's side is a property of the tuned CHANNEL
         // (FT8 on 40 m is USB-side — the band convention would say LSB and be wrong),
         // while Phone and CW follow the hard band convention (LSB below 10 MHz).
         let lsb = match self.operating_mode {
-            OperatingMode::Digital => self.sideband.trim().eq_ignore_ascii_case("LSB"),
+            // FT8/FT4 (and the rest of the Digital section) are USB-side DATA on every
+            // band, including 40 m. Reading `settings.sideband` here inherited a leftover
+            // Phone LSB after a 40 m SSB visit and commanded PKTLSB — QMX DIGI then
+            // demodulates the wrong sideband (waterfall, no decodes) while TX still keys.
+            // Satellite LSB birds do not use this arm; they call `rig_mode_on_sideband`.
+            OperatingMode::Digital => false,
             // Keyboard modes are ALWAYS USB-side: the PSK31 convention is USB on
             // every band (80/40 m included — unlike RTTY's LSB and phone's
             // below-10-MHz rule), so the band fallthrough would be wrong here.
@@ -5062,7 +5078,17 @@ mod tests {
         s.operating_mode = OperatingMode::Digital;
         assert_eq!(s.rig_mode(), "USB", "Digital: PKTUSB → USB");
         s.sideband = "LSB".into();
-        assert_eq!(s.rig_mode(), "LSB", "Digital LSB-side: PKTLSB → LSB");
+        assert_eq!(
+            s.rig_mode(),
+            "USB",
+            "FT8 stays USB-side DATA even if Phone left settings.sideband = LSB"
+        );
+        s.dial_mhz = 7.074;
+        assert_eq!(
+            s.rig_mode(),
+            "USB",
+            "40 m FT8 is still PKTUSB → USB, never PKTLSB"
+        );
         s.operating_mode = OperatingMode::Rtty;
         assert_eq!(s.rig_mode(), "LSB", "RTTY-AFSK: PKTLSB → LSB");
 
@@ -5159,7 +5185,11 @@ mod tests {
             "digital default → DATA submode (USB-side)"
         );
         s.sideband = "LSB".into();
-        assert_eq!(s.rig_mode(), "PKTLSB", "digital LSB-side → PKTLSB");
+        assert_eq!(
+            s.rig_mode(),
+            "PKTUSB",
+            "digital ignores a leftover Phone LSB — FT8 is USB-side DATA on every band"
+        );
         // Forced regardless of set_rig_mode (the old opt-out is gone) and robust against
         // a garbled sideband (anything non-LSB → USB-side PKTUSB).
         s.set_rig_mode = false;
@@ -5176,6 +5206,28 @@ mod tests {
             "garbled sideband → USB-side PKTUSB, never CW"
         );
         s.sideband = "USB".into();
+
+        // QMX/QDX: Auto Digital commands PKTUSB (DIGI-U). The radio loop pairs it
+        // with Q1 USB so RX is not leftover LSB.
+        s.rig_model = 2057;
+        assert_eq!(
+            s.rig_mode(),
+            "PKTUSB",
+            "QMX Digital Auto is USB-side DIGI, not Mode=None"
+        );
+        s.rig_model = 2052;
+        assert_eq!(s.rig_mode(), "PKTUSB", "QDX same as QMX");
+        s.rig_model = 2028; // TS-480 still gets PKTUSB
+        assert_eq!(s.rig_mode(), "PKTUSB");
+        s.rig_model = 2057;
+        s.cat_mode = "USB".into();
+        assert_eq!(
+            s.rig_mode(),
+            "USB",
+            "cockpit Mode pick overrides QMX Digital Auto"
+        );
+        s.cat_mode.clear();
+        s.rig_model = 0;
 
         // CW with the CAT keyer: force CW.
         s.operating_mode = OperatingMode::Cw;

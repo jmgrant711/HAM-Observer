@@ -224,7 +224,7 @@ describe('SetupWizard second-radio card', () => {
     expect(patch.audioIn).not.toBe('CODEC A')
     await screen.findByText(/Second radio: .*FT-991 on COM7/)
     // The run-both-at-once fact, surfaced at last (it lived only in a picker subtitle).
-    expect(screen.getByText(/open Nexus twice/)).toBeTruthy()
+    expect(screen.getByText(/open Ham Observer twice/)).toBeTruthy()
   })
 })
 

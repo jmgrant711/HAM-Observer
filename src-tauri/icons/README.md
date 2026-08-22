@@ -8,7 +8,8 @@ design):
 - `icon.icns` — macOS
 - `icon-source.png` — the 1024×1024 master
 
-To change the icon, edit the design in `scripts/gen-icons.py` and re-run it:
+The Ham Observer crest lives at `logo-source.jpg`. To change the icon, replace
+that file and re-run:
 
 ```bash
 python3 scripts/gen-icons.py     # needs Pillow (PIL)

@@ -623,6 +623,9 @@ export function OperateDecodes({
                         country: d.country
                           ? t('operate.decodes.row.aria.country', { country: d.country })
                           : '',
+                        state: d.state
+                          ? t('operate.decodes.row.aria.state', { state: d.state })
+                          : '',
                         azimuth: az
                           ? az.approx
                             ? t('operate.decodes.row.aria.azimuth.approx', { deg: az.deg })
@@ -752,6 +755,14 @@ export function OperateDecodes({
                     </span>
                   )}
                   {d.country && <span className="decode-country">{d.country}</span>}
+                  {d.state && d.from && (
+                    <span
+                      className="decode-state or-subdiv"
+                      title={t('operate.decodes.state.title', { call: d.from, state: d.state })}
+                    >
+                      {d.state}
+                    </span>
+                  )}
                   {/* The heading, immediately after the country — where every other
                       logger puts it, and where the tester asked for it. `.decode-country`
                       already carries `margin-left:auto`, so the pair floats to the right

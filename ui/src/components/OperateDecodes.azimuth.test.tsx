@@ -107,6 +107,25 @@ describe('Band Activity puts a heading after the country', () => {
     await waitFor(() => expect(azimuthOf('F5XYZ')).toMatch(/^~\d+°$/))
   })
 
+  it('renders the US state as a pill after the country', () => {
+    mount({
+      decodes: [
+        decode({
+          from: 'W1AW',
+          message: 'CQ W1AW FN31',
+          country: 'United States',
+          state: 'CT',
+          grid: 'FN31',
+        }),
+      ],
+    })
+    const row = screen.queryAllByRole('option').find((r) => (r.textContent ?? '').includes('W1AW'))!
+    const state = row.querySelector('.decode-state')
+    expect(state?.textContent).toBe('CT')
+    const country = row.querySelector('.decode-country')!
+    expect(country.compareDocumentPosition(state!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('renders the heading right after the country, in that order', async () => {
     const { container } = mount()
     await waitFor(() => expect(container.querySelector('.decode-az')).not.toBeNull())

@@ -157,6 +157,11 @@ pub struct DecodeRow {
     /// scan by country, so this rides on every decode + roster row.
     #[serde(default)]
     pub country: Option<String>,
+    /// Primary administrative subdivision (ADIF `STATE`) — US state or Canadian
+    /// province from the same resolver the roster State column uses. `None` when
+    /// the call is in neither country, or no resolver is wired.
+    #[serde(default)]
+    pub state: Option<String>,
     /// True if the sender resolves to a DXCC entity never worked ON ANY BAND — a true all-time
     /// "new one" (ATNO), matching the Needed board's NEW ONE. Off unless a DXCC resolver is wired
     /// (always off in headless tests).
@@ -632,6 +637,9 @@ pub struct RadioStatus {
     /// the rig reports it.
     #[serde(default)]
     pub rig_mode: Option<String>,
+    /// Operator CAT mode pick (`PKTUSB`/`USB`/`CW`…). Empty = Auto.
+    #[serde(default)]
+    pub cat_mode: String,
     /// The operator's TRANSIENT Phone mode override ("USB"/"LSB"/"FM"), or `None` = AUTO
     /// (band-derived). Drives the cockpit mode picker's active highlight; cleared on a band change.
     #[serde(default)]

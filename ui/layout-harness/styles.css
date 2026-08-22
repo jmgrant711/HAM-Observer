@@ -3906,8 +3906,9 @@ body.resizing {
 }
 .brand .logo {
   font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   color: var(--accent);
 }
 .brand .app-version {
@@ -11185,6 +11186,14 @@ select.settings-input {
   max-width: 16ch;
   flex: none;
 }
+.decode-state {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--space-1);
+}
+.decode-country ~ .decode-state {
+  margin-left: 0;
+}
 /* The beam heading, riding immediately after the country — where every other logger
    puts it. `.decode-country` above already carries `margin-left:auto`, so the pair
    floats to the right edge together and no other cell in `.decode-row` moves; this
@@ -12504,6 +12513,25 @@ select.settings-input {
 }
 .df-unit {
   color: var(--text-faint);
+}
+.cockpit-catmode {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.cockpit-catmode select {
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1px 4px;
+  max-width: 7.5em;
 }
 .cockpit-cat {
   font-size: 0.72rem;

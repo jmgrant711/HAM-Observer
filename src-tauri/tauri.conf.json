@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Nexus",
-  "mainBinaryName": "Nexus",
-  "version": "1.7.6",
+  "productName": "Ham Observer",
+  "mainBinaryName": "HamObserver",
+  "version": "1.7.8",
   "identifier": "com.kd9taw.tempo",
   "build": {
     "frontendDist": "../ui/dist",
@@ -14,7 +14,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Nexus",
+        "title": "Ham Observer",
         "label": "main",
         "width": 1200,
         "height": 720,
@@ -29,8 +29,8 @@
       {
         "label": "splashscreen",
         "url": "splashscreen.html",
-        "width": 960,
-        "height": 540,
+        "width": 480,
+        "height": 716,
         "decorations": false,
         "resizable": false,
         "center": true,
@@ -49,13 +49,13 @@
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "targets": "all",
     "category": "Utility",
     "publisher": "KD9TAW",
     "copyright": "Copyright (C) 2026 KD9TAW. GPL-3.0-only.",
-    "shortDescription": "Unified ham digital-ops nerve center (FT8/FT4 + Tempo)",
-    "longDescription": "Nexus is a unified, native ham digital-operations nerve center — FT8/FT4 decode, waterfall, spots, map, propagation, logbook, and awards in one app, plus Tempo two-way free-text calling. It keeps the technical data a ham operator expects — SNR, audio offset, dT, dial freq/band/sideband, mode/tier, T/R + slot timing — as first-class information, and makes station setup and propagation intelligence automatic.",
+    "shortDescription": "Ham Observer — unified ham digital-ops nerve center (FT8/FT4 + Tempo)",
+    "longDescription": "Ham Observer is a unified, native ham digital-operations nerve center — FT8/FT4 decode, waterfall, spots, map, propagation, logbook, and awards in one app, plus Tempo two-way free-text calling. It keeps the technical data a ham operator expects — SNR, audio offset, dT, dial freq/band/sideband, mode/tier, T/R + slot timing — as first-class information, and makes station setup and propagation intelligence automatic.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -67,6 +67,12 @@
       "resources/hamlib/*": "resources/hamlib/",
       "resources/deepcw/*": "resources/deepcw/",
       "resources/tles/*": "resources/tles/",
+      "resources/mingw-runtime/libgfortran-5.dll": "libgfortran-5.dll",
+      "resources/mingw-runtime/libquadmath-0.dll": "libquadmath-0.dll",
+      "resources/mingw-runtime/libstdc++-6.dll": "libstdc++-6.dll",
+      "resources/mingw-runtime/libgcc_s_seh-1.dll": "libgcc_s_seh-1.dll",
+      "resources/mingw-runtime/libwinpthread-1.dll": "libwinpthread-1.dll",
+      "resources/mingw-runtime/libfftw3f-3.dll": "libfftw3f-3.dll",
       "../COPYING": "COPYING",
       "../NOTICE": "NOTICE"
     },
@@ -102,7 +108,7 @@
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDUxMDdDMUU4NzZFNzVDQkIKUldTN1hPZDI2TUVIVVpDZDRVb0QxS1ZLWE0zUndyMmNCZFZNM1ptT3M0dnAraXJzSGtiamNqTlMK",
-      "endpoints": ["https://github.com/kd9taw/Nexus/releases/latest/download/latest.json"],
+      "endpoints": [],
       "windows": { "installMode": "passive" }
     }
   }

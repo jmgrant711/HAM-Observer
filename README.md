@@ -1,3 +1,41 @@
+# Ham Observer
+
+**Ham Observer** is a Windows amateur-radio app maintained by W9FST
+([@jmgrant711](https://github.com/jmgrant711)). It is a fork of
+[Nexus](https://github.com/kd9taw/Nexus) by KD9TAW and remains **GPLv3**
+(see `COPYING` and `NOTICE`).
+
+## Testers — install this
+
+Do **not** send or copy `HamObserver.exe` by itself. It will not run without the
+bundled Hamlib and MinGW DLLs. Download the Windows installer from **Releases**:
+
+**https://github.com/jmgrant711/HAM-Observer/releases/latest**
+
+Current build: **Ham Observer 1.7.8** (`Ham Observer_1.7.8_x64-setup.exe`, about 228 MB).
+64-bit Windows. WebView2 is already on Windows 11; Windows 10 may prompt to install it.
+
+Windows SmartScreen may say “Unknown publisher” because the installer is not
+code-signed. Choose **More info → Run anyway**.
+
+Close WSJT-X, JTAlert, or anything else using the radio’s COM port before you
+connect CAT.
+
+### This fork (vs upstream Nexus)
+
+- QMX+ CAT: DIGI-U is USB-side digital (transmit **and** FT8 decode). Auto no
+  longer shows a false `rig: PKTLSB` mismatch on a working DIGI USB panel.
+- US state / Canadian province next to the callsign on Band Activity **and** on
+  the Stations list.
+- Ham Observer name and logo.
+
+Linux / macOS / Raspberry Pi installers and the operator manual still live with
+upstream Nexus: [kd9taw/Nexus](https://github.com/kd9taw/Nexus).
+
+---
+
+# Nexus (upstream)
+
 <div align="center">
 
 <img src="docs/img/nexus-banner.jpg" alt="Nexus — the all-mode amateur radio operations center" width="840" />

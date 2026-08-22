@@ -1,6 +1,6 @@
 // ⚠️ THIS FILE IS ON THE MIGRATED LIST (i18n/hardcoded-strings.test.ts). Every operator-visible
 // string comes from the catalog; a hardcoded one fails CI. What does NOT come from it: the
-// callsign, grid, country, distance, bearing and SNR the card prints (data), the `B4` shorthand
+// callsign, grid, country, state, distance, bearing and SNR the card prints (data), the `B4` shorthand
 // and the `QRZ` button label (invariant tokens — see QRZ_LABEL below and the rule in
 // `i18n/index.ts`), and the need-chip words, which live in `features/needVisuals.ts` and are
 // migrated with that registry, not here.
@@ -84,6 +84,14 @@ export function StationCard({
         <span className="station-main">
           <span className="station-line1">
             <span className="station-call">{station.call}</span>
+            {station.state && (
+              <span
+                className="station-state or-subdiv"
+                title={t('roster.card.state.title', { call: station.call, state: station.state })}
+              >
+                {station.state}
+              </span>
+            )}
             {/* One chip per need form (new-DXCC, band, zone, …) — matches the decode
                 feed so the roster no longer looks emptier than Band Activity. */}
             {needAll.map((t) => {
@@ -113,7 +121,13 @@ export function StationCard({
           </span>
           <span className="station-line2">
             {station.country && <span className="station-country">{station.country}</span>}
-            {station.country && ' · '}
+            {station.state && (
+              <>
+                {station.country && ' · '}
+                <span className="station-state-inline">{station.state}</span>
+              </>
+            )}
+            {(station.country || station.state) && ' · '}
             {station.grid ?? '—'}
             {dist && <span className="station-dist"> · {dist}</span>}
             {az && (

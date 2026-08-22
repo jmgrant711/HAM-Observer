@@ -24,7 +24,7 @@ import { T } from '../i18n/T'
 /** The bar's own plates: the product name, the two directions of the TX/RX indicator, the
  *  operator prefix, the recording badge and the UTC label. Tokens, named so the catalog guard
  *  reads them as the deliberate constants they are. */
-const NEXUS = 'Nexus'
+const APP_NAME = 'Ham Observer'
 const TX = 'TX'
 const RX = 'RX'
 const OP = 'OP'
@@ -303,7 +303,7 @@ export function TopBar({
     <header className={`topbar${hideFrequencyControl ? ' topbar--no-readout' : ''}`}>
       <div className="topbar-group brand">
         <span className="logo-wrap">
-          <span className="logo">{NEXUS}</span>
+          <span className="logo">{APP_NAME}</span>
           {version && <span className="app-version">v{version}</span>}
         </span>
         <span className="mycall">

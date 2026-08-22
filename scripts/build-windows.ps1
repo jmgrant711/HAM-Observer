@@ -32,8 +32,16 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path     # ...\tempo\scripts
 $hereFwd = $here -replace '\\', '/'
 
 # Run inside the UCRT64 login shell so the MinGW toolchain is on PATH.
+# inherit: rustup/node live on the Windows PATH, which MSYS2 login shells drop
+# unless MSYS2_PATH_TYPE=inherit. Prepend ~/.cargo/bin in case rustup never
+# added it to the user PATH (common after a rustup-init default-host gnu install).
 $env:MSYSTEM = 'UCRT64'
 $env:CHERE_INVOKING = '1'
+$env:MSYS2_PATH_TYPE = 'inherit'
+$cargoBin = Join-Path $env:USERPROFILE '.cargo\bin'
+if (Test-Path $cargoBin) {
+  $env:Path = "$cargoBin;" + $env:Path
+}
 
 $u = (& $bash -lc "cygpath -u '$hereFwd'").Trim()
 $forward = ($args -join ' ')

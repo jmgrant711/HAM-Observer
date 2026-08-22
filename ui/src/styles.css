@@ -3920,8 +3920,9 @@ body.resizing {
 }
 .brand .logo {
   font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   color: var(--accent);
 }
 .brand .app-version {
@@ -5066,6 +5067,13 @@ select optgroup {
 .station-call {
   font-weight: 700;
   font-size: 14px;
+}
+.station-state {
+  flex: none;
+}
+.station-state-inline {
+  font-weight: 700;
+  color: var(--text);
 }
 .station-line2 {
   font-size: 11px;
@@ -11277,6 +11285,17 @@ select.settings-input {
   max-width: 16ch;
   flex: none;
 }
+/* US state / CA province, immediately after country. Same pill as the roster
+   State column so a WAS chaser reads one answer, not two. `flex:none` like
+   `.decode-az` so the COUNTRY ellipsises first when the row narrows. */
+.decode-state {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--space-1);
+}
+.decode-country ~ .decode-state {
+  margin-left: 0;
+}
 /* The beam heading, riding immediately after the country — where every other logger
    puts it. `.decode-country` above already carries `margin-left:auto`, so the pair
    floats to the right edge together and no other cell in `.decode-row` moves; this
@@ -12596,6 +12615,25 @@ select.settings-input {
 }
 .df-unit {
   color: var(--text-faint);
+}
+.cockpit-catmode {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.cockpit-catmode select {
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1px 4px;
+  max-width: 7.5em;
 }
 .cockpit-cat {
   font-size: 0.72rem;
@@ -14004,7 +14042,7 @@ button.cq-skiptx1.on {
    code this can render is two characters: 50 US states, 13 ADIF Canadian subdivisions. A
    three-character subdivision would need the column widened, and the row is already at a hard
    673px + padding inside a pane that clips. */
-.or-state .or-subdiv {
+.or-subdiv {
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;

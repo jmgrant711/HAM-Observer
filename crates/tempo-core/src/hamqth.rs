@@ -30,7 +30,7 @@
 pub const HAMQTH_XML_URL: &str = "https://www.hamqth.com/xml.php";
 
 /// The `prg=` program identifier HamQTH asks each client to send on lookups.
-pub const HAMQTH_PRG: &str = "Nexus";
+pub const HAMQTH_PRG: &str = "Ham Observer";
 
 /// Login inputs (exchanged once for a session id). `Debug` redacts the password.
 #[derive(Clone)]
@@ -259,7 +259,7 @@ mod tests {
         let url = build_lookup_url("SID 123", "dl1abc", HAMQTH_PRG);
         assert_eq!(
             url,
-            "https://www.hamqth.com/xml.php?id=SID%20123&callsign=dl1abc&prg=Nexus"
+            "https://www.hamqth.com/xml.php?id=SID%20123&callsign=dl1abc&prg=Ham%20Observer"
         );
     }
 
