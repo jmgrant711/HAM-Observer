@@ -12,7 +12,7 @@ bundled Hamlib and MinGW DLLs. Download the Windows installer from **Releases**:
 
 **https://github.com/jmgrant711/HAM-Observer/releases/latest**
 
-Current build: **Ham Observer 1.7.8** (`Ham Observer_1.7.8_x64-setup.exe`, about 228 MB).
+Current build: **Ham Observer 1.7.9** (`Ham Observer_1.7.9_x64-setup.exe`).
 64-bit Windows. WebView2 is already on Windows 11; Windows 10 may prompt to install it.
 
 Windows SmartScreen may say “Unknown publisher” because the installer is not
@@ -28,6 +28,7 @@ connect CAT.
 - US state / Canadian province next to the callsign on Band Activity **and** on
   the Stations list.
 - Ham Observer name and logo.
+- AI CW decoder (DeepCW model bundled in the installer).
 
 Linux / macOS / Raspberry Pi installers and the operator manual still live with
 upstream Nexus: [kd9taw/Nexus](https://github.com/kd9taw/Nexus).

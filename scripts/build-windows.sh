@@ -109,6 +109,8 @@ bash "$REPO/scripts/fetch-hamlib.sh"     # bundle rigctld so CAT needs no separa
 ok "Hamlib staged (bundled into the installer)"
 bash "$REPO/scripts/fetch-mingw-runtime.sh"
 ok "MinGW Fortran/FFTW runtime staged next to the exe"
+bash "$REPO/scripts/fetch-deepcw.sh"     # AI CW decoder weights (gitignored)
+ok "DeepCW model staged (AI CW decoder)"
 
 # 6 — Build / run ------------------------------------------------------------
 cd "$REPO/src-tauri"
