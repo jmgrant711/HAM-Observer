@@ -1,9 +1,9 @@
 // ⚠️ THIS FILE IS ON THE MIGRATED LIST (i18n/hardcoded-strings.test.ts). Every operator-visible
 // string comes from the catalog; a hardcoded one fails CI. What does NOT come from it: the
-// callsign, grid, country, state, distance, bearing and SNR the card prints (data), the `B4` shorthand
-// and the `QRZ` button label (invariant tokens — see QRZ_LABEL below and the rule in
-// `i18n/index.ts`), and the need-chip words, which live in `features/needVisuals.ts` and are
-// migrated with that registry, not here.
+// callsign, grid, country, state, distance, bearing, SNR and who they are calling (data), the `B4`
+// shorthand, the `CQ`/`73` on-air tokens and the `QRZ` button label (invariant tokens — see
+// CARD_TOKENS / QRZ_LABEL below and the rule in `i18n/index.ts`), and the need-chip words, which
+// live in `features/needVisuals.ts` and are migrated with that registry, not here.
 
 import type { NeedTag, Station, Tier } from '../types'
 import { openQrzPage } from '../api'
@@ -39,6 +39,9 @@ const QRZ_LABEL = 'QRZ'
 
 /** Worked-before shorthand — the same two characters on every band and in every language. */
 const B4_LABEL = 'B4'
+
+/** On-air tokens: `CQ` is a Q-code, `73` is the signoff. Same words the Call Roster prints. */
+const CARD_TOKENS = { cq: 'CQ', signoff: '73' } as const
 
 function lastHeardLabel(lastHeardSlot: number, currentSlot: number): string {
   const slots = currentSlot - lastHeardSlot
@@ -93,6 +96,23 @@ export function StationCard({
                 {station.state}
               </span>
             )}
+            <span
+              className={`station-calling or-calling${station.signoff ? ' signoff' : station.calling ? '' : ' cq'}${!station.calling && !station.signoff && station.cqDir ? ' directed' : ''}`}
+              title={
+                station.signoff
+                  ? t('operate.roster.calling.signoff.title')
+                  : station.calling
+                    ? t('operate.roster.calling.title', { call: station.calling })
+                    : station.cqDir
+                      ? t('operate.roster.calling.cqDir.title', { dir: station.cqDir })
+                      : t('operate.roster.calling.cq.title')
+              }
+            >
+              {station.signoff
+                ? CARD_TOKENS.signoff
+                : (station.calling ??
+                  (station.cqDir ? `${CARD_TOKENS.cq} ${station.cqDir}` : CARD_TOKENS.cq))}
+            </span>
             {/* One chip per need form (new-DXCC, band, zone, …) — matches the decode
                 feed so the roster no longer looks emptier than Band Activity. */}
             {needAll.map((t) => {

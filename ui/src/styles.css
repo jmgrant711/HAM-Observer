@@ -3024,7 +3024,7 @@ button.nb-chip:hover {
   --status-worked: #7a96ab;
   --status-confirmed: #70e093;
   --status-dupe: #747b81;
-  --snr-strong: #69d98d;
+  --snr-strong: #86f5a8;
   --snr-marginal: #f1ca47;
   --snr-weak: #ec5b57;
   --tx: #e64343;
@@ -3289,8 +3289,10 @@ button.nb-chip:hover {
   --decode-cq-ink: #ff6b64;
   --decode-signoff-bg: rgba(255, 255, 255, 0.12);
   --decode-signoff-ink: #ffffff;
-  --state-good: #ff4d4d;
-  --snr-strong: #ff6b64;
+  /* Good SNR stays green on the black/red shack look — brighter than the dark-theme
+     green so a strong report pops on #000. Band-open stays Ham-red. */
+  --snr-strong: #86f5a8;
+  --state-good: var(--snr-strong);
   --band-open: #ff4d4d;
 }
 [data-theme='ham'][data-contrast='high'] {
@@ -5115,6 +5117,13 @@ select optgroup {
 .station-state {
   flex: none;
 }
+.station-calling {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
 .station-state-inline {
   font-weight: 700;
   color: var(--text);
@@ -5154,8 +5163,8 @@ select optgroup {
   flex: 0 0 auto;
 }
 .snr-badge.good {
-  color: var(--state-good);
-  background: color-mix(in srgb, var(--state-good) 14%, transparent);
+  color: var(--snr-strong);
+  background: color-mix(in srgb, var(--snr-strong) 16%, transparent);
 }
 .snr-badge.ok {
   color: var(--state-ok);
@@ -14138,7 +14147,7 @@ button.cq-skiptx1.on {
   text-align: right;
 }
 .or-snr.snr-good {
-  color: var(--ok, #5fd38d);
+  color: var(--snr-strong, #86f5a8);
 }
 .or-snr.snr-ok {
   color: var(--text);

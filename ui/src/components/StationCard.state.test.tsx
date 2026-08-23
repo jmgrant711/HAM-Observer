@@ -78,3 +78,36 @@ describe('Stations shows the state next to the callsign', () => {
     expect(row.querySelector('.station-line2')!.textContent).toMatch(/Germany/)
   })
 })
+
+describe('Stations shows CQ status next to the call', () => {
+  const calling = (call: string) => card(call).querySelector('.station-calling')
+
+  it('prints CQ when the station is calling nobody', () => {
+    mount([station('FREE', { calling: null })])
+    const el = calling('FREE')
+    expect(el?.textContent).toBe('CQ')
+    expect(el?.className).toContain('cq')
+  })
+
+  it('prints the CQ modifier so a directed call is not mistaken for a general one', () => {
+    mount([station('DXONLY', { calling: null, cqDir: 'DX' })])
+    const el = calling('DXONLY')
+    expect(el?.textContent).toBe('CQ DX')
+    expect(el?.className).toContain('cq')
+    expect(el?.className).toContain('directed')
+  })
+
+  it('prints who they are working when mid-exchange', () => {
+    mount([station('BUSY', { calling: 'K1ABC' })])
+    const el = calling('BUSY')
+    expect(el?.textContent).toBe('K1ABC')
+    expect(el?.className).not.toContain('cq')
+  })
+
+  it('prints 73 when the last frame was a signoff', () => {
+    mount([station('BYE73', { calling: 'K1ABC', signoff: true })])
+    const el = calling('BYE73')
+    expect(el?.textContent).toBe('73')
+    expect(el?.className).toContain('signoff')
+  })
+})
