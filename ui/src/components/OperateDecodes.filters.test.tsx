@@ -3,7 +3,7 @@
 // The Band Activity filter chip comes back from storage on mount — and the Rx Frequency
 // panes, which are the SAME component locked to the 'rx' filter, must not write over it.
 // That is the one way a single shared key could go wrong here, so it is pinned.
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { OperateDecodes } from './OperateDecodes'
 import { DECODE_FILTER_KEY, loadDecodeFilter } from '../operateFilters'
@@ -44,12 +44,27 @@ function mount(props: Partial<React.ComponentProps<typeof OperateDecodes>> = {})
 const chip = (label: string) => screen.getByRole('button', { name: (n) => n === label })
 const pressed = (label: string) => chip(label).getAttribute('aria-pressed')
 
+function openFilters() {
+  const btn = screen.getByRole('button', { name: 'Filter decodes' })
+  fireEvent.pointerDown(btn)
+  fireEvent.click(btn)
+}
+
+beforeAll(() => {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver
+})
+
 beforeEach(() => localStorage.clear())
 afterEach(cleanup)
 
 describe('Band Activity chip initializes from storage', () => {
   it('defaults to All when nothing is stored', () => {
     mount()
+    openFilters()
     expect(pressed('All')).toBe('true')
     expect(pressed('CQ')).toBe('false')
   })
@@ -57,6 +72,7 @@ describe('Band Activity chip initializes from storage', () => {
   it('comes up on the stored chip', () => {
     localStorage.setItem(DECODE_FILTER_KEY, 'b4')
     mount()
+    openFilters()
     expect(pressed('B4')).toBe('true')
     expect(pressed('All')).toBe('false')
   })
@@ -64,24 +80,29 @@ describe('Band Activity chip initializes from storage', () => {
   it('falls back to All on an unknown stored chip', () => {
     localStorage.setItem(DECODE_FILTER_KEY, 'dxped')
     mount()
+    openFilters()
     expect(pressed('All')).toBe('true')
   })
 
   it('writes the chip the operator clicks, and survives a remount', () => {
     mount()
+    openFilters()
     fireEvent.click(chip('CQ'))
     expect(loadDecodeFilter()).toBe('cq')
     cleanup()
     mount() // a fresh component, as after a restart
+    openFilters()
     expect(pressed('CQ')).toBe('true')
   })
 
   it('the CQ+73 chip (tester request) sits in the bar and persists like any other', () => {
     mount()
+    openFilters()
     fireEvent.click(chip('CQ+73'))
     expect(loadDecodeFilter()).toBe('cq73')
     cleanup()
     mount()
+    openFilters()
     expect(pressed('CQ+73')).toBe('true')
     expect(pressed('CQ')).toBe('false') // its own state, not an alias of CQ
   })
@@ -96,6 +117,7 @@ describe('the −B4 / −B4b modifiers (other-band vs this-band)', () => {
 
   it('both off shows other-band B4 and this-band B4b together', () => {
     mount({ decodes: rows })
+    openFilters()
     expect(pressed('−B4')).toBe('false')
     expect(pressed('−B4b')).toBe('false')
     expect(screen.queryByText(/PD2BS/)).not.toBeNull()
@@ -105,6 +127,7 @@ describe('the −B4 / −B4b modifiers (other-band vs this-band)', () => {
 
   it('−B4 hides other-band B4 and leaves this-band B4b', () => {
     mount({ decodes: rows })
+    openFilters()
     fireEvent.click(chip('CQ'))
     fireEvent.click(chip('−B4'))
     expect(screen.queryByText(/W1AW/)).not.toBeNull()
@@ -114,6 +137,7 @@ describe('the −B4 / −B4b modifiers (other-band vs this-band)', () => {
 
   it('−B4b hides this-band B4b and leaves other-band B4', () => {
     mount({ decodes: rows })
+    openFilters()
     fireEvent.click(chip('CQ'))
     fireEvent.click(chip('−B4b'))
     expect(screen.queryByText(/W1AW/)).not.toBeNull()
@@ -123,10 +147,12 @@ describe('the −B4 / −B4b modifiers (other-band vs this-band)', () => {
 
   it('both on hides every B4; both persist; idle on the B4 chip', () => {
     mount({ decodes: rows })
+    openFilters()
     fireEvent.click(chip('−B4'))
     fireEvent.click(chip('−B4b'))
     cleanup()
     mount({ decodes: rows })
+    openFilters()
     expect(pressed('−B4')).toBe('true')
     expect(pressed('−B4b')).toBe('true')
     fireEvent.click(chip('B4'))
@@ -168,6 +194,7 @@ describe('the −Conf modifier (hide confirmed on this band)', () => {
   it('hides confirmed-on-band stations only when toggled', () => {
     mount({ decodes: rows })
     expect(screen.queryByText(/DL1ABC/)).not.toBeNull() // shown by default
+    openFilters()
     fireEvent.click(chip('−Conf'))
     expect(screen.queryByText(/DL1ABC/)).toBeNull() // confirmed here → gone
     expect(screen.queryByText(/W1AW/)).not.toBeNull() // still-needed → stays
@@ -175,6 +202,7 @@ describe('the −Conf modifier (hide confirmed on this band)', () => {
 
   it('never hides the working partner', () => {
     mount({ decodes: rows, selectedCall: 'DL1ABC' })
+    openFilters()
     fireEvent.click(chip('−Conf'))
     expect(screen.queryByText(/DL1ABC/)).not.toBeNull()
   })
@@ -189,6 +217,7 @@ describe('the −Blk modifier (blocklist display half)', () => {
   it('hides blocked calls only when toggled; dims them otherwise', () => {
     mount({ decodes: rows, ignoredCalls: new Set(['PD2BS']) })
     expect(screen.queryByText(/PD2BS/)).not.toBeNull() // default: dimmed, still visible
+    openFilters()
     fireEvent.click(chip('−Blk'))
     expect(screen.queryByText(/PD2BS/)).toBeNull()
     expect(screen.queryByText(/W1AW/)).not.toBeNull()
@@ -196,6 +225,7 @@ describe('the −Blk modifier (blocklist display half)', () => {
 
   it('never hides the station mid-QSO, blocked or not', () => {
     mount({ decodes: rows, ignoredCalls: new Set(['PD2BS']), selectedCall: 'PD2BS' })
+    openFilters()
     fireEvent.click(chip('−Blk'))
     expect(screen.queryByText(/PD2BS/)).not.toBeNull()
   })
@@ -206,6 +236,7 @@ describe('the empty state says WHICH kind of empty (the field-report blinder)', 
     // Rows exist but none are directed to me: with "To me" lit the old copy claimed
     // "No decodes yet — waiting for the next slot", which read as a dead decoder.
     mount({ decodes: [decode({ directedToMe: false })] })
+    openFilters()
     fireEvent.click(chip('To me'))
     expect(screen.queryByText('No decodes yet')).toBeNull()
     expect(screen.queryByText(/Nothing matches/)).not.toBeNull()

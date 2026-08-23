@@ -5,6 +5,17 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.15] — 2026-08-23
+
+### Changed
+
+- **Band Activity and Stations filters live in a Filter popup** next to the pane
+  title, so the decode list and station cards get the height the chip row used
+  to eat. Erase and the Stations search stay in the pane.
+- **Right-click a left-rail section to open it in a new window.** Connect,
+  Needed, Logbook, Phone, CW, FT, and the rest that have a panel. Settings and
+  Tempo stay in the main window.
+
 ## [1.7.14] — 2026-08-23
 
 ### Changed

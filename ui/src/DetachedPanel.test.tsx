@@ -58,6 +58,18 @@ vi.mock('./components/NeededPanel', () => ({
 // (App.tsx handleWorkNeeded / nav-hint effect) derives cwEnabled/phoneEnabled from.
 vi.mock('./useFeatures', () => ({
   readEnabledModes: vi.fn(() => ({ cw: true, phone: true })),
+  useFeatures: () => ({
+    isOn: () => true,
+    enabled: {},
+    profile: 'everything',
+    toggle: () => {},
+    applyProfile: () => {},
+    applyProfiles: () => {},
+    landing: 'operate',
+    firstRun: false,
+    dismissedReveals: [],
+    dismissReveal: () => {},
+  }),
 }))
 
 // Stub the waterfall strip — the branch under test is its WRAPPER (class list / Toasts
@@ -80,9 +92,14 @@ vi.mock('./api', () => ({
   getPropagation: vi.fn(() => Promise.resolve(null)),
   getNeedAlerts: vi.fn(() => Promise.resolve([])),
   getSettings: vi.fn(() => Promise.resolve(null)),
+  getAllSpots: vi.fn(() => Promise.resolve([])),
+  getLog: vi.fn(() => Promise.resolve([])),
   pointRotatorAtCall: vi.fn(() => Promise.resolve(null)),
   workSpot: vi.fn(() => Promise.resolve(null)),
   setFrequency: vi.fn(() => Promise.resolve(null)),
+  setTxEnabled: vi.fn(() => Promise.resolve(null)),
+  sstvTune: vi.fn(() => Promise.resolve(null)),
+  aprsTune: vi.fn(() => Promise.resolve(null)),
 }))
 
 const mockedSelectPeer = vi.mocked(selectPeer)

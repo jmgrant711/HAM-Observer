@@ -889,6 +889,8 @@ export const EN = {
   'roster.recents.archive.aria': 'Delete conversation with {{call}}',
   'roster.onBandNow': 'On the band now',
   'roster.filter.aria': 'Station filter',
+  'roster.filterMenu.label': 'Filter',
+  'roster.filterMenu.title': 'Station filters — pick which cards show in this list',
   'roster.filter.all': 'All',
   'roster.filter.heardNow': 'Heard now',
   'roster.filter.beaconing': 'Beaconing',
@@ -6270,6 +6272,9 @@ export const EN = {
   // The filter chips. `CQ`, `CQ+73` and `B4` are Q-code/log tokens and stay in the code;
   // these four are words. Every chip's EXPLANATION is a word.
   'operate.decodes.filters.aria': 'Filter decodes',
+  'operate.decodes.filterMenu.label': 'Filter',
+  'operate.decodes.filterMenu.title':
+    'Decode filters — pick which stations show in this pane',
   'operate.decodes.filter.all': 'All',
   'operate.decodes.filter.me': 'To me',
   'operate.decodes.filter.rx': 'On RX',
@@ -7382,6 +7387,7 @@ export const EN = {
   // One word for the gear: its tooltip, its accessible name and its visible label are the
   // same claim about the same button.
   'nav.settings.label': 'Settings',
+  'nav.popOut.hint': 'Right-click to open in a new window',
 
   // ── The Now-Bar ─────────────────────────────────────────────────────────────────────
   // Three chips answering the three questions an operator actually asks, plus the connector

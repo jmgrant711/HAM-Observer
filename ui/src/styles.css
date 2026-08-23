@@ -14394,14 +14394,46 @@ button.cq-skiptx1.on {
 }
 .od-head {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--border-soft);
 }
 .od-head h2 {
   margin: 0;
   font-size: 0.95rem;
+}
+.od-head .od-clear {
+  margin-left: auto;
+}
+.filter-menu {
+  min-width: 16rem;
+  max-width: min(24rem, 92vw);
+}
+.filter-menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-1);
+}
+.filter-menu-body .od-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.filter-menu-body .station-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.panel-header-start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
 }
 .od-controls {
   display: flex;

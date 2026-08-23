@@ -62,6 +62,8 @@ import {
   setSettings as persistSettings,
   setFdOperator,
   setSidebandOverride,
+  sstvTune,
+  aprsTune,
 } from './api'
 import { markRecalled, memoriesStore, planRecall, type Memory } from './features/memories'
 import { bandLabelForMhz } from './band'
@@ -77,10 +79,30 @@ import { FieldDayScoreboard } from './components/FieldDayView'
 import { Waterfall } from './components/Waterfall'
 import { FT_PALETTE_SCOPE } from './waterfallPalette'
 import { StationList } from './components/StationList'
+import { Logbook } from './components/Logbook'
+import { SpotsPanel } from './components/SpotsPanel'
+import { AwardsJourney } from './components/AwardsJourney'
+import { StatsView } from './components/StatsView'
+import { PotaSotaView } from './components/PotaSotaView'
+import { RadioProgView } from './components/RadioProgView'
+import { PhoneCockpit } from './components/PhoneCockpit'
+import { CwCockpit } from './components/CwCockpit'
+import { RttyCockpit } from './components/RttyCockpit'
+import { PskCockpit } from './components/PskCockpit'
+import { SstvView } from './components/SstvView'
+import { AprsCockpit } from './components/AprsCockpit'
 import { visibleNeeds, modeClassOf, workTarget, alertsByCall, activityTypeByCall, topNeedByCall } from './features/needs'
-import { OPERATE_PANELS, usePanelLayout } from './features/panelState'
+import {
+  OPERATE_PANELS,
+  PHONE_PANELS,
+  CW_PANELS,
+  RTTY_PANELS,
+  PSK_PANELS,
+  SSTV_PANELS,
+  usePanelLayout,
+} from './features/panelState'
 import { surfaceGet, surfaceSet } from './features/windowScope'
-import { readEnabledModes } from './useFeatures'
+import { readEnabledModes, useFeatures } from './useFeatures'
 import { useTheme } from './useTheme'
 import { useFieldMode } from './useFieldMode'
 import { useScale } from './useScale'
@@ -156,8 +178,15 @@ function DetachedPanelBody({ panel }: { panel: string }) {
   // are independent of the docked cockpit's — that is the whole point of keying the
   // record per surface instead of one app-global flag.
   const operatePanels = usePanelLayout(OPERATE_PANELS)
+  const phonePanels = usePanelLayout(PHONE_PANELS)
+  const cwPanels = usePanelLayout(CW_PANELS)
+  const rttyPanels = usePanelLayout(RTTY_PANELS)
+  const pskPanels = usePanelLayout(PSK_PANELS)
+  const sstvPanels = usePanelLayout(SSTV_PANELS)
+  const features = useFeatures()
   // Band-map pop-out only: the live spot feed + which calls are in the log (worked).
   const isBandMap = panel === 'bandmapPhone' || panel === 'bandmapCw'
+  const wantsSpots = isBandMap || panel === 'spots' || panel === 'phone' || panel === 'cw'
   const [allSpots, setAllSpots] = useState<SpotRow[]>([])
   const [workedCalls, setWorkedCalls] = useState<Set<string>>(() => new Set())
   // Selection mirrors the shared engine (snap.activePeer), so a station picked in the main
@@ -200,15 +229,18 @@ function DetachedPanelBody({ panel }: { panel: string }) {
     }
   }, [])
 
-  // Band-map pop-out: poll the live spot feed + refresh the worked-set (log calls) alongside it.
+  // Band-map / Spots / Phone / CW pop-outs: poll the live spot feed. The band map also
+  // refreshes the worked-set (log calls) so ticks paint as worked.
   useEffect(() => {
-    if (!isBandMap) return
+    if (!wantsSpots) return
     let live = true
     const load = () => {
       getAllSpots().then((s) => live && setAllSpots(s)).catch(() => {})
-      getLog()
-        .then((log) => live && setWorkedCalls(new Set(log.map((q) => q.call.toUpperCase()))))
-        .catch(() => {})
+      if (isBandMap) {
+        getLog()
+          .then((log) => live && setWorkedCalls(new Set(log.map((q) => q.call.toUpperCase()))))
+          .catch(() => {})
+      }
     }
     load()
     const id = setInterval(load, 15_000)
@@ -216,7 +248,7 @@ function DetachedPanelBody({ panel }: { panel: string }) {
       live = false
       clearInterval(id)
     }
-  }, [isBandMap])
+  }, [wantsSpots, isBandMap])
 
   // Drive a command then mirror the returned snapshot immediately (the 300 ms poll would
   // catch it anyway, but this keeps the cockpit snappy).
@@ -593,6 +625,235 @@ function DetachedPanelBody({ panel }: { panel: string }) {
           panels={operatePanels}
           active
         />
+      </div>
+    )
+  }
+
+  if (panel === 'spots') {
+    return (
+      <div className="app detached">
+        <SpotsPanel
+          spots={allSpots}
+          bandPlan={bandPlan}
+          selectedCall={selected}
+          myGrid={snap?.mygrid ?? ''}
+          onSelect={onSelect}
+          onWork={(s) =>
+            onWorkSpot({ call: s.call, band: s.band, mode: s.mode, freqMhz: s.freqMhz ?? null })
+          }
+        />
+      </div>
+    )
+  }
+
+  if (panel === 'logbook') {
+    return (
+      <div className="app detached">
+        <Logbook
+          defaultBand={snap?.radio.band ?? '20m'}
+          defaultFreqMhz={snap?.radio.dialMhz ?? 14.074}
+          defaultMode={snap?.link.tier ?? 'FT8'}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'awards') {
+    return (
+      <div className="app detached">
+        <AwardsJourney showGamification={features.isOn('gamification')} />
+      </div>
+    )
+  }
+
+  if (panel === 'stats') {
+    return (
+      <div className="app detached">
+        <StatsView />
+      </div>
+    )
+  }
+
+  if (panel === 'pota') {
+    if (!snap) {
+      return (
+        <div className="app detached">
+          <div className="app loading">
+            <span>{t('detached.connecting')}</span>
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="app detached">
+        <PotaSotaView
+          snap={snap}
+          onHunt={(arg) =>
+            onWorkSpot({
+              call: arg.call,
+              band: arg.band,
+              mode: arg.modeClass,
+              freqMhz: arg.freqMhz,
+            })
+          }
+          onSnap={setSnap}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'program') {
+    return (
+      <div className="app detached">
+        <RadioProgView myGrid={snap?.mygrid ?? ''} catOk={snap?.radio.catOk === true} />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'phone') {
+    if (!snap) {
+      return (
+        <div className="app detached">
+          <div className="app loading">
+            <span>{t('detached.connecting')}</span>
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="app detached">
+        <PhoneCockpit
+          snap={snap}
+          theme={theme}
+          onSnap={setSnap}
+          fieldDay={snap.fieldDay}
+          phoneMode={settings?.phoneMode}
+          wheelSensitivity={settings?.wheelTuneSensitivity ?? 1}
+          spots={allSpots}
+          needByCall={needByCall}
+          typeByCall={typeByCall}
+          onWorkSpot={(s) =>
+            onWorkSpot({ call: s.call, band: s.band, mode: s.mode, freqMhz: s.freqMhz ?? null })
+          }
+          panels={phonePanels}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'cw') {
+    if (!snap) {
+      return (
+        <div className="app detached">
+          <div className="app loading">
+            <span>{t('detached.connecting')}</span>
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="app detached">
+        <CwCockpit
+          snap={snap}
+          theme={theme}
+          pitchHz={settings?.cwPitchHz ?? 600}
+          wheelSensitivity={settings?.wheelTuneSensitivity ?? 1}
+          onSnap={setSnap}
+          fieldDay={snap.fieldDay}
+          spots={allSpots}
+          needByCall={needByCall}
+          typeByCall={typeByCall}
+          onWorkSpot={(s) =>
+            onWorkSpot({ call: s.call, band: s.band, mode: s.mode, freqMhz: s.freqMhz ?? null })
+          }
+          panels={cwPanels}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'rtty') {
+    return (
+      <div className="app detached">
+        <RttyCockpit
+          snap={snap}
+          onSnap={setSnap}
+          active
+          onSetFrequency={(dialMhz, band, mode) => apply(setFrequency(dialMhz, band, mode))}
+          onSetTxEnabled={(on) => apply(setTxEnabled(on))}
+          theme={theme}
+          wheelSensitivity={settings?.wheelTuneSensitivity ?? 1}
+          panels={rttyPanels}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'psk') {
+    return (
+      <div className="app detached">
+        <PskCockpit
+          snap={snap}
+          onSnap={setSnap}
+          active
+          onSetFrequency={(dialMhz, band, mode) => apply(setFrequency(dialMhz, band, mode))}
+          onSetTxEnabled={(on) => apply(setTxEnabled(on))}
+          theme={theme}
+          wheelSensitivity={settings?.wheelTuneSensitivity ?? 1}
+          panels={pskPanels}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'sstv') {
+    return (
+      <div className="app detached">
+        <SstvView
+          snap={snap}
+          theme={theme}
+          onSnap={setSnap}
+          active
+          onSetFrequency={(dialMhz, band, mode) => apply(sstvTune(dialMhz, band, mode))}
+          onSetTxEnabled={(on) => apply(setTxEnabled(on))}
+          wheelSensitivity={settings?.wheelTuneSensitivity ?? 1}
+          txModeDefault={settings?.sstvDefaultTxMode}
+          txPowerPct={settings?.sstvTxPowerPct}
+          panels={sstvPanels}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'aprs') {
+    if (!snap) {
+      return (
+        <div className="app detached">
+          <div className="app loading">
+            <span>{t('detached.connecting')}</span>
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="app detached">
+        <AprsCockpit
+          theme={theme}
+          myGrid={snap.mygrid}
+          active
+          onTune={(dialMhz) => apply(aprsTune(dialMhz))}
+          radio={snap.radio}
+          onSetTxEnabled={(on) => apply(setTxEnabled(on))}
+        />
+        <Toasts />
       </div>
     )
   }

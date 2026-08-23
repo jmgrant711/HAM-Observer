@@ -29,6 +29,8 @@ import { Tooltip, TooltipProvider } from './ui/Tooltip'
 import { t, type MessageKey } from '../i18n'
 import { type FeatureId, type View } from '../features/registry'
 import { orderNav, moveNav, loadNavOrder, saveNavOrder, resetNavOrder } from '../navOrder'
+import { popoutSlugForView, popoutSlugForDigital } from '../navPopout'
+import { openPanelWindow } from '../api'
 
 // ⚠️ THIS FILE IS ON THE MIGRATED LIST (i18n/hardcoded-strings.test.ts). Every button's
 // TOOLTIP is prose and lives in the catalog. Its LABEL is prose only where the section is
@@ -256,10 +258,28 @@ export function ModeNav({ view, mode, enabled, onSelect, tier, onDigitalMode }: 
   // onto the button itself — the drag SOURCE must be the button, not a wrapping div: a form
   // control (button) inside a `draggable` ancestor swallows the press gesture, so the ancestor
   // drag never starts. Placed before the fixed props so `onClick`/`className` can't be clobbered.
+  const openPopout = (slug: string | null) => {
+    if (!slug) return
+    void openPanelWindow(slug).catch(() => {})
+  }
   const navBtn = (it: Item, dragProps?: ButtonHTMLAttributes<HTMLButtonElement>) => {
     const Icon = it.icon
+    const slug = popoutSlugForView(it.id)
     return (
-      <Tooltip key={it.id} content={it.title}>
+      <Tooltip
+        key={it.id}
+        content={
+          slug ? (
+            <>
+              {it.title}
+              <br />
+              {t('nav.popOut.hint')}
+            </>
+          ) : (
+            it.title
+          )
+        }
+      >
         <button
           type="button"
           {...dragProps}
@@ -267,6 +287,11 @@ export function ModeNav({ view, mode, enabled, onSelect, tier, onDigitalMode }: 
           aria-current={view === it.id ? 'page' : undefined}
           aria-label={it.title}
           onClick={() => onSelect(it.id)}
+          onContextMenu={(e) => {
+            if (!slug) return
+            e.preventDefault()
+            openPopout(slug)
+          }}
         >
           <span className="mode-glyph" aria-hidden="true">
             <Icon size={18} strokeWidth={1.75} />
@@ -294,14 +319,33 @@ export function ModeNav({ view, mode, enabled, onSelect, tier, onDigitalMode }: 
               const Icon = s.icon
               const active = s.active(view, tier)
               const title = t(s.titleKey)
+              const slug = popoutSlugForDigital(s.mode)
               return (
-                <Tooltip key={s.mode} content={title}>
+                <Tooltip
+                  key={s.mode}
+                  content={
+                    slug ? (
+                      <>
+                        {title}
+                        <br />
+                        {t('nav.popOut.hint')}
+                      </>
+                    ) : (
+                      title
+                    )
+                  }
+                >
                   <button
                     type="button"
                     className={`mode-btn sub${active ? ' active' : ''}`}
                     aria-current={active ? 'page' : undefined}
                     aria-label={title}
                     onClick={() => onDigitalMode(s.mode)}
+                    onContextMenu={(e) => {
+                      if (!slug) return
+                      e.preventDefault()
+                      openPopout(slug)
+                    }}
                   >
                     <span className="mode-glyph" aria-hidden="true">
                       <Icon size={16} strokeWidth={1.75} />

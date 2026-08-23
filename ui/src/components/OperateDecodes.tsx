@@ -28,6 +28,7 @@ import { isHiddenByCountry, useCountryExclude } from '../features/countryExclude
 import { isCallHidden, useHideCalls } from '../features/hideCalls'
 import { CountryExcludePicker, CountryHiddenChip } from './CountryExclude'
 import { HideCallsPicker } from './HideCallsPicker'
+import { FilterPopover } from './FilterPopover'
 import { gridFromMessage, isIgnored } from '../txMessages'
 import { StateBlock } from './StateBlock'
 import { RarityChip } from './RarityChip'
@@ -437,92 +438,112 @@ export function OperateDecodes({
     </button>
   )
 
+  const filterActive =
+    filter !== 'all' ||
+    hideBlocked ||
+    hideConfirmed ||
+    hideB4Band ||
+    hideB4Other ||
+    hideCalls.entries.length > 0 ||
+    (hideExcludedCountries &&
+      !countries.paused &&
+      (countries.keys.size > 0 || countries.entities.size > 0))
+
   return (
     <section className={`operate-decodes${compact ? ' compact' : ''}`}>
       <div className="od-head">
         <h2>{title}</h2>
-        {compact ? (
-          eraseBtn
-        ) : (
-          <div className="od-controls">
-            <div className="od-filters" role="group" aria-label={t('operate.decodes.filters.aria')}>
-              {DECODE_FILTERS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  className={`od-chip${filter === f ? ' active' : ''}`}
-                  aria-pressed={filter === f}
-                  onClick={() => pickFilter(f)}
-                  title={FILTER_TITLE[f]}
+        {!compact && (
+          <FilterPopover
+            label={t('operate.decodes.filterMenu.label')}
+            title={t('operate.decodes.filterMenu.title')}
+            active={filterActive}
+            ariaLabel={t('operate.decodes.filters.aria')}
+          >
+            <div className="od-controls">
+              <div className="od-filters" role="group" aria-label={t('operate.decodes.filters.aria')}>
+                {DECODE_FILTERS.map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    className={`od-chip${filter === f ? ' active' : ''}`}
+                    aria-pressed={filter === f}
+                    onClick={() => pickFilter(f)}
+                    title={FILTER_TITLE[f]}
+                  >
+                    {FILTER_LABEL[f]}
+                  </button>
+                ))}
+              </div>
+              {/* Outside the chip group on purpose: those chips are one-of-N (aria-pressed),
+                  this is an independent set that ANDs with whichever one is lit. */}
+              <button
+                type="button"
+                className={`od-chip od-blocked${hideBlocked ? ' active' : ''}`}
+                aria-pressed={hideBlocked}
+                onClick={() => pickHideBlocked(!hideBlocked)}
+                title={t('operate.decodes.hideBlocked.title')}
+              >
+                {t('operate.decodes.hideBlocked.label')}
+              </button>
+              <button
+                type="button"
+                className={`od-chip od-conf${hideConfirmed ? ' active' : ''}`}
+                aria-pressed={hideConfirmed}
+                onClick={() => pickHideConfirmed(!hideConfirmed)}
+                title={t('operate.decodes.hideConfirmed.title')}
+              >
+                {t('operate.decodes.hideConfirmed.label')}
+              </button>
+              <button
+                type="button"
+                className={`od-chip od-b4${hideB4Other ? ' active' : ''}`}
+                aria-pressed={hideB4Other}
+                disabled={filter === 'b4'}
+                onClick={() => setHideOther(!hideB4Other)}
+                title={
+                  filter === 'b4'
+                    ? t('operate.decodes.hideB4.title.idle')
+                    : t('operate.decodes.hideB4.other.title')
+                }
+              >
+                −{DECODE_TOKENS.b4}
+              </button>
+              <button
+                type="button"
+                className={`od-chip od-b4b${hideB4Band ? ' active' : ''}`}
+                aria-pressed={hideB4Band}
+                disabled={filter === 'b4'}
+                onClick={() => setHideBand(!hideB4Band)}
+                title={
+                  filter === 'b4'
+                    ? t('operate.decodes.hideB4.title.idle')
+                    : t('operate.decodes.hideB4.band.title')
+                }
+              >
+                −{DECODE_TOKENS.b4b}
+              </button>
+              <CountryExcludePicker keys={countries.keys} onToggle={countries.toggle} paused={countries.paused} onPauseChange={countries.setPaused} entities={countries.entities} onToggleEntity={countries.toggleEntity} />
+              <HideCallsPicker />
+              <label className="od-sort">
+                <span className="od-sort-label">{t('operate.decodes.sort.label')}</span>
+                {/* The <option> VALUES are stored tokens; only the labels are words, and two
+                    of the four are column tokens themselves. */}
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as DecodeSort)}
+                  onKeyDownCapture={(e) => e.stopPropagation()}
                 >
-                  {FILTER_LABEL[f]}
-                </button>
-              ))}
+                  <option value="time">{t('operate.decodes.sort.time')}</option>
+                  <option value="snr">{DECODE_TOKENS.snr}</option>
+                  <option value="freq">{t('operate.decodes.sort.freq')}</option>
+                  <option value="dt">{DECODE_TOKENS.dt}</option>
+                </select>
+              </label>
             </div>
-            {/* Outside the chip group on purpose: those chips are one-of-N (aria-pressed),
-                this is an independent set that ANDs with whichever one is lit. */}
-            <button
-              type="button"
-              className={`od-chip od-blocked${hideBlocked ? ' active' : ''}`}
-              aria-pressed={hideBlocked}
-              onClick={() => pickHideBlocked(!hideBlocked)}
-              title={t('operate.decodes.hideBlocked.title')}
-            >
-              {t('operate.decodes.hideBlocked.label')}
-            </button>
-            <button
-              type="button"
-              className={`od-chip od-conf${hideConfirmed ? ' active' : ''}`}
-              aria-pressed={hideConfirmed}
-              onClick={() => pickHideConfirmed(!hideConfirmed)}
-              title={t('operate.decodes.hideConfirmed.title')}
-            >
-              {t('operate.decodes.hideConfirmed.label')}
-            </button>
-            <button
-              type="button"
-              className={`od-chip od-b4${hideB4Other ? ' active' : ''}`}
-              aria-pressed={hideB4Other}
-              disabled={filter === 'b4'}
-              onClick={() => setHideOther(!hideB4Other)}
-              title={
-                filter === 'b4'
-                  ? t('operate.decodes.hideB4.title.idle')
-                  : t('operate.decodes.hideB4.other.title')
-              }
-            >
-              −{DECODE_TOKENS.b4}
-            </button>
-            <button
-              type="button"
-              className={`od-chip od-b4b${hideB4Band ? ' active' : ''}`}
-              aria-pressed={hideB4Band}
-              disabled={filter === 'b4'}
-              onClick={() => setHideBand(!hideB4Band)}
-              title={
-                filter === 'b4'
-                  ? t('operate.decodes.hideB4.title.idle')
-                  : t('operate.decodes.hideB4.band.title')
-              }
-            >
-              −{DECODE_TOKENS.b4b}
-            </button>
-            <CountryExcludePicker keys={countries.keys} onToggle={countries.toggle} paused={countries.paused} onPauseChange={countries.setPaused} entities={countries.entities} onToggleEntity={countries.toggleEntity} />
-            <HideCallsPicker />
-            <label className="od-sort">
-              <span className="od-sort-label">{t('operate.decodes.sort.label')}</span>
-              {/* The <option> VALUES are stored tokens; only the labels are words, and two
-                  of the four are column tokens themselves. */}
-              <select value={sort} onChange={(e) => setSort(e.target.value as DecodeSort)}>
-                <option value="time">{t('operate.decodes.sort.time')}</option>
-                <option value="snr">{DECODE_TOKENS.snr}</option>
-                <option value="freq">{t('operate.decodes.sort.freq')}</option>
-                <option value="dt">{DECODE_TOKENS.dt}</option>
-              </select>
-            </label>
-            {eraseBtn}
-          </div>
+          </FilterPopover>
         )}
+        {eraseBtn}
       </div>
 
       <div className="od-status">

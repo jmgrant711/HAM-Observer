@@ -11,6 +11,7 @@ import { tagsForSurface } from '../features/needs'
 import { matchAnyTerm } from '../searchQuery'
 import { t, type MessageKey } from '../i18n'
 import { hidesWorkedB4, useB4Hide } from '../b4Hide'
+import { FilterPopover } from './FilterPopover'
 
 type Presence = Station['presence'] | 'offline'
 
@@ -165,7 +166,48 @@ export function StationList({
   return (
     <aside className="station-list panel">
       <div className="panel-header">
-        <h2>{t('roster.title')}</h2>
+        <div className="panel-header-start">
+          <h2>{t('roster.title')}</h2>
+          <FilterPopover
+            label={t('roster.filterMenu.label')}
+            title={t('roster.filterMenu.title')}
+            active={filter !== 'all' || hideB4Band || hideB4Other}
+            ariaLabel={t('roster.filter.aria')}
+          >
+            <div className="station-filter-tabs" role="tablist" aria-label={t('roster.filter.aria')}>
+              {FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === f.id}
+                  className={`filter-chip${filter === f.id ? ' active' : ''}`}
+                  onClick={() => setFilter(f.id)}
+                >
+                  {t(f.labelKey)}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className={`filter-chip${hideB4Other ? ' active' : ''}`}
+              aria-pressed={hideB4Other}
+              onClick={() => setHideOther(!hideB4Other)}
+              title={t('operate.decodes.hideB4.other.title')}
+            >
+              {t('operate.roster.filter.hideB4Other')}
+            </button>
+            <button
+              type="button"
+              className={`filter-chip${hideB4Band ? ' active' : ''}`}
+              aria-pressed={hideB4Band}
+              onClick={() => setHideBand(!hideB4Band)}
+              title={t('operate.decodes.hideB4.band.title')}
+            >
+              {t('operate.roster.filter.hideB4Band')}
+            </button>
+          </FilterPopover>
+        </div>
         {/* The badge counts what is ON SCREEN, with the total beside it when a filter or a
             search is holding something back (the Spots panel's idiom). It used to show the
             total unconditionally, which read as "478 stations" over a list of three. */}
@@ -227,43 +269,9 @@ export function StationList({
         </div>
       )}
       {recents.length > 0 && <div className="roster-head">{t('roster.onBandNow')}</div>}
-      {/* The chips and the search share one row, which is where the operator asked for it.
-          The `role="tablist"` moved onto the chip group rather than the row: a tablist may
-          only contain tabs, and a textbox inside one is read out wrong by every screen
-          reader. The row keeps `.filter-row` so its padding and rule are the shipped ones. */}
+      {/* Search stays in the pane; the filter chips moved into the Filter popup so the
+          list gets the height the chip row used to eat. */}
       <div className="filter-row station-filter-row">
-        <div className="station-filter-tabs" role="tablist" aria-label={t('roster.filter.aria')}>
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              role="tab"
-              aria-selected={filter === f.id}
-              className={`filter-chip${filter === f.id ? ' active' : ''}`}
-              onClick={() => setFilter(f.id)}
-            >
-              {t(f.labelKey)}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className={`filter-chip${hideB4Other ? ' active' : ''}`}
-          aria-pressed={hideB4Other}
-          onClick={() => setHideOther(!hideB4Other)}
-          title={t('operate.decodes.hideB4.other.title')}
-        >
-          {t('operate.roster.filter.hideB4Other')}
-        </button>
-        <button
-          type="button"
-          className={`filter-chip${hideB4Band ? ' active' : ''}`}
-          aria-pressed={hideB4Band}
-          onClick={() => setHideBand(!hideB4Band)}
-          title={t('operate.decodes.hideB4.band.title')}
-        >
-          {t('operate.roster.filter.hideB4Band')}
-        </button>
         <span className="station-search">
           <input
             type="search"

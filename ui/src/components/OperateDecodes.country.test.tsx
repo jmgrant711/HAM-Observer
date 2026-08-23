@@ -221,8 +221,15 @@ describe('the picker', () => {
   /** Open the menu from the keyboard — a Radix trigger opens on pointerdown or Enter, not
    *  on a synthetic click, and the keyboard path is the one worth pinning anyway. */
   const openMenu = () => {
+    const filter = screen.getByRole('button', { name: 'Filter decodes' })
+    fireEvent.pointerDown(filter)
+    fireEvent.click(filter)
     fireEvent.keyDown(screen.getByRole('button', { name: /countries/i }), { key: 'Enter' })
-    return screen.getByRole('menu')
+    const menus = screen.getAllByRole('menu')
+    return (
+      menus.find((m) => within(m).queryAllByRole('menuitemcheckbox').length > 0) ??
+      menus[menus.length - 1]
+    )
   }
 
   it('offers the 18 countries, labelled with their prefixes', () => {
@@ -246,7 +253,7 @@ describe('the picker', () => {
     expect(localStorage.getItem(COUNTRY_EXCLUDE_KEY)).toBe('["dl"]')
     expect(showsCall('DL1ABC')).toBe(false)
     // The operator is choosing a SET — a tick must not dismiss the picker.
-    expect(screen.queryByRole('menu')).not.toBeNull()
+    expect(screen.queryAllByRole('menu').length).toBeGreaterThan(0)
   })
 
   it('reports the ticked state on the checkbox itself', () => {

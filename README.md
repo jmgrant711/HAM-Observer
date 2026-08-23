@@ -12,7 +12,7 @@ bundled Hamlib and MinGW DLLs. Download the Windows installer from **Releases**:
 
 **https://github.com/jmgrant711/HAM-Observer/releases/latest**
 
-Current build: **Ham Observer 1.7.14** (`Ham Observer_1.7.14_x64-setup.exe`).
+Current build: **Ham Observer 1.7.15** (`Ham Observer_1.7.15_x64-setup.exe`).
 64-bit Windows. WebView2 is already on Windows 11; Windows 10 may prompt to install it.
 
 Windows SmartScreen may say “Unknown publisher” because the installer is not
