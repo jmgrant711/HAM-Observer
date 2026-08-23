@@ -6290,10 +6290,12 @@ export const EN = {
   'operate.decodes.hideConfirmed.label': '−Conf',
   'operate.decodes.hideConfirmed.title':
     "Hide stations whose ENTITY is already confirmed (LoTW/card) on this band — chase what you still need. It is the country that is confirmed, not necessarily this callsign. A station that's new on the band always shows.",
-  'operate.decodes.hideB4.title':
-    'Hide stations you have already worked (B4) from whichever filter is active — CQ-only minus B4, and friends',
   'operate.decodes.hideB4.title.idle':
-    'The B4 chip shows worked stations — the hide switch is idle there',
+    'The B4 chip shows worked stations — the hide switches are idle there',
+  'operate.decodes.hideB4.other.title':
+    'Hide B4 other-band — stations you have worked, but not on this band (hollow B4)',
+  'operate.decodes.hideB4.band.title':
+    'Hide B4 this-band — stations you have already worked on this band (solid B4b)',
 
   // The sort picker. Its `value`s are stored tokens; `SNR` and `DT` are column tokens and
   // stay in the code, so only these two labels are words.
@@ -6347,7 +6349,8 @@ export const EN = {
   // ── Operate ▸ the Call Roster ───────────────────────────────────────────────────────
   'operate.roster.title': 'Call Roster',
   'operate.roster.filter.neededOnly': 'Needed only',
-  'operate.roster.filter.hideWorked': 'Hide worked',
+  'operate.roster.filter.hideB4Other': 'Hide B4',
+  'operate.roster.filter.hideB4Band': 'Hide B4b',
   'operate.roster.filter.hideBlocked': 'Hide blocked',
   'operate.roster.filter.hideBlocked.title':
     'Drop blocked callsigns from the roster entirely (unchecked: they render dimmed). Alt-double-click a row to block or unblock; the auto-responder never answers blocked calls either way.',

@@ -33,6 +33,8 @@ export const PER_SURFACE = [
   'nexus.connect.projection',
   'nexus.decodes.filter',
   'nexus.decodes.hideB4',
+  'nexus.decodes.hideB4Band',
+  'nexus.decodes.hideB4Other',
   'nexus.decodes.hideBlocked',
   'nexus.decodes.hideConfirmed',
   'nexus.logbook.globespin',
@@ -117,6 +119,9 @@ const SHARED = [
   'nexus.waterfall.gain',
   'nexus.waterfall.palette',
   'nexus.waterfall.zero',
+  // Appearance ▸ waterfall callsigns (hover / always / off) — a person preference,
+  // same overlay mode on every waterfall in the station.
+  'nexus.waterfall.callsigns',
   'nexus.watchlist',
   'nexus.workspace',
   'tempo-onboarded',

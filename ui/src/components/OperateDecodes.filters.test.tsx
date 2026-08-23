@@ -40,7 +40,8 @@ function mount(props: Partial<React.ComponentProps<typeof OperateDecodes>> = {})
   )
 }
 
-const chip = (label: string) => screen.getByRole('button', { name: label })
+// Exact name: '−B4' is a prefix of '−B4b', and 'CQ' of 'CQ+73'.
+const chip = (label: string) => screen.getByRole('button', { name: (n) => n === label })
 const pressed = (label: string) => chip(label).getAttribute('aria-pressed')
 
 beforeEach(() => localStorage.clear())
@@ -86,32 +87,53 @@ describe('Band Activity chip initializes from storage', () => {
   })
 })
 
-describe('the −B4 modifier (field ask: "CQ only, but exclude B4")', () => {
+describe('the −B4 / −B4b modifiers (other-band vs this-band)', () => {
   const rows = [
     decode({ from: 'W1AW', message: 'CQ W1AW FN31', worked: false }),
-    decode({ from: 'PD2BS', message: 'CQ PD2BS JO21', freqHz: 900, worked: true }),
+    decode({ from: 'PD2BS', message: 'CQ PD2BS JO21', freqHz: 900, worked: true, workedBand: false }),
+    decode({ from: 'K1ABC', message: 'CQ K1ABC FN42', freqHz: 1500, worked: true, workedBand: true }),
   ]
 
-  it('ANDs with the active chip: CQ minus worked-before', () => {
+  it('both off shows other-band B4 and this-band B4b together', () => {
     mount({ decodes: rows })
-    fireEvent.click(chip('CQ'))
-    expect(screen.queryByText(/PD2BS/)).not.toBeNull() // both CQs show
-    fireEvent.click(chip('−B4'))
-    expect(screen.queryByText(/W1AW/)).not.toBeNull()
-    expect(screen.queryByText(/PD2BS/)).toBeNull() // the worked CQ is gone
+    expect(pressed('−B4')).toBe('false')
+    expect(pressed('−B4b')).toBe('false')
+    expect(screen.queryByText(/PD2BS/)).not.toBeNull()
+    expect(screen.queryByText(/K1ABC/)).not.toBeNull()
+    expect(screen.getByText('B4b')).toBeTruthy()
   })
 
-  it('persists like the chip, and never applies to the B4 chip itself', () => {
+  it('−B4 hides other-band B4 and leaves this-band B4b', () => {
+    mount({ decodes: rows })
+    fireEvent.click(chip('CQ'))
+    fireEvent.click(chip('−B4'))
+    expect(screen.queryByText(/W1AW/)).not.toBeNull()
+    expect(screen.queryByText(/PD2BS/)).toBeNull()
+    expect(screen.queryByText(/K1ABC/)).not.toBeNull()
+  })
+
+  it('−B4b hides this-band B4b and leaves other-band B4', () => {
+    mount({ decodes: rows })
+    fireEvent.click(chip('CQ'))
+    fireEvent.click(chip('−B4b'))
+    expect(screen.queryByText(/W1AW/)).not.toBeNull()
+    expect(screen.queryByText(/PD2BS/)).not.toBeNull()
+    expect(screen.queryByText(/K1ABC/)).toBeNull()
+  })
+
+  it('both on hides every B4; both persist; idle on the B4 chip', () => {
     mount({ decodes: rows })
     fireEvent.click(chip('−B4'))
+    fireEvent.click(chip('−B4b'))
     cleanup()
-    mount({ decodes: rows }) // fresh mount, as after a restart
+    mount({ decodes: rows })
     expect(pressed('−B4')).toBe('true')
-    // Switching TO the B4 chip: the modifier goes idle (disabled), and the pane
-    // still shows the worked stations that chip exists to show.
+    expect(pressed('−B4b')).toBe('true')
     fireEvent.click(chip('B4'))
     expect((chip('−B4') as HTMLButtonElement).disabled).toBe(true)
+    expect((chip('−B4b') as HTMLButtonElement).disabled).toBe(true)
     expect(screen.queryByText(/PD2BS/)).not.toBeNull()
+    expect(screen.queryByText(/K1ABC/)).not.toBeNull()
   })
 })
 

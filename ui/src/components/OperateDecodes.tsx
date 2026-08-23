@@ -22,7 +22,8 @@ import {
   type DecodeFilter,
   type DecodeSort,
 } from '../decodeHistory'
-import { loadDecodeFilter, loadDecodeHideB4, loadDecodeHideBlocked, loadDecodeHideConfirmed, saveDecodeFilter, saveDecodeHideB4, saveDecodeHideBlocked, saveDecodeHideConfirmed } from '../operateFilters'
+import { loadDecodeFilter, loadDecodeHideBlocked, loadDecodeHideConfirmed, saveDecodeFilter, saveDecodeHideBlocked, saveDecodeHideConfirmed } from '../operateFilters'
+import { hidesWorkedB4, useB4Hide } from '../b4Hide'
 import { isHiddenByCountry, useCountryExclude } from '../features/countryExclude'
 import { isCallHidden, useHideCalls } from '../features/hideCalls'
 import { CountryExcludePicker, CountryHiddenChip } from './CountryExclude'
@@ -46,6 +47,7 @@ import { withErrorToast } from '../toast'
 const DECODE_TOKENS = {
   cq: 'CQ',
   b4: 'B4',
+  b4b: 'B4b',
   harq: 'HARQ',
   rv: 'RV',
   snr: 'SNR',
@@ -253,15 +255,9 @@ export function OperateDecodes({
     setFilterState(f)
   }
   const [sort, setSort] = useState<DecodeSort>('time')
-  // The "hide B4" MODIFIER (field ask: "CQ only, but exclude B4") — ANDed with whichever
-  // chip is lit, persisted like the chip itself. Inert while the B4 chip is active: that
-  // chip's whole job is showing worked stations, and a modifier that blanked it would
-  // read as a broken pane.
-  const [hideB4, setHideB4] = useState<boolean>(loadDecodeHideB4)
-  const pickHideB4 = (on: boolean) => {
-    saveDecodeHideB4(on)
-    setHideB4(on)
-  }
+  // Hide B4 this-band / other-band independently (operator: see one, the other, or both).
+  // Inert while the B4 chip is active: that chip's job is showing worked stations.
+  const { hideBand: hideB4Band, hideOther: hideB4Other, setHideBand, setHideOther } = useB4Hide()
   // "Hide blocked" — same modifier shape. Off (default): blocked calls keep their dimmed
   // look; on: gone from the pane. The auto-responder never answers them either way — that
   // guarantee is engine-side and does not depend on a display toggle.
@@ -325,15 +321,13 @@ export function OperateDecodes({
     histRef.current
       .entries()
       .filter((d) => passesFilter(d, filter, rxOffsetHz, pinCalls))
-      // "Hide B4" ANDs with the chip (never with the B4 chip itself). Own rows and the
-      // station mid-QSO stay — hiding your own echo or your current partner as "worked"
-      // would be the same class of self-own the country exclude guards against.
+      // Hide B4 this-band / other-band ANDs with the chip (never with the B4 chip itself).
+      // Own rows and the station mid-QSO stay.
       .filter(
         (d) =>
           !(
-            hideB4 &&
             filter !== 'b4' &&
-            d.worked &&
+            hidesWorkedB4(d.worked, d.workedBand, hideB4Band, hideB4Other) &&
             !d.mine &&
             (selectedCall == null || d.from !== selectedCall)
           ),
@@ -487,17 +481,31 @@ export function OperateDecodes({
             </button>
             <button
               type="button"
-              className={`od-chip od-b4${hideB4 ? ' active' : ''}`}
-              aria-pressed={hideB4}
+              className={`od-chip od-b4${hideB4Other ? ' active' : ''}`}
+              aria-pressed={hideB4Other}
               disabled={filter === 'b4'}
-              onClick={() => pickHideB4(!hideB4)}
+              onClick={() => setHideOther(!hideB4Other)}
               title={
                 filter === 'b4'
                   ? t('operate.decodes.hideB4.title.idle')
-                  : t('operate.decodes.hideB4.title')
+                  : t('operate.decodes.hideB4.other.title')
               }
             >
               −{DECODE_TOKENS.b4}
+            </button>
+            <button
+              type="button"
+              className={`od-chip od-b4b${hideB4Band ? ' active' : ''}`}
+              aria-pressed={hideB4Band}
+              disabled={filter === 'b4'}
+              onClick={() => setHideBand(!hideB4Band)}
+              title={
+                filter === 'b4'
+                  ? t('operate.decodes.hideB4.title.idle')
+                  : t('operate.decodes.hideB4.band.title')
+              }
+            >
+              −{DECODE_TOKENS.b4b}
             </button>
             <CountryExcludePicker keys={countries.keys} onToggle={countries.toggle} paused={countries.paused} onPauseChange={countries.setPaused} entities={countries.entities} onToggleEntity={countries.toggleEntity} />
             <HideCallsPicker />
@@ -735,7 +743,7 @@ export function OperateDecodes({
                       className={`b4-chip${d.workedBand ? ' b4-band' : ''}`}
                       title={d.workedBand ? t('operate.b4.sameBand') : t('operate.b4.otherBand')}
                     >
-                      {DECODE_TOKENS.b4}
+                      {d.workedBand ? DECODE_TOKENS.b4b : DECODE_TOKENS.b4}
                     </span>
                   )}
                   {d.isCq && !d.directedToMe && (

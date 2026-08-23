@@ -37,8 +37,9 @@ interface Props {
 /** The callbook's name, printed on the button. A proper noun, not a word to translate. */
 const QRZ_LABEL = 'QRZ'
 
-/** Worked-before shorthand — the same two characters on every band and in every language. */
+/** Worked-before shorthand — `B4` other band, `B4b` this band. */
 const B4_LABEL = 'B4'
+const B4_BAND_LABEL = 'B4b'
 
 /** On-air tokens: `CQ` is a Q-code, `73` is the signoff. Same words the Call Roster prints. */
 const CARD_TOKENS = { cq: 'CQ', signoff: '73' } as const
@@ -132,7 +133,7 @@ export function StationCard({
                     : t('roster.card.b4.otherBand')
                 }
               >
-                {B4_LABEL}
+                {station.workedBand ? B4_BAND_LABEL : B4_LABEL}
               </span>
             )}
             {/* Loud on the PRIMARY line (with need/B4/unread) so an ultra-rare grid

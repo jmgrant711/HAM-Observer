@@ -5,6 +5,16 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.14] — 2026-08-23
+
+### Changed
+
+- **B4 this-band vs other-band can be shown independently.** Hollow `B4` is worked
+  on another band; solid `B4b` is worked on this band. Hide them separately so you
+  can see one, the other, or both: `−B4` / `−B4b` on Band Activity, matching
+  checkboxes on the Call Roster, and matching chips on Stations. The three surfaces
+  stay in sync. An older “Hide worked” / all-B4 hide becomes both on.
+
 ## [1.7.13] — 2026-08-23
 
 ### Added

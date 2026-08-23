@@ -1,5 +1,6 @@
 // Persistence for the Operate cockpit's view filters: the Call Roster's Needed-only /
-// Hide-worked checkboxes and the Band Activity filter chip. All three were plain useState,
+// Hide-blocked checkboxes and the Band Activity filter chip. B4 this-band / other-band
+// hide lives in b4Hide.ts (shared with Band Activity and Stations). These were plain useState,
 // so every restart put them back to "show everything" and the operator re-ticked them at
 // the start of each session (operator report).
 //
@@ -20,11 +21,11 @@
 import { surfaceGet, surfaceSet } from './features/windowScope'
 import { DECODE_FILTERS, type DecodeFilter } from './decodeHistory'
 
-/** The Call Roster's two visibility checkboxes. */
+/** The Call Roster's visibility checkboxes. */
 export interface RosterFilters {
   /** Show only stations that carry a need tag. */
   neededOnly: boolean
-  /** Drop already-worked stations (unless still needed). */
+  /** Legacy all-B4 hide (pre-1.7.14). New sessions use b4Hide.ts; kept so old JSON still parses. */
   hideWorked: boolean
   /** Drop blocked callsigns from the roster entirely (default: they render dimmed). */
   hideBlocked?: boolean
@@ -36,21 +37,13 @@ export const DEFAULT_ROSTER_FILTERS: RosterFilters = { neededOnly: false, hideWo
 
 export const ROSTER_FILTER_KEY = 'nexus.roster.filters'
 export const DECODE_FILTER_KEY = 'nexus.decodes.filter'
-export const DECODE_HIDE_B4_KEY = 'nexus.decodes.hideB4'
+export {
+  DECODE_HIDE_B4_KEY,
+  DECODE_HIDE_B4_BAND_KEY,
+  DECODE_HIDE_B4_OTHER_KEY,
+} from './b4Hide'
 export const DECODE_HIDE_BLOCKED_KEY = 'nexus.decodes.hideBlocked'
 export const DECODE_HIDE_CONFIRMED_KEY = 'nexus.decodes.hideConfirmed'
-
-/** The Band Activity "hide B4" MODIFIER — ANDed with whatever chip is active (the field
- *  ask: "CQ only, but exclude B4"). A modifier rather than another one-of-N chip, the same
- *  shape as the country exclude; it deliberately does not apply while the B4 chip itself
- *  is active (that chip's whole job is showing worked stations). */
-export function loadDecodeHideB4(): boolean {
-  return surfaceGet(DECODE_HIDE_B4_KEY) === '1'
-}
-
-export function saveDecodeHideB4(on: boolean): void {
-  surfaceSet(DECODE_HIDE_B4_KEY, on ? '1' : '0')
-}
 
 /** Band Activity's "hide blocked calls" modifier — same shape as hide-B4. Off = blocked
  *  calls render dimmed (the long-standing look); on = they are gone from the pane. */

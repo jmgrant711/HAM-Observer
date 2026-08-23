@@ -32,6 +32,7 @@ import { alertsForSurface, chaseRank, strongestNeed } from '../features/needs'
 import { isIgnored } from '../txMessages'
 import { isCallHidden, useHideCalls } from '../features/hideCalls'
 import { loadRosterFilters, saveRosterFilters, type RosterFilters } from '../operateFilters'
+import { hidesWorkedB4, useB4Hide } from '../b4Hide'
 import { hasOverridingNeed, isHiddenByCountry, useCountryExclude } from '../features/countryExclude'
 import { CountryHiddenChip } from './CountryExclude'
 import { RarityChip } from './RarityChip'
@@ -103,7 +104,7 @@ const ACTIVE_ROSTER_CYCLES = 3
  * Q-code and is what the station is literally sending; `B4` is the log shorthand for "worked
  * before". The QRZ link reuses `callbook.qrzPage.*` — one act, one wording, five surfaces.
  */
-const ROSTER_TOKENS = { snr: 'SNR', cq: 'CQ', b4: 'B4', signoff: '73' } as const
+const ROSTER_TOKENS = { snr: 'SNR', cq: 'CQ', b4: 'B4', b4b: 'B4b', signoff: '73' } as const
 
 /** Row freshness → opacity: full-strength when just heard, dimming as a station
  * ages toward the drop-off, so live stations visually pop over lingering ones.
@@ -158,10 +159,11 @@ export function OperateRoster({
   }, [])
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'need', dir: 'desc' })
   // Persisted per-surface (operateFilters.ts): the operator ticks Needed-only once and it is
-  // still ticked after a restart. Defaults are both off, so nothing changes for anyone who
-  // has never touched them.
+  // still ticked after a restart. B4 this-band / other-band hide is shared with Band Activity
+  // via b4Hide.ts so the three surfaces cannot disagree.
   const [filters, setFilters] = useState(loadRosterFilters)
-  const { neededOnly, hideWorked } = filters
+  const { neededOnly } = filters
+  const { hideBand: hideB4Band, hideOther: hideB4Other, setHideBand, setHideOther } = useB4Hide()
   // Merges against the LIVE previous value (NeededPanel's toggleBand pattern) so ticking one
   // checkbox can never write away the other's state.
   const setFilter = (patch: Partial<RosterFilters>) => {
@@ -243,7 +245,11 @@ export function OperateRoster({
         ),
     )
     if (neededOnly) f = f.filter((x) => x.need != null)
-    if (hideWorked) f = f.filter((x) => !x.s.worked || x.need != null)
+    if (hideB4Band || hideB4Other) {
+      f = f.filter(
+        (x) => !hidesWorkedB4(x.s.worked, x.s.workedBand, hideB4Band, hideB4Other) || x.need != null,
+      )
+    }
     // Hide blocked (opt-in; default they render dimmed). The station being WORKED or
     // selected always stays — hiding your live QSO partner mid-exchange is the same
     // self-own the country exclusion guards against.
@@ -320,7 +326,8 @@ export function OperateRoster({
     currentSlot,
     sort,
     neededOnly,
-    hideWorked,
+    hideB4Band,
+    hideB4Other,
     filters.hideBlocked,
     hideCalls.entries,
     ignoredCalls,
@@ -379,20 +386,27 @@ export function OperateRoster({
             onChange={(e) => setFilter({ neededOnly: e.target.checked })}
           /> {t('operate.roster.filter.neededOnly')}
         </label>
-        <label className="or-filter">
+        <label className="or-filter" title={t('operate.decodes.hideB4.other.title')}>
           <input
             type="checkbox"
-            checked={hideWorked}
-            onChange={(e) => setFilter({ hideWorked: e.target.checked })}
-          /> {t('operate.roster.filter.hideWorked')}
+            checked={hideB4Other}
+            onChange={(e) => setHideOther(e.target.checked)}
+          /> {t('operate.roster.filter.hideB4Other')}
         </label>
-          <label className="or-filter" title={t('operate.roster.filter.hideBlocked.title')}>
-            <input
-              type="checkbox"
-              checked={filters.hideBlocked === true}
-              onChange={(e) => setFilter({ hideBlocked: e.target.checked })}
-            /> {t('operate.roster.filter.hideBlocked')}
-          </label>
+        <label className="or-filter" title={t('operate.decodes.hideB4.band.title')}>
+          <input
+            type="checkbox"
+            checked={hideB4Band}
+            onChange={(e) => setHideBand(e.target.checked)}
+          /> {t('operate.roster.filter.hideB4Band')}
+        </label>
+        <label className="or-filter" title={t('operate.roster.filter.hideBlocked.title')}>
+          <input
+            type="checkbox"
+            checked={filters.hideBlocked === true}
+            onChange={(e) => setFilter({ hideBlocked: e.target.checked })}
+          /> {t('operate.roster.filter.hideBlocked')}
+        </label>
         {/* Beside the row count, so a thinned roster always says why. The picker itself
             lives in the Band Activity chip bar — one control for one shared list. */}
         <CountryHiddenChip
@@ -504,7 +518,7 @@ export function OperateRoster({
                       className={`b4-chip${s.workedBand ? ' b4-band' : ''}`}
                       title={s.workedBand ? t('operate.b4.sameBand') : t('operate.b4.otherBand')}
                     >
-                      {ROSTER_TOKENS.b4}
+                      {s.workedBand ? ROSTER_TOKENS.b4b : ROSTER_TOKENS.b4}
                     </span>
                   )}
                   {s.lotwUser && (
