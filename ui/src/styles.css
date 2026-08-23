@@ -12603,6 +12603,11 @@ select.settings-input {
   background: color-mix(in srgb, var(--status-new-mode, #bb8aef) 14%, transparent);
   border-color: color-mix(in srgb, var(--status-new-mode, #bb8aef) 45%, transparent);
 }
+.cockpit-specialop-badge.mshv {
+  color: var(--decode-cq-ink, #5eb4ff);
+  background: color-mix(in srgb, var(--decode-cq-ink, #5eb4ff) 16%, transparent);
+  border-color: color-mix(in srgb, var(--decode-cq-ink, #5eb4ff) 45%, transparent);
+}
 
 .cockpit-meta {
   display: flex;

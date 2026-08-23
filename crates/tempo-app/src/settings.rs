@@ -1803,6 +1803,23 @@ pub enum SpecialOp {
     /// that saved it still loads; it behaves exactly as [`SpecialOp::Hound`].
     #[serde(rename = "superhound")]
     SuperHound,
+    /// MSHV multi-stream DXpedition (call anywhere in the passband). Splits a
+    /// packed "A RR73; B FOX rpt" over the same way Hound does, but does NOT
+    /// force TX above 1000 Hz and does NOT move TX onto the DX's frequency.
+    Mshv,
+}
+
+impl SpecialOp {
+    /// WSJT-X Fox/Hound calling: TX above 1000 Hz, then move onto the Fox.
+    pub fn is_fox_hound(self) -> bool {
+        matches!(self, Self::Hound | Self::SuperHound)
+    }
+
+    /// Split a packed two-payload over (`A RR73; B FOX rpt`) into ordinary
+    /// decodes. Fox/Hound and MSHV multi-stream both pack this way.
+    pub fn splits_multiplex(self) -> bool {
+        matches!(self, Self::Hound | Self::SuperHound | Self::Mshv)
+    }
 }
 
 /// WSJT-X Split Operation choices. Serialized lowercase for the UI.

@@ -4,7 +4,7 @@
 // technical vocabulary the header is built out of: the mode chips' own names and T/R slot
 // lengths, `Native`/`Companion` (the backend's own words for the signal source, which the
 // group tooltip interpolates beside them), the `Rx`/`Tx` of the two DF spinners, the `Hz`
-// unit and the `SPLIT ▲` and `HOUND` annunciators. What moved is the prose around them.
+// unit and the `SPLIT ▲`, `HOUND` and `MSHV` annunciators. What moved is the prose around them.
 //
 // Nothing that stops or keys a transmission is in this file: Operate's stop line is Stop TX
 // and Tune in `OperateQsoStrip.tsx` (both deferred, see that file's header) plus the Esc
@@ -200,6 +200,9 @@ const MODES: { tier: Tier; label: string; slot: string; title: string }[] = [
  *  expedition announces itself as running "Fox/Hound"), not words a translator replaces. */
 const HOUND_LABEL = 'Hound'
 const HOUND_BADGE = 'HOUND'
+/** MSHV is the program's own name for its multi-stream DXpedition mode. */
+const MSHV_LABEL = 'MSHV'
+const MSHV_BADGE = 'MSHV'
 
 /** The rig's own SPLIT annunciator — the word on every radio's front panel. */
 const SPLIT_BADGE = 'SPLIT ▲'
@@ -240,6 +243,13 @@ const SPECIAL_OPS: {
     label: HOUND_LABEL,
     get title() {
       return t('operate.dxped.hound.title')
+    },
+  },
+  {
+    value: 'mshv',
+    label: MSHV_LABEL,
+    get title() {
+      return t('operate.dxped.mshv.title')
     },
   },
   // SuperFox (superhound) retired by operator decision — the QPC table file's
@@ -768,14 +778,13 @@ export function OperateCockpit({
 
   // Active special-op badge shown next to the TX indicator.
   const specialOpBadge =
-    specialOp === 'hound' ? (
+    specialOp === 'hound' || specialOp === 'superhound' ? (
       <span className="cockpit-specialop-badge hound" title={t('operate.dxped.hound.title')}>
         {HOUND_BADGE}
       </span>
-    ) : specialOp === 'superhound' ? (
-      // Retired option still present in an old settings file: same discipline.
-      <span className="cockpit-specialop-badge hound" title={t('operate.dxped.hound.title')}>
-        {HOUND_BADGE}
+    ) : specialOp === 'mshv' ? (
+      <span className="cockpit-specialop-badge mshv" title={t('operate.dxped.mshv.title')}>
+        {MSHV_BADGE}
       </span>
     ) : null
 

@@ -8076,10 +8076,7 @@ impl Engine {
         );
         // Hound (DXpedition) QSOs end on the Fox's RR73 with NO parting 73 —
         // a 73 would land in the Fox's own segment (see qso.rs quiet_finish).
-        station.quiet_finish = matches!(
-            self.settings.special_op,
-            crate::settings::SpecialOp::Hound | crate::settings::SpecialOp::SuperHound
-        );
+        station.quiet_finish = self.settings.special_op.is_fox_hound();
         // Pre-seed the operator/spot grid only if we didn't capture one from the
         // message we're answering.
         if station.dxgrid.is_none() {
@@ -8161,10 +8158,7 @@ impl Engine {
         // Hound rule (stock DXpedition mode): initial calls to the Fox must be
         // ABOVE 1000 Hz — the Fox listens there; 300–900 is the Fox's own
         // segment. Spread by callsign so a pileup doesn't stack at one offset.
-        if matches!(
-            self.settings.special_op,
-            crate::settings::SpecialOp::Hound | crate::settings::SpecialOp::SuperHound
-        ) && self.tx_offset_hz < 1000.0
+        if self.settings.special_op.is_fox_hound() && self.tx_offset_hz < 1000.0
         {
             // Per-SESSION spread (stock randomizes each launch): salt the call
             // hash so two hounds never collide deterministically every event,
@@ -15465,10 +15459,7 @@ impl Engine {
         }
         // Keep the ON-AIR text for UDP consumers BEFORE any hound rewriting —
         // JTAlert/GridTracker must never receive a message the Fox didn't send.
-        let hound_active = matches!(
-            self.settings.special_op,
-            crate::settings::SpecialOp::Hound | crate::settings::SpecialOp::SuperHound
-        );
+        let hound_active = self.settings.special_op.splits_multiplex();
         let wire_copy: Option<Vec<modes::Decode>> = hound_active.then(|| decodes.clone());
         let decodes = self.hound_split(decodes);
         let n = decodes.len();
@@ -15550,10 +15541,7 @@ impl Engine {
         let fox_capable = self
             .tier_mode_kind(self.app.tier())
             .is_some_and(|k| modes::make_mode(k).capabilities().fox_hound);
-        if !matches!(
-            self.settings.special_op,
-            crate::settings::SpecialOp::Hound | crate::settings::SpecialOp::SuperHound
-        ) || !fox_capable
+        if !self.settings.special_op.splits_multiplex() || !fox_capable
         {
             // Fox multiplexing is an FT8 DXpedition construct — the mode declares
             // `fox_hound` (FT8 only, matching WSJT-X). Free text may legitimately
@@ -22976,6 +22964,35 @@ mod tests {
         // The REAL multiplexed confirm still completes it.
         e.ingest_decodes_for_test(&[dec_at("W9XYZ RR73; N0CALL PJ4DX +03", -10, 320.0)], 7);
         assert!(!e.get_log().is_empty(), "the Fox's multiplexed RR73 logs");
+    }
+
+    #[test]
+    fn mshv_splits_multiplex_but_does_not_use_hound_freq_rules() {
+        // MSHV multi-stream: callers use ordinary FT8 anywhere in the passband.
+        // Packed "A RR73; B FOX rpt" still has to split, or we miss our half.
+        let mut e = Engine::new("W9XYZ", "EN37", 0);
+        e.set_tier(Tier::Ft8);
+        e.settings.special_op = crate::settings::SpecialOp::Mshv;
+        e.set_tx_offset(450.0);
+        e.ingest_decodes_for_test(&[dec_at("CQ DX PJ4DX", -10, 400.0)], 1);
+        let _ = e.call_station_ctx("PJ4DX", None, Some("CQ DX PJ4DX"), Some(-10), Some(400.0));
+        assert!(
+            (e.tx_offset_hz() - 400.0).abs() < 1.0,
+            "MSHV stays on the DX's audio offset, not forced above 1000 Hz, got {}",
+            e.tx_offset_hz()
+        );
+        e.ingest_decodes_for_test(&[dec_at("K1ABC RR73; W9XYZ PJ4DX -08", -10, 320.0)], 3);
+        let q = e.snapshot().qso.expect("MSHV QSO running");
+        let next = q.tx_now.unwrap_or_default();
+        assert!(
+            next.contains("R-") || next.contains("R+"),
+            "the multiplexed half still queues the R+report, got {next:?}"
+        );
+        assert!(
+            (e.tx_offset_hz() - 400.0).abs() < 1.0,
+            "MSHV must NOT yank TX onto the DX frequency, got {}",
+            e.tx_offset_hz()
+        );
     }
 
     #[test]

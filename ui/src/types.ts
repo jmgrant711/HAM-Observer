@@ -2696,8 +2696,8 @@ export interface Settings {
   n1mmAddr?: string
   /** Broadcast the N1MM contact datagram for EVERY logged QSO, not just Field Day. Default off. */
   n1mmUpload?: boolean
-  /** DXpedition special op: 'none' | 'hound' | 'superhound' (SuperFox hound). */
-  specialOp?: 'none' | 'hound' | 'superhound'
+  /** DXpedition special op: 'none' | 'hound' | 'superhound' | 'mshv'. */
+  specialOp?: 'none' | 'hound' | 'superhound' | 'mshv'
   /** WSJT-X Split Operation: keep TX audio 1500-2000 Hz via dial shifts. */
   splitMode?: 'none' | 'rig' | 'fakeit'
   /** Operator overrides of the working-frequency table (empty = stock). */

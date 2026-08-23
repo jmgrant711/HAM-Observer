@@ -5143,7 +5143,7 @@ export const EN = {
     '○ HRD not reachable — {{count}} contact(s) queued, will send when HRD is back',
   'settings.integrations.companionAddr.label': 'Companion UDP address',
   'settings.integrations.companionAddr.hint':
-    'Where Ham Observer listens for WSJT-X/JTDX in Companion source mode.',
+    'Where Ham Observer listens for WSJT-X, JTDX or MSHV in Companion source mode (those apps send Decode UDP here; MSHV default is the same port, 2237).',
   'settings.integrations.allTxt.label': 'Write ALL.TXT decode log',
   'settings.integrations.allTxt.hint':
     'WSJT-X-format decode log for GridTracker / loggers to tail. Written only while this is on, and it first appears after the next decode.',
@@ -6113,6 +6113,8 @@ export const EN = {
   'operate.dxped.off.title': 'No DXpedition special mode',
   'operate.dxped.hound.title':
     "DXpedition hound: calls go out above 1000 Hz; your R+report auto-moves to the Fox's frequency",
+  'operate.dxped.mshv.title':
+    'MSHV multi-stream: call anywhere in the passband (do not use Hound). Packed two-message overs still split so you see your half.',
 
   // The signal source. `{{active}}` is the backend's own `sourceLabel` and `{{addr}}` the
   // configured companion UDP address — both data. Two whole sentences, because the
