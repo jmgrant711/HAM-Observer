@@ -3248,16 +3248,16 @@ button.nb-chip:hover {
   color: #9d6500; /* the chase-star gold ink (.wn-chase.active), same idiom */
 }
 
-/* Stock WSJT-X decode highlight swatches (Settings ▸ Colors), per theme. The
-   light theme uses the literal stock backgrounds (#ffd0d7 my-call pink /
-   #d9ffd9 CQ green); dark translates them to a theme-safe tint with readable
-   ink so the semantics stay stock. */
+/* Stock WSJT-X decode highlight swatches, per theme. To-me stays red (someone
+   calling YOU). CQ is blue so it cannot be mistaken for to-me — on Ham both
+   used to be red. (This comment's "Stock WSJT-X decode" phrase is the contrast
+   test's end-marker for the light-mode ink override section above.) */
 :root,
 [data-theme='dark'] {
   --decode-me-bg: rgba(229, 67, 67, 0.24);
   --decode-me-ink: #ff93a4;
-  --decode-cq-bg: rgba(105, 217, 141, 0.15);
-  --decode-cq-ink: #8fe3a8;
+  --decode-cq-bg: rgba(64, 160, 255, 0.18);
+  --decode-cq-ink: #6cb8ff;
   --decode-signoff-bg: rgba(245, 208, 32, 0.16);
   --decode-signoff-ink: #f5d020;
 }
@@ -3285,8 +3285,8 @@ button.nb-chip:hover {
   --shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
   --decode-me-bg: rgba(225, 6, 0, 0.28);
   --decode-me-ink: #ffb3ae;
-  --decode-cq-bg: rgba(225, 6, 0, 0.22);
-  --decode-cq-ink: #ff6b64;
+  --decode-cq-bg: rgba(40, 140, 255, 0.22);
+  --decode-cq-ink: #5eb4ff;
   --decode-signoff-bg: rgba(255, 255, 255, 0.12);
   --decode-signoff-ink: #ffffff;
   /* Good SNR stays green on the black/red shack look — brighter than the dark-theme
@@ -3308,8 +3308,8 @@ button.nb-chip:hover {
 [data-theme='light'] {
   --decode-me-bg: #ffd0d7;
   --decode-me-ink: #8c0011;
-  --decode-cq-bg: #d9ffd9;
-  --decode-cq-ink: #00611f;
+  --decode-cq-bg: #d4e8ff;
+  --decode-cq-ink: #0b5ec8;
 }
 
 /* ---- LIGHT-MODE STRUCTURE OVERRIDES ------------------------------------
@@ -11117,9 +11117,9 @@ select.settings-input {
 .od-clear {
   margin-left: var(--space-1);
 }
-/* WSJT-X coloring conventions: a decode with YOUR call (someone answering you)
-   is the loudest — red. CQ calls are green. New-DXCC/new-grid get their own
-   highlights below; worked recedes. */
+/* A decode with YOUR call (someone answering you) is the loudest — red.
+   CQ calls are blue so they cannot be mixed with to-me. New-DXCC/new-grid get
+   their own highlights below; worked recedes. */
 /* Our own transmitted message — WSJT-X yellow. One row per cycle, so repeated
    calls stack and you can see how many times you've called. */
 .decode-row.mine,

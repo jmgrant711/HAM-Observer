@@ -5,6 +5,13 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.12] — 2026-08-23
+
+### Changed
+
+- **CQs are blue** on Band Activity, the Call Roster, and Stations, so they cannot
+  be mixed up with to-me (still red).
+
 ## [1.7.11] — 2026-08-23
 
 ### Changed
