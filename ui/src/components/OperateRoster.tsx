@@ -103,7 +103,7 @@ const ACTIVE_ROSTER_CYCLES = 3
  * Q-code and is what the station is literally sending; `B4` is the log shorthand for "worked
  * before". The QRZ link reuses `callbook.qrzPage.*` — one act, one wording, five surfaces.
  */
-const ROSTER_TOKENS = { snr: 'SNR', cq: 'CQ', b4: 'B4' } as const
+const ROSTER_TOKENS = { snr: 'SNR', cq: 'CQ', b4: 'B4', signoff: '73' } as const
 
 /** Row freshness → opacity: full-strength when just heard, dimming as a station
  * ages toward the drop-off, so live stations visually pop over lingering ones.
@@ -531,9 +531,11 @@ export function OperateRoster({
                 {/* Who they are working right now — a station mid-exchange will not answer a
                     call, and "CQ" (addressing nobody) is the row to double-click. */}
                 <span
-                  className={`or-calling${s.calling ? '' : ' cq'}${!s.calling && s.cqDir ? ' directed' : ''}`}
+                  className={`or-calling${s.signoff ? ' signoff' : s.calling ? '' : ' cq'}${!s.calling && !s.signoff && s.cqDir ? ' directed' : ''}`}
                   title={
-                    s.calling
+                    s.signoff
+                      ? t('operate.roster.calling.signoff.title')
+                      : s.calling
                       ? t('operate.roster.calling.title', { call: s.calling })
                       : s.cqDir
                         ? // A DIRECTED CQ is not a call you can answer from the wrong place.
@@ -543,9 +545,10 @@ export function OperateRoster({
                         : t('operate.roster.calling.cq.title')
                   }
                 >
-                  {/* `CQ DX`, not a translated phrase: the modifier is what went on the air,
-                      and CQ is a Q-code. Both are invariant tokens. */}
-                  {s.calling ?? (s.cqDir ? `${ROSTER_TOKENS.cq} ${s.cqDir}` : ROSTER_TOKENS.cq)}
+                  {/* `CQ DX` / `73` are on-air tokens, not translated phrases. */}
+                  {s.signoff
+                    ? ROSTER_TOKENS.signoff
+                    : (s.calling ?? (s.cqDir ? `${ROSTER_TOKENS.cq} ${s.cqDir}` : ROSTER_TOKENS.cq))}
                 </span>
                 <span
                   className="or-need"

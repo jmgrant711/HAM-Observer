@@ -101,6 +101,19 @@ describe('Rx Frequency filter (rx)', () => {
     expect(passesFilter(row({ message: 'NEAR', freqHz: 500 + RX_TOL_HZ }), 'rx', 500)).toBe(true)
     expect(passesFilter(row({ message: 'FAR', freqHz: 2400 }), 'rx', 500)).toBe(false)
   })
+
+  it('pinCalls admit a station’s earlier lines even when they sat off the RX marker', () => {
+    const earlier = row({ from: 'K1ABC', message: 'CQ K1ABC FN42', freqHz: 2400 })
+    expect(passesFilter(earlier, 'rx', 500)).toBe(false)
+    expect(passesFilter(earlier, 'rx', 500, ['K1ABC'])).toBe(true)
+    expect(passesFilter(earlier, 'rx', 500, ['W1AW'])).toBe(false)
+  })
+
+  it('keeps a previous QSO partner pinned after the next Work', () => {
+    const last73 = row({ from: 'N0OLD', message: 'W9FST N0OLD 73', freqHz: 800, signoff: true })
+    expect(passesFilter(last73, 'rx', 1500)).toBe(false)
+    expect(passesFilter(last73, 'rx', 1500, ['K1NEW', 'N0OLD'])).toBe(true)
+  })
 })
 
 describe('CQ+73 filter (cq73 — tester request: 73s alongside the CQs)', () => {

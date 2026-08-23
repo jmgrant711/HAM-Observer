@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-viewport="md">
+<html lang="en" data-theme="ham" data-viewport="md">
   <head>
     <meta charset="UTF-8" />
     <!-- Apply persisted theme / scale / pane widths before first paint
@@ -9,7 +9,8 @@
         try {
           var d = document.documentElement
           var t = localStorage.getItem('tempo-theme')
-          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t)
+          if (t === 'light' || t === 'dark' || t === 'ham') d.setAttribute('data-theme', t)
+          else d.setAttribute('data-theme', 'ham')
           var den = localStorage.getItem('nexus-density')
           if (den === 'guided' || den === 'standard' || den === 'dense') d.setAttribute('data-density', den)
           if (localStorage.getItem('nexus-motion') === 'reduce') d.setAttribute('data-motion', 'reduce')

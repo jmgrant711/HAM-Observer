@@ -13760,11 +13760,14 @@ impl Engine {
         // both scopes at once (Call and CallBand highlights); mode folds in only when the
         // operator asked (`b4_match_mode`, default off — its HighlightByMode).
         let fold_mode = self.settings.b4_match_mode;
+        let match_band = self.settings.b4_match_band;
         s.b4_match_mode = fold_mode;
-        let worked_band_set = self.station.logbook.worked_band_set(fold_mode);
+        s.b4_match_band = match_band;
+        let worked_band_set = self.station.logbook.worked_band_set(match_band, fold_mode);
         let cur_band_key = tempo_core::logbook::Logbook::band_key(
             &self.settings.band,
             self.adif_mode_for_tier(),
+            match_band,
             fold_mode,
         );
         for st in &mut s.stations {

@@ -156,6 +156,10 @@ pub struct LogNeeds {
     /// band)`, from the logged ADIF STATE. Canonicalized to the 50 WAS codes;
     /// junk/territory states dropped.
     worked_states: HashSet<(String, Band)>,
+    /// US states worked, PER MODE CLASS (for the WAS "new state on this mode" scope)
+    /// — `(state, ModeClass)`, any band. Independent of the per-band set so the
+    /// operator can chase WAS-on-CW without caring which band the last QSO was on.
+    worked_states_mode: HashSet<(String, ModeClass)>,
     /// CQ zones / grids / states CONFIRMED (QSL/LoTW), per band — the subset of the
     /// `worked_*` sets whose contact carried a confirmation. Mirrors `confirmed_band`
     /// for DXCC: a zone/grid/state worked-but-unconfirmed is a genuine CONFIRMATION
@@ -164,6 +168,7 @@ pub struct LogNeeds {
     confirmed_zones: HashSet<(u8, Band)>,
     confirmed_grids: HashSet<(String, Band)>,
     confirmed_states: HashSet<(String, Band)>,
+    confirmed_states_mode: HashSet<(String, ModeClass)>,
     /// Grids worked / confirmed VIA SATELLITE (`PROP_MODE=SAT`), band-independent
     /// — the Satellite-VUCC slot set the pass-earn ranking ([`crate::satneeds`])
     /// consults. Kept apart from the per-band `worked_grids`: ARRL counts a
@@ -248,10 +253,17 @@ impl LogNeeds {
         // "WA" = Western Australia, Brazilian "SC"/"PA"/etc.) would poison the
         // worked set and wrongly SUPPRESS a genuinely-needed US state.
         if matches!(info.entity, "United States" | "Alaska" | "Hawaii") {
-            if let (Some(s), Some(b)) = (state.and_then(crate::awards::valid_state), worked_on) {
-                self.worked_states.insert((s.to_string(), b));
+            if let Some(s) = state.and_then(crate::awards::valid_state) {
+                let mc = ModeClass::from_adif(mode);
+                self.worked_states_mode.insert((s.to_string(), mc));
                 if confirmed {
-                    self.confirmed_states.insert((s.to_string(), b));
+                    self.confirmed_states_mode.insert((s.to_string(), mc));
+                }
+                if let Some(b) = worked_on {
+                    self.worked_states.insert((s.to_string(), b));
+                    if confirmed {
+                        self.confirmed_states.insert((s.to_string(), b));
+                    }
                 }
             }
         }
@@ -344,6 +356,8 @@ impl LogNeeds {
             confirmed_grids: &self.confirmed_grids,
             worked_states: &self.worked_states,
             confirmed_states: &self.confirmed_states,
+            worked_states_mode: &self.worked_states_mode,
+            confirmed_states_mode: &self.confirmed_states_mode,
         }
     }
 }

@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
 
-export type Theme = 'light' | 'dark'
+export type Theme = 'light' | 'dark' | 'ham'
 
 const STORAGE_KEY = 'tempo-theme'
 
 function readInitial(): Theme {
   const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved === 'light' || saved === 'dark') return saved
+  if (saved === 'light' || saved === 'dark' || saved === 'ham') return saved
   // the amber theme was removed — migrate any saved value to dark so it doesn't recur
   if (saved === 'amber') {
     localStorage.setItem(STORAGE_KEY, 'dark')
     return 'dark'
   }
-  // default to dark (shack), matching the index.html default
-  return 'dark'
+  // Ham Observer default: black/red shack look
+  return 'ham'
 }
 
 export function useTheme(): [Theme, (t: Theme) => void] {

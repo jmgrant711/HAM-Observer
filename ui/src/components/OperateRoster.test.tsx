@@ -379,6 +379,21 @@ describe('the roster says who each station is calling, and what state they are i
     expect(cell('BUSY2', '.or-calling')).toBe('K1ABC')
   })
 
+  it('paints a wrapping-up 73 differently from CQ', () => {
+    withCols([
+      { call: 'BYE73', calling: 'K1ABC', signoff: true },
+      { call: 'FREE73', calling: null, signoff: false },
+    ])
+    expect(cell('BYE73', '.or-calling')).toBe('73')
+    expect(screen.getByRole('row', { name: /^BYE73/ }).querySelector('.or-calling')?.className).toContain(
+      'signoff',
+    )
+    expect(cell('FREE73', '.or-calling')).toBe('CQ')
+    expect(screen.getByRole('row', { name: /^FREE73/ }).querySelector('.or-calling')?.className).toContain(
+      'cq',
+    )
+  })
+
   it('shows the state OR province as a pill, and a bare em dash when there is neither', () => {
     withCols([
       { call: 'USSTA', state: 'VT' },

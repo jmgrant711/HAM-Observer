@@ -291,8 +291,9 @@ describe('both decode panes share one click model (prop identity, never a fork)'
     expect(rx!.onSetRx).toBe(band!.onSetRx)
     expect(rx!.onToggleIgnore).toBe(band!.onToggleIgnore)
     expect(rx!.onCall).toBe(band!.onCall)
-    // …and the work-station path is the cockpit's onCall prop — no new sequencing path.
-    expect(rx!.onCall).toBe(onCall)
+    // Work wraps onCall so Rx Frequency can pin the call (and the previous QSO
+    // partner) before the snapshot lands. Same function on both panes — not a fork.
+    expect(rx!.onCall).not.toBe(onCall)
     expect(rx!.compact).toBe(true)
   })
 })

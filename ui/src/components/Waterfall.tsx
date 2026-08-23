@@ -37,6 +37,7 @@ import { surfaceGet, surfaceSet } from '../features/windowScope'
 import { PalettePicker } from './PalettePicker'
 import { MOD_LABEL } from '../platform'
 import { t } from '../i18n'
+import { useWaterfallCallsigns } from '../waterfallCallsigns'
 
 /** The legend's unit — relative dB, the scale WSJT-X uses. A unit, not a word. */
 const DBR = 'dBr'
@@ -155,6 +156,8 @@ interface Props {
    * that. Those surfaces keep the pre-1.5 behavior of painting the rows they are served, which
    * under the backend's transmit hold is the last real picture of the band. */
   txBlanks?: boolean
+  /** Current-period decode labels (call + audio Hz) for the callsign overlay. */
+  labels?: { call: string; freqHz: number }[]
 }
 
 // Default FT8/digital view window (Hz) — the FT8 signals live here, now spanning the full 4 kHz
@@ -187,7 +190,9 @@ export function Waterfall({
   rowMs = 120,
   paletteScope,
   txBlanks = false,
+  labels,
 }: Props) {
+  const [callsignMode] = useWaterfallCallsigns()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // Separate transparent overlay for the axis + Rx/Tx markers, so they are NEVER baked into
   // the scrolling spectrum canvas (a moved marker used to freeze into the image and scroll up
@@ -232,6 +237,9 @@ export function Waterfall({
   const zeroRef = useRef(zero)
   const viewLoRef = useRef(view.lo)
   const viewHiRef = useRef(view.hi)
+  const labelsRef = useRef(labels)
+  const callsignModeRef = useRef(callsignMode)
+  const hoverXRef = useRef<number | null>(null)
   // pre-baked colormap LUT (256×RGBA) for the render hot path; rebuilt on palette/theme.
   const lutRef = useRef<Uint8ClampedArray>(bakeLut(resolveColormap(palette, theme)))
   // live legend readout (updated directly, no React re-render at 8 Hz)
@@ -280,6 +288,8 @@ export function Waterfall({
   zeroRef.current = zero
   viewLoRef.current = view.lo
   viewHiRef.current = view.hi
+  labelsRef.current = labels
+  callsignModeRef.current = callsignMode
 
   // Rebuild the LUT synchronously before paint (useLayoutEffect, not useEffect)
   // so it changes atomically with the legend gradient (a sync useMemo below) on
@@ -767,9 +777,26 @@ export function Waterfall({
         octx.fillText(`${f}`, Math.min(W - 26, x + 2), wfH + AXIS_H / 2)
       }
 
-      // (No per-decode callsign labels on the waterfall — WSJT-X keeps the
-      // spectrum clean; callsigns live in the Band Activity list. Only the
-      // Rx/Tx markers are drawn.)
+      // Callsign overlay — Appearance ▸ Waterfall callsigns: off / hover / always.
+      const mode = callsignModeRef.current
+      const labs = labelsRef.current
+      if (mode !== 'off' && labs && labs.length > 0) {
+        octx.font = '600 10px system-ui, sans-serif'
+        octx.textBaseline = 'top'
+        const hoverX = hoverXRef.current
+        const ham = th === 'ham'
+        for (const L of labs) {
+          if (L.freqHz < vlo || L.freqHz > vhi) continue
+          const x = freqToX(L.freqHz, W, vlo, vhi)
+          if (mode === 'hover' && (hoverX == null || Math.abs(x - hoverX) > 18)) continue
+          const tw = octx.measureText(L.call).width
+          const bx = Math.min(W - tw - 8, Math.max(0, x + 3))
+          octx.fillStyle = ham ? 'rgba(80,0,0,0.82)' : 'rgba(0,0,0,0.65)'
+          octx.fillRect(bx, 4, tw + 6, 14)
+          octx.fillStyle = ham ? '#ffb3ae' : th === 'light' ? '#111' : '#fff'
+          octx.fillText(L.call, bx + 3, 6)
+        }
+      }
 
       // Paused: a chip + a right-edge time tape so scrollback has a scale. The tape maps
       // viewport rows → their stored timestamps (device rows ÷ scaleY = CSS rows).
@@ -903,6 +930,14 @@ export function Waterfall({
   // takes nothing away from a WSJT-X operator and both conventions work side by side.
   // ⚠️ Nexus once mapped left=TX/right=RX, which moved the WRONG marker for anyone arriving
   // from WSJT-X. Do not "restore" that — left is RX in every mainstream client.
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const rect = canvasRef.current?.getBoundingClientRect()
+    hoverXRef.current = rect ? e.clientX - rect.left : null
+  }
+  const handleMouseLeave = () => {
+    hoverXRef.current = null
+  }
+
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (!onTune) return
     const target = tuneTarget(e.button, e.ctrlKey, e.shiftKey, e.metaKey)
@@ -1085,6 +1120,8 @@ export function Waterfall({
           ref={canvasRef}
           className="waterfall-canvas"
           onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
           onContextMenu={(e) => e.preventDefault()}
           onWheel={(e) => {
             // Paused = scrollback mode. The wheel FOLLOWS THE FLOW: older rows lie the way

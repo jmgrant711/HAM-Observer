@@ -45,6 +45,11 @@ pub struct HeardStation {
     /// — a call that DX station will ignore, and one it is a little rude to answer. The
     /// parser has carried `dir` all along; nothing forwarded it.
     pub cq_dir: Option<String>,
+    /// True when the last structured frame was a QSO-ending signoff (`73` / `RR73`).
+    /// Last-frame-wins like [`calling`](Self::calling): a following CQ clears it. The
+    /// Call Roster paints these differently from CQs so a wrapping-up station pops
+    /// without looking like a call you can answer.
+    pub signoff: bool,
 }
 
 /// Roster of heard stations, keyed by callsign.
@@ -73,7 +78,7 @@ impl Roster {
         // recent-decodes feed has carried this special-case since #55; this ingest
         // was still guessing. WSPR rows parse by the WSPR field order, and a
         // beacon addresses nobody.
-        let (sender, grid, calling, cq_dir) = if d.mode == Some(ModeKind::Wspr) {
+        let (sender, grid, calling, cq_dir, signoff) = if d.mode == Some(ModeKind::Wspr) {
             let mut t = d.message.split_whitespace();
             let Some(call) = t.next() else { return };
             (
@@ -81,6 +86,7 @@ impl Roster {
                 t.next().filter(|g| !g.is_empty()).map(str::to_string),
                 None,
                 None, // a beacon addresses nobody and directs at nobody
+                false,
             )
         } else {
             let m = Msg::parse(&d.message);
@@ -105,6 +111,7 @@ impl Roster {
                 grid,
                 m.addressee().map(str::to_string),
                 cq_dir,
+                m.is_signoff(),
             )
         };
         let entry = self
@@ -120,6 +127,7 @@ impl Roster {
                 freq_hz: None,
                 calling: None,
                 cq_dir: None,
+                signoff: false,
             });
         entry.snr = d.snr;
         entry.last_heard_slot = slot;
@@ -128,6 +136,7 @@ impl Roster {
         // calling CQ again must stop showing the call it was working.
         entry.calling = calling;
         entry.cq_dir = cq_dir; // same rule, including back to None
+        entry.signoff = signoff;
         entry.mode = d.mode; // last-heard protocol wins (FT8→FT1 re-tags as Tempo)
         entry.freq_hz = Some(d.freq.round() as i32); // last heard HERE on the waterfall
         if grid.is_some() {
@@ -157,6 +166,7 @@ impl Roster {
                 freq_hz: None,
                 calling: None,
                 cq_dir: None,
+                signoff: false,
             });
         entry.snr = snr;
         entry.last_heard_slot = slot;
@@ -271,10 +281,19 @@ mod tests {
         // Done: back to CQ, so the old addressee must NOT linger.
         r.observe(&dec("CQ K2DEF FN31", -12), 4);
         assert_eq!(r.get("K2DEF").unwrap().calling, None);
+        assert!(!r.get("K2DEF").unwrap().signoff, "a CQ is not a signoff");
         // Free-text attribution carries no addressee — it leaves the field alone.
         r.observe(&dec("W1ABC K2DEF RR73", -12), 5);
+        assert!(
+            r.get("K2DEF").unwrap().signoff,
+            "RR73 is a QSO-ending signoff — the roster paints it unlike CQ"
+        );
         r.mark_heard("K2DEF", 6, -9, None);
         assert_eq!(r.get("K2DEF").unwrap().calling.as_deref(), Some("W1ABC"));
+        assert!(
+            r.get("K2DEF").unwrap().signoff,
+            "free-text attribution must not clear a structured signoff"
+        );
     }
 
     #[test]

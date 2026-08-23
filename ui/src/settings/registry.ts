@@ -301,6 +301,13 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     keywords: ['alert', 'notify', 'my call', 'cq', 'new dxcc', 'new grid', 'rare', 'watch list',
       'wanted', 'sound'],
   },
+  {
+    id: 'needed',
+    label: 'Needed tags',
+    tab: 'spots',
+    keywords: ['needed', 'need', 'qsl', 'confirm', 'was', 'state', 'new state', 'band', 'mode',
+      'entity', 'atno', 'zone', 'grid', 'award'],
+  },
 
   // ---- Logging & Connectors ----------------------------------------------------
   {
@@ -314,8 +321,8 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     id: 'connections-b4',
     label: 'Worked-before (B4) & dupes',
     tab: 'logging',
-    keywords: ['b4', 'worked before', 'dupe', 'duplicate', 'match mode', 'band', 'highlight',
-      'wsjt-x', 'already worked'],
+    keywords: ['b4', 'worked before', 'dupe', 'duplicate', 'match mode', 'match band', 'band',
+      'highlight', 'wsjt-x', 'already worked'],
   },
   {
     id: 'integrations-feeds',
@@ -394,8 +401,9 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     id: 'workspace',
     label: 'Workspace',
     tab: 'appearance',
-    keywords: ['theme', 'dark', 'light', 'ui scale', 'text size', 'font size', 'zoom',
-      'density', 'compact', 'pane', 'layout'],
+    keywords: ['theme', 'dark', 'light', 'ham', 'black', 'red', 'ui scale', 'text size',
+      'font size', 'zoom', 'density', 'compact', 'pane', 'layout', 'waterfall', 'callsign',
+      'hover'],
   },
   {
     id: 'features',

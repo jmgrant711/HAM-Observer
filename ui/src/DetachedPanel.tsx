@@ -14,6 +14,7 @@
 // window (the two mirrors drifting apart is what put the guard here).
 import { useEffect, useMemo, useState } from 'react'
 import { t } from './i18n'
+import { labelsFromDecodes } from './waterfallCallsigns'
 import { confirmDialog, ConfirmHost } from './confirm'
 import type {
   AppSnapshot,
@@ -349,6 +350,7 @@ function DetachedPanelBody({ panel }: { panel: string }) {
           active
           paletteScope={FT_PALETTE_SCOPE}
           txBlanks // the torn-off FT waterfall — same surface, same 13 s over.
+          labels={labelsFromDecodes(snap?.recentDecodes)}
         />
         <Toasts />
       </div>

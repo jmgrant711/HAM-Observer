@@ -33,7 +33,7 @@ interface Props {
   band?: string
   feedMode?: string
   onSelect: (call: string) => void
-  onCall: (call: string, tier?: Tier | null) => void
+  onCall: (call: string, tier?: Tier | null, grid?: string | null, freqHz?: number | null, snr?: number) => void
   /** Open conversation threads (incl. the "*" band feed) — drives the recents list
    * so a thread stays reachable after its peer drops off the live roster. */
   conversations: Conv[]

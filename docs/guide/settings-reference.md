@@ -770,6 +770,17 @@ whether it paints an icon. Set **New grid** to VHF+ and an HF FT8 roster stops
 showing GRID chips — the icons follow the setting, not just the alerts.
 - **Watch list** — the calls you want flagged wherever they turn up.
 
+### Needed tags
+
+Which award-need pills paint on the roster, decode feed, and Needed board, and how a
+US-state (WAS) need is judged.
+
+- **Needed state** — This band (default, 5BWAS) / Overall (any band) / This mode.
+  A state is "needed" until you have worked it on that axis.
+- **New entity / zone / grid / state / band / mode** — each kind independently on or off.
+- **QSL (confirm)** — the pill for a slot that is worked but not yet confirmed (LoTW or a
+  paper card). Off hides QSL-needed highlighting everywhere those pills appear.
+
 ---
 
 ## Logging & Connectors
@@ -812,6 +823,9 @@ What "worked before" means, everywhere it appears. The B4 chip on the roster and
 comes in two strengths: hollow — you have worked this callsign somewhere, on any band — and
 solid — you have worked them **on the band you are on now**. The log strip's **Dupe** badge uses
 the on-band scope.
+
+**Match this band** (on by default, matching WSJT-X): the solid B4 chip and the Dupe badge
+require a prior contact on the current band. Off, band does not matter.
 
 **Match mode too** (off by default, matching WSJT-X): when off, working a station on 40m marks
 them B4-on-band for 40m in every mode, and a 40m contact in any mode reads as a dupe on 40m.
@@ -1094,6 +1108,9 @@ UI-only preferences (applied live, not via Save) and the section toggles.
 
 ### Workspace
 
+- **Theme** — Ham (black and red, the default), Light, or Dark. Applied live.
+- **Waterfall callsigns** — Hover (default) / Always / Off. Paint the decoded callsign
+  on the waterfall above each trace.
 - **UI scale** — **Auto (fit)** scales the whole interface to the window so
   nothing is cut off, with **Max scale** cap chips so auto never overshoots on a
   big monitor. A cap this window can't reach is disabled and its tooltip says
@@ -1104,9 +1121,6 @@ UI-only preferences (applied live, not via Save) and the section toggles.
 - **Pane sizes** — **Reset pane sizes** restores the default pane widths. Pane
   layout itself is set in the cockpits: drag the dividers between panes to resize
   (double-click a divider to reset), and use the ⊞ menu to show or hide panes.
-
-(The theme picker — dark / light / amber night-vision — lives in the app chrome,
-not this tab.)
 
 ### Features
 

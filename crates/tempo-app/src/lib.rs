@@ -877,6 +877,7 @@ impl AppState {
             cq_dir: h.cq_dir.clone(),
             // Stamped by the engine from the subdivision resolver; None at this layer.
             state: None,
+            signoff: h.signoff,
         }
     }
 
@@ -907,6 +908,7 @@ impl AppState {
             active_radio_id: 0,
             radio_pegged: false,
             b4_match_mode: false,
+            b4_match_band: true,
             link: self.link.clone(),
             chat_cq: String::new(), // Engine fills the run state in snapshot()
             stations,

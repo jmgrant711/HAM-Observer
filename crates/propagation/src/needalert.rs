@@ -183,7 +183,80 @@ pub struct AwardSlots<'a> {
     pub confirmed_grids: &'a HashSet<(String, Band)>,
     pub worked_states: &'a HashSet<(String, Band)>,
     pub confirmed_states: &'a HashSet<(String, Band)>,
+    /// WAS states worked per mode class (any band) — used when
+    /// [`NeedPolicy::state_scope`] is [`StateScope::Mode`].
+    pub worked_states_mode: &'a HashSet<(String, ModeClass)>,
+    pub confirmed_states_mode: &'a HashSet<(String, ModeClass)>,
 }
+
+/// How a US-state (WAS) need is judged.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum StateScope {
+    /// Never worked this state on this band (5BWAS). The shipped default.
+    #[default]
+    Band,
+    /// Never worked this state on any band (classic any-band WAS).
+    Overall,
+    /// Never worked this state in this mode class, any band.
+    Mode,
+}
+
+impl StateScope {
+    pub fn parse(s: &str) -> Self {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "overall" | "any" | "all" => StateScope::Overall,
+            "mode" => StateScope::Mode,
+            _ => StateScope::Band,
+        }
+    }
+}
+
+/// Operator policy for scoring needs: which WAS axis to use, and which award tags
+/// to emit. Defaults match the historical behaviour (state-per-band, every kind on).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NeedPolicy {
+    pub state_scope: StateScope,
+    pub entity: bool,
+    pub band: bool,
+    pub mode: bool,
+    pub zone: bool,
+    pub grid: bool,
+    pub state: bool,
+    /// QSL / unconfirmed-worked (NeedTag::Confirm). Off silences the Confirm pill.
+    pub confirm: bool,
+}
+
+impl Default for NeedPolicy {
+    fn default() -> Self {
+        Self {
+            state_scope: StateScope::Band,
+            entity: true,
+            band: true,
+            mode: true,
+            zone: true,
+            grid: true,
+            state: true,
+            confirm: true,
+        }
+    }
+}
+
+impl NeedPolicy {
+    pub fn allows(self, tag: NeedTag) -> bool {
+        match tag {
+            NeedTag::NewEntity => self.entity,
+            NeedTag::NewBand => self.band,
+            NeedTag::NewMode => self.mode,
+            NeedTag::NewZone => self.zone,
+            NeedTag::NewGrid => self.grid,
+            NeedTag::NewState => self.state,
+            NeedTag::Confirm => self.confirm,
+            NeedTag::Dxped | NeedTag::Pota | NeedTag::Sota | NeedTag::Wanted => true,
+        }
+    }
+}
+
+static EMPTY_STATE_MODE: LazyLock<HashSet<(String, ModeClass)>> = LazyLock::new(HashSet::new);
 
 impl AwardSlots<'_> {
     /// True once ALL 40 CQ zones have been worked on SOME band (classic any-band WAZ is
@@ -224,6 +297,8 @@ pub fn score(
             confirmed_grids: worked_grids,
             worked_states,
             confirmed_states: worked_states,
+            worked_states_mode: &*EMPTY_STATE_MODE,
+            confirmed_states_mode: &*EMPTY_STATE_MODE,
         },
     )
 }
@@ -239,6 +314,29 @@ pub fn score_slots(
     us_state: Option<&str>,
     needs: &dyn OperatorNeeds,
     slots: &AwardSlots,
+) -> Option<NeedAlert> {
+    score_slots_with(
+        call,
+        band,
+        mode,
+        grid,
+        us_state,
+        needs,
+        slots,
+        &NeedPolicy::default(),
+    )
+}
+
+/// [`score_slots`] with an operator [`NeedPolicy`] (WAS axis + which kinds to emit).
+pub fn score_slots_with(
+    call: &str,
+    band: &str,
+    mode: &str,
+    grid: Option<&str>,
+    us_state: Option<&str>,
+    needs: &dyn OperatorNeeds,
+    slots: &AwardSlots,
+    policy: &NeedPolicy,
 ) -> Option<NeedAlert> {
     let info = dxcc::resolve(call)?;
     let mut tags: Vec<NeedTag> = Vec::new();
@@ -330,22 +428,48 @@ pub fn score_slots(
             _ => tags.push(NeedTag::NewGrid),
         }
     }
-    // State need — a US state never worked on this band (WAS). Gate on a US-family
-    // entity like the sibling paths (awards.rs / dxped.rs) do: non-US subdivision
-    // codes collide with US postal codes (Australian "WA", Brazilian "SC"/"PA",
-    // Canadian provinces), so a resolved state on a foreign entity must NOT count
-    // toward WAS. The worked-states set holds canonical (valid_state) codes.
+    // State need — WAS. Gate on a US-family entity like the sibling paths (awards.rs /
+    // dxped.rs) do: non-US subdivision codes collide with US postal codes (Australian
+    // "WA", Brazilian "SC"/"PA", Canadian provinces), so a resolved state on a foreign
+    // entity must NOT count toward WAS. The axis is operator-selectable: per-band
+    // (default 5BWAS), any-band overall, or this mode class.
     if let Some(s) = st {
         if matches!(info.entity, "United States" | "Alaska" | "Hawaii") {
-            match heard_on {
-                Some(b) if slots.worked_states.contains(&(s.to_string(), b)) => {
-                    if !slots.confirmed_states.contains(&(s.to_string(), b)) {
+            let mc = ModeClass::from_adif(mode);
+            let (worked, confirmed, skip) = match policy.state_scope {
+                StateScope::Band => match heard_on {
+                    Some(b) => (
+                        slots.worked_states.contains(&(s.to_string(), b)),
+                        slots.confirmed_states.contains(&(s.to_string(), b)),
+                        false,
+                    ),
+                    // No band claimed → no WAS band slot to be new in; see `band_named`.
+                    _ if !band_named => (false, false, true),
+                    _ => (false, false, false),
+                },
+                StateScope::Overall => (
+                    slots.worked_states.iter().any(|(st, _)| st == s),
+                    slots.confirmed_states.iter().any(|(st, _)| st == s),
+                    false,
+                ),
+                StateScope::Mode => (
+                    slots
+                        .worked_states_mode
+                        .contains(&(s.to_string(), mc)),
+                    slots
+                        .confirmed_states_mode
+                        .contains(&(s.to_string(), mc)),
+                    false,
+                ),
+            };
+            if !skip {
+                if worked {
+                    if !confirmed {
                         wants_confirm = true;
                     }
+                } else {
+                    tags.push(NeedTag::NewState);
                 }
-                // No band claimed → no WAS band slot to be new in; see `band_named`.
-                _ if !band_named => {}
-                _ => tags.push(NeedTag::NewState),
             }
         }
     }
@@ -356,6 +480,7 @@ pub fn score_slots(
         tags.push(NeedTag::Confirm);
     }
 
+    tags.retain(|t| policy.allows(*t));
     if tags.is_empty() {
         return None;
     }
@@ -406,12 +531,23 @@ pub fn score_slots(
             band,
             info.entity
         ),
-        NeedTag::NewState => format!(
-            "New state — {} on {} ({})",
-            st.unwrap_or("?"),
-            band,
-            info.entity
-        ),
+        NeedTag::NewState => match policy.state_scope {
+            StateScope::Overall => {
+                format!("New state — {} ({})", st.unwrap_or("?"), info.entity)
+            }
+            StateScope::Mode => format!(
+                "New state — {} on {} ({})",
+                st.unwrap_or("?"),
+                ModeClass::from_adif(mode).label(),
+                info.entity
+            ),
+            StateScope::Band => format!(
+                "New state — {} on {} ({})",
+                st.unwrap_or("?"),
+                band,
+                info.entity
+            ),
+        },
         NeedTag::Confirm => format!("Confirm — {}", info.entity),
         // Dxped/Pota/Sota are appended post-scoring (command layer) — never the
         // headline tag; arms exist only for match exhaustiveness.
@@ -459,6 +595,16 @@ pub fn score_slots(
 /// Score + rank a batch of heard stations: highest need value first, deduped by
 /// (call, band) keeping the top-priority alert.
 pub fn rank(spots: &[Heard], needs: &dyn OperatorNeeds, slots: &AwardSlots) -> Vec<NeedAlert> {
+    rank_with(spots, needs, slots, &NeedPolicy::default())
+}
+
+/// [`rank`] with an operator [`NeedPolicy`].
+pub fn rank_with(
+    spots: &[Heard],
+    needs: &dyn OperatorNeeds,
+    slots: &AwardSlots,
+    policy: &NeedPolicy,
+) -> Vec<NeedAlert> {
     let mut scored: Vec<NeedAlert> = spots
         .iter()
         // Beacons and bulletins are ONE-WAY transmissions: audible, genuine propagation
@@ -475,7 +621,7 @@ pub fn rank(spots: &[Heard], needs: &dyn OperatorNeeds, slots: &AwardSlots) -> V
         .filter_map(|s| {
             // score() owns the award logic + mode class; attach the exact frequency
             // (when this Heard carried one) so click-to-work can QSY to the spot.
-            score_slots(
+            score_slots_with(
                 &s.call,
                 &s.band,
                 &s.mode,
@@ -483,6 +629,7 @@ pub fn rank(spots: &[Heard], needs: &dyn OperatorNeeds, slots: &AwardSlots) -> V
                 s.us_state.as_deref(),
                 needs,
                 slots,
+                policy,
             )
             .map(|mut a| {
                 a.freq_mhz = s.freq_mhz;
@@ -556,7 +703,7 @@ pub fn activation_alert(
     let prog = if is_sota { "SOTA" } else { "POTA" };
 
     // Any DX award this activator ALSO satisfies (ATNO / new band / zone / grid).
-    let award = score_slots(
+    let award = score_slots_with(
         &spot.activator,
         band.label(),
         mode.label(),
@@ -564,6 +711,7 @@ pub fn activation_alert(
         None, // an OTA spot carries no US state
         needs,
         slots,
+        &NeedPolicy::default(),
     );
     let had_award = award.is_some();
     let info = dxcc::resolve(&spot.activator);
@@ -1136,6 +1284,101 @@ mod tests {
         );
     }
 
+    #[test]
+    fn state_overall_clears_newstate_on_a_different_band() {
+        let mut n = LogNeeds::new();
+        n.add("W1AW", "20m", "FT8", Some("FN31"), Some("CT"), false);
+        let s = n.slots();
+        let mut policy = NeedPolicy::default();
+        policy.state_scope = StateScope::Overall;
+        let a = score_slots_with(
+            "K1ABC",
+            "40m",
+            "FT8",
+            Some("FN32"),
+            Some("CT"),
+            &n,
+            &s,
+            &policy,
+        );
+        if let Some(a) = a {
+            assert!(
+                !a.tags.contains(&NeedTag::NewState),
+                "CT worked on 20m must silence NewState on 40m under overall WAS: {:?}",
+                a.tags
+            );
+        }
+    }
+
+    #[test]
+    fn state_mode_clears_newstate_on_a_different_band_same_mode() {
+        let mut n = LogNeeds::new();
+        n.add("W1AW", "20m", "FT8", Some("FN31"), Some("CT"), false);
+        let s = n.slots();
+        let mut policy = NeedPolicy::default();
+        policy.state_scope = StateScope::Mode;
+        let a = score_slots_with(
+            "K1ABC",
+            "40m",
+            "FT8",
+            Some("FN32"),
+            Some("CT"),
+            &n,
+            &s,
+            &policy,
+        );
+        if let Some(a) = a {
+            assert!(
+                !a.tags.contains(&NeedTag::NewState),
+                "CT worked on FT8/20m must silence NewState on FT8/40m under mode WAS: {:?}",
+                a.tags
+            );
+        }
+        // Phone is a different mode class — still needed.
+        let a = score_slots_with(
+            "K1ABC",
+            "20m",
+            "SSB",
+            Some("FN32"),
+            Some("CT"),
+            &n,
+            &s,
+            &policy,
+        )
+        .expect("CT on phone is still a new-state when only FT8 is logged");
+        assert!(
+            a.tags.contains(&NeedTag::NewState),
+            "CT on SSB must still be NewState under mode WAS: {:?}",
+            a.tags
+        );
+    }
+
+    #[test]
+    fn confirm_tag_is_omitted_when_policy_disables_qsl() {
+        let mut n = LogNeeds::new();
+        n.add("W1AW", "20m", "FT8", Some("FN31"), Some("CT"), false);
+        let s = n.slots();
+        let mut policy = NeedPolicy::default();
+        policy.confirm = false;
+        let a = score_slots_with(
+            "W1AW",
+            "20m",
+            "FT8",
+            Some("FN31"),
+            Some("CT"),
+            &n,
+            &s,
+            &policy,
+        );
+        if let Some(a) = a {
+            assert!(
+                !a.tags.contains(&NeedTag::Confirm),
+                "need_confirm off must drop the QSL pill: {:?}",
+                a.tags
+            );
+        }
+    }
+
     /// Build AwardSlots from worked sets with confirmed == worked — the pre-confirmation
     /// behaviour (a worked slot is fully satisfied, no Confirm row). Confirm-specific tests
     /// build AwardSlots explicitly with distinct worked/confirmed sets.
@@ -1151,6 +1394,8 @@ mod tests {
             confirmed_grids: g,
             worked_states: s,
             confirmed_states: s,
+            worked_states_mode: &*EMPTY_STATE_MODE,
+            confirmed_states_mode: &*EMPTY_STATE_MODE,
         }
     }
     use crate::dxped::LogNeeds;
@@ -2288,6 +2533,8 @@ mod tests {
                 confirmed_grids: &eg,
                 worked_states: &es,
                 confirmed_states: &es,
+                worked_states_mode: &*EMPTY_STATE_MODE,
+                confirmed_states_mode: &*EMPTY_STATE_MODE,
             },
         )
         .expect("a worked-but-unconfirmed zone is a confirmation opportunity");
@@ -2314,6 +2561,8 @@ mod tests {
                     confirmed_grids: &eg,
                     worked_states: &es,
                     confirmed_states: &es,
+                    worked_states_mode: &*EMPTY_STATE_MODE,
+                    confirmed_states_mode: &*EMPTY_STATE_MODE,
                 },
             )
             .is_none(),
@@ -2343,6 +2592,8 @@ mod tests {
                 confirmed_grids: &eg,
                 worked_states: &es,
                 confirmed_states: &es,
+                worked_states_mode: &*EMPTY_STATE_MODE,
+                confirmed_states_mode: &*EMPTY_STATE_MODE,
             },
         )
         .unwrap();

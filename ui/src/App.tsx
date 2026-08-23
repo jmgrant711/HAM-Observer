@@ -53,6 +53,7 @@ import { Announcer } from './components/Announcer'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { loadWatchlist, type WatchFilter } from './watchlist'
 import { useTheme } from './useTheme'
+import { labelsFromDecodes } from './waterfallCallsigns'
 import { useFieldMode } from './useFieldMode'
 import { useScale } from './useScale'
 import { useViewport } from './useViewport'
@@ -1114,11 +1115,16 @@ export default function App() {
     [handleWorkspace],
   )
 
-  // Roster/StationCard adapter: a card knows only the callsign + its protocol tier, so it
-  // calls onCall(call, tier). handleCall's other params (grid/message/snr/freq) are only used
-  // by the FT8 call-sequence path, so pass them undefined here and route by tier.
+  // Roster/StationCard adapter: Work must move RX onto the station's last-heard offset and
+  // pass the grid so the QSO machine and Rx Frequency pane have the contact, not just the call.
   const handleWorkStation = useCallback(
-    (call: string, tier?: Tier | null) => handleCall(call, undefined, undefined, undefined, undefined, tier),
+    (
+      call: string,
+      tier?: Tier | null,
+      grid?: string | null,
+      freqHz?: number | null,
+      snr?: number,
+    ) => handleCall(call, grid ?? undefined, undefined, snr, freqHz ?? undefined, tier),
     [handleCall],
   )
 
@@ -2219,6 +2225,7 @@ export default function App() {
         onTune={handleTune}
         paletteScope={FT_PALETTE_SCOPE}
         txBlanks // FT surface — a 13 s over may go dark; see the prop's doc.
+        labels={labelsFromDecodes(snap.recentDecodes)}
       />
       <OperateDecodes
         decodes={snap.recentDecodes}

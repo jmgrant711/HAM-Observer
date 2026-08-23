@@ -12186,6 +12186,16 @@ async fn get_need_alerts(
     // License class for the privilege gate below — a station on a frequency the operator may not
     // transmit to is not a "need". Open (non-US) short-circuits tx_allowed to true, so no gate.
     let license_class = eng.settings().license_class;
+    let need_policy = propagation::NeedPolicy {
+        state_scope: propagation::StateScope::parse(&eng.settings().need_state_scope),
+        entity: eng.settings().need_entity,
+        band: eng.settings().need_band,
+        mode: eng.settings().need_mode,
+        zone: eng.settings().need_zone,
+        grid: eng.settings().need_grid,
+        state: eng.settings().need_state,
+        confirm: eng.settings().need_confirm,
+    };
     drop(eng); // nothing below needs the engine — don't hold the hot lock
     let band = snap.radio.band.clone();
     // Your own radio's decodes on the CURRENT band (you are the receiver). These come
@@ -12290,7 +12300,7 @@ async fn get_need_alerts(
             h.us_state = fcc_state_for_call(&h.call).map(str::to_string);
         }
     }
-    let mut alerts = propagation::rank_needs(&heard, &needs, &needs.slots());
+    let mut alerts = propagation::rank_needs_with(&heard, &needs, &needs.slots(), &need_policy);
     // Never alert on the operator's own call (their PSKR "heard me" echoes can
     // otherwise surface it as a phantom row).
     let me_up = snap.mycall.to_uppercase();
@@ -12444,6 +12454,12 @@ async fn get_need_alerts(
         }
         alerts.sort_by(|x, y| y.priority.cmp(&x.priority));
     }
+    // Kind toggles (especially QSL/Confirm) apply to every path, including POTA
+    // activation_alert which still scores awards under the default policy.
+    for a in &mut alerts {
+        a.tags.retain(|t| need_policy.allows(*t));
+    }
+    alerts.retain(|a| !a.tags.is_empty());
     Ok(alerts)
 }
 
@@ -18519,6 +18535,7 @@ mod tests {
             calling: None,
             cq_dir: None,
             state: None,
+            signoff: false,
         };
         let spots = |stations: &[tempo_app::dto::Station], clock: &SlotClock, period: f64| {
             roster_local_spots(
@@ -18610,6 +18627,7 @@ mod tests {
             calling: None,
             cq_dir: None,
             state: None,
+            signoff: false,
         };
         // The renumbering, measured rather than asserted from memory: the FT4 index of
         // 17:00 runs ahead of the FT8 index of 18:00, which is impossible on one clock.

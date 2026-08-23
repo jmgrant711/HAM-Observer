@@ -104,6 +104,10 @@ pub struct Station {
     /// keeps is how two readers end up guessing different things off one wire.
     #[serde(default)]
     pub state: Option<String>,
+    /// Last structured frame was a QSO-ending signoff (`73` / `RR73`). The Call Roster
+    /// paints these differently from CQs. Last-frame-wins; a following CQ clears it.
+    #[serde(default)]
+    pub signoff: bool,
 }
 
 /// A single decoded signal from the most recent RX slot, for the live decode
@@ -1891,6 +1895,10 @@ pub struct AppSnapshot {
     /// one setting must never disagree about what "worked before" means.
     #[serde(default)]
     pub b4_match_mode: bool,
+    /// Mirror of `Settings::b4_match_band` (default true). Off: the solid B4 chip does not
+    /// require the current band, so "worked this mode anywhere" (or anywhere at all) is B4.
+    #[serde(default = "default_true")]
+    pub b4_match_band: bool,
     /// AI CW decoder (beta): enabled flag, status line, recent window decodes.
     #[serde(default)]
     pub ai_cw: AiCwStatus,

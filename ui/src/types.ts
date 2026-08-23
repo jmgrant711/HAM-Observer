@@ -951,6 +951,8 @@ export interface Station {
    * numeral. The same hint the needed board uses. Null elsewhere in the world, or when
    * the FCC index isn't loaded. */
   state?: string | null
+  /** Last structured frame was a QSO-ending signoff (73 / RR73). */
+  signoff?: boolean
 }
 
 export interface ContestEvent {
@@ -2471,6 +2473,18 @@ export interface Settings {
   /** Fold MODE into the worked-before (B4) and Dupe checks — WSJT-X's HighlightByMode,
    * default off: worked on 40m marks B4-on-band for 40m in every mode. */
   b4MatchMode?: boolean
+  /** Fold BAND into the B4/Dupe checks. Default on. Off: solid B4 does not require this band. */
+  b4MatchBand?: boolean
+  /** WAS need axis: 'band' (default, 5BWAS) | 'overall' (any band) | 'mode' (this mode class). */
+  needStateScope?: 'band' | 'overall' | 'mode'
+  /** Emit each award-need kind. Confirm is the QSL / unconfirmed-worked pill. Default on. */
+  needEntity?: boolean
+  needBand?: boolean
+  needMode?: boolean
+  needZone?: boolean
+  needGrid?: boolean
+  needState?: boolean
+  needConfirm?: boolean
   dataModesPlainSsb: boolean
   /** Antenna rotator: rotctld daemon `host:port` (empty = no rotator). */
   /** Integrated rotator: Hamlib rotator model # (0 = none) + serial port +
@@ -2984,6 +2998,8 @@ export interface AppSnapshot {
   radioPegged?: boolean
   /** Mirror of Settings b4MatchMode — the B4/Dupe scope every surface applies. */
   b4MatchMode?: boolean
+  /** Mirror of Settings b4MatchBand — default true. */
+  b4MatchBand?: boolean
   /** AI CW decoder (beta): toggle state, status line, rolling stitched transcript. */
   aiCw: { enabled: boolean; status: string; text: string }
   link: LinkState

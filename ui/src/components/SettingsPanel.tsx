@@ -82,6 +82,7 @@ import { pushToast, withErrorToast } from '../toast'
 // QSO-management surface, and they move in the transmit-path batch with the stop-line sweeps
 // re-run. The comment beside them says so at the call site.
 import { setLocale, t, type MessageKey } from '../i18n'
+import { useWaterfallCallsigns, type WaterfallCallsigns } from '../waterfallCallsigns'
 import { LOCALE_NATIVE_NAME, localeChoices, useLocale } from '../i18n/useLocale'
 import { T } from '../i18n/T'
 import { FD_EVENT_NAMES } from '../fdEvent'
@@ -170,8 +171,8 @@ interface Props {
   onRerunWizard?: () => void
   /** Theme (Light/Dark) — moved here from the top bar (operator, 2026-08-10);
    * optional so hosts/tests without theme wiring render the tab unchanged. */
-  theme?: 'light' | 'dark'
-  onThemeChange?: (t: 'light' | 'dark') => void
+  theme?: 'light' | 'dark' | 'ham'
+  onThemeChange?: (t: 'light' | 'dark' | 'ham') => void
 }
 
 /** Display order for the Features section's category groups. */
@@ -795,6 +796,7 @@ export function SettingsPanel({
   theme,
   onThemeChange,
 }: Props) {
+  const [wfCallsigns, setWfCallsigns] = useWaterfallCallsigns()
   // Restore-from-backup (#28 item 4). A hidden file input, the same shape the Logbook's ADIF
   // import uses — Tauri has no native picker wired here and this needs none.
   const backupFileRef = useRef<HTMLInputElement | null>(null)
@@ -2607,6 +2609,31 @@ export function SettingsPanel({
                   <span className="settings-hint">{t('settings.workspace.theme.hint')}</span>
                 </div>
               )}
+              <div className="settings-field">
+                <span className="settings-label">{t('settings.workspace.waterfallCallsigns.label')}</span>
+                <div
+                  className="theme-switcher"
+                  role="group"
+                  aria-label={t('settings.workspace.waterfallCallsigns.aria')}
+                >
+                  {(['hover', 'always', 'off'] as WaterfallCallsigns[]).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className={`theme-chip${wfCallsigns === m ? ' active' : ''}`}
+                      aria-pressed={wfCallsigns === m}
+                      onClick={() => setWfCallsigns(m)}
+                    >
+                      {m === 'hover'
+                        ? t('settings.workspace.waterfallCallsigns.hover')
+                        : m === 'always'
+                          ? t('settings.workspace.waterfallCallsigns.always')
+                          : t('settings.workspace.waterfallCallsigns.off')}
+                    </button>
+                  ))}
+                </div>
+                <span className="settings-hint">{t('settings.workspace.waterfallCallsigns.hint')}</span>
+              </div>
               <div className="settings-field">
                 <span className="settings-label">{t('settings.workspace.scale.label')}</span>
                 <div
@@ -7178,6 +7205,59 @@ export function SettingsPanel({
               <WatchlistPanel />
             </div>
           </fieldset>
+          <fieldset className="settings-section" id="settings-needed">
+            <legend>{t('settings.needed.legend')}</legend>
+            <div className="settings-grid">
+              <div className="settings-field">
+                <label className="settings-inline-label">
+                  <span className="settings-label">{t('settings.needed.stateScope.label')}</span>
+                  <select
+                    className="settings-input"
+                    value={form.needStateScope ?? 'band'}
+                    aria-label={t('settings.needed.stateScope.aria')}
+                    onChange={(e) =>
+                      update(
+                        'needStateScope',
+                        e.target.value === 'overall' || e.target.value === 'mode'
+                          ? e.target.value
+                          : 'band',
+                      )
+                    }
+                  >
+                    <option value="band">{t('settings.needed.stateScope.band')}</option>
+                    <option value="overall">{t('settings.needed.stateScope.overall')}</option>
+                    <option value="mode">{t('settings.needed.stateScope.mode')}</option>
+                  </select>
+                </label>
+                <span className="settings-hint">{t('settings.needed.stateScope.hint')}</span>
+              </div>
+              {(
+                [
+                  { key: 'needEntity', labelKey: 'settings.needed.entity.label', hintKey: 'settings.needed.entity.hint' },
+                  { key: 'needZone', labelKey: 'settings.needed.zone.label', hintKey: 'settings.needed.zone.hint' },
+                  { key: 'needGrid', labelKey: 'settings.needed.grid.label', hintKey: 'settings.needed.grid.hint' },
+                  { key: 'needState', labelKey: 'settings.needed.state.label', hintKey: 'settings.needed.state.hint' },
+                  { key: 'needBand', labelKey: 'settings.needed.band.label', hintKey: 'settings.needed.band.hint' },
+                  { key: 'needMode', labelKey: 'settings.needed.mode.label', hintKey: 'settings.needed.mode.hint' },
+                  { key: 'needConfirm', labelKey: 'settings.needed.confirm.label', hintKey: 'settings.needed.confirm.hint' },
+                ] as const
+              ).map((row) => (
+                <label key={row.key} className="settings-field">
+                  <span className="settings-label">{t(row.labelKey)}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={form[row.key] ?? true}
+                    className={`toggle${(form[row.key] ?? true) ? ' on' : ''}`}
+                    onClick={() => updateBool(row.key, !(form[row.key] ?? true))}
+                  >
+                    <span className="toggle-knob" />
+                  </button>
+                  <span className="settings-hint">{t(row.hintKey)}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           </>
           )}
 
@@ -7265,6 +7345,19 @@ export function SettingsPanel({
             <fieldset className="settings-section" id="settings-connections-b4">
               <legend>{t('settings.b4.legend')}</legend>
               <div className="settings-grid">
+                <label className="settings-field">
+                  <span className="settings-label">{t('settings.b4.matchBand.label')}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={form.b4MatchBand ?? true}
+                    className={`toggle${(form.b4MatchBand ?? true) ? ' on' : ''}`}
+                    onClick={() => updateBool('b4MatchBand', !(form.b4MatchBand ?? true))}
+                  >
+                    <span className="toggle-knob" />
+                  </button>
+                  <span className="settings-hint">{t('settings.b4.matchBand.hint')}</span>
+                </label>
                 <label className="settings-field">
                   <span className="settings-label">{t('settings.b4.matchMode.label')}</span>
                   <button

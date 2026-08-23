@@ -14,6 +14,7 @@ interface Props {
 // resolve when they are read — see `features/needVisuals.ts` for why a module-level table
 // must not look its words up at import time.
 const OPTIONS: { id: Theme; labelKey: MessageKey; titleKey: MessageKey }[] = [
+  { id: 'ham', labelKey: 'theme.ham.label', titleKey: 'theme.ham.title' },
   { id: 'light', labelKey: 'theme.light.label', titleKey: 'theme.light.title' },
   { id: 'dark', labelKey: 'theme.dark.label', titleKey: 'theme.dark.title' },
 ]

@@ -1546,6 +1546,32 @@ pub struct Settings {
     /// ask, 2026-08-16 — a 'Dupe 40m' shown for a station worked on FT8 while running phone).
     #[serde(default)]
     pub b4_match_mode: bool,
+    /// Fold BAND into the worked-before (B4) and Dupe checks. On (default, WSJT-X): the
+    /// solid B4 chip requires a contact on the current band. Off: B4-on-band ignores band
+    /// (so with mode also off, any prior QSO is a solid B4; with mode on, same mode any band).
+    #[serde(default = "default_true")]
+    pub b4_match_band: bool,
+    /// How a US-state (WAS) need is judged: `"band"` (default, 5BWAS per-band),
+    /// `"overall"` (any-band WAS), or `"mode"` (this mode class, any band).
+    #[serde(default = "default_need_state_scope")]
+    pub need_state_scope: String,
+    /// Emit each award-need kind. Off hides that tag on the Needed board, roster, and
+    /// decode feed. Confirm is the QSL / unconfirmed-worked pill operators most often
+    /// want to silence.
+    #[serde(default = "default_true")]
+    pub need_entity: bool,
+    #[serde(default = "default_true")]
+    pub need_band: bool,
+    #[serde(default = "default_true")]
+    pub need_mode: bool,
+    #[serde(default = "default_true")]
+    pub need_zone: bool,
+    #[serde(default = "default_true")]
+    pub need_grid: bool,
+    #[serde(default = "default_true")]
+    pub need_state: bool,
+    #[serde(default = "default_true")]
+    pub need_confirm: bool,
     /// Band scope for the rare/ultra 💎 grid alerts — separate from plain grids
     /// so an operator CAN keep the open-water gems on HF by widening it.
     ///
@@ -2441,6 +2467,10 @@ fn default_true() -> bool {
     true
 }
 
+fn default_need_state_scope() -> String {
+    "band".to_string()
+}
+
 impl Default for RadioProfile {
     fn default() -> Self {
         RadioProfile {
@@ -2954,6 +2984,15 @@ impl Default for Settings {
             alert_dxcc_bands: default_alert_scope_all(),
             alert_grid_bands: default_alert_grid_bands(),
             b4_match_mode: false,
+            b4_match_band: true,
+            need_state_scope: default_need_state_scope(),
+            need_entity: true,
+            need_band: true,
+            need_mode: true,
+            need_zone: true,
+            need_grid: true,
+            need_state: true,
+            need_confirm: true,
             alert_rare_grid_bands: default_alert_grid_bands(),
             wheel_tune_sensitivity: default_wheel_tune_sensitivity(),
             announce_verbosity: default_announce_verbosity(),

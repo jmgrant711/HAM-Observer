@@ -733,43 +733,44 @@ impl Logbook {
             .collect()
     }
 
-    /// The worked-before index at BAND granularity, one sweep: `(CALL, BAND)` pairs, both
-    /// uppercased — beside [`Self::worked_call_set`] for the same single-sweep reason (a
-    /// per-row `worked_before_band` under the engine mutex is the waterfall stall).
+    /// The worked-before index at the operator's B4 granularity, one sweep: `(CALL, KEY)`
+    /// pairs, both uppercased — beside [`Self::worked_call_set`] for the same single-sweep
+    /// reason (a per-row `worked_before_band` under the engine mutex is the waterfall stall).
     ///
-    /// `fold_mode`: when set, the pair becomes `(CALL, BAND·MODE)` — WSJT-X's optional
-    /// "highlight by mode" scope (its `HighlightByMode`, default off), where working a station
-    /// on 40m FT8 does NOT mark them B4 for 40m phone. The raw uppercased ADIF mode is the
-    /// key, exactly as WSJT-X compares its own mode strings.
-    pub fn worked_band_set(&self, fold_mode: bool) -> std::collections::HashSet<(String, String)> {
+    /// `match_band` / `match_mode` are independent (Settings ▸ B4). Combined:
+    /// - band on, mode off (default, WSJT-X): key is `BAND` — 40m FT8 marks 40m phone too
+    /// - band on, mode on: key is `BAND·MODE` — WSJT-X HighlightByMode
+    /// - band off, mode on: key is `·MODE` — B4 on this mode, any band
+    /// - both off: key is empty — solid B4 equals "worked anywhere"
+    pub fn worked_band_set(
+        &self,
+        match_band: bool,
+        match_mode: bool,
+    ) -> std::collections::HashSet<(String, String)> {
         note_log_sweep();
         self.records
             .iter()
             .map(|r| {
-                let band = if fold_mode {
-                    format!(
-                        "{}\u{1}{}",
-                        r.band.to_ascii_uppercase(),
-                        r.mode.to_ascii_uppercase()
-                    )
-                } else {
-                    r.band.to_ascii_uppercase()
-                };
-                (r.call.to_ascii_uppercase(), band)
+                (
+                    r.call.to_ascii_uppercase(),
+                    Self::band_key(&r.band, &r.mode, match_band, match_mode),
+                )
             })
             .collect()
     }
 
-    /// The lookup key [`Self::worked_band_set`] stores for (`band`, `mode`) under `fold_mode`.
-    pub fn band_key(band: &str, mode: &str, fold_mode: bool) -> String {
-        if fold_mode {
-            format!(
+    /// The lookup key [`Self::worked_band_set`] stores for (`band`, `mode`) under the two
+    /// independent B4 match flags.
+    pub fn band_key(band: &str, mode: &str, match_band: bool, match_mode: bool) -> String {
+        match (match_band, match_mode) {
+            (true, true) => format!(
                 "{}\u{1}{}",
                 band.to_ascii_uppercase(),
                 mode.to_ascii_uppercase()
-            )
-        } else {
-            band.to_ascii_uppercase()
+            ),
+            (true, false) => band.to_ascii_uppercase(),
+            (false, true) => format!("\u{1}{}", mode.to_ascii_uppercase()),
+            (false, false) => String::new(),
         }
     }
 

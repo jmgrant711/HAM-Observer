@@ -103,7 +103,12 @@ export function fmtUtc(atMs: number): string {
  * offset — a caller off-frequency must never be missed), and anything within
  * ±RX_TOL_HZ of the RX marker.
  */
-export function passesFilter(d: DecodeRow, filter: DecodeFilter, rxOffsetHz: number): boolean {
+export function passesFilter(
+  d: DecodeRow,
+  filter: DecodeFilter,
+  rxOffsetHz: number,
+  pinCalls: readonly string[] = [],
+): boolean {
   switch (filter) {
     case 'cq':
       return d.isCq
@@ -115,8 +120,21 @@ export function passesFilter(d: DecodeRow, filter: DecodeFilter, rxOffsetHz: num
       return d.isCq || Boolean(d.signoff)
     case 'me':
       return d.directedToMe
-    case 'rx':
-      return Boolean(d.mine) || d.directedToMe || Math.abs(d.freqHz - rxOffsetHz) <= RX_TOL_HZ
+    case 'rx': {
+      if (Boolean(d.mine) || d.directedToMe || Math.abs(d.freqHz - rxOffsetHz) <= RX_TOL_HZ) {
+        return true
+      }
+      // Work from Stations must pull that call's earlier Band Activity lines into
+      // Rx Frequency even when they sat off the current RX marker. Also keep the
+      // previous QSO partner so their last 73 does not vanish on the next Work.
+      if (pinCalls.length === 0) return false
+      const from = (d.from ?? '').toUpperCase()
+      const msg = (d.message ?? '').toUpperCase()
+      return pinCalls.some((c) => {
+        const u = c.toUpperCase()
+        return from === u || msg.split(/\s+/).includes(u)
+      })
+    }
     case 'b4':
       return d.worked
     case 'new':

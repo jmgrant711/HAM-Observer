@@ -5,6 +5,30 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.10] — 2026-08-23
+
+Ham Observer UX pass.
+
+### Changed
+
+- **Ham theme (black and red) is the default.** Light and Dark remain on Appearance.
+- **Waterfall callsigns** can be Hover (default), Always, or Off on Appearance ▸ Workspace.
+- **CQs and 73s pop differently** on Band Activity and the Call Roster: CQ stays the green
+  (or Ham-red) call, 73/RR73 is gold/white so a wrapping-up station is not mistaken for a CQ.
+
+### Fixed
+
+- **Work on a Stations card now moves RX onto that contact** and pulls their earlier Band
+  Activity lines into Rx Frequency, even when those lines sat off the current RX marker.
+- **The previous contact's last call stays on Rx Frequency** after you Work the next station.
+
+### Added
+
+- **B4 match this band** (on by default) beside the existing Match mode too toggle.
+- **Needed state axis:** this band (default), overall (any band), or this mode.
+- **Needed-kind toggles**, including **QSL (confirm)** so unconfirmed-worked pills can be
+  turned off on the roster, decode feed, and Needed board.
+
 ## [1.7.6] — 2026-08-21
 
 ### Fixed

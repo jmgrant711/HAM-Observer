@@ -41,6 +41,7 @@ import { RotorStrip } from './RotorStrip'
 import { FastGraph } from './FastGraph'
 import { Waterfall } from './Waterfall'
 import { FT_PALETTE_SCOPE } from '../waterfallPalette'
+import { labelsFromDecodes } from '../waterfallCallsigns'
 import { Splitter } from './Splitter'
 import { SplitterSeam } from './SplitterSeam'
 import { buildHighlightMap, OperateDecodes } from './OperateDecodes'
@@ -745,6 +746,26 @@ export function OperateCockpit({
     clearTick: snap.clearTick ?? 0,
   }
 
+  // Rx Frequency pins: the station being Worked (even off the current RX marker)
+  // PLUS the previous QSO partner so their last 73 does not vanish on the next Work.
+  const [rxPinCalls, setRxPinCalls] = useState<string[]>([])
+  const handleWork = useCallback(
+    (call: string, grid?: string, message?: string, snr?: number, freq?: number) => {
+      const u = call.trim().toUpperCase()
+      if (u) {
+        setRxPinCalls((prev) => [u, ...prev.filter((c) => c !== u)].slice(0, 4))
+      }
+      onCall(call, grid, message, snr, freq)
+    },
+    [onCall],
+  )
+  useEffect(() => {
+    const dx = (snap.qso?.dxcall ?? '').trim().toUpperCase()
+    if (!dx) return
+    setRxPinCalls((prev) => [dx, ...prev.filter((c) => c !== dx)].slice(0, 4))
+  }, [snap.qso?.dxcall])
+  const wfLabels = useMemo(() => labelsFromDecodes(snap.recentDecodes), [snap.recentDecodes])
+
   // Active special-op badge shown next to the TX indicator.
   const specialOpBadge =
     specialOp === 'hound' ? (
@@ -1084,6 +1105,7 @@ export function OperateCockpit({
                   // default is OFF — the shared Waterfall also draws RTTY's and SSTV's band,
                   // where an over runs minutes and a black band reads as a dead display.
                   txBlanks
+                  labels={wfLabels}
                 />
               )}
             </section>
@@ -1198,7 +1220,7 @@ export function OperateCockpit({
                     // highlight and #16 was reported.
                     workingCall={snap.qso?.dxcall ?? null}
                     onSelect={onSelect}
-                    onCall={onCall}
+                    onCall={handleWork}
                     ignoredCalls={ignored}
                     onToggleIgnore={handleToggleIgnore}
                     // Open the reviewable Spot popup pre-filled with this station (posting to a public
@@ -1223,7 +1245,7 @@ export function OperateCockpit({
                         band={snap.radio.band}
                         tier={tier}
                         harqRescues={snap.harqRescues}
-                        onCall={onCall}
+                        onCall={handleWork}
                         needAlertsByCall={needAlertsByCall}
                         needScopes={needScopes}
                         myGrid={snap.mygrid}
@@ -1252,13 +1274,14 @@ export function OperateCockpit({
                         band={snap.radio.band}
                         tier={tier}
                         harqRescues={snap.harqRescues}
-                        onCall={onCall}
+                        onCall={handleWork}
                         needAlertsByCall={needAlertsByCall}
                         needScopes={needScopes}
                         myGrid={snap.mygrid}
                         {...decodeClickProps}
                         onErase={() => notifyErase(1)}
                         lockedFilter="rx"
+                        pinCalls={rxPinCalls}
                         // This pane is situational awareness, not a chase list: a station
                         // from an excluded country sitting on OUR frequency is exactly what
                         // we need to see, so the exclusion stops at Band Activity.
@@ -1293,7 +1316,7 @@ export function OperateCockpit({
                     band={snap.radio.band}
                     tier={tier}
                     harqRescues={snap.harqRescues}
-                    onCall={onCall}
+                    onCall={handleWork}
                     needAlertsByCall={needAlertsByCall}
                     needScopes={needScopes}
                     myGrid={snap.mygrid}
@@ -1317,13 +1340,14 @@ export function OperateCockpit({
                         band={snap.radio.band}
                         tier={tier}
                         harqRescues={snap.harqRescues}
-                        onCall={onCall}
+                        onCall={handleWork}
                         needAlertsByCall={needAlertsByCall}
                         needScopes={needScopes}
                         myGrid={snap.mygrid}
                         {...decodeClickProps}
                         onErase={() => notifyErase(1)}
                         lockedFilter="rx"
+                        pinCalls={rxPinCalls}
                         // This pane is situational awareness, not a chase list: a station
                         // from an excluded country sitting on OUR frequency is exactly what
                         // we need to see, so the exclusion stops at Band Activity.

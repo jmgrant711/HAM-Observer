@@ -2283,6 +2283,30 @@ export const EN = {
     'The loud 💎 alert for rare/water-only grids (rovers, maritime, DXpeditions) — separate from plain grids so silencing HF chatter keeps the gems. Covers their GRID icon too.',
   'settings.alerts.watchlist.label': 'Watch list',
 
+  'settings.needed.legend': 'Needed tags',
+  'settings.needed.stateScope.label': 'Needed state',
+  'settings.needed.stateScope.aria': 'How a needed US state is judged',
+  'settings.needed.stateScope.band': 'This band',
+  'settings.needed.stateScope.overall': 'Overall (any band)',
+  'settings.needed.stateScope.mode': 'This mode',
+  'settings.needed.stateScope.hint':
+    'This band (default): a state is needed until you have worked it on the band you are on (5BWAS). Overall: needed only if you have never worked that state at all. This mode: needed until you have worked it in this mode class, any band.',
+  'settings.needed.entity.label': 'New entity (ATNO)',
+  'settings.needed.entity.hint': 'Show a need when the DXCC entity has never been worked.',
+  'settings.needed.zone.label': 'New zone',
+  'settings.needed.zone.hint': 'Show a need when the CQ zone is new on this band.',
+  'settings.needed.grid.label': 'New grid',
+  'settings.needed.grid.hint': 'Show a need when the Maidenhead grid is new on this band.',
+  'settings.needed.state.label': 'New state',
+  'settings.needed.state.hint': 'Show a need when the US state is new on the axis above.',
+  'settings.needed.band.label': 'New band',
+  'settings.needed.band.hint': 'Show a need when the entity is worked, but not on this band.',
+  'settings.needed.mode.label': 'New mode',
+  'settings.needed.mode.hint': 'Show a need when the entity is worked, but not in this mode class.',
+  'settings.needed.confirm.label': 'QSL (confirm)',
+  'settings.needed.confirm.hint':
+    'Show a need when the entity, zone, grid or state is worked on this band but not yet confirmed (LoTW or a paper card). Turn this off to hide QSL-needed pills on the roster, decode feed and Needed board.',
+
   // ── POTA / SOTA (the hunter board and your own activation) ──────────────────────────
   // ⚠️ THE PROGRAMMES AND THEIR REFERENCES ARE TOKENS, so they are absent from this file and
   // live in `components/PotaSotaView.tsx` as named constants: the programme names (POTA,
@@ -5085,6 +5109,9 @@ export const EN = {
   // invariant. The legend holds a real `&` — the JSX wrote `&amp;`, but React escapes a text
   // child itself, so an entity here would render as the literal characters.
   'settings.b4.legend': 'Worked-before (B4) & dupes',
+  'settings.b4.matchBand.label': 'Match this band',
+  'settings.b4.matchBand.hint':
+    'On (the default, and WSJT-X’s): the solid B4 chip and the Dupe badge require a prior contact on the current band. Off: band does not matter — with Match mode too also off, any prior QSO is a solid B4; with Match mode too on, the same mode on any band counts.',
   'settings.b4.matchMode.label': 'Match mode too',
   'settings.b4.matchMode.hint':
     'Off (the default, and WSJT-X’s): working a station on 40m marks them B4-on-band for 40m in every mode, and the log strip’s Dupe badge counts any mode on the band. On: 40m FT8 and 40m phone are separate contacts — the solid B4 chip and the Dupe badge require the mode to match as well. The hollow B4 chip (worked anywhere) is unaffected either way.',
@@ -5467,7 +5494,14 @@ export const EN = {
     'The language Ham Observer writes in. Frequencies, signal reports, callsigns, grid squares, band and mode names are never translated or reformatted — a dial reads the same in every language.',
   'settings.workspace.theme.label': 'Theme',
   'settings.workspace.theme.hint':
-    'Light reads best outdoors in daylight; the top bar’s Field chip boosts contrast and size in whichever theme you use.',
+    'Ham is black and red (the shack look). Light reads best outdoors in daylight; the top bar’s Field chip boosts contrast and size in whichever theme you use.',
+  'settings.workspace.waterfallCallsigns.label': 'Waterfall callsigns',
+  'settings.workspace.waterfallCallsigns.aria': 'Waterfall callsign overlay',
+  'settings.workspace.waterfallCallsigns.hover': 'Hover',
+  'settings.workspace.waterfallCallsigns.always': 'Always',
+  'settings.workspace.waterfallCallsigns.off': 'Off',
+  'settings.workspace.waterfallCallsigns.hint':
+    'Paint the decoded callsign on the waterfall above each trace. Hover shows the call under the pointer; Always keeps every current-period call visible; Off leaves the spectrum clean.',
   'settings.workspace.scale.label': 'UI scale',
   'settings.workspace.scale.mode.aria': 'UI scale mode',
   'settings.workspace.scale.auto': 'Auto (fit)',
@@ -6349,6 +6383,8 @@ export const EN = {
   'operate.roster.row.work.title': 'Double-click to work {{call}}',
   'operate.roster.lotw.title': 'Uploads to LoTW — this contact should confirm',
   'operate.roster.calling.title': 'Working {{call}}',
+  'operate.roster.calling.signoff.title':
+    'Last heard sending 73 / RR73 — wrapping up, not calling CQ',
   'operate.roster.calling.cq.title': 'Calling CQ — not in a QSO',
   'operate.roster.calling.cqDir.title':
     'Calling CQ {{dir}} — a DIRECTED call. He is asking for {{dir}} only, so answering from anywhere else will usually be ignored.',
@@ -7465,6 +7501,8 @@ export const EN = {
   'theme.light.title': 'Light (sunlight)',
   'theme.dark.label': 'Dark',
   'theme.dark.title': 'Dark (shack)',
+  'theme.ham.label': 'Ham',
+  'theme.ham.title': 'Ham Observer (black and red)',
 
   // ── The waterfall palette picker ────────────────────────────────────────────────────
   // Two wordings, and the difference is load-bearing: an UNSCOPED picker drives the master

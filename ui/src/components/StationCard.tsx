@@ -28,8 +28,9 @@ interface Props {
    * GridTracker roster (so the roster isn't missing pills the decodes show). */
   needAll: NeedTag[]
   onSelect: (call: string) => void
-  /** Work / call this station (enters QSO answering it). */
-  onCall: (call: string, tier?: Tier | null) => void
+  /** Work / call this station (enters QSO answering it). Grid + last-heard offset
+   *  travel so RX/TX move onto them like a Band Activity double-click. */
+  onCall: (call: string, tier?: Tier | null, grid?: string | null, freqHz?: number | null, snr?: number) => void
 }
 
 
@@ -71,7 +72,7 @@ export function StationCard({
       className={`station-card${selected ? ' selected' : ''}${station.worked ? ' worked' : ''}${
         chip ? ` needed need-${chip.cls}` : ''
       }`}
-      onDoubleClick={() => onCall(station.call, station.tier)}
+      onDoubleClick={() => onCall(station.call, station.tier, station.grid, station.freqHz, station.snr)}
       title={t('roster.card.doubleClick', { call: station.call })}
     >
       <button
@@ -144,7 +145,7 @@ export function StationCard({
       <button
         type="button"
         className="station-work"
-        onClick={() => onCall(station.call, station.tier)}
+        onClick={() => onCall(station.call, station.tier, station.grid, station.freqHz, station.snr)}
         title={t('roster.card.work.title', { call: station.call })}
       >
         {t('roster.card.work.label')}

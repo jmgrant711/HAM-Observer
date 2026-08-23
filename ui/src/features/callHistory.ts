@@ -192,6 +192,7 @@ export function callHistory(
   band: string,
   mode = '',
   matchMode = false,
+  matchBand = true,
 ): CallHistory {
   const c = call.trim().toUpperCase()
   if (!c) return EMPTY
@@ -211,7 +212,10 @@ export function callHistory(
     // Case-folded like every sibling (band_key, dedup_key, reconcile): LoTW
     // exports spell bands uppercase, so a raw compare left the dupe cue dark
     // for every imported contact.
-    if (band && (q.band ?? '').trim().toLowerCase() === band.trim().toLowerCase()) {
+    const bandOk =
+      !matchBand ||
+      (band && (q.band ?? '').trim().toLowerCase() === band.trim().toLowerCase())
+    if (band && bandOk) {
       const modeOk =
         !matchMode || (q.mode ?? '').trim().toUpperCase() === mode.trim().toUpperCase()
       if (modeOk) dupeThisBand = true

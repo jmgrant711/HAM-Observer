@@ -506,8 +506,16 @@ export function LogEntry({
   const hist = useMemo(
     // `mode` is this cockpit's LOG mode; the scope flag mirrors the engine's worked-band sets
     // so the Dupe badge and the B4 chips can never disagree about what a dupe is.
-    () => callHistory(allLog, logCall, snap.radio.band, mode, snap.b4MatchMode ?? false),
-    [allLog, logCall, snap.radio.band, mode, snap.b4MatchMode],
+    () =>
+      callHistory(
+        allLog,
+        logCall,
+        snap.radio.band,
+        mode,
+        snap.b4MatchMode ?? false,
+        snap.b4MatchBand ?? true,
+      ),
+    [allLog, logCall, snap.radio.band, mode, snap.b4MatchMode, snap.b4MatchBand],
   )
 
   // The award identity for the badges: cty.dat resolved from the CALL (a local

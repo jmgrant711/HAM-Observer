@@ -171,6 +171,12 @@ interface Props {
    * covered up, and hiding it would make our own frequency read as clear when it is not.
    */
   hideExcludedCountries?: boolean
+  /**
+   * Extra callsigns the Rx Frequency filter always admits (Work-from-Stations pulls
+   * that station's earlier Band Activity lines in; the previous QSO partner's last
+   * 73 stays after the next Work). Ignored on every filter except `rx`.
+   */
+  pinCalls?: readonly string[]
 }
 
 /** Shared empty set so the ignore checks stay allocation-free per render. */
@@ -227,6 +233,7 @@ export function OperateDecodes({
   history,
   hideExcludedCountries = true,
   myGrid = '',
+  pinCalls,
 }: Props) {
   // Cockpit-owned history when provided (survives layout remounts); private otherwise.
   const localHistRef = useRef<DecodeHistory | null>(null)
@@ -317,7 +324,7 @@ export function OperateDecodes({
   const list = orderEntries(
     histRef.current
       .entries()
-      .filter((d) => passesFilter(d, filter, rxOffsetHz))
+      .filter((d) => passesFilter(d, filter, rxOffsetHz, pinCalls))
       // "Hide B4" ANDs with the chip (never with the B4 chip itself). Own rows and the
       // station mid-QSO stay — hiding your own echo or your current partner as "worked"
       // would be the same class of self-own the country exclude guards against.
@@ -860,6 +867,7 @@ function rowClass(d: DecodeRow, rowNeed: string | null): string {
   if (d.mine) return 'mine own-tx' // our own transmitted message — WSJT-X yellow
   if (d.directedToMe) return 'directed'
   if (isAwardNeed(rowNeed)) return rowNeed as string // need-entity/zone/band/mode/grid
+  if (d.signoff) return 'signoff'
   if (d.isCq) return 'cq'
   if (rowNeed === 'need-confirm') return 'need-confirm' // worked, needs a QSL
   if (d.worked) return 'worked'

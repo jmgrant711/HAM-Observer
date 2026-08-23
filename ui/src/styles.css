@@ -3258,6 +3258,50 @@ button.nb-chip:hover {
   --decode-me-ink: #ff93a4;
   --decode-cq-bg: rgba(105, 217, 141, 0.15);
   --decode-cq-ink: #8fe3a8;
+  --decode-signoff-bg: rgba(245, 208, 32, 0.16);
+  --decode-signoff-ink: #f5d020;
+}
+
+/* ---- HAM OBSERVER (black / red) ---- */
+[data-theme='ham'] {
+  --bg: #000000;
+  --bg-elev: #0c0c0c;
+  --bg-elev-2: #161616;
+  --panel: #0a0a0a;
+  --border: #3a1010;
+  --border-soft: #2a0c0c;
+  --text: #f2f2f2;
+  --text-dim: #c4c4c4;
+  --text-faint: #8a8a8a;
+  --accent: #e10600;
+  --accent-ink: #ffffff;
+  --bubble-mine: #7a0b08;
+  --bubble-mine-text: #ffe8e6;
+  --bubble-theirs: #161616;
+  --bubble-theirs-text: #f2f2f2;
+  --tx: #ff2a2a;
+  --rx: #e10600;
+  --focus-ring: #ff4d4d;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  --decode-me-bg: rgba(225, 6, 0, 0.28);
+  --decode-me-ink: #ffb3ae;
+  --decode-cq-bg: rgba(225, 6, 0, 0.22);
+  --decode-cq-ink: #ff6b64;
+  --decode-signoff-bg: rgba(255, 255, 255, 0.12);
+  --decode-signoff-ink: #ffffff;
+  --state-good: #ff4d4d;
+  --snr-strong: #ff6b64;
+  --band-open: #ff4d4d;
+}
+[data-theme='ham'][data-contrast='high'] {
+  --text: #ffffff;
+  --text-dim: #f0f0f0;
+  --text-faint: #d8d8d8;
+  --bg: #000000;
+  --panel: #000000;
+  --bg-elev: #0a0a0a;
+  --bg-elev-2: #141414;
+  --border: #6a1818;
 }
 [data-theme='light'] {
   --decode-me-bg: #ffd0d7;
@@ -11080,8 +11124,24 @@ select.settings-input {
   font-weight: 700;
 }
 .decode-row.cq {
-  border-left-color: var(--state-good);
-  background: var(--decode-cq-bg, color-mix(in srgb, var(--state-good) 13%, transparent));
+  border-left-width: 5px;
+  border-left-color: var(--decode-cq-ink, var(--state-good));
+  background: var(--decode-cq-bg, color-mix(in srgb, var(--state-good) 18%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--decode-cq-ink, var(--state-good)) 35%, transparent);
+}
+.decode-row.cq .decode-msg {
+  color: var(--decode-cq-ink, var(--state-good));
+  font-weight: 800;
+}
+.decode-row.signoff {
+  border-left-width: 5px;
+  border-left-color: var(--decode-signoff-ink, #f5d020);
+  background: var(--decode-signoff-bg, color-mix(in srgb, #f5d020 16%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--decode-signoff-ink, #f5d020) 40%, transparent);
+}
+.decode-row.signoff .decode-msg {
+  color: var(--decode-signoff-ink, #f5d020);
+  font-weight: 800;
 }
 .decode-row.directed {
   border-left-color: var(--tx, #e5484d);
@@ -11220,7 +11280,7 @@ select.settings-input {
 }
 .decode-row.cq .decode-msg {
   color: var(--decode-cq-ink, var(--state-good));
-  font-weight: 700;
+  font-weight: 800;
 }
 .decode-row.directed .decode-msg {
   color: var(--decode-me-ink, var(--tx, #e5484d));
@@ -14055,8 +14115,16 @@ button.cq-skiptx1.on {
 /* A station calling CQ is the one to work — say so quietly rather than with a chip;
    --text is defined in both themes. */
 .or-calling.cq {
-  color: var(--text);
-  font-weight: 700;
+  color: var(--decode-cq-ink, var(--state-good));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--decode-cq-ink, var(--state-good)) 55%, transparent);
+}
+.or-calling.signoff {
+  color: var(--decode-signoff-ink, #f5d020);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--decode-signoff-ink, #f5d020) 55%, transparent);
 }
 /* A DIRECTED CQ (CQ DX, CQ NA, CQ POTA…) is not a call you can answer from just anywhere, so
    it must not read like a plain CQ at a glance — that mistake is the whole reason the modifier

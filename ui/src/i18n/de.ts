@@ -4415,6 +4415,8 @@ export const DE: PartialCatalog = {
   "theme.light.title": "Hell (Tageslicht)",
   "theme.dark.label": "Dunkel",
   "theme.dark.title": "Dunkel (Shack)",
+  "theme.ham.label": "Ham",
+  "theme.ham.title": "Ham Observer (schwarz und rot)",
   "waterfall.palette.aria.scoped": "Farbpalette des Wasserfalls (diese Betriebsart)",
   "waterfall.palette.aria.shared": "Farbpalette des Wasserfalls (Phone, CW, RTTY und SSTV — FT hat eine eigene)",
   "waterfall.palette.title.scoped": "Farbpalette des Wasserfalls — gilt für diese Betriebsart",
