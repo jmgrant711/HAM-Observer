@@ -24,7 +24,7 @@ import { T } from '../i18n/T'
 /** The bar's own plates: the product name, the two directions of the TX/RX indicator, the
  *  operator prefix, the recording badge and the UTC label. Tokens, named so the catalog guard
  *  reads them as the deliberate constants they are. */
-const APP_NAME = 'Ham Observer'
+const APP_NAME = 'Ham Observer 2'
 const TX = 'TX'
 const RX = 'RX'
 const OP = 'OP'

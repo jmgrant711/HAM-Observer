@@ -1231,8 +1231,18 @@ static LAST_SSN: Mutex<Option<f32>> = Mutex::new(None);
 /// much fresher than the 5-min snapshot TTL — and serves last-good on failure.
 static LAST_XRAY: Mutex<Option<(std::time::Instant, f32, i64)>> = Mutex::new(None);
 
+/// Windows product identity for the 2.0 line. 1.7 on `main` stays
+/// `com.kd9taw.tempo` / `%APPDATA%\tempo` / `HamObserver.exe` so both can
+/// install and run at once. Pinned by
+/// `the_bundle_identifier_is_pinned_because_renaming_it_wipes_operator_data`.
+const BUNDLE_IDENTIFIER: &str = "com.kd9taw.tempo.v2";
+/// Per-product config folder under `%APPDATA%`. 1.7 keeps `tempo`.
+const CONFIG_APP_DIR: &str = "tempo-v2";
+/// 1.7 default config dir name — used only to seed 2.0's first launch.
+const V1_CONFIG_APP_DIR: &str = "tempo";
+
 /// The base config root: `%APPDATA%` on Windows, `$XDG_CONFIG_HOME`/`~/.config` on Unix,
-/// else the CWD. The `tempo[-<profile>]` app directory hangs off this.
+/// else the CWD. The `tempo-v2[-<profile>]` app directory hangs off this.
 fn config_base() -> PathBuf {
     let base = if cfg!(windows) {
         std::env::var_os("APPDATA").map(PathBuf::from)
@@ -1258,9 +1268,9 @@ fn sanitize_profile(s: &str) -> Option<String> {
 
 /// The active instance profile, resolved once: `--profile <name>` (or `--profile=<name>`) on
 /// the command line wins, else the `NEXUS_PROFILE` env var. `None` = the DEFAULT profile,
-/// whose config dir is plain `tempo` — byte-identical to the pre-profile layout, so a single
-/// instance is unaffected. Two instances get separate config by launching with distinct
-/// profiles; that is what keeps them from clobbering each other's settings/journals.
+/// whose config dir is `tempo-v2` on this product line (1.7 stays `tempo`). Two instances
+/// get separate config by launching with distinct profiles; that is what keeps them from
+/// clobbering each other's settings/journals.
 fn active_profile() -> Option<&'static str> {
     static PROFILE: OnceLock<Option<String>> = OnceLock::new();
     PROFILE
@@ -1286,23 +1296,24 @@ fn active_profile() -> Option<&'static str> {
         .as_deref()
 }
 
-/// The app-directory name for a profile: `tempo` (default) or `tempo-<profile>`. Pure, so the
-/// naming is testable without touching env/args.
+/// The app-directory name for a profile: `tempo-v2` (default) or `tempo-v2-<profile>`.
+/// 1.7 uses `tempo` / `tempo-<profile>`; the `v2` prefix keeps the two products from
+/// sharing a settings lock. Pure, so the naming is testable without touching env/args.
 fn profile_dir_name(profile: Option<&str>) -> String {
     match profile {
-        Some(p) => format!("tempo-{p}"),
-        None => "tempo".to_string(),
+        Some(p) => format!("{CONFIG_APP_DIR}-{p}"),
+        None => CONFIG_APP_DIR.to_string(),
     }
 }
 
-/// The config directory for a GIVEN profile (`None` = default) — `<base>/tempo[-<profile>]`.
+/// The config directory for a GIVEN profile (`None` = default) — `<base>/tempo-v2[-<profile>]`.
 /// Used to peek at another profile's lock without being that profile.
 fn config_dir_for(profile: Option<&str>) -> PathBuf {
     config_base().join(profile_dir_name(profile))
 }
 
-/// The per-instance config directory for THIS instance's active profile: `<base>/tempo` for
-/// the default, or `<base>/tempo-<profile>` for a named one. Holds settings.json + the journals
+/// The per-instance config directory for THIS instance's active profile: `<base>/tempo-v2` for
+/// the default, or `<base>/tempo-v2-<profile>` for a named one. Holds settings.json + the journals
 /// beside it (window geometry, Field Day, pending-QSO/msgs queues) — all correctly per-instance,
 /// since each of those derives from [`settings_path`]'s parent.
 fn config_dir() -> PathBuf {
@@ -1538,6 +1549,33 @@ fn shared_data_dir() -> PathBuf {
 /// Where settings are persisted: `<config_dir>/settings.json` — per-instance (profile-suffixed).
 fn settings_path() -> PathBuf {
     config_dir().join("settings.json")
+}
+
+/// Copy one file from `src_dir` into `dst_dir` when the destination does not exist yet.
+fn seed_file_if_absent(src_dir: &std::path::Path, dst_dir: &std::path::Path, name: &str) {
+    let dst = dst_dir.join(name);
+    if dst.exists() {
+        return;
+    }
+    let Ok(text) = std::fs::read_to_string(src_dir.join(name)) else {
+        return;
+    };
+    let _ = std::fs::create_dir_all(dst_dir);
+    let _ = std::fs::write(&dst, text);
+}
+
+/// First launch of Ham Observer 2: copy 1.7 station setup (`%APPDATA%\tempo`) so the two
+/// products can run side by side without a blank 2.0 config. Named radio profiles still
+/// inherit from this product's default (`tempo-v2`), same as 1.7 inherited from `tempo`.
+fn seed_config_if_needed() {
+    let mine = config_dir();
+    if active_profile().is_some() {
+        seed_file_if_absent(&config_dir_for(None), &mine, "settings.json");
+        return;
+    }
+    let v1 = config_base().join(V1_CONFIG_APP_DIR);
+    seed_file_if_absent(&v1, &mine, "settings.json");
+    seed_file_if_absent(&v1, &mine, "ui-state.json");
 }
 
 /// Persisted geometry (logical px) + side-dock of the torn-off band-map window, so the
@@ -11322,10 +11360,6 @@ async fn open_panel_window(
         "echolink" => "Nexus — EchoLink".to_string(),
         "memories" => "Nexus — Memories".to_string(),
         "sats" => "Nexus — Satellites".to_string(),
-        "dmr" => "Nexus — DMR".to_string(),
-        "ysf" => "Nexus — YSF".to_string(),
-        "dstar" => "Nexus — D-Star".to_string(),
-        "echolink" => "Nexus — EchoLink".to_string(),
         other => format!("Nexus — {other}"),
     };
     let is_bandmap = slug == "bandmapPhone" || slug == "bandmapCw";
@@ -16263,13 +16297,14 @@ struct BuildDeps {
 /// "in `windows`, we need to force a data_directory"): when a webview declares no
 /// `data_directory` of its own — Nexus declares none — Tauri sets it to
 /// `BaseDirectory::LocalData` joined with the bundle **identifier**. So it is
-/// `%LOCALAPPDATA%\com.kd9taw.tempo` (the identifier from `tauri.conf.json`), NOT
+/// `%LOCALAPPDATA%\com.kd9taw.tempo.v2` (the identifier from `tauri.conf.json`), NOT
 /// `%LOCALAPPDATA%\Nexus`, which is the product-named folder the app's own data lives in. The
 /// folder holds nothing but WebView2's cache and profile, so losing it costs nothing an
-/// operator would notice.
+/// operator would notice. 1.7 keeps `com.kd9taw.tempo` so the two WebView2 profiles
+/// do not collide when both apps are installed.
 #[cfg(windows)]
 fn webview_data_dir() -> Option<PathBuf> {
-    std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("com.kd9taw.tempo"))
+    std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join(BUNDLE_IDENTIFIER))
 }
 
 /// A build failed. Set the WebView2 user-data folder aside and try **exactly once** more.
@@ -16303,7 +16338,7 @@ fn rebuild_after_setting_webview_data_aside(
                     .duration_since(std::time::UNIX_EPOCH)
                     .map(|d| d.as_secs())
                     .unwrap_or(0);
-                let aside = dir.with_file_name(format!("com.kd9taw.tempo.corrupt-{stamp}"));
+                let aside = dir.with_file_name(format!("{BUNDLE_IDENTIFIER}.corrupt-{stamp}"));
                 match std::fs::rename(&dir, &aside) {
                     Ok(()) => tempo_core::applog::warn(
                         "webview",
@@ -16479,21 +16514,11 @@ pub fn run() {
         );
     }
 
-    // First launch of a radio profile: seed its per-instance settings from the default (shared)
-    // profile so the new window inherits the radios list + all prefs — otherwise it would boot on
-    // empty defaults and not know which radios exist. (The shared LOGBOOK is separate; see
-    // shared_data_dir.) One-time: once tempo-<profile>/settings.json exists it diverges freely.
-    if active_profile().is_some() {
-        let mine = settings_path();
-        if !mine.exists() {
-            if let Ok(text) = std::fs::read_to_string(config_dir_for(None).join("settings.json")) {
-                if let Some(dir) = mine.parent() {
-                    let _ = std::fs::create_dir_all(dir);
-                }
-                let _ = std::fs::write(&mine, text);
-            }
-        }
-    }
+    // First launch of Ham Observer 2 copies 1.7 settings into `tempo-v2/` (callsign, CAT,
+    // audio). Named radio profiles still inherit from this product's default. One-time:
+    // once the destination settings.json exists the two products diverge. The shared
+    // LOGBOOK stays in `%APPDATA%\tempo` (see shared_data_dir).
+    seed_config_if_needed();
 
     let mut settings = Settings::load(&settings_path());
     // The DEBUG tier, as early as the settings are known — a diagnostic session must capture
@@ -18239,6 +18264,7 @@ mod tests {
        assistance_posture_changed, b64_decode, b64_encode, catalog_marks, dxped_page_url,
         engine_lock, install_block_reason, is_complete_lotw_body, iss_pass_from_tles,
         load_tle_snapshot_from, own_decode_heards, parse_sstv_mode, profile_dir_name, qso_is_sat,
+        BUNDLE_IDENTIFIER,
         cluster_spot_heards, rect_lands_on_work_area, roster_local_spots, roster_spot_age_secs,
         set_operator_qth, spotter_evidence_rank, spotter_evidence_rank_at,
         resolve_bird, resolve_birds, run_sat_track, sanitize_profile, sat_excluded,
@@ -19013,41 +19039,47 @@ mod tests {
     /// reaches the engine without taking it as state.
     /// Verified failing first: it named all 149 offenders before the sweep, and
     /// re-named the six the name-keyed version missed.
-    /// ⭐ THE BUNDLE IDENTIFIER IS A LANDMINE, AND THIS IS THE TRIPWIRE. It is still
-    /// `com.kd9taw.tempo` while the product is called Nexus, so it reads like leftover
-    /// tidying — and renaming it would be one of the most destructive one-line changes
-    /// available in this repo, on every installed machine at once, silently.
+    /// ⭐ THE BUNDLE IDENTIFIER IS A LANDMINE, AND THIS IS THE TRIPWIRE.
     ///
-    /// WHAT IT OWNS. WebView2 keys its data folder on the identifier, and 37 localStorage
-    /// keys live in that folder — including real operator data with no Rust side and no
-    /// other copy: `nexus.memory.bank.v2` (the radio memory channels), `nexus.watchlist`,
-    /// `nexus.sats.chasing` / `nexus.dxped.chasing` (the chase sets that drive the schedule
-    /// and the alarms), `nexus.sats.alarms` / `nexus.dxped.alarms` (armed wake-me alarms),
-    /// `nexus.profiles`, and `nexus-ui-scale-mode` / `nexus-ui-scale-cap`, which are
-    /// accessibility settings. A rename orphans all of it: no error, no migration, nothing
-    /// to recover, and the operator simply finds their memories gone after an update.
+    /// Ham Observer 2 is a SEPARATE Windows product from 1.7 so they can install and run
+    /// at the same time. 1.7 on `main` keeps `com.kd9taw.tempo` / `Ham Observer` /
+    /// `HamObserver.exe` / `%APPDATA%\tempo`. This branch pins:
+    ///   identifier     com.kd9taw.tempo.v2
+    ///   productName    Ham Observer 2
+    ///   mainBinaryName HamObserver2
+    ///   config dir     tempo-v2
+    /// Changing any of those back to the 1.7 values would make the 2.0 installer overwrite
+    /// 1.7 and would make the two apps fight over settings and WebView2 data.
     ///
-    /// AND IT IS NOW IN SHIPPED PROSE. The macOS microphone fix tells operators to run
-    /// `tccutil reset Microphone com.kd9taw.tempo` to clear a stuck permission denial. That
-    /// string is in the CHANGELOG, so a rename also invalidates published instructions
-    /// people will still be following.
+    /// WHAT THE IDENTIFIER OWNS. WebView2 keys its data folder on it, and localStorage keys
+    /// live in that folder — including operator data with no Rust side: memory channels,
+    /// watchlist, chase sets, alarms, UI scale. A rename orphans all of it: no error, no
+    /// migration, nothing to recover.
     ///
-    /// So the identifier is not cosmetic and it is not free. If it is ever to change, the
-    /// migration ships FIRST — read the old origin's keys and write them to the new one —
-    /// and this test changes in the same commit as the deliberate act it then is, never as
-    /// a drive-by fixup. `settings.json` is unaffected either way: it is a real file under
-    /// the config dir, not browser storage.
+    /// This test changed in the same commit as the 2.0 product split. Do not "tidy" the
+    /// identifier back to `com.kd9taw.tempo`. If it must change again, migration ships
+    /// FIRST, and this test changes in that same commit.
     #[test]
     fn the_bundle_identifier_is_pinned_because_renaming_it_wipes_operator_data() {
         let conf = include_str!("../tauri.conf.json");
         let v: serde_json::Value = serde_json::from_str(conf).expect("tauri.conf.json parses");
         assert_eq!(
             v["identifier"].as_str(),
-            Some("com.kd9taw.tempo"),
-            "the bundle identifier changed — see this test's comment. Renaming it orphans \
-             every localStorage key on every installed machine (memory channels, watchlist, \
-             chase sets, armed alarms, accessibility scale) with no migration and nothing to \
-             recover, and invalidates the tccutil line already published in the CHANGELOG."
+            Some("com.kd9taw.tempo.v2"),
+            "the 2.0 bundle identifier changed — see this test's comment. It must stay \
+             distinct from 1.7's com.kd9taw.tempo or the installer overwrites 1.7 and \
+             WebView2 data collides."
+        );
+        assert_eq!(v["identifier"].as_str(), Some(BUNDLE_IDENTIFIER));
+        assert_eq!(
+            v["productName"].as_str(),
+            Some("Ham Observer 2"),
+            "productName must stay 'Ham Observer 2' so NSIS does not overwrite 1.7"
+        );
+        assert_eq!(
+            v["mainBinaryName"].as_str(),
+            Some("HamObserver2"),
+            "exe must stay HamObserver2.exe so it does not replace HamObserver.exe"
         );
     }
 
@@ -20122,12 +20154,13 @@ mod tests {
 
     #[test]
     fn profile_dir_name_default_matches_the_shared_root() {
-        // Default profile's config dir == the shared "tempo" dir → single instance is unchanged
-        // and shares the log with itself (no migration). A named profile is isolated but the
-        // shared log dir stays "tempo", so the two never share config yet always share the log.
-        assert_eq!(profile_dir_name(None), "tempo");
-        assert_eq!(profile_dir_name(Some("radio-a")), "tempo-radio-a");
+        // Default profile's config dir is tempo-v2 so 1.7's `%APPDATA%\tempo` is left alone.
+        // Named profiles are tempo-v2-<name> so they do not collide with 1.7's tempo-r0 etc.
+        // The shared log dir stays "tempo" (see shared_data_dir).
+        assert_eq!(profile_dir_name(None), "tempo-v2");
+        assert_eq!(profile_dir_name(Some("radio-a")), "tempo-v2-radio-a");
         assert_ne!(profile_dir_name(Some("radio-a")), profile_dir_name(None));
+        assert_ne!(profile_dir_name(None), "tempo");
     }
 
     /// THE BAND-MAP STRANDING GUARD. A free-floating band map used to replay its saved

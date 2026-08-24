@@ -4279,7 +4279,7 @@ export const DE: PartialCatalog = {
   "sstv.gallery.edit.loaded": "{{mode}}-Bild in den Bildeditor geladen",
   "sstv.gallery.edit.failed": "Das Bild konnte nicht in den Bildeditor geladen werden",
   "shell.loading": "Verbindung zu Ham Observer wird hergestellt…",
-  "shell.windowTitle": "{{section}} — Ham Observer",
+  "shell.windowTitle": "{{section}} — Ham Observer 2",
   "shell.tx.announce.on": "Senden",
   "shell.tx.announce.off": "Empfangen",
   "shell.rail.stations.aria": "Größe des Stationsbereichs ändern (Doppelklick setzt zurück)",

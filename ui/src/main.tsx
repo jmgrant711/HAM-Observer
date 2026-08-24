@@ -69,7 +69,7 @@ const reload = { label: t('crash.reload'), onClick: () => window.location.reload
 
 // The product name, not prose: it is the same brand in every language, and a catalog
 // entry for it is an invitation to "localise" a brand. Same escape hatch as STATION_EXAMPLES.
-const APP_NAME = 'Ham Observer'
+const APP_NAME = 'Ham Observer 2'
 
 const tree = (
   <StrictMode>

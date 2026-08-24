@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.0.0] — 2026-08-23
 
 v2.0 is the **digital-voice** line. Ham Observer **1.7.x** (QMX / FT8 testers) stays on `main`.
+The two installers are **separate Windows products** and can run at the same time.
 
 ### Added
 
@@ -20,6 +21,16 @@ v2.0 is the **digital-voice** line. Ham Observer **1.7.x** (QMX / FT8 testers) s
 The software vocoder (mic audio onto DMR/YSF/D-Star) is the next wave on this
 branch. EchoLink (GSM) is first in line for live audio. Directory, connect, PTT
 and halt already work so the operating surface is usable while that lands.
+
+### Changed
+
+- **Installs and runs beside 1.7.** This line is a separate Windows product:
+  Start Menu **Ham Observer 2**, `HamObserver2.exe`, bundle `com.kd9taw.tempo.v2`,
+  settings in `%APPDATA%\tempo-v2`. The 1.7.x installer (`Ham Observer` /
+  `HamObserver.exe` / `%APPDATA%\tempo`) is not overwritten. First launch copies
+  1.7's settings (callsign, CAT, audio) into the 2.0 folder; after that they
+  diverge. The logbook still lives in `%APPDATA%\tempo\log.adi` so both lines
+  share contacts. Both still cannot own the same CAT COM port at once.
 
 ## [1.7.15] — 2026-08-23
 
