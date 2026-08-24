@@ -19212,13 +19212,15 @@ button.sat-chip:disabled {
 .rtty-host,
 .psk-host,
 .sstv-host,
-.aprs-host {
+.aprs-host,
+.dv-host {
   display: contents;
 }
 .rtty-host[hidden],
 .psk-host[hidden],
 .sstv-host[hidden],
-.aprs-host[hidden] {
+.aprs-host[hidden],
+.dv-host[hidden] {
   display: none;
 }
 /* Triple-class (0,3,0) so `.layout.single` can't collapse the flex chain — same
@@ -19226,6 +19228,114 @@ button.sat-chip:disabled {
    content pane, no region), so it rides the same rule — and the same
    `--cockpit-fill-min` knob, whose allowlist in cockpit-panes.test.ts names all
    three shells. */
+.layout.single.dv-cockpit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  min-height: 0;
+  overflow: auto;
+}
+.dv-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.dv-head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.dv-link.linked {
+  color: var(--state-good, #86f5a8);
+  font-weight: 700;
+}
+.dv-body {
+  display: grid;
+  grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+  gap: var(--space-3);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.dv-dir {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+.dv-dir input {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.dv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  min-height: 0;
+}
+.dv-dest {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.dv-dest.active {
+  background: var(--bg-elev-2);
+}
+.dv-dest span {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+.dv-session {
+  min-width: 0;
+}
+.dv-dock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.dv-ptt {
+  min-width: 6rem;
+  min-height: var(--touch);
+  font-weight: 800;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  cursor: pointer;
+}
+.dv-ptt.keyed {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.dv-stop {
+  min-height: var(--touch);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  cursor: pointer;
+}
+.dv-need,
+.dv-note,
+.dv-empty {
+  color: var(--text-dim);
+}
+
 .layout.single.rtty-cockpit,
 .layout.single.psk-cockpit,
 .layout.single.sstv-view {

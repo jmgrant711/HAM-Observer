@@ -324,6 +324,7 @@ const MIGRATED = [
   // carrying its own separator, rather than six variant sentences or a glued string.
   'components/OperateCockpit.tsx',
   'components/FilterPopover.tsx',
+  'components/DigitalVoiceCockpit.tsx',
   'components/OperateDecodes.tsx',
   'components/OperateRoster.tsx',
   'components/TxPanel.tsx',

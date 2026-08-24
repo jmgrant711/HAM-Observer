@@ -9,6 +9,8 @@ describe('left-rail pop-out slugs', () => {
     expect(popoutSlugForView('logbook')).toBe('logbook')
     expect(popoutSlugForView('phone')).toBe('phone')
     expect(popoutSlugForView('cw')).toBe('cw')
+    expect(popoutSlugForView('dmr')).toBe('dmr')
+    expect(popoutSlugForView('echolink')).toBe('echolink')
   })
 
   it('does not pop Settings or Tempo chat', () => {

@@ -5,6 +5,22 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] — 2026-08-23
+
+v2.0 is the **digital-voice** line. Ham Observer **1.7.x** (QMX / FT8 testers) stays on `main`.
+
+### Added
+
+- **Voice group** on the left rail: DMR, YSF, D-Star, EchoLink — a QSO One-style
+  software client (no hotspot, no radio). Search the directory, Connect, hold
+  PTT (or Space). Stop TX is always on the dock.
+- Settings ▸ Digital ▸ **Digital Voice**: DMR ID, BrandMeister / TGIF / FreeDMR,
+  EchoLink password.
+
+The software vocoder (mic audio onto DMR/YSF/D-Star) is the next wave on this
+branch. EchoLink (GSM) is first in line for live audio. Directory, connect, PTT
+and halt already work so the operating surface is usable while that lands.
+
 ## [1.7.15] — 2026-08-23
 
 ### Changed

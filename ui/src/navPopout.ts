@@ -11,6 +11,10 @@ const VIEW_SLUG: Record<View, string | null> = {
   psk: 'psk',
   sstv: 'sstv',
   aprs: 'aprs',
+  dmr: 'dmr',
+  ysf: 'ysf',
+  dstar: 'dstar',
+  echolink: 'echolink',
   connect: 'connect',
   needed: 'needed',
   spots: 'spots',
@@ -38,5 +42,9 @@ export function popoutSlugForDigital(
 ): string | null {
   if (mode === 'digital') return 'operate'
   if (mode === 'tempo') return null
+  return mode
+}
+
+export function popoutSlugForVoice(mode: 'dmr' | 'ysf' | 'dstar' | 'echolink'): string {
   return mode
 }

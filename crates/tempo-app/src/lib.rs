@@ -15,6 +15,7 @@
 pub mod alltxt;
 pub mod bandplan;
 pub mod dto;
+pub mod dv;
 pub mod engine;
 pub mod keyboard;
 pub mod privileges;
@@ -935,6 +936,7 @@ impl AppState {
             upload_note: None,
             upload_ok: false,
             upload_tick: 0,
+            dv: crate::dv::DvStatus::default(),
         }
     }
 

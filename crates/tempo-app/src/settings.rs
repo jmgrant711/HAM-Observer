@@ -1209,6 +1209,17 @@ pub struct Settings {
     #[serde(default)]
     pub aprs_ssid: Option<u8>,
 
+    // --- digital voice (QSO One-style software client; no hotspot) ---
+    /// DMR radio ID (CCS7). 0 = unset.
+    #[serde(default)]
+    pub dv_dmr_id: u32,
+    /// DMR network: "brandmeister" | "tgif" | "freedmr".
+    #[serde(default = "default_dv_dmr_network")]
+    pub dv_dmr_network: String,
+    /// EchoLink password (the numeric one from echolink.org). Empty until set.
+    #[serde(default)]
+    pub dv_echolink_password: String,
+
     // --- audio I/O ---
     /// Input (capture) device name. Empty = system default input.
     pub audio_in: String,
@@ -2476,6 +2487,10 @@ fn default_aprs_comment() -> String {
 /// The near-universal two-hop path. ⚠️ NAMED, not `#[serde(default)]` — see the field
 /// doc: an empty vec is a legitimate "direct, no digipeaters", so a bare default would
 /// silently strip every upgrading operator's hops.
+fn default_dv_dmr_network() -> String {
+    "brandmeister".into()
+}
+
 fn default_aprs_path() -> Vec<String> {
     vec!["WIDE1-1".to_string(), "WIDE2-1".to_string()]
 }
@@ -2931,6 +2946,9 @@ impl Default for Settings {
             aprs_comment: default_aprs_comment(),
             aprs_path: default_aprs_path(),
             aprs_ssid: None,
+            dv_dmr_id: 0,
+            dv_dmr_network: default_dv_dmr_network(),
+            dv_echolink_password: String::new(),
             audio_in: String::new(),
             audio_out: String::new(),
             voice_mic_device: String::new(),

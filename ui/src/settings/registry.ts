@@ -277,6 +277,13 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
       'ssid', 'position', 'weather', 'packet', 'tnc', '144.390', '144.800', 'channel',
       'frequency', 'comment', 'symbol table', 'over the air'],
   },
+  {
+    id: 'digital-voice',
+    label: 'Digital Voice',
+    tab: 'digital',
+    keywords: ['dmr', 'ysf', 'fusion', 'd-star', 'dstar', 'echolink', 'brandmeister', 'tgif',
+      'talkgroup', 'reflector', 'qso one', 'hotspot', 'ccs7'],
+  },
 
   // ---- Frequencies -------------------------------------------------------------
   {

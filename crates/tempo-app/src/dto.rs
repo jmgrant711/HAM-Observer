@@ -1959,4 +1959,7 @@ pub struct AppSnapshot {
     pub upload_ok: bool,
     #[serde(default)]
     pub upload_tick: u32,
+    /// Digital-voice software client (DMR / YSF / D-Star / EchoLink). Default idle.
+    #[serde(default)]
+    pub dv: crate::dv::DvStatus,
 }

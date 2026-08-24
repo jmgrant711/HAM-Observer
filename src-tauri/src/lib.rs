@@ -9975,6 +9975,37 @@ fn atu_tune(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
     Ok(eng.snapshot())
 }
 
+#[tauri::command(async)]
+fn dv_connect(
+    state: State<'_, SharedEngine>,
+    kind: String,
+    dest_id: String,
+) -> Result<AppSnapshot, String> {
+    let mut eng = engine_lock(&state);
+    eng.dv_connect(&kind, &dest_id)?;
+    Ok(eng.snapshot())
+}
+
+#[tauri::command(async)]
+fn dv_disconnect(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
+    let mut eng = engine_lock(&state);
+    eng.dv_disconnect();
+    Ok(eng.snapshot())
+}
+
+#[tauri::command(async)]
+fn dv_ptt(state: State<'_, SharedEngine>, on: bool) -> Result<AppSnapshot, String> {
+    let mut eng = engine_lock(&state);
+    eng.dv_ptt(on)?;
+    Ok(eng.snapshot())
+}
+
+#[tauri::command]
+fn dv_catalog(kind: String) -> Result<Vec<tempo_app::dv::DvDestination>, String> {
+    let kind = tempo_app::dv::DvKind::parse(&kind).ok_or_else(|| format!("unknown network {kind}"))?;
+    Ok(tempo_app::dv::catalog(kind))
+}
+
 /// Stop transmitting now: drop any queued frames and clear the TX indicator.
 #[tauri::command(async)]
 fn halt_tx(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
@@ -11285,8 +11316,16 @@ async fn open_panel_window(
         "psk" => "Nexus — PSK".to_string(),
         "sstv" => "Nexus — SSTV".to_string(),
         "aprs" => "Nexus — APRS".to_string(),
+        "dmr" => "Nexus — DMR".to_string(),
+        "ysf" => "Nexus — YSF".to_string(),
+        "dstar" => "Nexus — D-Star".to_string(),
+        "echolink" => "Nexus — EchoLink".to_string(),
         "memories" => "Nexus — Memories".to_string(),
         "sats" => "Nexus — Satellites".to_string(),
+        "dmr" => "Nexus — DMR".to_string(),
+        "ysf" => "Nexus — YSF".to_string(),
+        "dstar" => "Nexus — D-Star".to_string(),
+        "echolink" => "Nexus — EchoLink".to_string(),
         other => format!("Nexus — {other}"),
     };
     let is_bandmap = slug == "bandmapPhone" || slug == "bandmapCw";
@@ -17699,6 +17738,10 @@ fn build_app(d: BuildDeps) -> tauri::Result<tauri::App> {
             set_tune,
             atu_tune,
             halt_tx,
+            dv_connect,
+            dv_disconnect,
+            dv_ptt,
+            dv_catalog,
             test_cat,
             set_tx_even,
             set_tx_cycle_auto,

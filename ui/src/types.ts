@@ -2335,6 +2335,12 @@ export interface Settings {
    * null/undefined to FOLLOW MY CALLSIGN — whatever `mycall` already spells out. Applied in
    * Rust only; the UI never sends a source address. */
   aprsSsid?: number | null
+  /** DMR CCS7 radio ID. 0 / omitted = unset. */
+  dvDmrId?: number
+  /** DMR network: brandmeister | tgif | freedmr. */
+  dvDmrNetwork?: string
+  /** EchoLink password from echolink.org. */
+  dvEcholinkPassword?: string
   /** Companion-mode UDP listen address (WSJT-X/JTDX). */
   companionAddr: string
   /** CW keyer backend: 'cat' | 'serial' | 'winkeyer' | 'soundcard'. Persisted (Rust `cwKeyer`);
@@ -3038,6 +3044,33 @@ export interface AppSnapshot {
   uploadNote?: string | null
   uploadOk?: boolean
   uploadTick?: number
+  /** Digital-voice software client (DMR / YSF / D-Star / EchoLink). */
+  dv?: DvStatus
+}
+
+export type DvKind = 'dmr' | 'ysf' | 'dstar' | 'echolink'
+export type DvLink = 'idle' | 'connecting' | 'linked' | 'error'
+
+export interface DvDestination {
+  id: string
+  name: string
+  network: string
+  kind: DvKind
+}
+
+export interface DvHeard {
+  call: string
+  dest: string
+  whenUnix: number
+}
+
+export interface DvStatus {
+  kind: DvKind
+  link: DvLink
+  dest?: DvDestination | null
+  ptt: boolean
+  note: string
+  heard: DvHeard[]
 }
 
 // ── Program section (radio programming): repeater search + channel projects ──

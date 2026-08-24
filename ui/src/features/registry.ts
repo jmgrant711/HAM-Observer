@@ -32,6 +32,10 @@ export type View =
   | 'psk'
   | 'sstv'
   | 'aprs'
+  | 'dmr'
+  | 'ysf'
+  | 'dstar'
+  | 'echolink'
   | 'connect'
   | 'dxped'
   | 'sats'
@@ -256,6 +260,58 @@ export const FEATURES: FeatureDef[] = [
     // Global (no workspace — RX-first): monitoring decodes packets; a beacon is an explicit send.
     get oneLine() {
       return t('features.aprs.oneLine')
+    },
+  },
+  {
+    id: 'dmr',
+    label: 'DMR',
+    kind: 'section',
+    category: 'Operate',
+    core: false,
+    dependsOn: [],
+    intents: [],
+    view: 'dmr',
+    get oneLine() {
+      return t('features.dmr.oneLine')
+    },
+  },
+  {
+    id: 'ysf',
+    label: 'YSF',
+    kind: 'section',
+    category: 'Operate',
+    core: false,
+    dependsOn: [],
+    intents: [],
+    view: 'ysf',
+    get oneLine() {
+      return t('features.ysf.oneLine')
+    },
+  },
+  {
+    id: 'dstar',
+    label: 'D-Star',
+    kind: 'section',
+    category: 'Operate',
+    core: false,
+    dependsOn: [],
+    intents: [],
+    view: 'dstar',
+    get oneLine() {
+      return t('features.dstar.oneLine')
+    },
+  },
+  {
+    id: 'echolink',
+    label: 'EchoLink',
+    kind: 'section',
+    category: 'Operate',
+    core: false,
+    dependsOn: [],
+    intents: [],
+    view: 'echolink',
+    get oneLine() {
+      return t('features.echolink.oneLine')
     },
   },
   feature({

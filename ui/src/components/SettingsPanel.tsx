@@ -6851,6 +6851,49 @@ export function SettingsPanel({
           </fieldset>
           )}
 
+          {tab === 'digital' && (
+          <fieldset className="settings-section" id="settings-digital-voice">
+            <legend>{t('settings.dv.legend')}</legend>
+            <p className="settings-note">{t('settings.dv.note')}</p>
+            <div className="settings-grid">
+              <label className="settings-field">
+                <span className="settings-label">{t('settings.dv.dmrId.label')}</span>
+                <input
+                  className="settings-input"
+                  type="number"
+                  min={0}
+                  value={form.dvDmrId ?? 0}
+                  onChange={(e) => updateNum('dvDmrId', Number(e.target.value))}
+                />
+                <span className="settings-hint">{t('settings.dv.dmrId.hint')}</span>
+              </label>
+              <label className="settings-field">
+                <span className="settings-label">{t('settings.dv.dmrNetwork.label')}</span>
+                <select
+                  className="settings-input"
+                  value={form.dvDmrNetwork ?? 'brandmeister'}
+                  onChange={(e) => update('dvDmrNetwork', e.target.value)}
+                >
+                  <option value="brandmeister">BrandMeister</option>
+                  <option value="tgif">TGIF</option>
+                  <option value="freedmr">FreeDMR</option>
+                </select>
+              </label>
+              <label className="settings-field">
+                <span className="settings-label">{t('settings.dv.echolinkPassword.label')}</span>
+                <input
+                  className="settings-input"
+                  type="password"
+                  autoComplete="off"
+                  value={form.dvEcholinkPassword ?? ''}
+                  onChange={(e) => update('dvEcholinkPassword', e.target.value)}
+                />
+                <span className="settings-hint">{t('settings.dv.echolinkPassword.hint')}</span>
+              </label>
+            </div>
+          </fieldset>
+          )}
+
           {/* ---- Frequencies (working-frequency table overrides) ---- */}
           {tab === 'digital' && (
           <fieldset className="settings-section" id="settings-working-frequencies">

@@ -7,6 +7,7 @@
 
 import type {
   AppSnapshot,
+  DvDestination,
   AudioDevices,
   AwardSummary,
   GeoLogStats,
@@ -529,6 +530,22 @@ export async function confirmPendingLog(record: LoggedQso): Promise<AppSnapshot>
 /** Discard a QSO held by the prompt-to-log popup without logging it. */
 export async function discardPendingLog(): Promise<AppSnapshot> {
   return invoke<AppSnapshot>('discard_pending_log', {})
+}
+
+export async function dvConnect(kind: string, destId: string): Promise<AppSnapshot> {
+  return invoke<AppSnapshot>('dv_connect', { kind, destId })
+}
+
+export async function dvDisconnect(): Promise<AppSnapshot> {
+  return invoke<AppSnapshot>('dv_disconnect')
+}
+
+export async function dvPtt(on: boolean): Promise<AppSnapshot> {
+  return invoke<AppSnapshot>('dv_ptt', { on })
+}
+
+export async function dvCatalog(kind: string): Promise<DvDestination[]> {
+  return invoke<DvDestination[]>('dv_catalog', { kind })
 }
 
 /** Open (or focus) a standalone OS window for one panel — multi-monitor tear-off. */

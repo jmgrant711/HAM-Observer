@@ -87,6 +87,8 @@ import { RttyCockpit } from './components/RttyCockpit'
 import { PskCockpit } from './components/PskCockpit'
 import { SstvView } from './components/SstvView'
 import { AprsCockpit } from './components/AprsCockpit'
+import { DigitalVoiceCockpit } from './components/DigitalVoiceCockpit'
+import type { DvKind } from './types'
 import { PotaSotaView, type OtaSpotClickArg } from './components/PotaSotaView'
 import { StatsView } from './components/StatsView'
 import { DxpeditionsView } from './components/DxpeditionsView'
@@ -2457,9 +2459,13 @@ export default function App() {
     case 'psk':
     case 'sstv':
     case 'aprs':
+    case 'dmr':
+    case 'ysf':
+    case 'dstar':
+    case 'echolink':
       // Same keep-alive pattern as Operate: RTTY's + PSK's decoded streams,
-      // SSTV's always-armed VIS receiver, and APRS's decode list must survive
-      // navigation, so all four live in persistent hosts below. Nothing in the slot.
+      // SSTV's always-armed VIS receiver, APRS's decode list, and the digital-voice
+      // software client must survive navigation. Nothing in the slot.
       workspace = null
       break
     case 'connect':
@@ -2881,6 +2887,35 @@ export default function App() {
                 radio={snap.radio}
                 onSetTxEnabled={handleSetTxEnabled}
                 onOpenSettings={openSettingsAt}
+              />
+            </div>
+          )}
+          {(['dmr', 'ysf', 'dstar', 'echolink'] as const).some((k) => isViewEnabled(k)) && (
+            <div
+              className="dv-host"
+              hidden={
+                effectiveView !== 'dmr' &&
+                effectiveView !== 'ysf' &&
+                effectiveView !== 'dstar' &&
+                effectiveView !== 'echolink'
+              }
+            >
+              <DigitalVoiceCockpit
+                kind={(effectiveView === 'ysf' ||
+                effectiveView === 'dstar' ||
+                effectiveView === 'echolink'
+                  ? effectiveView
+                  : 'dmr') as DvKind}
+                snap={snap}
+                settings={settings}
+                onSnap={setSnap}
+                onOpenSettings={openSettingsAt}
+                active={
+                  effectiveView === 'dmr' ||
+                  effectiveView === 'ysf' ||
+                  effectiveView === 'dstar' ||
+                  effectiveView === 'echolink'
+                }
               />
             </div>
           )}
