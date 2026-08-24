@@ -1219,6 +1219,15 @@ pub struct Settings {
     /// EchoLink password (the numeric one from echolink.org). Empty until set.
     #[serde(default)]
     pub dv_echolink_password: String,
+    /// Headset capture for DMR / YSF / D-Star / EchoLink. Empty = system default.
+    /// Independent of [`Self::audio_in`] so FT8 can keep the QMX USB codec while
+    /// Voice uses a headset. Station-level, not per-radio.
+    #[serde(default)]
+    pub dv_audio_in: String,
+    /// Headset playback for digital voice. Empty = system default. Independent
+    /// of [`Self::audio_out`] for the same reason as [`Self::dv_audio_in`].
+    #[serde(default)]
+    pub dv_audio_out: String,
 
     // --- audio I/O ---
     /// Input (capture) device name. Empty = system default input.
@@ -2949,6 +2958,8 @@ impl Default for Settings {
             dv_dmr_id: 0,
             dv_dmr_network: default_dv_dmr_network(),
             dv_echolink_password: String::new(),
+            dv_audio_in: String::new(),
+            dv_audio_out: String::new(),
             audio_in: String::new(),
             audio_out: String::new(),
             voice_mic_device: String::new(),
@@ -4083,6 +4094,32 @@ mod tests {
              must be copied onto the profile, or a per-radio edit silently saves nothing",
             dropped.len()
         );
+    }
+
+    #[test]
+    fn digital_voice_audio_is_independent_of_radio_audio() {
+        let mut s = Settings::default();
+        s.audio_in = "QMX CODEC".into();
+        s.audio_out = "QMX CODEC out".into();
+        s.dv_audio_in = "Headset Mic".into();
+        s.dv_audio_out = "Headset Speakers".into();
+        let v = serde_json::to_value(&s).expect("serializes");
+        assert_eq!(v["audioIn"], "QMX CODEC");
+        assert_eq!(v["dvAudioIn"], "Headset Mic");
+        assert_ne!(v["audioIn"], v["dvAudioIn"]);
+        let back: Settings = serde_json::from_value(v).expect("round-trips");
+        assert_eq!(back.audio_in, "QMX CODEC");
+        assert_eq!(back.dv_audio_in, "Headset Mic");
+        assert_eq!(back.dv_audio_out, "Headset Speakers");
+    }
+
+    #[test]
+    fn older_settings_without_dv_audio_keep_radio_audio() {
+        let s: Settings =
+            serde_json::from_str(r#"{"mycall":"W9FST","audioIn":"QMX CODEC"}"#).expect("loads");
+        assert_eq!(s.audio_in, "QMX CODEC");
+        assert_eq!(s.dv_audio_in, "");
+        assert_eq!(s.dv_audio_out, "");
     }
 
     /// THE OTHER HALF, and the one that was missing when it mattered (2026-08-17 Flex audit,

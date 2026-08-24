@@ -3691,8 +3691,8 @@ export const EN = {
   'settings.panel.saving': 'Saving…',
   'settings.panel.saved': 'Saved',
 
-  // The tab rail. ⚠️ Phone, CW and Digital are MODE NAMES — invariant tokens — so they are
-  // deliberately ABSENT here and render from the panel's own literal list in every language;
+  // The tab rail. ⚠️ Phone, CW, Digital and Voice are MODE NAMES — invariant tokens — so they
+  // are deliberately ABSENT here and render from the panel's own literal list in every language;
   // `SETTINGS_TABS` in `components/SettingsPanel.tsx` says so at the array.
   'settings.tabs.station': 'Station',
   'settings.tabs.radio': 'Radio',
@@ -4983,12 +4983,25 @@ export const EN = {
   'settings.aprs.legend': 'APRS',
   'settings.dv.legend': 'Digital Voice',
   'settings.dv.note':
-    'Software client for DMR, YSF, D-Star and EchoLink — same idea as QSO One: no hotspot and no radio. The vocoder (live audio) is the next wave on this v2 branch; directory, connect and PTT already work.',
+    'Software client for DMR, YSF, D-Star and EchoLink — same idea as QSO One: no hotspot and no radio. FT8 stays on Radio ▸ Audio (the QMX). Voice uses the headset devices on this tab so both can run at once. Directory, connect and PTT already work; the vocoder (live audio onto the network) is next.',
   'settings.dv.dmrId.label': 'DMR ID (CCS7)',
   'settings.dv.dmrId.hint': 'Your radio ID from radioid.net. Required to connect DMR.',
   'settings.dv.dmrNetwork.label': 'DMR network',
   'settings.dv.echolinkPassword.label': 'EchoLink password',
   'settings.dv.echolinkPassword.hint': 'The numeric password from echolink.org. Callsign is Settings ▸ Station.',
+  'settings.dv.audio.legend': 'Headset audio',
+  'settings.dv.audio.note':
+    'Mic and speakers for digital voice only. Radio ▸ Audio stays on the QMX so FT8 keeps decoding while you talk DMR on a headset.',
+  'settings.dv.audioIn.label': 'Headset mic',
+  'settings.dv.audioIn.hint':
+    'The microphone you talk into for DMR / YSF / D-Star / EchoLink. Do not pick the QMX USB codec — that stays on Radio ▸ Audio in.',
+  'settings.dv.audioIn.sameAsRadio':
+    'This is the same device as Radio ▸ Audio in. FT8 and Voice will fight over it. Pick the headset mic here.',
+  'settings.dv.audioOut.label': 'Headset speakers',
+  'settings.dv.audioOut.hint':
+    'Where you hear the talkgroup. Leave Radio ▸ Audio out on the QMX so FT8 transmit audio still goes to the radio.',
+  'settings.dv.audioOut.sameAsRadio':
+    'This is the same device as Radio ▸ Audio out. Pick the headset speakers here so FT8 keeps the QMX.',
   'settings.aprs.rf.title': 'Over the air',
   'settings.aprs.channel.label': 'Channel (RF)',
   'settings.aprs.channel.derived': 'Automatic — {{freq}} from your grid',
@@ -7404,7 +7417,7 @@ export const EN = {
   'nav.settings.label': 'Settings',
   'nav.popOut.hint': 'Right-click to open in a new window',
 
-  'dv.settings': 'Credentials',
+  'dv.settings': 'Voice settings',
   'dv.search.placeholder': 'Search talkgroups, reflectors, nodes…',
   'dv.search.label': 'Search directory',
   'dv.connect': 'Connect',
@@ -7422,6 +7435,9 @@ export const EN = {
   'dv.heard.empty': 'Nobody heard yet this session.',
   'dv.need.dmrId': 'Set your DMR ID before connecting.',
   'dv.need.echolink': 'Set your EchoLink password before connecting.',
+  'dv.audio.in': 'Headset mic · {{device}}',
+  'dv.audio.out': 'Headset speakers · {{device}}',
+  'dv.audio.hint': 'FT8 keeps Radio ▸ Audio (the QMX). Pick a headset on the Voice settings tab.',
 
   // ── The Now-Bar ─────────────────────────────────────────────────────────────────────
   // Three chips answering the three questions an operator actually asks, plus the connector

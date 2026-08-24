@@ -22,7 +22,12 @@ const snap = {
   dv: { kind: 'dmr', link: 'idle', ptt: false, note: '', heard: [] },
 } as unknown as AppSnapshot
 
-const settings = { dvDmrId: 1234567, dvDmrNetwork: 'brandmeister' } as Settings
+const settings = {
+  dvDmrId: 1234567,
+  dvDmrNetwork: 'brandmeister',
+  dvAudioIn: 'Headset Mic',
+  dvAudioOut: 'Headset Speakers',
+} as Settings
 
 describe('DigitalVoiceCockpit', () => {
   it('names the network and keeps Stop TX on the dock', () => {
@@ -38,5 +43,7 @@ describe('DigitalVoiceCockpit', () => {
     expect(screen.getByRole('heading', { name: 'DMR' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Stop TX' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'PTT' })).toBeTruthy()
+    expect(screen.getByText(/Headset mic · Headset Mic/)).toBeTruthy()
+    expect(screen.getByText(/Headset speakers · Headset Speakers/)).toBeTruthy()
   })
 })

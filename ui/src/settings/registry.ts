@@ -33,6 +33,7 @@ export type SettingsTabId =
   | 'phone'
   | 'cw'
   | 'digital'
+  | 'voice'
   | 'spots'
   | 'logging'
   | 'contesting'
@@ -49,14 +50,14 @@ export interface SettingsTabDef {
 export const SETTINGS_TABS: SettingsTabDef[] = [
   { id: 'station', label: 'Station' },
   { id: 'radio', label: 'Radio' },
-  // The three mode tabs mirror the nav rail's own top-level shape (Phone · CW · Digital), which
-  // is the taxonomy the operator already navigates. It is also the only axis that can house SSTV
-  // and APRS: neither has an `OperatingMode` variant in the backend (SSTV rides Phone, APRS rides
-  // FM, settings.rs:1848-1851), so a split built on the rig-mode policy structurally cannot hold
-  // them. Digital parents the six rail sub-items.
+  // The mode tabs mirror the nav rail (Phone · CW · Digital · Voice). Voice is its own
+  // page so DMR/YSF/D-Star/EchoLink headset I/O is not buried under FT8. Digital still
+  // parents FT · Tempo · RTTY · SSTV · APRS (SSTV rides Phone and APRS rides FM in the
+  // backend, so they cannot live on a split built only on OperatingMode).
   { id: 'phone', label: 'Phone' },
   { id: 'cw', label: 'CW' },
   { id: 'digital', label: 'Digital' },
+  { id: 'voice', label: 'Voice' },
   { id: 'spots', label: 'Spots & Alerts' },
   { id: 'logging', label: 'Logging & Connectors' },
   { id: 'contesting', label: 'Contesting' },
@@ -280,9 +281,18 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
   {
     id: 'digital-voice',
     label: 'Digital Voice',
-    tab: 'digital',
+    tab: 'voice',
+    neededInHourOne: true,
     keywords: ['dmr', 'ysf', 'fusion', 'd-star', 'dstar', 'echolink', 'brandmeister', 'tgif',
-      'talkgroup', 'reflector', 'qso one', 'hotspot', 'ccs7'],
+      'talkgroup', 'reflector', 'qso one', 'hotspot', 'ccs7', 'radio id'],
+  },
+  {
+    id: 'voice-audio',
+    label: 'Headset audio',
+    tab: 'voice',
+    neededInHourOne: true,
+    keywords: ['headset', 'headphones', 'mic', 'microphone', 'speaker', 'audio in', 'audio out',
+      'qmx', 'sound card', 'usb codec', 'ft8 at the same time'],
   },
 
   // ---- Frequencies -------------------------------------------------------------
@@ -458,6 +468,9 @@ export const TAB_ALIASES: Record<string, SettingsTabId> = {
   'rig control': 'radio',
   cat: 'radio',
   audio: 'radio',
+  'digital voice': 'voice',
+  dmr: 'voice',
+  echolink: 'voice',
   alerts: 'spots',
   'watch list': 'spots',
   'spot sources': 'spots',

@@ -114,11 +114,15 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
             : t('dv.link.idle')}
         </span>
         {onOpenSettings && (
-          <button type="button" className="dv-settings" onClick={() => onOpenSettings('digital-voice')}>
+          <button type="button" className="dv-settings" onClick={() => onOpenSettings('voice-audio')}>
             {t('dv.settings')}
           </button>
         )}
       </header>
+      <p className="dv-audio" title={t('dv.audio.hint')}>
+        <span>{t('dv.audio.in', { device: settings?.dvAudioIn?.trim() || t('settings.audio.device.systemDefault') })}</span>
+        <span>{t('dv.audio.out', { device: settings?.dvAudioOut?.trim() || t('settings.audio.device.systemDefault') })}</span>
+      </p>
       {missing && (
         <p className="dv-need">
           {missing}{' '}

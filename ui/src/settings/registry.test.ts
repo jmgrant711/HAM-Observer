@@ -235,7 +235,8 @@ describe('density — the guard the four prior reorgs lacked', () => {
   // Sections-per-tab is what an operator scans. It grew 10→19→22→26→36 across four reorgs, each
   // of which optimised TAB COUNT instead. Raising this ceiling must be a deliberate edit with a
   // reason, not a side effect of landing a feature.
-  // v2.0 added Digital Voice on the Digital tab (DMR / YSF / D-Star / EchoLink).
+  // Voice is its own tab (DMR / YSF / D-Star / EchoLink + headset I/O), so Digital
+  // no longer carries that section. Ceiling stays 13.
   const MAX_SECTIONS_PER_TAB = 13
 
   it('keeps every tab under the density ceiling', () => {

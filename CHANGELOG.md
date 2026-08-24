@@ -5,6 +5,15 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] — 2026-08-24
+
+### Added
+
+- **Settings ▸ Voice** is its own tab (next to Digital). Headset **mic** and
+  **speakers** are independent of Radio ▸ Audio, so FT8 can stay on the QMX
+  USB codec while DMR / YSF / D-Star / EchoLink go to a headset. The vocoder
+  that actually sends and receives audio on those devices is still next.
+
 ## [2.0.0] — 2026-08-23
 
 v2.0 is the **digital-voice** line. Ham Observer **1.7.x** (QMX / FT8 testers) stays on `main`.
@@ -30,7 +39,8 @@ and halt already work so the operating surface is usable while that lands.
   `HamObserver.exe` / `%APPDATA%\tempo`) is not overwritten. First launch copies
   1.7's settings (callsign, CAT, audio) into the 2.0 folder; after that they
   diverge. The logbook still lives in `%APPDATA%\tempo\log.adi` so both lines
-  share contacts. Both still cannot own the same CAT COM port at once.
+  share contacts. Both still cannot own the same CAT COM port at once. 2.0 is
+  meant to replace 1.7 once Voice audio is live.
 
 ## [1.7.15] — 2026-08-23
 

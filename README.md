@@ -12,7 +12,7 @@ bundled Hamlib and MinGW DLLs. Download the Windows installer from **Releases**:
 
 **https://github.com/jmgrant711/SLOCTOP/releases/latest**
 
-Current build: **Ham Observer 2.0.0** (`Ham Observer 2_2.0.0_x64-setup.exe`) on the `v2` branch.
+Current build: **Ham Observer 2.0.1** (`Ham Observer 2_2.0.1_x64-setup.exe`) on the `v2` branch.
 
 Installs **beside** 1.7 — it does not replace it. You get two Start Menu entries:
 **Ham Observer** (1.7.x on `main`) and **Ham Observer 2** (this line). Do not
