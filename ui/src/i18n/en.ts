@@ -4981,6 +4981,14 @@ export const EN = {
   // what the community reads each suffix to mean, and the number beside every one of them is
   // the stored value, printed by the panel.
   'settings.aprs.legend': 'APRS',
+  'settings.dv.legend': 'Digital Voice',
+  'settings.dv.note':
+    'Software client for DMR, YSF, D-Star and EchoLink — same idea as QSO One: no hotspot and no radio. The vocoder (live audio) is the next wave on this v2 branch; directory, connect and PTT already work.',
+  'settings.dv.dmrId.label': 'DMR ID (CCS7)',
+  'settings.dv.dmrId.hint': 'Your radio ID from radioid.net. Required to connect DMR.',
+  'settings.dv.dmrNetwork.label': 'DMR network',
+  'settings.dv.echolinkPassword.label': 'EchoLink password',
+  'settings.dv.echolinkPassword.hint': 'The numeric password from echolink.org. Callsign is Settings ▸ Station.',
   'settings.aprs.rf.title': 'Over the air',
   'settings.aprs.channel.label': 'Channel (RF)',
   'settings.aprs.channel.derived': 'Automatic — {{freq}} from your grid',
@@ -7347,6 +7355,13 @@ export const EN = {
   'nav.digital.sstv.title': 'SSTV — slow-scan TV: received images decode into the gallery',
   'nav.digital.aprs.title':
     'APRS — AFSK-1200 packet: decode positions/messages, send a position beacon',
+  'nav.voice.group.label': 'Voice',
+  'nav.voice.group.aria': 'Digital voice networks',
+  'nav.voice.dmr.title':
+    'DMR — BrandMeister / TGIF talkgroups, software client, no hotspot (QSO One-style)',
+  'nav.voice.ysf.title': 'YSF — Yaesu System Fusion reflectors, software client, no hotspot',
+  'nav.voice.dstar.title': 'D-Star — REF / XRF / DCS reflectors, software client',
+  'nav.voice.echolink.title': 'EchoLink — conferences and nodes, software client, no radio',
   'nav.phone.title': 'Phone (SSB) operating — PTT, sideband, RF power, panadapter (casual)',
   'nav.cw.title': 'CW operating — keyboard + F-key macros, WPM, spectrum (casual)',
   'nav.connect.label': 'Connect',
@@ -7388,6 +7403,25 @@ export const EN = {
   // same claim about the same button.
   'nav.settings.label': 'Settings',
   'nav.popOut.hint': 'Right-click to open in a new window',
+
+  'dv.settings': 'Credentials',
+  'dv.search.placeholder': 'Search talkgroups, reflectors, nodes…',
+  'dv.search.label': 'Search directory',
+  'dv.connect': 'Connect',
+  'dv.disconnect': 'Disconnect',
+  'dv.connect.failed': 'Could not connect',
+  'dv.ptt': 'PTT',
+  'dv.ptt.keyed': 'TX',
+  'dv.ptt.failed': 'PTT failed',
+  'dv.stop': 'Stop TX',
+  'dv.link.idle': 'Idle — pick a destination and Connect',
+  'dv.link.linked': 'Linked · {{dest}}',
+  'dv.note.idle':
+    'QSO One-style software client: pick a destination, connect, then hold PTT (or Space). No hotspot.',
+  'dv.heard.title': 'Recently heard',
+  'dv.heard.empty': 'Nobody heard yet this session.',
+  'dv.need.dmrId': 'Set your DMR ID before connecting.',
+  'dv.need.echolink': 'Set your EchoLink password before connecting.',
 
   // ── The Now-Bar ─────────────────────────────────────────────────────────────────────
   // Three chips answering the three questions an operator actually asks, plus the connector
@@ -7887,6 +7921,11 @@ export const EN = {
     'SSTV — slow-scan images auto-decode into a gallery (Martin/Scottie/Robot/PD).',
   'features.aprs.oneLine':
     'APRS — AFSK-1200 packet: decode positions/messages, send a position beacon.',
+  'features.dmr.oneLine':
+    'DMR on BrandMeister / TGIF from the app — no hotspot, no radio (QSO One-style).',
+  'features.ysf.oneLine': 'Yaesu System Fusion (C4FM) reflectors from the app — no hotspot.',
+  'features.dstar.oneLine': 'D-Star REF / XRF / DCS reflectors from the app.',
+  'features.echolink.oneLine': 'EchoLink conferences and nodes from the app — no radio.',
   'features.logbook.label': 'Logbook',
   'features.logbook.oneLine': 'Your ADIF contacts — the system of record.',
   'features.settings.label': 'Settings',

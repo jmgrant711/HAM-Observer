@@ -2367,6 +2367,8 @@ pub struct Engine {
     /// In-flight SSTV TX progress `(played_ms, total_ms)`, stamped by the radio loop.
     /// `None` = no image queued or sending.
     sstv_tx_progress: Option<(f64, f64)>,
+    /// Digital-voice software client (DMR / YSF / D-Star / EchoLink).
+    dv: crate::dv::DvSession,
 }
 
 /// Samples of recent audio kept for the live waterfall spectrum (~0.34 s at
@@ -3789,6 +3791,7 @@ impl Engine {
             sstv_sending: false,
             sstv_tx_mode: None,
             sstv_tx_progress: None,
+            dv: crate::dv::DvSession::default(),
         }
     }
 
@@ -8834,6 +8837,39 @@ impl Engine {
     /// Stop transmitting now: drop any queued outbound frames + broadcasts and
     /// clear the TX indicator. Wired to the WSJT-X UDP "HaltTx" control so a
     /// logger / JTAlert can stop Tempo keying.
+    pub fn dv_connect(&mut self, kind: &str, dest_id: &str) -> Result<(), String> {
+        let kind = crate::dv::DvKind::parse(kind).ok_or_else(|| format!("unknown network {kind}"))?;
+        let dest = crate::dv::catalog(kind)
+            .into_iter()
+            .find(|d| d.id.eq_ignore_ascii_case(dest_id))
+            .or_else(|| {
+                Some(crate::dv::DvDestination {
+                    id: dest_id.trim().to_string(),
+                    name: dest_id.trim().to_string(),
+                    network: kind.as_str().to_string(),
+                    kind,
+                })
+            })
+            .filter(|d| !d.id.is_empty())
+            .ok_or_else(|| "pick a talkgroup, reflector or node".to_string())?;
+        if kind == crate::dv::DvKind::Dmr && self.settings.dv_dmr_id == 0 {
+            return Err("Set your DMR ID in Settings ▸ Digital Voice".into());
+        }
+        if kind == crate::dv::DvKind::Echolink && self.settings.dv_echolink_password.trim().is_empty()
+        {
+            return Err("Set your EchoLink password in Settings ▸ Digital Voice".into());
+        }
+        self.dv.connect(kind, dest, &self.settings.mycall)
+    }
+
+    pub fn dv_disconnect(&mut self) {
+        self.dv.disconnect();
+    }
+
+    pub fn dv_ptt(&mut self, on: bool) -> Result<(), String> {
+        self.dv.set_ptt(on)
+    }
+
     pub fn halt_tx(&mut self) {
         // Kill any over planned before this instant — even one whose gate values
         // all match again by commit time (commit_tx checks the generation).
@@ -8861,6 +8897,7 @@ impl Engine {
         // TX re-enables — else re-arming TX re-keys the radio with nobody holding it.
         self.manual_ptt = false;
         self.broker_ptt = false;
+        self.dv.release_ptt();
         // A pending snappy-TX request dies with the halt — otherwise the loop
         // consumes it against a disabled TX and a later re-arm has lost it.
         self.immediate_tx = false;
@@ -14300,6 +14337,7 @@ impl Engine {
         s.upload_ok = self.station.upload_ok;
         s.upload_tick = self.station.upload_tick;
         s.pending_log = self.pending_log.clone().map(Into::into);
+        s.dv = self.dv.status.clone();
         s
     }
 

@@ -91,6 +91,8 @@ import { RttyCockpit } from './components/RttyCockpit'
 import { PskCockpit } from './components/PskCockpit'
 import { SstvView } from './components/SstvView'
 import { AprsCockpit } from './components/AprsCockpit'
+import { DigitalVoiceCockpit } from './components/DigitalVoiceCockpit'
+import type { DvKind } from './types'
 import { visibleNeeds, modeClassOf, workTarget, alertsByCall, activityTypeByCall, topNeedByCall } from './features/needs'
 import {
   OPERATE_PANELS,
@@ -833,6 +835,30 @@ function DetachedPanelBody({ panel }: { panel: string }) {
     )
   }
 
+  if (panel === 'dmr' || panel === 'ysf' || panel === 'dstar' || panel === 'echolink') {
+    if (!snap) {
+      return (
+        <div className="app detached">
+          <div className="app loading">
+            <span>{t('detached.connecting')}</span>
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="app detached">
+        <DigitalVoiceCockpit
+          kind={panel as DvKind}
+          snap={snap}
+          settings={settings}
+          onSnap={setSnap}
+          active
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
   if (panel === 'aprs') {
     if (!snap) {
       return (
@@ -852,6 +878,30 @@ function DetachedPanelBody({ panel }: { panel: string }) {
           onTune={(dialMhz) => apply(aprsTune(dialMhz))}
           radio={snap.radio}
           onSetTxEnabled={(on) => apply(setTxEnabled(on))}
+        />
+        <Toasts />
+      </div>
+    )
+  }
+
+  if (panel === 'dmr' || panel === 'ysf' || panel === 'dstar' || panel === 'echolink') {
+    if (!snap) {
+      return (
+        <div className="app detached">
+          <div className="app loading">
+            <span>{t('detached.connecting')}</span>
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="app detached">
+        <DigitalVoiceCockpit
+          kind={panel as DvKind}
+          snap={snap}
+          settings={settings}
+          onSnap={setSnap}
+          active
         />
         <Toasts />
       </div>

@@ -4979,7 +4979,7 @@ dependencies = [
 
 [[package]]
 name = "tempo"
-version = "1.7.15"
+version = "2.0.0"
 dependencies = [
  "keyring",
  "propagation",

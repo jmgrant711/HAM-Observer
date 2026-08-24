@@ -22,6 +22,9 @@ import {
   Keyboard,
   Image as ImageIcon,
   MapPin,
+  PhoneCall,
+  AudioLines,
+  Disc,
   RotateCcw,
 } from 'lucide-react'
 import { useState, type ButtonHTMLAttributes } from 'react'
@@ -29,7 +32,7 @@ import { Tooltip, TooltipProvider } from './ui/Tooltip'
 import { t, type MessageKey } from '../i18n'
 import { type FeatureId, type View } from '../features/registry'
 import { orderNav, moveNav, loadNavOrder, saveNavOrder, resetNavOrder } from '../navOrder'
-import { popoutSlugForView, popoutSlugForDigital } from '../navPopout'
+import { popoutSlugForView, popoutSlugForDigital, popoutSlugForVoice } from '../navPopout'
 import { openPanelWindow } from '../api'
 
 // ⚠️ THIS FILE IS ON THE MIGRATED LIST (i18n/hardcoded-strings.test.ts). Every button's
@@ -123,6 +126,20 @@ const DIGITAL_SUBS: DigitalSub[] = [
     titleKey: 'nav.digital.aprs.title',
     active: (v) => v === 'aprs',
   },
+]
+
+type VoiceMode = 'dmr' | 'ysf' | 'dstar' | 'echolink'
+
+const VOICE_SUBS: {
+  mode: VoiceMode
+  label: string
+  icon: LucideIcon
+  titleKey: MessageKey
+}[] = [
+  { mode: 'dmr', label: 'DMR', icon: Radio, titleKey: 'nav.voice.dmr.title' },
+  { mode: 'ysf', label: 'YSF', icon: AudioLines, titleKey: 'nav.voice.ysf.title' },
+  { mode: 'dstar', label: 'D-Star', icon: Disc, titleKey: 'nav.voice.dstar.title' },
+  { mode: 'echolink', label: 'EchoLink', icon: PhoneCall, titleKey: 'nav.voice.echolink.title' },
 ]
 
 interface Item {
@@ -343,6 +360,44 @@ export function ModeNav({ view, mode, enabled, onSelect, tier, onDigitalMode }: 
                     onClick={() => onDigitalMode(s.mode)}
                     onContextMenu={(e) => {
                       if (!slug) return
+                      e.preventDefault()
+                      openPopout(slug)
+                    }}
+                  >
+                    <span className="mode-glyph" aria-hidden="true">
+                      <Icon size={16} strokeWidth={1.75} />
+                    </span>
+                    <span className="mode-label">{s.label}</span>
+                  </button>
+                </Tooltip>
+              )
+            })}
+          </div>
+          <div className="mode-nav-group" role="group" aria-label={t('nav.voice.group.aria')}>
+            <span className="mode-nav-group-label">{t('nav.voice.group.label')}</span>
+            {VOICE_SUBS.filter((s) => enabled[s.mode] !== false).map((s) => {
+              const Icon = s.icon
+              const title = t(s.titleKey)
+              const slug = popoutSlugForVoice(s.mode)
+              const active = view === s.mode
+              return (
+                <Tooltip
+                  key={s.mode}
+                  content={
+                    <>
+                      {title}
+                      <br />
+                      {t('nav.popOut.hint')}
+                    </>
+                  }
+                >
+                  <button
+                    type="button"
+                    className={`mode-btn sub${active ? ' active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    aria-label={title}
+                    onClick={() => onSelect(s.mode)}
+                    onContextMenu={(e) => {
                       e.preventDefault()
                       openPopout(slug)
                     }}
