@@ -7,7 +7,7 @@
 // does not sit beside settings.json, is not covered by any backup of it, is not per-profile, and
 // is origin-scoped — so it is lost by a WebView2 data reset, an uninstall-then-reinstall rather
 // than an upgrade in place, or a change of asset protocol. And because WebView2 keys its data
-// folder on the bundle identifier, a rename of `com.kd9taw.tempo` would wipe the lot on every
+// folder on the bundle identifier, a rename of `com.kd9taw.tempo.v2` would wipe the lot on every
 // installed machine with no error and no migration.
 //
 // So these keys are mirrored into `ui-state.json`, a sibling of settings.json in the current

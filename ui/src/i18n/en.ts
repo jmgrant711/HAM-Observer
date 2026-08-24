@@ -7224,8 +7224,8 @@ export const EN = {
 
   // ── The shell: loading, window title, the rails, the crash escape ───────────────────
   'shell.loading': 'Connecting to Ham Observer…',
-  // `Ham Observer` is the program's name — the same word in every language.
-  'shell.windowTitle': '{{section}} — Ham Observer',
+  // `Ham Observer 2` is the 2.0 product name — distinct from 1.7 in the taskbar.
+  'shell.windowTitle': '{{section}} — Ham Observer 2',
   // Screen-reader announcement of the radio's transmit state. Not a control: the TX controls
   // themselves live in the cockpits and move with them.
   'shell.tx.announce.on': 'Transmitting',
