@@ -538,9 +538,9 @@ const ROUTE_MODE_LABEL: Record<RouteMode, string> = Object.fromEntries(ROUTE_MOD
 /** Settings is split into tabbed sections: only the active one renders, so a
  * keystroke re-renders ~one section's worth of inputs instead of the whole panel
  * (fixes typing lag) — and it tames the single-giant-scroll wall. */
-// Nine-tab IA: identity → radio (one rig's facts, in setup order) → the three operating modes the
-// nav rail itself presents (Phone · CW · Digital) → what-am-I-told (spots+alerts) → where-QSOs-go
-// (logging+connectors) → contesting → app prefs.
+// Ten-tab IA: identity → radio (one rig's facts, in setup order) → the operating modes the
+// nav rail itself presents (Phone · CW · Digital · Voice) → what-am-I-told (spots+alerts) →
+// where-QSOs-go (logging+connectors) → contesting → app prefs.
 //
 // This replaces the 0.17.0 eight-tab set. `Modes` was one page carrying eleven fieldsets, so the
 // mode an operator came for sat behind every other mode's; it splits into the three the rail
@@ -558,6 +558,7 @@ type SettingsTab =
   | 'phone'
   | 'cw'
   | 'digital'
+  | 'voice'
   | 'spots'
   | 'logging'
   | 'contesting'
@@ -565,17 +566,17 @@ type SettingsTab =
 
 //
 // `label` is the ENGLISH source string and stays literal for the two parsers above. What the
-// rail RENDERS is `labelKey` when there is one — and three tabs deliberately have none:
-// **Phone, CW and Digital are mode names**, invariant technical tokens by the same rule that
-// keeps 14.074 MHz out of the catalog (this array's own header calls them "the three
-// operating modes the nav rail itself presents"), so they render from `label` unchanged in
-// every language.
+// rail RENDERS is `labelKey` when there is one — and four tabs deliberately have none:
+// **Phone, CW, Digital and Voice are mode names**, invariant technical tokens by the same rule
+// that keeps 14.074 MHz out of the catalog, so they render from `label` unchanged in every
+// language.
 const SETTINGS_TABS: { id: SettingsTab; label: string; labelKey?: MessageKey }[] = [
   { id: 'station', label: 'Station', labelKey: 'settings.tabs.station' },
   { id: 'radio', label: 'Radio', labelKey: 'settings.tabs.radio' },
   { id: 'phone', label: 'Phone' },
   { id: 'cw', label: 'CW' },
   { id: 'digital', label: 'Digital' },
+  { id: 'voice', label: 'Voice' },
   { id: 'spots', label: 'Spots & Alerts', labelKey: 'settings.tabs.spots' },
   { id: 'logging', label: 'Logging & Connectors', labelKey: 'settings.tabs.logging' },
   { id: 'contesting', label: 'Contesting', labelKey: 'settings.tabs.contesting' },
@@ -2482,6 +2483,12 @@ export function SettingsPanel({
   const voiceMicOptions = form.voiceMicDevice && !audio.input.includes(form.voiceMicDevice)
     ? [form.voiceMicDevice, ...audio.input]
     : audio.input
+  const dvAudioInOptions = form.dvAudioIn && !audio.input.includes(form.dvAudioIn)
+    ? [form.dvAudioIn, ...audio.input]
+    : audio.input
+  const dvAudioOutOptions = form.dvAudioOut && !audio.output.includes(form.dvAudioOut)
+    ? [form.dvAudioOut, ...audio.output]
+    : audio.output
 
   // What one option READS. An enumerated device shows its human label; a stored value that is
   // not one of the entries we offer says so — a saved routing can go stale (rig off, USB port
@@ -6851,7 +6858,7 @@ export function SettingsPanel({
           </fieldset>
           )}
 
-          {tab === 'digital' && (
+          {tab === 'voice' && (
           <fieldset className="settings-section" id="settings-digital-voice">
             <legend>{t('settings.dv.legend')}</legend>
             <p className="settings-note">{t('settings.dv.note')}</p>
@@ -6889,6 +6896,64 @@ export function SettingsPanel({
                   onChange={(e) => update('dvEcholinkPassword', e.target.value)}
                 />
                 <span className="settings-hint">{t('settings.dv.echolinkPassword.hint')}</span>
+              </label>
+            </div>
+          </fieldset>
+          )}
+
+          {tab === 'voice' && (
+          <fieldset className="settings-section" id="settings-voice-audio">
+            <legend>{t('settings.dv.audio.legend')}</legend>
+            <p className="settings-note">{t('settings.dv.audio.note')}</p>
+            <div className="settings-grid">
+              <label className="settings-field">
+                <span className="settings-label">{t('settings.dv.audioIn.label')}</span>
+                <div className="settings-input-row">
+                  <select
+                    className="settings-input"
+                    value={form.dvAudioIn ?? ''}
+                    onChange={(e) => update('dvAudioIn', e.target.value)}
+                  >
+                    <option value="">{t('settings.audio.device.systemDefault')}</option>
+                    {dvAudioInOptions.map((d) => (
+                      <option key={d} value={d}>
+                        {audioLabel(d, 'input')}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="settings-refresh"
+                    onClick={refreshAudio}
+                    disabled={audioLoading}
+                    title={t('settings.audio.refresh.title')}
+                  >
+                    {audioLoading ? '…' : t('settings.audio.refresh.action')}
+                  </button>
+                </div>
+                <span className="settings-hint">{t('settings.dv.audioIn.hint')}</span>
+                {form.dvAudioIn && form.dvAudioIn === form.audioIn && (
+                  <span className="settings-hint">{t('settings.dv.audioIn.sameAsRadio')}</span>
+                )}
+              </label>
+              <label className="settings-field">
+                <span className="settings-label">{t('settings.dv.audioOut.label')}</span>
+                <select
+                  className="settings-input"
+                  value={form.dvAudioOut ?? ''}
+                  onChange={(e) => update('dvAudioOut', e.target.value)}
+                >
+                  <option value="">{t('settings.audio.device.systemDefault')}</option>
+                  {dvAudioOutOptions.map((d) => (
+                    <option key={d} value={d}>
+                      {audioLabel(d, 'output')}
+                    </option>
+                  ))}
+                </select>
+                <span className="settings-hint">{t('settings.dv.audioOut.hint')}</span>
+                {form.dvAudioOut && form.dvAudioOut === form.audioOut && (
+                  <span className="settings-hint">{t('settings.dv.audioOut.sameAsRadio')}</span>
+                )}
               </label>
             </div>
           </fieldset>

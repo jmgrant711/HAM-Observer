@@ -2341,6 +2341,10 @@ export interface Settings {
   dvDmrNetwork?: string
   /** EchoLink password from echolink.org. */
   dvEcholinkPassword?: string
+  /** Headset capture for DMR/YSF/D-Star/EchoLink. Independent of `audioIn` (QMX / FT8). */
+  dvAudioIn?: string
+  /** Headset playback for digital voice. Independent of `audioOut` (QMX / FT8). */
+  dvAudioOut?: string
   /** Companion-mode UDP listen address (WSJT-X/JTDX). */
   companionAddr: string
   /** CW keyer backend: 'cat' | 'serial' | 'winkeyer' | 'soundcard'. Persisted (Rust `cwKeyer`);

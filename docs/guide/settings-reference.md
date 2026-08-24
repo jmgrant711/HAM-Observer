@@ -1,6 +1,6 @@
 # Settings reference
 
-Settings is organized into nine tabs. Only the active tab renders, so typing in
+Settings is organized into ten tabs. Only the active tab renders, so typing in
 one field doesn't lag the whole panel. **Save** at the bottom applies your
 changes; most take effect live (a few say "takes effect on restart", and a few
 apply the instant you touch them — those say so too).
@@ -12,7 +12,7 @@ leaving a dead button with no reason and no fix.
 The tabs, in the order they appear:
 
 [Station](#station) · [Radio](#radio) · [Phone](#phone) · [CW](#cw) ·
-[Digital](#digital) · [Spots & Alerts](#spots--alerts) ·
+[Digital](#digital) · [Voice](#voice) · [Spots & Alerts](#spots--alerts) ·
 [Logging & Connectors](#logging--connectors) · [Contesting](#contesting) ·
 [Appearance](#appearance)
 
@@ -727,6 +727,33 @@ everywhere. An override replaces the stock row for its band + mode."
   row, **Reset to standard** clears them all, **✕** removes one. "MHz is the dial
   (suppressed-carrier) frequency." A duplicate band+mode is flagged inline and
   the last row wins. Save to apply — band switches then use your value.
+
+---
+
+## Voice
+
+DMR, YSF, D-Star and EchoLink as a software client (no hotspot, no radio). This
+tab is separate from Digital so FT8 can stay on the QMX while Voice uses a
+headset.
+
+### Digital Voice
+
+- **DMR ID (CCS7)** — your radio ID from radioid.net. Required to connect DMR.
+- **DMR network** — BrandMeister / TGIF / FreeDMR.
+- **EchoLink password** — the numeric password from echolink.org. Callsign is
+  Settings ▸ Station.
+
+### Headset audio
+
+Independent of **Radio ▸ Audio**. Leave that on the QMX USB codec so FT8 keeps
+decoding; pick the headset here so digital voice can run at the same time.
+
+- **Headset mic** — the microphone you talk into for DMR / YSF / D-Star /
+  EchoLink. Do not pick the QMX codec.
+- **Headset speakers** — where you hear the talkgroup.
+
+The vocoder that actually sends and receives audio on these devices is the next
+wave on this line. Directory, Connect and PTT already work.
 
 ---
 

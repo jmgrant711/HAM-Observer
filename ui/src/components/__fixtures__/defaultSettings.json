@@ -135,6 +135,11 @@
     "WIDE2-1"
   ],
   "aprsSsid": null,
+  "dvDmrId": 0,
+  "dvDmrNetwork": "brandmeister",
+  "dvEcholinkPassword": "",
+  "dvAudioIn": "",
+  "dvAudioOut": "",
   "audioIn": "",
   "audioOut": "",
   "voiceMicDevice": "",
