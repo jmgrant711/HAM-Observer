@@ -2222,6 +2222,7 @@ dependencies = [
  "serialport",
  "tempo-app",
  "tempo-core",
+ "tempo-gsm",
  "tempo-net",
  "tempo-sstv",
  "windows",

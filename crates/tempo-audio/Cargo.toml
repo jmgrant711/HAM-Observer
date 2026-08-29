@@ -32,6 +32,8 @@ required-features = ["device"]
 [dependencies]
 tempo-app = { path = "../tempo-app" }
 tempo-core = { path = "../tempo-core" }
+# GSM 06.10 full-rate codec for the digital-voice (EchoLink) client. Pure leaf crate.
+tempo-gsm = { path = "../tempo-gsm" }
 # Voice-keyer WAV I/O (read/write 12 kHz mono message files). Pure, no audio device.
 hound = "3.5"
 # Received-SSTV image encoding. MIT OR Apache-2.0, already in the tree via tauri, and on

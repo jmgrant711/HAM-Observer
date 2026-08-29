@@ -94,5 +94,11 @@ pub mod winkeyer;
 pub mod aicw;
 #[cfg(feature = "device")]
 pub mod device;
+/// The digital-voice (EchoLink) headset audio loop: captures the operator's mic on
+/// the `dv_audio_*` devices, runs the GSM 06.10 full-rate codec, and plays the
+/// decoded side back — the transport-shaped bridge the radio loop's `service.rs`
+/// plays for the phone modes. Rides `device` (needs cpal for the headset devices).
+#[cfg(feature = "device")]
+pub mod dv_audio;
 #[cfg(feature = "device")]
 pub mod service;
