@@ -19,6 +19,7 @@ members = [
     "crates/tempo-net",
     "crates/tempo-sstv",
     "crates/deepcw",
+    "crates/tempo-gsm",
 ]
 
 [workspace.package]
@@ -69,4 +70,6 @@ opt-level = 3
 [profile.test.package.ft8]
 opt-level = 3
 [profile.test.package.ft4]
+opt-level = 3
+[profile.test.package.tempo-gsm]
 opt-level = 3
