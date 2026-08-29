@@ -175,7 +175,9 @@ pub fn synthesis_filter(
         for j in 0..ORDER {
             acc -= a[j] * if n > j { s[n - j - 1] } else { st[ORDER - 1 - j] };
         }
-        s[n] = acc;
+        // Saturation guard: an IIR all-pole filter can otherwise overflow to ±inf
+        // (and then NaN) on sustained input a float codec is not bit-exact about.
+        s[n] = acc.clamp(-8.0, 8.0);
     }
     for j in 0..ORDER {
         st[j] = s[FRAME - 1 - j];

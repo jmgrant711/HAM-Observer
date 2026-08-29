@@ -108,7 +108,12 @@ pub fn ltp_synthesis(e: &[f32; FRAME], past: &[f32; 2 * LTP_BUF], nc: u8, bp: f3
     let lag = nc as usize;
     let mut out = [0f32; FRAME];
     for n in 0..FRAME {
-        out[n] = e[n] + bp * past[LTP_BUF - lag + n];
+        let v = e[n] + bp * past[LTP_BUF - lag + n];
+        // Saturation guard (matched on the encoder's reconstruction path): the
+        // reconstructed excitation feeds both sides' LTP history, so clamping here
+        // keeps them lockstep and prevents a sustained voiced signal from growing
+        // without bound across frames.
+        out[n] = v.clamp(-4.0, 4.0);
     }
     out
 }

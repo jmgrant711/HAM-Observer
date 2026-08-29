@@ -21,7 +21,9 @@
 pub mod codec;
 pub mod lpc;
 pub mod ltp;
+pub mod resample;
 pub mod rpe;
+pub mod session;
 
 pub use codec::{Decoder, Encoder};
 
