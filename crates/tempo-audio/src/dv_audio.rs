@@ -33,13 +33,22 @@ const DV_IDLE_SLEEP_MS: u64 = 10;
 ///
 /// `in_name` / `out_name` are the operator-chosen `dv_audio_in` / `dv_audio_out`
 /// devices (empty = system default), exactly what `CpalBackend::open` expects.
-/// `stop` is polled each tick to tear the thread down cleanly.
+/// `stop` is polled each tick to tear the thread down cleanly; `active` is the
+/// PTT latch — the thread opens the devices and stays parked while it is low,
+/// and only captures → encodes → plays (the operator keys the mic) while it is
+/// high. Devices stay open for the lifetime of the thread (across key-presses),
+/// mirroring how the radio loop holds its sound card.
 ///
 /// Returns `Err` only if the *default* (nothing else was named) fails to open —
 /// the same contract `service::run_radio` keeps: a named-but-missing device falls
 /// back to the system default rather than bricking the DV client. The caller logs
 /// and banners any error.
-pub fn run(in_name: &str, out_name: &str, stop: &Arc<AtomicBool>) -> Result<(), String> {
+pub fn run(
+    in_name: &str,
+    out_name: &str,
+    active: &Arc<AtomicBool>,
+    stop: &Arc<AtomicBool>,
+) -> Result<(), String> {
     let cin = (!in_name.is_empty()).then(|| in_name.to_string());
     let cout = (!out_name.is_empty()).then(|| out_name.to_string());
     let mut backend = match CpalBackend::open(cin.as_deref(), cout.as_deref()) {
@@ -72,6 +81,13 @@ pub fn run(in_name: &str, out_name: &str, stop: &Arc<AtomicBool>) -> Result<(), 
     loop {
         if stop.load(Ordering::Relaxed) {
             break;
+        }
+        // Parked while PTT is up: don't capture the operator's mic unless they're
+        // keyed, exactly as a phone rig shouldn't. When keyed, capture → encode →
+        // (loopback tap for now) → decode → play.
+        if !active.load(Ordering::Relaxed) {
+            std::thread::sleep(Duration::from_millis(DV_IDLE_SLEEP_MS));
+            continue;
         }
         let mic = backend.capture();
         if !mic.is_empty() {

@@ -10013,28 +10013,139 @@ fn atu_tune(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
     Ok(eng.snapshot())
 }
 
+/// The EchoLink (digital-voice) headset audio loop. At most one runs, holding the
+/// operator's headset devices open while the DV client is connected. `active` is
+/// the PTT latch (mic audio flows only while keyed); `stop` tears the loop down on
+/// disconnect. The command layer pokes the two atomics through the arcs; the loop
+/// thread (which owns them via its clones) exits on `stop` and joins are awaited
+/// (`DvAudioRuntime::join`) so a fresh connect cannot double-spawn.
+struct DvAudioRuntime {
+    active: Arc<std::sync::atomic::AtomicBool>,
+    stop: Arc<std::sync::atomic::AtomicBool>,
+    join: Option<std::thread::JoinHandle<()>>,
+}
+
+static DV_AUDIO: Mutex<Option<DvAudioRuntime>> = Mutex::new(None);
+
+/// Start the DV audio loop (a no-op if one is already up): open the headset on
+/// the given devices and stream mic → GSM codec → speaker while PTT is latched.
+#[cfg(feature = "radio")]
+fn dv_audio_start(in_name: &str, out_name: &str) {
+    {
+        let mut g = match DV_AUDIO.lock() {
+            Ok(g) => g,
+            Err(_) => return,
+        };
+        if g.is_some() {
+            return; // one DV loop already running
+        }
+        let active = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let a = active.clone();
+        let s = stop.clone();
+        let in_name = in_name.to_string();
+        let out_name = out_name.to_string();
+        let join = std::thread::Builder::new()
+            .name("dv-audio".into())
+            .spawn(move || {
+                // A headset open failure is non-fatal to the app (the DV client is a
+                // side-channel), so catch and log it rather than killing the thread.
+                if let Err(e) = tempo_audio::dv_audio::run(&in_name, &out_name, &a, &s) {
+                    tempo_core::applog::error("dv", &format!("DV audio loop failed: {e}"));
+                }
+            });
+        if let Ok(join) = join {
+            *g = Some(DvAudioRuntime {
+                active,
+                stop,
+                join: Some(join),
+            });
+        }
+    }
+    tempo_core::applog::info("dv", "DV audio loop started");
+}
+
+/// Tear the DV audio loop down (no-op if none running): signal stop, wait for the
+/// thread, and clear the slot so a later connect can start a fresh one.
+#[cfg(feature = "radio")]
+fn dv_audio_stop() {
+    let old = {
+        let mut g = match DV_AUDIO.lock() {
+            Ok(g) => g,
+            Err(_) => return,
+        };
+        g.take()
+    };
+    if let Some(rt) = old {
+        rt.stop.store(true, std::sync::atomic::Ordering::Relaxed);
+        if let Some(j) = rt.join {
+            let _ = j.join();
+        }
+    }
+    tempo_core::applog::info("dv", "DV audio loop stopped");
+}
+
+/// Key / unkey the DV audio loop in lockstep with the engine PTT latch.
+#[cfg(feature = "radio")]
+fn dv_audio_ptt(on: bool) {
+    let g = match DV_AUDIO.lock() {
+        Ok(g) => g,
+        Err(_) => return,
+    };
+    if let Some(rt) = g.as_ref() {
+        rt.active.store(on, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+
 #[tauri::command(async)]
 fn dv_connect(
     state: State<'_, SharedEngine>,
     kind: String,
     dest_id: String,
 ) -> Result<AppSnapshot, String> {
-    let mut eng = engine_lock(&state);
-    eng.dv_connect(&kind, &dest_id)?;
+    let (is_echolink, audio_in, audio_out) = {
+        let mut eng = engine_lock(&state);
+        eng.dv_connect(&kind, &dest_id)?;
+        (
+            tempo_app::dv::DvKind::parse(&kind) == Some(tempo_app::dv::DvKind::Echolink),
+            eng.settings().dv_audio_in.clone(),
+            eng.settings().dv_audio_out.clone(),
+        )
+    };
+    // EchoLink is the first network with a live vocoder: start the headset audio
+    // loop (one only) when it connects. The other networks keep their promise of
+    // "directory + PTT live, vocoder next" — no loop, engine state only.
+    #[cfg(feature = "radio")]
+    if is_echolink {
+        dv_audio_start(&audio_in, &audio_out);
+    }
+    let eng = engine_lock(&state);
     Ok(eng.snapshot())
 }
 
 #[tauri::command(async)]
 fn dv_disconnect(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
-    let mut eng = engine_lock(&state);
-    eng.dv_disconnect();
+    {
+        let mut eng = engine_lock(&state);
+        eng.dv_disconnect();
+    }
+    // Tear the headset audio loop down when the DV client leaves the network.
+    #[cfg(feature = "radio")]
+    dv_audio_stop();
+    let eng = engine_lock(&state);
     Ok(eng.snapshot())
 }
 
 #[tauri::command(async)]
 fn dv_ptt(state: State<'_, SharedEngine>, on: bool) -> Result<AppSnapshot, String> {
-    let mut eng = engine_lock(&state);
-    eng.dv_ptt(on)?;
+    {
+        let mut eng = engine_lock(&state);
+        eng.dv_ptt(on)?;
+    }
+    // Key / unkey the headset audio loop in lockstep with the engine PTT latch.
+    #[cfg(feature = "radio")]
+    dv_audio_ptt(on);
+    let eng = engine_lock(&state);
     Ok(eng.snapshot())
 }
 
