@@ -5,6 +5,17 @@ All notable changes to Nexus (formerly Tempo) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **EchoLink voice is live.** The digital-voice audio path is wired end to end:
+  log in to the EchoLink directory, resolve a station, and **connect and hold a
+  QSO over real network audio** (GSM 06.10 / pure-Rust codec, UDP 5198 voice /
+  5199 control). The operator talks on the headset mic and hears the remote
+  node's audio on the headset speakers; PTT gates only the transmitted side so
+  inbound voice is always decoded. Loopback passthrough is kept for testing.
+
 ## [2.0.1] — 2026-08-24
 
 ### Added
