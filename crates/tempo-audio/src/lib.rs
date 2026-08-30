@@ -101,4 +101,6 @@ pub mod device;
 #[cfg(feature = "device")]
 pub mod dv_audio;
 #[cfg(feature = "device")]
+pub mod dv_echolink;
+#[cfg(feature = "device")]
 pub mod service;

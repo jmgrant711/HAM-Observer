@@ -10029,8 +10029,14 @@ static DV_AUDIO: Mutex<Option<DvAudioRuntime>> = Mutex::new(None);
 
 /// Start the DV audio loop (a no-op if one is already up): open the headset on
 /// the given devices and stream mic → GSM codec → speaker while PTT is latched.
+/// `link` carries the live EchoLink session parameters (callsign/password/
+/// destination); `None` runs the offline loopback tap.
 #[cfg(feature = "radio")]
-fn dv_audio_start(in_name: &str, out_name: &str) {
+fn dv_audio_start(
+    in_name: &str,
+    out_name: &str,
+    link: Option<tempo_audio::dv_echolink::EchoParams>,
+) {
     {
         let mut g = match DV_AUDIO.lock() {
             Ok(g) => g,
@@ -10050,7 +10056,8 @@ fn dv_audio_start(in_name: &str, out_name: &str) {
             .spawn(move || {
                 // A headset open failure is non-fatal to the app (the DV client is a
                 // side-channel), so catch and log it rather than killing the thread.
-                if let Err(e) = tempo_audio::dv_audio::run(&in_name, &out_name, &a, &s) {
+                if let Err(e) = tempo_audio::dv_audio::run(&in_name, &out_name, link.as_ref(), &a, &s)
+                {
                     tempo_core::applog::error("dv", &format!("DV audio loop failed: {e}"));
                 }
             });
@@ -10117,7 +10124,22 @@ fn dv_connect(
     // "directory + PTT live, vocoder next" — no loop, engine state only.
     #[cfg(feature = "radio")]
     if is_echolink {
-        dv_audio_start(&audio_in, &audio_out);
+        // Build the live EchoLink leg: the operator's callsign + EchoLink password
+        // + the destination, so the DV thread can log into `servers.echolink.org`
+        // (TCP 5200) and open the P2P UDP voice channel. `dest_id` is the thing the
+        // operator dialed (a callsign like `*ECHOTEST*`, a `-R` repeater, or a
+        // decimal node id).
+        let link = {
+            let eng = engine_lock(&state);
+            let s = eng.settings();
+            Some(tempo_audio::dv_echolink::EchoParams {
+                callsign: s.mycall.clone(),
+                password: s.dv_echolink_password.clone(),
+                destination: dest_id.clone(),
+                description: String::new(),
+            })
+        };
+        dv_audio_start(&audio_in, &audio_out, link);
     }
     let eng = engine_lock(&state);
     Ok(eng.snapshot())

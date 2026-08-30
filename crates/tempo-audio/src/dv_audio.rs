@@ -4,15 +4,26 @@
 //! digital modes: it opens the operator's *headset* devices (the `dv_audio_in` /
 //! `dv_audio_out` settings the UI exposes), captures the mic on the 12 kHz mono
 //! modem clock the rest of the audio pipeline uses, runs it through the GSM 06.10
-//! full-rate codec (`tempo-gsm`), and plays the decoded side back.
+//! full-rate codec (`tempo-gsm`), sends the encoded frames over EchoLink's P2P
+//! UDP audio leg (see [`crate::dv_echolink`]), and plays the decoded side back.
 //!
-//! Today the "link" is a **loopback tap**: `tempo_gsm::session::loopback` pipes the
-//! encoded bytes straight back into the decoder, exercising the whole
-//! mic → encode → transport → decode → speaker path end to end with no socket and no
-//! `server.echolink.org` login. The real TCP login replaces that tap; the loop and
-//! the codec boundary stay exactly as they are. The pure codec + session logic is
-//! fully unit-tested (`tempo-gsm`); this shell owns only the device open and the tick
-//! pacing, mirroring `service::run_radio`.
+//! Today the loop is driven in one of two modes, chosen by whether a live
+//! [`EchoParams`] link is supplied:
+//!
+//! - **Live**: [`establish`] logs into `servers.echolink.org` (TCP 5200), resolves
+//!   the destination to its real IP, binds the local UDP 5198/5199 sockets and
+//!   sends the opening SDES. The tick then always polls the leg — draining
+//!   inbound voice/control, refreshing the SDES keep-alive — and plays whatever
+//!   the remote says, keyed or not. Only the *send* side is gated by the PTT
+//!   latch. A dropped leg (remote BYE, connect give-up) is logged and silences
+//!   TX but keeps the headset open until the operator disconnects.
+//! - **Loopback** (`link` is `None`): the old offline tap pipes the encoded bytes
+//!   straight back into the decoder, exercising the whole codec path with no
+//!   socket or login. Used as the explicit offline/test mode.
+//!
+//! The pure codec + session logic is fully unit-tested (`tempo-gsm`); this shell
+//! owns only the device open, the tick pacing, and the socket wiring — mirroring
+//! `service::run_radio`.
 //!
 //! Rides the `device` feature (needs cpal for the headset devices).
 
@@ -22,30 +33,34 @@ use std::time::Duration;
 
 use crate::backend::AudioBackend;
 use crate::device::CpalBackend;
+use crate::dv_echolink::{establish, EchoParams, Note};
 
 /// How long the capture→codec→playback loop sleeps between ticks when the card
 /// delivers nothing, so a monotonic, non-blocking `play` doesn't busy-spin. The
 /// card's own cadence is typically ~10-20 ms anyway; this only floors the loop.
 const DV_IDLE_SLEEP_MS: u64 = 10;
 
-/// Open the DV headset devices and stream mic audio through the GSM codec out to
-/// the speaker.
+/// Open the DV headset devices and stream mic audio over EchoLink's GSM codec
+/// out to the speaker.
 ///
 /// `in_name` / `out_name` are the operator-chosen `dv_audio_in` / `dv_audio_out`
 /// devices (empty = system default), exactly what `CpalBackend::open` expects.
 /// `stop` is polled each tick to tear the thread down cleanly; `active` is the
-/// PTT latch — the thread opens the devices and stays parked while it is low,
-/// and only captures → encodes → plays (the operator keys the mic) while it is
-/// high. Devices stay open for the lifetime of the thread (across key-presses),
-/// mirroring how the radio loop holds its sound card.
+/// PTT latch — the *send* side captures and keys only while it is high. Devices
+/// stay open for the lifetime of the thread (across key-presses), mirroring how
+/// the radio loop holds its sound card.
 ///
-/// Returns `Err` only if the *default* (nothing else was named) fails to open —
-/// the same contract `service::run_radio` keeps: a named-but-missing device falls
-/// back to the system default rather than bricking the DV client. The caller logs
-/// and banners any error.
+/// `link` selects the mode: `Some(params)` runs the live EchoLink leg
+/// (login + resolve + UDP P2P), `None` runs the offline loopback tap. Returns
+/// `Err` if a live `link` fails to establish (bad password, destination unknown,
+/// local UDP ports busy) or if the *default* device (nothing else named) fails to
+/// open — the same contract `service::run_radio` keeps: a named-but-missing device
+/// falls back to the system default rather than bricking the DV client. The
+/// caller logs and banners any error.
 pub fn run(
     in_name: &str,
     out_name: &str,
+    link: Option<&EchoParams>,
     active: &Arc<AtomicBool>,
     stop: &Arc<AtomicBool>,
 ) -> Result<(), String> {
@@ -76,35 +91,99 @@ pub fn run(
         ),
     );
 
+    // Establish the live EchoLink leg before entering the tick loop so a bad
+    // login / unreachable node fails the connect fast with a clear banner. The
+    // loopback mode keeps `qso == None`.
+    let mut qso = match link {
+        Some(params) => match establish(params) {
+            Ok(q) => Some(q),
+            Err(e) => return Err(format!("EchoLink connect failed: {e}")),
+        },
+        None => None,
+    };
+
     let mut session = tempo_gsm::session::Session::new();
-    let mut spin = 0usize;
+    let mut drop_banner = false;
     loop {
         if stop.load(Ordering::Relaxed) {
             break;
         }
-        // Parked while PTT is up: don't capture the operator's mic unless they're
-        // keyed, exactly as a phone rig shouldn't. When keyed, capture → encode →
-        // (loopback tap for now) → decode → play.
-        if !active.load(Ordering::Relaxed) {
-            std::thread::sleep(Duration::from_millis(DV_IDLE_SLEEP_MS));
-            continue;
-        }
-        let mic = backend.capture();
-        if !mic.is_empty() {
-            session.push_tx_audio(&mic);
-            tempo_gsm::session::loopback(&mut session);
-            let out = session.take_rx_audio();
-            if !out.is_empty() {
-                backend.play(&out);
+        // Always drive the live leg: drain inbound voice/control and refresh the
+        // SDES keep-alive, whether or not the operator is keyed. Voice the remote
+        // sends is decoded below and played regardless of PTT.
+        let mut leg_up = true;
+        if let Some(q) = qso.as_mut() {
+            let (voice, note) = q.poll();
+            if let Some(n) = note {
+                match n {
+                    Note::Connected => {
+                        tempo_core::applog::info("dv", "EchoLink link established (SDES)");
+                    }
+                    Note::RemoteBye => {
+                        tempo_core::applog::warn("dv", "EchoLink remote ended the call (BYE)");
+                    }
+                    Note::GiveUp => {
+                        tempo_core::applog::warn(
+                            "dv",
+                            "EchoLink connect timed out (no reply from destination)",
+                        );
+                    }
+                    Note::Info(s) => tempo_core::applog::info("dv", &format!("EchoLink: {s}")),
+                    Note::Chat(s) => tempo_core::applog::info("dv", &format!("EchoLink chat: {s}")),
+                }
             }
-            spin = 0;
-        } else {
-            spin += 1;
-            if spin >= 2 {
-                std::thread::sleep(Duration::from_millis(DV_IDLE_SLEEP_MS));
-                spin = 0;
+            for payload in voice {
+                session.feed_rx_bytes(&payload);
+            }
+            leg_up = q.is_up();
+        }
+        if !leg_up {
+            // The leg dropped on its own (remote hang-up / give-up). Log it once
+            // and stop keying the mic; keep the headset open so the operator can
+            // re-connect rather than losing audio devices unexpectedly.
+            if !drop_banner {
+                tempo_core::applog::warn("dv", "EchoLink connection lost");
+                drop_banner = true;
             }
         }
+
+        // Inbound decoded audio always plays (we hear the remote even while
+        // unkeyed).
+        let out = session.take_rx_audio();
+        if !out.is_empty() {
+            backend.play(&out);
+        }
+
+        // Send side: capture the mic only while keyed. Live mode encodes + ships
+        // over the UDP leg; loopback mode (no link) pipes straight back into the
+        // decoder to exercise the whole codec path offline.
+        if active.load(Ordering::Relaxed) {
+            match qso.as_mut() {
+                Some(q) if q.is_up() => {
+                    let mic = backend.capture();
+                    if !mic.is_empty() {
+                        session.push_tx_audio(&mic);
+                        let tx = session.take_tx_bytes();
+                        if !tx.is_empty() {
+                            q.send_audio(&tx);
+                        }
+                    }
+                }
+                // Loopback tap.
+                None => {
+                    let mic = backend.capture();
+                    if !mic.is_empty() {
+                        session.push_tx_audio(&mic);
+                        tempo_gsm::session::loopback(&mut session);
+                    }
+                }
+                _ => {}
+            }
+        }
+
+        // Park briefly so a quiet leg doesn't busy-spin the CPU; the card's own
+        // cadence means this is only a floor.
+        std::thread::sleep(Duration::from_millis(DV_IDLE_SLEEP_MS));
     }
     tempo_core::applog::info("dv", "dv audio loop stopped");
     Ok(())

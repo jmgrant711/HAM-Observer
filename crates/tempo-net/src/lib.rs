@@ -29,6 +29,7 @@
 pub mod aprsis;
 pub mod cluster;
 pub mod dxkeeper;
+pub mod echolink;
 pub mod flexcat;
 pub mod flexdisc;
 pub mod flexvita;
@@ -43,6 +44,7 @@ pub mod wsjtx;
 
 // Convenience re-exports for the common entry points.
 pub use cluster::{parse_dx_spot, ClusterSpot};
+pub use echolink::{parse_station_list, Station};
 pub use mqtt::subscribe as mqtt_subscribe;
 
 /// Upper bound (secs) on how long a feed loop (cluster telnet / MQTT) can take to
