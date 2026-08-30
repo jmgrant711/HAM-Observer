@@ -12,7 +12,7 @@
 //
 // Honesty rules (notify, never hide):
 // - the fallback names the failed surface and shows the real error + component stack,
-//   selectable, for a bug report (the frontend twin of 0.20.0's nexus-crash.txt);
+//   selectable, for a bug report (the frontend twin of 0.20.0's sloctop-crash.txt);
 // - `console.error` fires on every catch — nothing is swallowed silently;
 // - recovery is EXPLICIT: navigating to another section (`resetKey` change) or the
 //   fallback's action button. A crash that recurs on retry is caught and shown again.
@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: unknown, info: ErrorInfo) {
     // Loud by contract — a boundary must never turn a crash into silence.
-    console.error(`[nexus] ${this.props.label} crashed:`, error, info.componentStack)
+    console.error(`[sloctop] ${this.props.label} crashed:`, error, info.componentStack)
     this.setState({ stack: info.componentStack ?? null })
   }
 

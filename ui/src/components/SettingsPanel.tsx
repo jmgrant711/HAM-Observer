@@ -108,6 +108,7 @@ import { connState, dotClass, stateLabel, whenText } from '../settings/connHealt
 import { SettingsStation } from './SettingsStation'
 import { SetupHealth } from './SetupHealth'
 import { ThemeSwitcher } from './ThemeSwitcher'
+import type { Theme } from '../useTheme'
 import { LiveLevelMeter, LiveRxLevelDb } from './LiveMeters'
 import { WatchlistPanel } from './WatchlistPanel'
 import { MiniSpectrum } from './MiniSpectrum'
@@ -171,8 +172,8 @@ interface Props {
   onRerunWizard?: () => void
   /** Theme (Light/Dark) — moved here from the top bar (operator, 2026-08-10);
    * optional so hosts/tests without theme wiring render the tab unchanged. */
-  theme?: 'light' | 'dark' | 'ham'
-  onThemeChange?: (t: 'light' | 'dark' | 'ham') => void
+  theme?: Theme
+  onThemeChange?: (t: Theme) => void
 }
 
 /** Display order for the Features section's category groups. */
@@ -298,7 +299,7 @@ const APP_DEFAULT_BAUD = 38400
  *
  * ⚠️ Deliberately NOT here, and it stays that way: rigs whose declared max is merely low.
  * Hamlib does not enforce `serial_rate_min`/`_max` — measured, model 3085 opens clean at
- * 115,200 against a declared max of 19,200 — and Nexus drives Icoms past it on purpose (the
+ * 115,200 against a declared max of 19,200 — and SLOCTOP drives Icoms past it on purpose (the
  * native CI-V scope REQUIRES 115,200 on an IC-705, and `civ/scope.rs` records an IC-9700
  * verified at 57,600 against a declared 38,400). Only `min == max` is a fact; a range is not.
  */
@@ -356,7 +357,7 @@ export const baudForRig = (modelNum: number, currentBaud: number): number | null
  * rate. Five of the thirteen real-hardware entries declare a single rate that is not 9600, so
  * they were shipped unable to talk to their controller: SPID Rot2Prog 600, SPID Rot1Prog 1200,
  * Idiom Press Rotor-EZ / Hy-Gain DCU-1 / Green Heron RT-21 4800. It reads to the operator as
- * "Nexus doesn't work with my rotator" — the 2026-08-18 field report — because the wrong line
+ * "SLOCTOP doesn't work with my rotator" — the 2026-08-18 field report — because the wrong line
  * rate looks exactly like dead hardware.
  *
  * The basis is the rig side's, unchanged: **only `serial_rate_min == serial_rate_max` is a
@@ -3735,7 +3736,7 @@ export function SettingsPanel({
                       default, not its CAT default. Read the port out of the program.
 
                       ⚠️ THIS SENTENCE HAS BEEN WRONG TWICE. It first said TCI was "a WebSocket
-                      protocol Nexus can't drive" (false — Hamlib has a TCI backend). It was then
+                      protocol SLOCTOP can't drive" (false — Hamlib has a TCI backend). It was then
                       rewritten to send the operator to model 7, on the evidence that
                       `strings libhamlib-4.dll` contains `tci1x.c`. That does not follow, and it
                       was checked the wrong way: source strings can be present while the backend
@@ -3962,9 +3963,9 @@ export function SettingsPanel({
                     </button>
                     <span className="settings-hint">
                       {civBlocked === 'network' ? (
-                        'Not available on a network connection: the CI-V engine speaks to the radio over its serial port, and a LAN-connected radio has none for Nexus to open. Connect this radio by USB to use it.'
+                        'Not available on a network connection: the CI-V engine speaks to the radio over its serial port, and a LAN-connected radio has none for SLOCTOP to open. Connect this radio by USB to use it.'
                       ) : civBlocked === 'omnirig' ? (
-                        'Not available through OmniRig: OmniRig holds the COM port, so Nexus cannot open it to speak CI-V.'
+                        'Not available through OmniRig: OmniRig holds the COM port, so SLOCTOP cannot open it to speak CI-V.'
                       ) : (
                         <T k="settings.rigControl.icomNative.hint" tags={{ b: <strong /> }} />
                       )}
@@ -4982,9 +4983,9 @@ export function SettingsPanel({
             </p>
 
             {/* Sharing the rig with another program (#48, rogerloxton). A serial port is
-                exclusive-open, so while Nexus holds it nothing else can — which is why VarAC
-                and FreeDV cannot reach the radio and why the answer looks like "quit Nexus".
-                But Nexus does not hoard the rig: it drives it through Hamlib's rigctld, which
+                exclusive-open, so while SLOCTOP holds it nothing else can — which is why VarAC
+                and FreeDV cannot reach the radio and why the answer looks like "quit SLOCTOP".
+                But SLOCTOP does not hoard the rig: it drives it through Hamlib's rigctld, which
                 is a SERVER, and VarAC, FreeDV, WSJT-X, JS8Call, N1MM and fldigi all speak that
                 protocol as "Hamlib NET rigctl". Pointing them here shares the radio live, both
                 programs at once, no swapping cables and nothing to release.
@@ -5006,8 +5007,8 @@ export function SettingsPanel({
                       const text = await exportSettingsBundle()
                       const stamp = new Date().toISOString().slice(0, 10)
                       // The FILE NAME is invariant (batch 8): a translated word in it would
-                      // reduce a non-Latin locale's backup to `nexus-settings-.json`.
-                      const path = await saveTextToDownloads(`nexus-settings-${stamp}.json`, text)
+                      // reduce a non-Latin locale's backup to `sloctop-settings-.json`.
+                      const path = await saveTextToDownloads(`sloctop-settings-${stamp}.json`, text)
                       pushToast(t('settings.transmit.backup.done', { path }), 'success')
                     }, t('settings.transmit.backup.failed'))
                   }
@@ -5040,7 +5041,7 @@ export function SettingsPanel({
                 Hamlib daemon's port. The daemon is torn down by Test CAT and every CAT-config
                 save (eleven trigger fields), and rogerloxton's VarAC log shows what a shared
                 client sees when its server restarts or stalls behind our serial polling: empty
-                reads and doubled replies. The broker is Nexus itself answering from live state —
+                reads and doubled replies. The broker is SLOCTOP itself answering from live state —
                 microseconds, and it survives every reconfiguration. The Advanced broker toggle
                 that used to live separately is merged here: two share affordances meant neither
                 told the whole story. */}
@@ -5323,7 +5324,7 @@ export function SettingsPanel({
                   </label>
                   <span className="settings-hint">
                     When the station you messaged sends a complete message back, stop re-sending and
-                    mark yours "confirmed" (works even when the other side isn't Nexus). A real ACK
+                    mark yours "confirmed" (works even when the other side isn't SLOCTOP). A real ACK
                     still upgrades it to "Delivered ✓".
                   </span>
                 </div>
@@ -7634,7 +7635,7 @@ export function SettingsPanel({
                 <div className="settings-field">
                   <span className="settings-label">Diagnostic log</span>
                   <span className="settings-hint">
-                    Always on. A plain-text record of what Nexus did — startup steps, the CAT and
+                    Always on. A plain-text record of what SLOCTOP did — startup steps, the CAT and
                     audio device open, updater checks, and any failure — so a “it won’t start” or
                     “it stopped decoding” report has something to look at. Passwords, API keys and
                     tokens are masked before anything is written, so it is safe to attach to a bug

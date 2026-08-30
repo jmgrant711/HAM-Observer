@@ -2,7 +2,7 @@
  * APRS symbols — resolving a packet's symbol table + code to something drawable, and the artwork.
  *
  * An APRS station chooses an icon by two characters: a **symbol table identifier** and a **symbol
- * code**. Nexus drew every station as an identical grey dot, which threw all of that away — a
+ * code**. SLOCTOP drew every station as an identical grey dot, which threw all of that away — a
  * weather station, a truck on the interstate and the digipeater relaying them both looked the same.
  *
  * ## Why the artwork is drawn here rather than bundled
@@ -10,7 +10,7 @@
  * The obvious move is to bundle the aprs.fi icon set (`hessu/aprs-symbols`). Its licensing does not
  * survive review: the repo ships **no LICENSE file**, and its own `COPYRIGHT.md` marks the majority
  * of the core symbols "Licensing: Unknown", tracing them to an unidentified original author. Three
- * more are corporate trademarks. Nexus is GPL-3.0-only and publishes source, so "probably fine"
+ * more are corporate trademarks. SLOCTOP is GPL-3.0-only and publishes source, so "probably fine"
  * is not a licence. These glyphs are therefore original work, drawn from the protocol spec's
  * DESCRIPTIONS of what each symbol means — no third-party artwork, nothing to attribute.
  *

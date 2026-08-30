@@ -317,7 +317,7 @@ mod tests {
         }
     }
 
-    /// THE FIELD REPORT (2026-08, FT-847). His rig works in WSJT-X and not in Nexus, and
+    /// THE FIELD REPORT (2026-08, FT-847). His rig works in WSJT-X and not in SLOCTOP, and
     /// Auto-test found nothing on any port. The FT-847's CAT RATE is menu 37 and it offers
     /// **4800 / 9600 / 57600** — those three and nothing else. His radio is on 57600, which
     /// the sweep did not try, so the one tool that exists to find an unknown port could not

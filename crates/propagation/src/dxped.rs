@@ -102,7 +102,7 @@ impl DxpeditionPlan {
 
 /// The operator's needs — implemented by [`LogNeeds`] (from the ADIF log) or by
 /// [`NeedsSet`] (manual/demo). `mode` is the [`ModeClass`] being evaluated
-/// (Nexus work-now cards pass `Digital`).
+/// (SLOCTOP work-now cards pass `Digital`).
 pub trait OperatorNeeds {
     fn need(&self, entity: &str, band: Band, mode: ModeClass) -> NeedKind;
 }
@@ -508,7 +508,7 @@ impl DxpeditionTracker {
 
             // Active now → workable cards per needed band. Match needs on the
             // *resolver* entity (cty.dat canonical) so it lines up with the
-            // log-derived needs, not NG3K's free-text name. Nexus operates
+            // log-derived needs, not NG3K's free-text name. SLOCTOP operates
             // digital, so evaluate the Digital mode-class.
             let resolved = dxcc::resolve(&p.call);
             // A call resolving to a WAE/CQ-only entity (e.g. an IG9/IT9 IOTA op)

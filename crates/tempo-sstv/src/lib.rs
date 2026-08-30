@@ -1,17 +1,17 @@
 //! # tempo-sstv
 //!
-//! Nexus SSTV receiver **and transmitter** core. The receiver is vendored
+//! SLOCTOP SSTV receiver **and transmitter** core. The receiver is vendored
 //! from the MIT `slowrx` crate v0.5.3
 //! (<https://github.com/jasonherald/slowrx.rs>, commit `aa384b4`) — itself a
 //! pure-Rust port of [slowrx](https://github.com/windytan/slowrx) by Oona
 //! Räisänen (OH2EIQ). Significant portions of the algorithms are translated
 //! from the C source. See the [NOTICE file] for full attribution and license
-//! preservation, and `README.md` for what Nexus changed (crate rename,
+//! preservation, and `README.md` for what SLOCTOP changed (crate rename,
 //! CLI dropped, PD50/90/160/290 mode-table additions).
 //!
 //! ## Status
 //!
-//! Upstream `0.5.3` + Nexus PD additions. PD50/90/120/160/180/240/290 +
+//! Upstream `0.5.3` + SLOCTOP PD additions. PD50/90/120/160/180/240/290 +
 //! Robot 24/36/72 + Scottie 1 / Scottie 2 / Scottie DX + Martin 1 /
 //! Martin 2 decoding from raw audio. PD120/PD180 validated against ARISS Dec-2017;
 //! Robot 36 validated against the ARISS Fram2 corpus (see
@@ -22,7 +22,7 @@
 //! mode-family epics land. See
 //! <https://github.com/jasonherald/slowrx.rs/issues/9> for the V2 roadmap.
 //!
-//! The **transmitter** ([`encode`]) is original Nexus code: it synthesizes
+//! The **transmitter** ([`encode`]) is original SLOCTOP code: it synthesizes
 //! the full on-air transmission — standard two-segment calibration/VIS
 //! header + per-mode scanlines — for all 15 modes, directly at the caller's
 //! sample rate. Every mode is TX↔RX self-loopback-validated against the

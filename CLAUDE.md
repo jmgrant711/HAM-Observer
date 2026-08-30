@@ -1,6 +1,6 @@
-# Nexus — contributor & AI-agent guide
+# SLOCTOP — contributor & AI-agent guide
 
-Nexus is a Rust + Tauri amateur-radio operations center (~200K lines own code, 16+ crates,
+SLOCTOP is a Rust + Tauri amateur-radio operations center (~200K lines own code, 16+ crates,
 vendored WSJT-X DSP cores). This file is loaded by AI coding agents and read by humans; it holds
 the invariants that are expensive to rediscover. Architecture map: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -110,7 +110,7 @@ the invariants that are expensive to rediscover. Architecture map: [ARCHITECTURE
   a machine-local file outside the repo, never in it, and never in a test fixture.
 - **FT-mode TX/timing/QSO-sequencing changes** require explicit maintainer sign-off. WSJT-X
   behavior is a compatibility contract; on-air correctness cannot be verified in CI. A change that
-  makes Nexus behave differently from WSJT-X on the air needs sign-off even when it looks like an
+  makes SLOCTOP behave differently from WSJT-X on the air needs sign-off even when it looks like an
   improvement — restoring parity is the goal, not improving on it.
 - Transmit-path safety invariants are load-bearing: **never weaken one to fix a test.** The
   TX-enable latch (defaults OFF at launch and stays the universal TX gate), license-privilege

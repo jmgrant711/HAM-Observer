@@ -1,10 +1,10 @@
 # POTA/SOTA Hunter
 
-Nexus surfaces live Parks On The Air and Summits On The Air activators, annotates each spot with propagation evidence, and pre-tags your logbook with the correct ADIF fields — all from a single HUNT click.
+SLOCTOP surfaces live Parks On The Air and Summits On The Air activators, annotates each spot with propagation evidence, and pre-tags your logbook with the correct ADIF fields — all from a single HUNT click.
 
 ## Hunter-only stance
 
-Nexus's UI is **hunter-only** — no activator screen and no self-spotting. Activator-side `MY_SIG`/`MY_SIG_INFO`/`MY_SOTA_REF` fields are stored and round-trip through ADIF (an engine activation-tagging path exists but is not yet exposed in the UI). If you are activating a park or summit, use a separate spotting tool.
+SLOCTOP's UI is **hunter-only** — no activator screen and no self-spotting. Activator-side `MY_SIG`/`MY_SIG_INFO`/`MY_SOTA_REF` fields are stored and round-trip through ADIF (an engine activation-tagging path exists but is not yet exposed in the UI). If you are activating a park or summit, use a separate spotting tool.
 
 ## Spot feeds and poll cadence
 

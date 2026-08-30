@@ -4,7 +4,7 @@
 //! wspr.live is the community ClickHouse mirror of wsprnet.org, explicitly
 //! offered for free non-commercial projects ("You are allowed to use the
 //! services provided on wspr.live for your own research and projects, as long
-//! as the results are accessible free of charge for everyone") — which Nexus
+//! as the results are accessible free of charge for everyone") — which SLOCTOP
 //! is. Queries are read-only HTTP GETs carrying SQL; their policy asks every
 //! query to be bounded by time (and band where possible), so the fetch below
 //! always uses a 1-hour window for ONE tx callsign. Poll no faster than the

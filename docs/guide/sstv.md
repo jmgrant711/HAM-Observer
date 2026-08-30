@@ -108,7 +108,7 @@ the picture cannot.
 **Transmit** (a ⊞ pane) is the image chooser: a drop zone that takes a dragged
 file, a **Choose image…** button for the file dialog, and a preview canvas that
 shows the picture already resized to the selected mode's exact pixels. **Drop a
-photo at any size** — a 4032×3024 phone picture is fine. Nexus reads the file's
+photo at any size** — a 4032×3024 phone picture is fine. SLOCTOP reads the file's
 rotation tag first (so a portrait phone photo is not sent sideways), crops it to
 the mode's shape from the middle, and scales it down in steps so fine detail
 softens rather than breaking up into speckle. **Drag the preview** to choose which
@@ -126,7 +126,7 @@ Scottie 1 · 1:51 key-down`). Change the mode and it re-derives the crop at the 
 shape, keeping your framing.
 
 If a file cannot be sent the pane says so and keeps the picture you already had
-loaded. **iPhone HEIC photos are the common one**: Nexus has no HEVC decoder, so
+loaded. **iPhone HEIC photos are the common one**: SLOCTOP has no HEVC decoder, so
 it names the format and your two fixes (Settings ▸ Camera ▸ Formats ▸ **Most
 Compatible**, or Settings ▸ Photos ▸ Transfer to Mac or PC ▸ **Automatic**). JPEG,
 PNG, WebP, BMP and GIF all work; a GIF sends its first frame. A picture smaller
@@ -170,7 +170,7 @@ of reach.
    caption names the mode and the airtime. Expect a black frame for most of that
    time — see the limits below.
 5. The finished picture saves itself: it appears in the Gallery, and a PNG lands
-   in your Pictures folder under `Nexus SSTV`, beside a `gallery.json` of the
+   in your Pictures folder under `SLOCTOP SSTV`, beside a `gallery.json` of the
    metadata.
 
 <!-- TODO: capture screenshot — the Gallery pane with four received images: mixed modes (a PD-120 and two Robot 36), one card carrying a decoded FSK callsign badge, each caption showing UTC and dial frequency -->
@@ -182,7 +182,7 @@ The status line is the diagnosis, in order of what to do about it:
 1. **"The receiver is stopped"** — press **Arm**.
 2. **"no audio is reaching the decoder at all"** — the capture device is dead to
    the app. Point [Settings ▸ Radio ▸ Audio](settings-reference.md#audio) at the radio.
-   What you hear on the speaker says nothing about what Nexus is capturing, and
+   What you hear on the speaker says nothing about what SLOCTOP is capturing, and
    neither does the waterfall: it rides a separate tap.
 3. **"Audio is arriving but it is silent"** — right device, no level. Check the
    rig's audio output and RX Gain.
@@ -198,10 +198,10 @@ The status line is the diagnosis, in order of what to do about it:
    works — JPEG, PNG, WebP, BMP or GIF — and it is rotated upright, cropped and
    resized to the mode for you. Drag the preview to reframe it.
    (**Not** HEIC: see the note in the tour above.)
-3. Pick a mode in the bottom bar. Until you choose one, Nexus follows the band:
+3. Pick a mode in the bottom bar. Until you choose one, SLOCTOP follows the band:
    Scottie 1 on HF (the North American calling-frequency convention) and PD-120
    above 30 MHz (what ARISS uses).
-4. Press **Send**. Nexus switches the app to Phone so the image rides the phone
+4. Press **Send**. SLOCTOP switches the app to Phone so the image rides the phone
    segment — without moving your dial — then hands the encoded transmission to
    the gated transmit path. A refusal is a toast that names the reason: **no
    callsign set**, TX off, outside your license privileges, the transmitter
@@ -218,7 +218,7 @@ sanctioned ARISS uplink event. Send anyway?"
 1. Turn on **ISS SSTV auto-arm** in
    [Settings ▸ Digital ▸ SSTV](settings-reference.md#sstv). It is
    off by default.
-2. At AOS of a pass, Nexus saves your dial, tunes 145.800 FM and arms the
+2. At AOS of a pass, SLOCTOP saves your dial, tunes 145.800 FM and arms the
    receiver, telling you it has done so.
 3. ARISS transmits PD-120, which decodes here like anything else.
 4. At LOS it disarms and puts your dial back — but only if you are still parked
@@ -239,9 +239,9 @@ a callsign** in [Settings ▸ Station](settings-reference.md).
 identification at all.** An SSTV over is one continuous key-down of up to about
 five minutes carrying nothing but picture: no callsign was drawn into the image, no
 CW ident was sent after it, and the FSK ID that some stations append is something
-Nexus *reads*, not something it has ever transmitted. §97.119(b)(4) allows the call
+SLOCTOP *reads*, not something it has ever transmitted. §97.119(b)(4) allows the call
 to go out in the image itself when the picture is the communication, which is what
-the plate does — and because the longest over Nexus can key is PD-290 at about
+the plate does — and because the longest over SLOCTOP can key is PD-290 at about
 4:50, back-to-back images keep you inside the ten-minute rule with room to spare.
 
 The end-of-communication ident is still yours. If the QSO finishes on voice, or you
@@ -263,7 +263,7 @@ other station can read it":
   no amount of dragging the crop box can move your callsign off the edge.
 - **It is a fixed bitmap font, not system text**, so the letter shapes are the same
   on every machine and every build.
-- **It is proved by decoding it back.** Nexus's own test suite encodes a picture
+- **It is proved by decoding it back.** SLOCTOP's own test suite encodes a picture
   carrying the plate, runs it through the real decoder, and reads the callsign back
   out of the resulting pixels — for all fifteen modes, on a clean signal and at
   20 dB and 10 dB signal-to-noise. What that cannot prove is how *another*
@@ -308,17 +308,17 @@ other station can read it":
 - **Nothing here logs.** No QSO, no callsign field, no dupe check. On receive, the
   only callsign SSTV recovers is the FSK ID some stations append after the picture,
   which is best-effort, at most ten characters, and simply absent when the burst is
-  missing or garbled. Nexus does not transmit an FSK ID of its own — its own
+  missing or garbled. SLOCTOP does not transmit an FSK ID of its own — its own
   identification is the burned-in plate described above, which is human-readable
   rather than machine-readable.
 - **The resized picture is not kept.** The crop lives in the section while the app
   runs and is gone on restart; your original file is untouched and is the only copy
-  Nexus keeps. Sent images do not go into the Gallery — that folder means "what I
+  SLOCTOP keeps. Sent images do not go into the Gallery — that folder means "what I
   received".
 - **Robot 24 and Robot 36 carry a colour cast on the very top row**, an artifact
   of how those modes alternate colour information between lines. It is faithful
   to the reference decoder and it is in the saved image too.
-- **Transmit is sound card and PTT**, the same path FT8 uses: Nexus generates the
+- **Transmit is sound card and PTT**, the same path FT8 uses: SLOCTOP generates the
   audio and keys the rig. There is no rig-side SSTV generator, and a station whose
   audio is not routed to the transmitter sends nothing.
 - **One image at a time, no queue**, and the transmitter is shared: a send is

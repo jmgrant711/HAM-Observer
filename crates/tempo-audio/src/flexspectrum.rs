@@ -1,8 +1,8 @@
 //! FlexRadio native panadapter orchestrator (Wave 7) — behind the `device` feature (uses
 //! tempo-net's SmartSDR/VITA parsers and tempo-app's `Engine`).
 //!
-//! Two threads make a Flex slice's real RF panadapter appear in Nexus's waterfall:
-//! - a **TCP control** thread ([`FlexCat`]) registers Nexus as a SmartSDR client, creates a
+//! Two threads make a Flex slice's real RF panadapter appear in SLOCTOP's waterfall:
+//! - a **TCP control** thread ([`FlexCat`]) registers SLOCTOP as a SmartSDR client, creates a
 //!   panadapter centered on the dial, learns the pan's VITA **stream id** from the async status
 //!   stream, retunes the pan as the operator turns the dial, keeps the session alive, and
 //!   removes the pan on teardown; and
@@ -143,17 +143,17 @@ pub fn rf_span_hz(center_mhz: f64, span_hz: f64) -> (f64, f64) {
     (center - span_hz / 2.0, center + span_hz / 2.0)
 }
 
-/// The static SmartSDR commands to register Nexus as a client and route the UDP FFT + meters to us.
+/// The static SmartSDR commands to register SLOCTOP as a client and route the UDP FFT + meters to us.
 pub fn register_commands(udp_port: u16) -> Vec<String> {
     vec![
-        "client program Nexus".to_string(),
+        "client program SLOCTOP".to_string(),
         format!("client udpport {udp_port}"),
         "sub pan all".to_string(),
         "sub meter all".to_string(),
     ]
 }
 
-/// Convert a Flex S-meter reading (dBm, from the `SLC`/`LEVEL` meter) to Nexus's "dB relative to S9"
+/// Convert a Flex S-meter reading (dBm, from the `SLC`/`LEVEL` meter) to SLOCTOP's "dB relative to S9"
 /// convention (what `observe_rig_smeter` + the cockpit S-meter expect). S9 is −73 dBm on HF and
 /// −93 dBm at/above 30 MHz (VHF/UHF). Pure.
 pub fn smeter_dbm_to_rel_s9(dbm: f32, dial_hz: u64) -> i32 {
@@ -215,7 +215,7 @@ pub fn created_pan_id(code: u32, body: &str) -> Option<u32> {
 ///
 /// ⚠️ A FLEX IS A MULTI-CLIENT RADIO AND THIS CODE ASSUMED IT WAS ALONE (audit #1012/#1023).
 /// `sub pan all` is the literal all-clients subscription: SmartSDR's own GUI pan, a Maestro's, a
-/// second Nexus window's all arrive here. The worker took `pan_id` out of ANY `display pan …` body,
+/// second SLOCTOP window's all arrive here. The worker took `pan_id` out of ANY `display pan …` body,
 /// last-writer-wins, and then drove that borrowed object — `display pan set … center=`, `bw=`,
 /// `max_dbm=` on every dial move, and `display pan remove` on teardown. On the default Flex desk
 /// (model 2036's CAT is served by the SmartSDR suite, so the GUI is nearly always running) the
@@ -271,7 +271,7 @@ fn engine_flex_controls(engine: &Arc<Mutex<Engine>>) -> (f64, Option<i32>) {
         .unwrap_or((SPAN_HZ, None))
 }
 
-/// Does this slice meter belong to the slice Nexus is operating?
+/// Does this slice meter belong to the slice SLOCTOP is operating?
 ///
 /// Rejects only what it can PROVE is another slice's: both numbers known and different. A meter
 /// whose slice the radio did not state, or a CAT link whose port names no slice
@@ -281,7 +281,7 @@ fn meter_is_ours(def: &MeterDef, our_slice: Option<u16>) -> bool {
     !matches!((def.num, our_slice), (Some(theirs), Some(ours)) if theirs != ours)
 }
 
-/// Decode a batch of meter `(id, raw)` pairs against the registry and push the ones Nexus displays
+/// Decode a batch of meter `(id, raw)` pairs against the registry and push the ones SLOCTOP displays
 /// (S-meter / SWR / ALC / forward power) into the engine. Matches by source+name (ids are
 /// per-session), converts by unit. NOTE: the dBm→S9 and dBFS→ALC mappings are calibrated against the
 /// SmartSDR docs, verified on hardware pending.
@@ -646,7 +646,7 @@ mod tests {
     #[test]
     fn register_commands_route_udp_to_us() {
         let cmds = register_commands(52001);
-        assert_eq!(cmds[0], "client program Nexus");
+        assert_eq!(cmds[0], "client program SLOCTOP");
         assert_eq!(cmds[1], "client udpport 52001");
         assert_eq!(cmds[2], "sub pan all");
         assert_eq!(cmds[3], "sub meter all");

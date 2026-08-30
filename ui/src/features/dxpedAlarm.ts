@@ -20,8 +20,8 @@ import { pushToast } from '../toast'
 import type { DxpedWindow } from '../types'
 import { t } from '../i18n'
 
-const ALARMS_KEY = 'nexus.dxped.alarms'
-const FIRED_KEY = 'nexus.dxped.alarms.fired'
+const ALARMS_KEY = 'sloctop.dxped.alarms'
+const FIRED_KEY = 'sloctop.dxped.alarms.fired'
 const OPEN_THRESHOLD = 0.3
 const ALARM_BEEP_HZ = 990
 /** Beep cadence + how long the loop nags before giving up (dismiss stops it early). */

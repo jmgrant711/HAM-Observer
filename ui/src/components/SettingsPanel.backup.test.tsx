@@ -196,8 +196,8 @@ describe('backing up the station', () => {
     // every verb, and a null snapshot is exactly the "something went wrong" case the handler
     // must NOT treat as success.
     api.get('importSettingsBundle').mockResolvedValueOnce({ settings: defaultSettings })
-    const bundle = JSON.stringify({ kind: 'nexus-settings-backup', schema: 1, settings: {} })
-    const file = new File([bundle], 'nexus-backup.json', { type: 'application/json' })
+    const bundle = JSON.stringify({ kind: 'sloctop-settings-backup', schema: 1, settings: {} })
+    const file = new File([bundle], 'sloctop-backup.json', { type: 'application/json' })
     const before = api.get('getSettings').mock.calls.length
     fireEvent.change(input, { target: { files: [file] } })
 
@@ -205,7 +205,7 @@ describe('backing up the station', () => {
     // or nothing happens at all. Asserting the question appears is half the value of this test:
     // a destructive restore that skipped it would pass every other assertion here.
     await waitFor(() =>
-      expect(screen.getByText(/Replace your current setup with nexus-backup\.json\?/)).toBeTruthy(),
+      expect(screen.getByText(/Replace your current setup with sloctop-backup\.json\?/)).toBeTruthy(),
     )
     expect(api.get('importSettingsBundle')).not.toHaveBeenCalled()
     screen.getByRole('button', { name: 'Restore' }).click()

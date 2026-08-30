@@ -1,6 +1,6 @@
-# Nexus — Comprehensive Overview
+# SLOCTOP — Comprehensive Overview
 
-**Nexus is a free, GPLv3, all-mode amateur radio operations center for the desktop**: FT8/FT4
+**SLOCTOP is a free, GPLv3, all-mode amateur radio operations center for the desktop**: FT8/FT4
 digital with WSJT-X operational parity, a CW keying station, an SSB phone cockpit, a live
 propagation map and opening detector, an evidence-backed needs board, a POTA/SOTA hunter, a
 club-ready Field Day mode, a DXCC-first logbook with online-service connectors, and the original
@@ -15,9 +15,9 @@ how-to lives in the [operator manual](manual/).
 
 Five rules shape every feature, and knowing them makes the rest of this document predictable:
 
-1. **WSJT-X is the golden standard for digital behavior.** Where Nexus implements FT8/FT4, it
+1. **WSJT-X is the golden standard for digital behavior.** Where SLOCTOP implements FT8/FT4, it
    replicates stock WSJT-X operational behavior — the sequencer state table, decode cadence,
-   split arithmetic, UDP wire format — verified line-by-line against the WSJT-X source. Nexus
+   split arithmetic, UDP wire format — verified line-by-line against the WSJT-X source. SLOCTOP
    modernizes the *shell*, never the *protocol behavior* other operators and tools depend on.
 2. **Evidence or it didn't happen.** Propagation claims are anchored to the operator's own QTH
    and require corroboration: a band is "open" when stations near *you* are demonstrably hearing
@@ -26,9 +26,9 @@ Five rules shape every feature, and knowing them makes the rest of this document
 3. **One rig, one log, one needs engine.** All cockpits share the CAT layer, the ADIF logbook,
    and the awards/needs computation. Working a station from the map, the Needed board, the POTA
    hunter, or a cockpit is the same atomic path.
-4. **Part 97 first.** Nexus never transmits on launch; TX is an explicit operator latch. The
+4. **Part 97 first.** SLOCTOP never transmits on launch; TX is an explicit operator latch. The
    declared license class is enforced as a real sub-band transmit lockout. Coordinated QSY is
-   announced in the clear — Nexus contains no encryption, no obscured meaning, no secret hops.
+   announced in the clear — SLOCTOP contains no encryption, no obscured meaning, no secret hops.
 5. **Honest labels.** Modelled data says "modelled." A figure from the bench says so rather than
    passing as an on-air measurement. WFD
    scoring that can't be computed in-app shows raw counts instead of a fake total. The UI never
@@ -38,7 +38,7 @@ Five rules shape every feature, and knowing them makes the rest of this document
 
 ## The Operate cockpit — FT8/FT4 with WSJT-X parity
 
-The digital cockpit is the production core of Nexus, brought to operational parity with stock
+The digital cockpit is the production core of SLOCTOP, brought to operational parity with stock
 WSJT-X across a 207-row behavior matrix and exercised on the air daily.
 
 **The sequencer is WSJT-X's sequencer.** A seven-state machine maps one-to-one onto WSJT-X's
@@ -94,7 +94,7 @@ A casual/ragchew CW station in software, deliberately scoped: no contest serials
 the operator keys every message.
 
 Three keyer back-ends ship today: **CAT** (Hamlib `send_morse`; the rig generates Morse, speed
-pushed via KEYSPD), **Soundcard** (Nexus synthesizes PARIS-timed, click-free Morse — 5 ms
+pushed via KEYSPD), **Soundcard** (SLOCTOP synthesizes PARIS-timed, click-free Morse — 5 ms
 raised-cosine envelopes — through the TX audio path, for rigs without a CW keyer command), and
 **WinKeyer** (a K1EL WK1/2/3 hardware keyer over serial, port set via `winkeyer_port`).
 WPM runs 5–50 (default 25) with PgUp/PgDn on-the-fly nudge; Esc aborts instantly, clearing the
@@ -124,7 +124,7 @@ a timestamped WAV on disk with crash-safe headers and a 2-hour auto-stop. Licens
 enforcement hard-blocks PTT out of segment, the log strip pre-fills 59/SSB, and during Field Day
 it routes to the event log with class/section.
 
-*Not yet:* live mic-through-app audio bridge (use the rig's mic; Nexus handles canned
+*Not yet:* live mic-through-app audio bridge (use the rig's mic; SLOCTOP handles canned
 messages, recording, scope, CAT/PTT). FM voice — simplex and repeaters with shift and CTCSS
 tones — has shipped since this section was first written.
 
@@ -176,7 +176,7 @@ that knows the real date rules (4th Saturday of June; WFD's *last full weekend* 
 days in January), dupe checking per (call, band, mode-class), and a scoreboard showing its work:
 QSO points (phone 1, CW/digital 2) × the legal power multiplier (×1/×2/×5, clamped in the engine)
 + a 15-item ARRL bonus checklist = total. WFD deliberately shows raw counts only — its
-objectives math isn't ARRL's, and Nexus won't display a fake total.
+objectives math isn't ARRL's, and SLOCTOP won't display a fake total.
 
 It's **all-mode**: the digital sequencer runs the FD exchange autonomously once operator-
 initiated, and the CW and Phone cockpits' log strips become FD entries with class/section and
@@ -260,16 +260,16 @@ FTDI / CH340 / Prolific) and its per-OS driver story (with a download link when 
 one); native-USB rigs (IC-7300/705 class) fuzzy-match the product string against a curated
 ~50-model Hamlib table; and the matching audio CODEC is paired automatically. One click fills
 rig model, serial port, and audio in/out. Hamlib `rigctld` ships **inside the Windows
-installer** — spawned and supervised by Nexus (in a kill-on-exit Job Object, so a crash never
+installer** — spawned and supervised by SLOCTOP (in a kill-on-exit Job Object, so a crash never
 strands the COM port), never run by hand.
 
 The CAT layer speaks the full verb set the cockpits need — frequency, mode+passband, PTT, split
 + TX VFO, RIT/XIT, RF power, keyer speed, send_morse — with PTT and CAT as independent axes
 (VOX PTT with full CAT control is a first-class setup). A per-section **rig-mode policy** puts
 the radio in the right state per cockpit: DATA submode (PKTUSB — Yaesu DATA-U / Icom USB-D) for
-digital, CW for the keyer, band-correct sideband for phone. And Nexus can run a **CAT broker** —
+digital, CW for the keyer, band-correct sideband for phone. And SLOCTOP can run a **CAT broker** —
 a rigctld-compatible TCP server — so WSJT-X, N1MM+, or any Hamlib NET client shares the radio
-through Nexus instead of fighting over the COM port.
+through SLOCTOP instead of fighting over the COM port.
 
 The **first-run wizard** asks what you want to do — five goal cards (getting started, DX/awards,
 contesting, POTA/SOTA, 6m/VHF) — and shapes the feature set accordingly via a dependency-aware
@@ -338,5 +338,5 @@ Pi OS base.
 
 ---
 
-*Nexus is developed by KD9TAW. GPLv3. Not affiliated with ARRL, the WSJT
+*SLOCTOP is developed by KD9TAW. GPLv3. Not affiliated with ARRL, the WSJT
 Development Group, N3FJP, N1MM, QRZ.com, ClubLog, or eQSL — deep respect to all of them.*

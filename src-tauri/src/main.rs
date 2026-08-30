@@ -7,7 +7,7 @@
 
 // Native-crash reporter (Windows).
 //
-// Nexus is a Rust GUI over ~40 vendored Fortran DSP cores. A bug in that layer
+// SLOCTOP is a Rust GUI over ~40 vendored Fortran DSP cores. A bug in that layer
 // surfaces as an ACCESS VIOLATION (0xC0000005), not a Rust panic: `catch_unwind`
 // cannot contain it, no backtrace is printed, and the window simply vanishes.
 // All the operator can report is "it closed", and all Windows Error Reporting
@@ -16,11 +16,11 @@
 // Earning this module: the JT65 Call-CQ crash in 0.19.16 took a multi-day hunt
 // that a single stack would have ended immediately (it was `sync65.f90` indexing
 // `ccfblue(lagpk)` with an uninitialized `lagpk`). The report below names the
-// faulting MODULE, which is the question that matters first — Nexus itself, the
+// faulting MODULE, which is the question that matters first — SLOCTOP itself, the
 // Fortran runtime, WebView2, or Windows.
 //
 // It installs a vectored exception handler that fires FIRST-CHANCE, before the
-// process dies, and writes `nexus-crash.txt` next to the executable. It always
+// process dies, and writes `sloctop-crash.txt` next to the executable. It always
 // returns EXCEPTION_CONTINUE_SEARCH, so it only observes — the crash proceeds
 // exactly as it would without it.
 //
@@ -146,7 +146,7 @@ mod crashlog {
     /// Resolve `addr` to its owning module and append `name+0xoffset`.
     ///
     /// The module is the point of the whole exercise: it says whether the fault
-    /// is in Nexus itself, in the vendored Fortran's runtime (libgfortran), in
+    /// is in SLOCTOP itself, in the vendored Fortran's runtime (libgfortran), in
     /// WebView2, or in Windows.
     unsafe fn put_module_relative(addr: *mut c_void) {
         let mut module: *mut c_void = ptr::null_mut();
@@ -172,10 +172,10 @@ mod crashlog {
         put_hex(addr as usize - module as usize, 8);
     }
 
-    /// Append `nexus-crash.txt\0` at `cut` and try to write the report there.
+    /// Append `sloctop-crash.txt\0` at `cut` and try to write the report there.
     /// Returns false if the file could not be created.
     unsafe fn try_write(path: &mut [u16; 260], cut: usize) -> bool {
-        for (i, ch) in b"nexus-crash.txt\0".iter().enumerate() {
+        for (i, ch) in b"sloctop-crash.txt\0".iter().enumerate() {
             if cut + i >= 260 {
                 return false;
             }
@@ -207,7 +207,7 @@ mod crashlog {
 
     /// Write the report beside the executable, falling back to `%TEMP%`.
     ///
-    /// The fallback is the case that actually happens: the installer puts Nexus
+    /// The fallback is the case that actually happens: the installer puts SLOCTOP
     /// under Program Files, which a normal user cannot write to, so writing only
     /// beside the executable would silently produce nothing.
     unsafe fn flush() {
@@ -246,7 +246,7 @@ mod crashlog {
             return CONTINUE_SEARCH;
         }
 
-        put(b"Nexus native-crash report (see CHANGELOG for how to send this in)\r\n");
+        put(b"SLOCTOP native-crash report (see CHANGELOG for how to send this in)\r\n");
         put(b"exception : ACCESS_VIOLATION (0xc0000005)\r\n");
         put(b"faulting  : ");
         put_module_relative((*record).address);

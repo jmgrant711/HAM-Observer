@@ -1,10 +1,10 @@
 //! A rigctld-compatible TCP **server** — the "broker, not port hog" half of CAT.
 //!
-//! Nexus owns one connection to the radio; this server lets WSJT-X / N1MM / Log4OM
-//! (any Hamlib NET rigctl client) **share that radio through Nexus** by speaking the
+//! SLOCTOP owns one connection to the radio; this server lets WSJT-X / N1MM / Log4OM
+//! (any Hamlib NET rigctl client) **share that radio through SLOCTOP** by speaking the
 //! same text protocol Hamlib's `rigctld` does, on :4532. Every command is relayed to
-//! a [`RigBackend`] (Nexus's live rig state), so a logger setting the dial retunes
-//! Nexus too.
+//! a [`RigBackend`] (SLOCTOP's live rig state), so a logger setting the dial retunes
+//! SLOCTOP too.
 //!
 //! Pure protocol handling ([`handle_command`]) is unit-tested; the std-only TCP loop
 //! ([`serve`]) is covered by a localhost integration test. The one piece that needs a
@@ -16,7 +16,7 @@ use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
 use std::sync::Arc;
 
-/// The rig state the broker serves + the setters it relays. Implemented by Nexus's
+/// The rig state the broker serves + the setters it relays. Implemented by SLOCTOP's
 /// live rig bridge (real radio), the native CI-V daemon, and by a mock in tests.
 ///
 /// The extended verbs below default to `None` = **not implemented** (`RPRT -11`), so an
@@ -26,9 +26,9 @@ pub trait RigBackend: Send + Sync {
     fn freq_hz(&self) -> u64;
     fn mode(&self) -> (String, u32); // (mode, passband Hz)
     fn ptt(&self) -> bool;
-    /// True when Nexus ITSELF currently intends to transmit (a slot over, a tune carrier, or
+    /// True when SLOCTOP ITSELF currently intends to transmit (a slot over, a tune carrier, or
     /// manual phone PTT). The disconnect fail-safe unkey (`serve_connection`) consults this: it
-    /// must NOT unkey when Nexus is the one transmitting, because Nexus's own `Rig` is a client
+    /// must NOT unkey when SLOCTOP is the one transmitting, because SLOCTOP's own `Rig` is a client
     /// of this same broker and a transient reconnect of that connection would otherwise steal the
     /// active transmit (the IC-9700 native-CI-V flicker). Defaults false so the fail-safe still
     /// protects against an external client (WSJT-X/N1MM) that keyed then crashed.
@@ -55,7 +55,7 @@ pub trait RigBackend: Send + Sync {
     fn rx_ranges(&self) -> Option<Vec<(u64, u64)>> {
         None
     }
-    // ---- extended verbs (the full surface Nexus's own `Rig` client uses) ----
+    // ---- extended verbs (the full surface SLOCTOP's own `Rig` client uses) ----
     /// Read a level (`l NAME`). Return the reply VALUE line(s) without trailing newline
     /// (e.g. `"-12"` for STRENGTH dB, `"0.50"` for RFPOWER 0..1).
     fn level(&self, _name: &str) -> Option<String> {
@@ -271,7 +271,7 @@ fn canonical_line(line: &str) -> std::borrow::Cow<'_, str> {
 /// client (WSJT-X) uses — get/set freq (`f`/`F`), mode (`m`/`M`), PTT (`t`/`T`),
 /// VFO (`v`/`V`), split (`s`), `\dump_state`, `\chk_vfo`, `\get_powerstat`, `q` —
 /// each in both its short and `\long_name` spelling ([`canonical_line`]) — plus the
-/// extended verbs Nexus's own `Rig` client sends (levels `l`/`L`, funcs
+/// extended verbs SLOCTOP's own `Rig` client sends (levels `l`/`L`, funcs
 /// `u`/`U`, morse `b`/`\stop_morse`, split `S`/`I`/`X`, RIT/XIT `J`/`Z`, FM
 /// repeater `R`/`O`/`C`), which answer `RPRT -11` unless the backend implements them.
 pub fn handle_command(line: &str, backend: &dyn RigBackend) -> Handled {
@@ -453,19 +453,19 @@ pub fn serve_connection(stream: TcpStream, backend: Arc<dyn RigBackend>) {
     }
     // Connection ended with PTT still asserted by this client → fail-safe unkey.
     // `set_ptt(false)` (broker_ptt(false)) is always honored and idempotent, so
-    // this is safe even if Nexus itself is not transmitting.
-    // ...UNLESS Nexus itself is transmitting: its own Rig is a client of this broker, and a
-    // transient reconnect of that connection must not unkey the active over. Nexus's own TX
+    // this is safe even if SLOCTOP itself is not transmitting.
+    // ...UNLESS SLOCTOP itself is transmitting: its own Rig is a client of this broker, and a
+    // transient reconnect of that connection must not unkey the active over. SLOCTOP's own TX
     // safety (idle self-heal + daemon-Drop key-up) still recovers a genuinely stuck rig once
-    // Nexus stops wanting TX. This is the native-CI-V PTT-flicker fix.
+    // SLOCTOP stops wanting TX. This is the native-CI-V PTT-flicker fix.
     if asserted_ptt {
         if backend.owner_transmitting() {
             crate::civ::diag::note(
-                "rigctld_server: client disconnected with PTT asserted, but Nexus is transmitting → fail-safe SKIPPED (flicker fix)",
+                "rigctld_server: client disconnected with PTT asserted, but SLOCTOP is transmitting → fail-safe SKIPPED (flicker fix)",
             );
         } else {
             crate::civ::diag::note(
-                "rigctld_server: a PTT-asserting client disconnected, Nexus not transmitting → fail-safe unkey",
+                "rigctld_server: a PTT-asserting client disconnected, SLOCTOP not transmitting → fail-safe unkey",
             );
             backend.set_ptt(false);
         }
@@ -474,7 +474,7 @@ pub fn serve_connection(stream: TcpStream, backend: Arc<dyn RigBackend>) {
 }
 
 /// Run the broker accept loop, a thread per client. Blocks; spawn it on its own
-/// thread. Backed by `backend` (shared with Nexus's rig).
+/// thread. Backed by `backend` (shared with SLOCTOP's rig).
 pub fn serve(listener: TcpListener, backend: Arc<dyn RigBackend>) {
     for stream in listener.incoming().flatten() {
         // WinSock accept() inherits the listener's non-blocking mode (Linux doesn't).
@@ -487,7 +487,7 @@ pub fn serve(listener: TcpListener, backend: Arc<dyn RigBackend>) {
 }
 
 /// Like [`serve`], but returns (releasing the port) once `shutdown` is set — so the CAT
-/// broker can be turned on/off or re-pointed at a new port WITHOUT restarting Nexus.
+/// broker can be turned on/off or re-pointed at a new port WITHOUT restarting SLOCTOP.
 /// Accept is polled non-blocking ~5×/s so the flag is honored promptly.
 pub fn serve_until(
     listener: TcpListener,
@@ -524,7 +524,7 @@ pub enum PortReply {
     /// quiet for the whole budget. A rigctld that is merely slow lands here too — which is
     /// the safe side, because it only costs a spawn attempt.
     Silent,
-    /// A rigctld-protocol server (Hamlib's, or another Nexus's broker). Safe to share.
+    /// A rigctld-protocol server (Hamlib's, or another SLOCTOP's broker). Safe to share.
     Rigctld,
     /// Something answered, in some other protocol. Carries the first line it sent, trimmed
     /// and capped — evidence to quote back to the operator, never to act on silently.
@@ -540,7 +540,7 @@ const REPLY_SNIPPET_MAX: usize = 200;
 ///
 /// **Accept only what a rigctld actually says.** Hamlib 4.7.1 answers `\chk_vfo` with the bare
 /// `vfo_opt` flag — `"0\n"` (or `"1\n"` under `-o`), printed by `rigctl_parse.c` with the
-/// `RPRT` trailer suppressed. Nexus's own broker (and older Hamlib, per its man page) answers
+/// `RPRT` trailer suppressed. SLOCTOP's own broker (and older Hamlib, per its man page) answers
 /// `"CHKVFO 0\n"`. `RPRT <n>` is accepted as well: nothing but a rigctld-protocol server emits
 /// it, and it means the port understood the command even if it refused it.
 ///
@@ -620,7 +620,7 @@ pub fn probe_cat_port(addr: &str, timeout: std::time::Duration) -> PortReply {
     classify_probe_reply(&buf)
 }
 
-/// Probe whether a rigctld (or compatible broker — maybe another Nexus) is already
+/// Probe whether a rigctld (or compatible broker — maybe another SLOCTOP) is already
 /// listening on `addr`, so we can connect THROUGH it instead of fighting for the
 /// serial port. Short timeout; never blocks startup long.
 ///
@@ -827,7 +827,7 @@ mod tests {
     #[test]
     fn disconnect_failsafe_respects_owner_transmitting() {
         // A client that keyed (T 1) then dropped its connection: the fail-safe unkeys ONLY when
-        // Nexus itself is NOT transmitting. When Nexus IS on the air (its own Rig reconnecting),
+        // SLOCTOP itself is NOT transmitting. When SLOCTOP IS on the air (its own Rig reconnecting),
         // the fail-safe must stand down — else it steals the over (the IC-9700 CI-V flicker).
         use std::io::Write;
         use std::net::{TcpListener, TcpStream};
@@ -1180,7 +1180,7 @@ mod tests {
         rd.read_line(&mut line).unwrap();
         assert_eq!(line, "14074000\n");
 
-        // A logger sets the dial through the broker → Nexus's backend updates.
+        // A logger sets the dial through the broker → SLOCTOP's backend updates.
         client.write_all(b"F 21074000\n").unwrap();
         line.clear();
         rd.read_line(&mut line).unwrap();
@@ -1253,7 +1253,7 @@ mod tests {
         );
     }
 
-    /// The exact bytes a Hermes Lite 2 operator's Thetis sent Nexus (field report 2026-08).
+    /// The exact bytes a Hermes Lite 2 operator's Thetis sent SLOCTOP (field report 2026-08).
     /// Thetis's TCP/IP CAT server greets every client on connect with
     /// `#Thetis TCP/IP Cat - <window title>#;`.
     const THETIS_BANNER: &str =
@@ -1280,7 +1280,7 @@ mod tests {
     /// THE ROOT CAUSE of the Thetis field report. The probe used to end in
     /// `matches!(stream.read(&mut buf), Ok(n) if n > 0)` — true on ANY bytes, never once
     /// looking at them. Thetis's greeting IS those bytes, so a raw Kenwood-dialect CAT port
-    /// read as "a rigctld is already here", `open_cat` took the coexist branch, and Nexus
+    /// read as "a rigctld is already here", `open_cat` took the coexist branch, and SLOCTOP
     /// spoke rigctld protocol at a rig-CAT server until the deadline expired.
     #[test]
     fn a_raw_cat_greeting_is_not_a_rigctld() {
@@ -1307,7 +1307,7 @@ mod tests {
         // same daemon started with `-o`.
         assert_eq!(classify_probe_reply(b"0\n"), Rigctld);
         assert_eq!(classify_probe_reply(b"1\n"), Rigctld);
-        // Nexus's own broker, and older Hamlib per its man page.
+        // SLOCTOP's own broker, and older Hamlib per its man page.
         assert_eq!(classify_probe_reply(b"CHKVFO 0\n"), Rigctld);
         assert_eq!(classify_probe_reply(b"CHKVFO 0\r\n"), Rigctld);
         // Understood the command and refused it — still a rigctld.

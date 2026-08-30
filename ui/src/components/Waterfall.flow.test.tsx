@@ -24,7 +24,7 @@ vi.mock('../api', () => ({
   getSpectrumRow: () => Promise.resolve({ row: [], loHz: 200, hiHz: 4000 }),
 }))
 
-const FLOW_KEY = 'nexus.waterfall.flow'
+const FLOW_KEY = 'sloctop.waterfall.flow'
 
 beforeEach(() => {
   localStorage.clear()
@@ -110,7 +110,7 @@ describe('waterfall scroll direction', () => {
   })
 
   it('stays available in the 3D view (where it changes nothing) and says so', () => {
-    localStorage.setItem('nexus.waterfall.dss', '1')
+    localStorage.setItem('sloctop.waterfall.dss', '1')
     const btn = mount()
     expect(btn.isConnected).toBe(true)
     expect(btn.disabled).toBe(false)

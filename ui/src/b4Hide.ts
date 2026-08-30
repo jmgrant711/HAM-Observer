@@ -4,11 +4,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { surfaceGet, surfaceSet } from './features/windowScope'
 
-export const DECODE_HIDE_B4_KEY = 'nexus.decodes.hideB4'
-export const DECODE_HIDE_B4_BAND_KEY = 'nexus.decodes.hideB4Band'
-export const DECODE_HIDE_B4_OTHER_KEY = 'nexus.decodes.hideB4Other'
+export const DECODE_HIDE_B4_KEY = 'sloctop.decodes.hideB4'
+export const DECODE_HIDE_B4_BAND_KEY = 'sloctop.decodes.hideB4Band'
+export const DECODE_HIDE_B4_OTHER_KEY = 'sloctop.decodes.hideB4Other'
 
-const EVENT = 'nexus-b4-hide'
+const EVENT = 'sloctop-b4-hide'
 
 function fromStored(v: string | null): boolean | null {
   if (v === '1') return true
@@ -18,7 +18,7 @@ function fromStored(v: string | null): boolean | null {
 
 /** Roster's old single "Hide worked" flag — same meaning as the old all-B4 hide. */
 function loadLegacyRosterHideWorked(): boolean {
-  const raw = surfaceGet('nexus.roster.filters')
+  const raw = surfaceGet('sloctop.roster.filters')
   if (!raw) return false
   try {
     const o = JSON.parse(raw) as { hideWorked?: unknown }

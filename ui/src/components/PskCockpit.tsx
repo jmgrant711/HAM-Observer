@@ -682,7 +682,7 @@ export function PskCockpit({ snap, onSnap, active = true, onSetFrequency, onSetT
 
       {/* THE DRIVE HINT (the plan's ALC sentence): PSK31's shaped envelope IS the
           signal — a rig's ALC flattening it back to constant amplitude regenerates
-          the splatter (IMD) the shaping removed. Nexus already transmits at a modest
+          the splatter (IMD) the shaping removed. SLOCTOP already transmits at a modest
           default drive; this line is the operator's half. No auto-ALC, on purpose. */}
       <div className="psk-drive-hint" title={t('psk.drive.title')}>
         {t('psk.drive.text')}

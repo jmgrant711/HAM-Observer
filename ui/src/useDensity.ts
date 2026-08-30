@@ -12,7 +12,7 @@ import { useCallback, useEffect, useState } from 'react'
 export type Density = 'guided' | 'standard' | 'dense'
 export const DENSITY_STEPS: Density[] = ['guided', 'standard', 'dense']
 
-const STORAGE_KEY = 'nexus-density'
+const STORAGE_KEY = 'sloctop-density'
 
 function readInitial(): Density {
   const saved = localStorage.getItem(STORAGE_KEY)

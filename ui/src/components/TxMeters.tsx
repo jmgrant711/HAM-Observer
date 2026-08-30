@@ -112,7 +112,7 @@ export function TxMeters({
 
   // ON AIR via the ARBITER, not the FT slot flag (#57): `transmitting` is written only by
   // the slot/beacon path, so a voice or CW over — the overs Phone/CW actually key — never
-  // lit this pane even though the SWR/ALC/Po poll runs whenever Nexus keys the rig and the
+  // lit this pane even though the SWR/ALC/Po poll runs whenever SLOCTOP keys the rig and the
   // readings were sitting in the snapshot unshown. `txBusyReason` is Some for all seven
   // TX owners.
   const onAir = radio.transmitting || radio.txBusyReason != null || radio.rigKeyed === true

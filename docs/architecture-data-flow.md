@@ -1,4 +1,4 @@
-# Nexus — Architecture & Data Flow
+# SLOCTOP — Architecture & Data Flow
 
 How the app is wired: a Rust core that owns all state and every real-time deadline,
 a web front-end that pulls a snapshot and paints it, and one lock where they meet.

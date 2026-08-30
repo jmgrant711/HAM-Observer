@@ -33,29 +33,29 @@ afterEach(() => __resetDurableForTest())
 
 describe('migration off localStorage', () => {
   it('adopts a key that exists only in localStorage', async () => {
-    window.localStorage.setItem('nexus.watchlist', '["G0ABC"]')
+    window.localStorage.setItem('sloctop.watchlist', '["G0ABC"]')
     await loadDurable()
-    expect(durableGet('nexus.watchlist')).toBe('["G0ABC"]')
+    expect(durableGet('sloctop.watchlist')).toBe('["G0ABC"]')
     // The migration flush is debounced, so drive it rather than race the timer.
     await flushDurable()
     expect(mockSave).toHaveBeenCalled()
-    expect(mockSave.mock.calls[0][0]['nexus.watchlist']).toBe('["G0ABC"]')
+    expect(mockSave.mock.calls[0][0]['sloctop.watchlist']).toBe('["G0ABC"]')
   })
 
   it('does NOT resurrect a key the operator deleted', async () => {
     // The failure this prevents: treating an empty store as "not migrated yet" would re-adopt
     // from localStorage on every launch, so a deleted watchlist would keep coming back. The
     // test is absence FROM THE STORE, not emptiness OF the store.
-    window.localStorage.setItem('nexus.watchlist', '["STALE"]')
-    mockLoad.mockResolvedValue({ 'nexus.watchlist': '[]' })
+    window.localStorage.setItem('sloctop.watchlist', '["STALE"]')
+    mockLoad.mockResolvedValue({ 'sloctop.watchlist': '[]' })
     await loadDurable()
-    expect(durableGet('nexus.watchlist')).toBe('[]')
+    expect(durableGet('sloctop.watchlist')).toBe('[]')
   })
 
   it('leaves the localStorage copy in place as a rollback', async () => {
-    window.localStorage.setItem('nexus.profiles', '["home"]')
+    window.localStorage.setItem('sloctop.profiles', '["home"]')
     await loadDurable()
-    expect(window.localStorage.getItem('nexus.profiles')).toBe('["home"]')
+    expect(window.localStorage.getItem('sloctop.profiles')).toBe('["home"]')
   })
 
   it('migrates nothing when there is nothing to migrate', async () => {
@@ -66,45 +66,45 @@ describe('migration off localStorage', () => {
 
 describe('reads and writes', () => {
   it('prefers the durable copy over localStorage', async () => {
-    window.localStorage.setItem('nexus.navOrder', 'OLD')
-    mockLoad.mockResolvedValue({ 'nexus.navOrder': 'NEW' })
+    window.localStorage.setItem('sloctop.navOrder', 'OLD')
+    mockLoad.mockResolvedValue({ 'sloctop.navOrder': 'NEW' })
     await loadDurable()
-    expect(durableGet('nexus.navOrder')).toBe('NEW')
+    expect(durableGet('sloctop.navOrder')).toBe('NEW')
   })
 
   it('writes through to BOTH stores', async () => {
     await loadDurable()
-    durableSet('nexus.watchlist', '["M7XYZ"]')
+    durableSet('sloctop.watchlist', '["M7XYZ"]')
     // localStorage is updated synchronously so it never becomes the stale copy...
-    expect(window.localStorage.getItem('nexus.watchlist')).toBe('["M7XYZ"]')
+    expect(window.localStorage.getItem('sloctop.watchlist')).toBe('["M7XYZ"]')
     // ...and the durable flush carries the same value.
     await flushDurable()
-    expect(mockSave.mock.calls[mockSave.mock.calls.length - 1][0]['nexus.watchlist']).toBe('["M7XYZ"]')
+    expect(mockSave.mock.calls[mockSave.mock.calls.length - 1][0]['sloctop.watchlist']).toBe('["M7XYZ"]')
   })
 
   it('a delete sticks in both stores', async () => {
-    mockLoad.mockResolvedValue({ 'nexus.watchlist': '["G0ABC"]' })
+    mockLoad.mockResolvedValue({ 'sloctop.watchlist': '["G0ABC"]' })
     await loadDurable()
-    durableRemove('nexus.watchlist')
-    expect(durableGet('nexus.watchlist')).toBeNull()
+    durableRemove('sloctop.watchlist')
+    expect(durableGet('sloctop.watchlist')).toBeNull()
     await flushDurable()
-    expect('nexus.watchlist' in mockSave.mock.calls[mockSave.mock.calls.length - 1][0]).toBe(false)
+    expect('sloctop.watchlist' in mockSave.mock.calls[mockSave.mock.calls.length - 1][0]).toBe(false)
   })
 
   it('falls back to localStorage when the bridge is not there', async () => {
     // A test, a plain browser, or a bridge that failed. This must degrade to exactly the
     // pre-#28 behaviour rather than losing the read.
     mockLoad.mockRejectedValue(new Error('no bridge'))
-    window.localStorage.setItem('nexus.watchlist', '["FALLBACK"]')
+    window.localStorage.setItem('sloctop.watchlist', '["FALLBACK"]')
     await loadDurable()
-    expect(durableGet('nexus.watchlist')).toBe('["FALLBACK"]')
+    expect(durableGet('sloctop.watchlist')).toBe('["FALLBACK"]')
   })
 
   it('a failed flush does not lose the value', async () => {
     mockSave.mockRejectedValue(new Error('disk full'))
     await loadDurable()
-    durableSet('nexus.watchlist', '["KEPT"]')
+    durableSet('sloctop.watchlist', '["KEPT"]')
     await expect(flushDurable()).resolves.toBe(false)
-    expect(window.localStorage.getItem('nexus.watchlist')).toBe('["KEPT"]')
+    expect(window.localStorage.getItem('sloctop.watchlist')).toBe('["KEPT"]')
   })
 })

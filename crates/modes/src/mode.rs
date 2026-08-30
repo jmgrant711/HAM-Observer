@@ -757,7 +757,7 @@ impl Mode for Ft4Mode {
 /// nominal `delay_ms=100` for FT2 is DEAD CODE behind a `synchronize` flag that
 /// async FT2 always passes false). The original round-trip "proof" was the
 /// missing-positive-control trap: it encoded with our lead and decoded with our
-/// decoder, proving only that Nexus agreed with Nexus. At 0.0 a Nexus signal
+/// decoder, proving only that SLOCTOP agreed with SLOCTOP. At 0.0 a SLOCTOP signal
 /// reads dt ≈ −0.5 in our own slot-aligned window — as does every Decodium
 /// station's — and both ends keep the full ±1.0 s search margin.
 ///

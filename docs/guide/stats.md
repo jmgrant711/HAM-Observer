@@ -10,7 +10,7 @@ on the page counts your **whole** logbook unless this page says otherwise.
 Stats is on out of the box: a fresh install has it whether you finish the
 first-run wizard or skip it — the wizard turns everything on.
 [Settings ▸ Appearance ▸ Features](settings-reference.md#features) turns it on
-or off any time. If Stats is off when you log your first QSO, Nexus offers it
+or off any time. If Stats is off when you log your first QSO, SLOCTOP offers it
 once as a nudge — it never switches itself on.
 
 <!-- TODO: capture screenshot — the Stats dashboard on a log of a few thousand QSOs: the four-figure headline row above the card grid, with By band, By mode, By year and Top DXCC entities visible -->
@@ -119,7 +119,7 @@ cards.
 1. Open **Activity by hour (UTC)** and hover the tall bars for exact counts.
 2. Read the note under the chart first. If it says most of your log has no time
    of day, the histogram is describing your *timed* QSOs only — typically the
-   ones Nexus logged, not the ones you imported.
+   ones SLOCTOP logged, not the ones you imported.
 3. Use the shape to choose a session time, then check it against the band with
    [Connect](connect.md) — Stats tells you when *you* have been on, not when the
    band was open.

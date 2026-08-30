@@ -2,7 +2,7 @@
 // Measure WSJT-X's callsign predicates — the REAL Qt regexes, with their REAL flags — over a
 // deterministic corpus, and commit the measurements as a fixture.
 //
-// WHY THIS IS A GENERATOR AND NOT A HAND-WRITTEN TABLE. Nexus vendored WSJT-X's DSP and its
+// WHY THIS IS A GENERATOR AND NOT A HAND-WRITTEN TABLE. SLOCTOP vendored WSJT-X's DSP and its
 // 77-bit packer byte-identical, but `stdCall`, `genStdMsgs` and `genCQMsg` live in
 // `widgets/mainwindow.cpp` — a Qt GUI class with no counterpart in our vendor tree. So
 // `message.rs` RE-DERIVES by hand what upstream states as a regex, and that seam is where the
@@ -235,7 +235,7 @@ for (const c of REAL) {
   add(' ' + c + ' ')
 }
 
-// 5. ADVERSARIAL — where the FLAG semantics show, and the only place Nexus and upstream are
+// 5. ADVERSARIAL — where the FLAG semantics show, and the only place SLOCTOP and upstream are
 //    expected to disagree. ASCII whitespace (which Qt's non-UCP `\s` and Rust's `trim` both
 //    accept), the Unicode whitespace only Rust accepts, the trailing newline PCRE2's `$` lets
 //    through, and the Unicode case folds only Qt accepts.
@@ -256,11 +256,11 @@ process.stderr.write(`corpus: ${corpus.length} inputs\n`)
 
 // A curated subset for `base_callsign`. Storing it for all 20k inputs would double the fixture
 // for no coverage: `base_callsign` only does anything when a '/' is present, and the divergence
-// class Nexus deliberately owns is compound calls, which the real-world list enumerates.
+// class SLOCTOP deliberately owns is compound calls, which the real-world list enumerates.
 //
 // NORMALISED FORMS ONLY — uppercase, trimmed, unbracketed. `base_call` additionally strips an
 // i3=4 `<...>` wrapper and trims, which upstream does not do because upstream never sees a
-// bracketed token; comparing those would measure Nexus's own input handling against a function
+// bracketed token; comparing those would measure SLOCTOP's own input handling against a function
 // that was never asked the question, and bury the real finding (the SPLIT RULE differs) under a
 // hundred rows of noise.
 const baseSeen = new Set()

@@ -128,7 +128,7 @@ set(LIBTEMPO_SOURCES
     ${LIB}/ft8/chkcrc14a.f90
     ${LIB}/ft8/get_crc14.f90
 
-    # --- FT8 native decode (lib/ft8) : Nexus ---
+    # --- FT8 native decode (lib/ft8) : SLOCTOP ---
     #     Full-frame decode via the core primitives (ft8apset -> sync8 -> ft8b),
     #     wrapped behind a C ABI in ft8_cabi.f90 (no nzhsym/shmem machinery; the
     #     a7 cross-cycle AP table IS wired in via ft8_a7.f90 below).
@@ -156,7 +156,7 @@ set(LIBTEMPO_SOURCES
     ${LIB}/ft8/twkfreq1.f90               # fine frequency tweak (called by ft8b + ft4)
     ${LIB}/peakup.f90                     # parabolic peak interpolation (subtractft8)
 
-    # --- FT4 native decode (lib/ft4 + ft4_decode.f90) : Nexus ---
+    # --- FT4 native decode (lib/ft4 + ft4_decode.f90) : SLOCTOP ---
     #     Clean OO decoder (getcandidates4 -> sync4d -> get_ft4_bitmetrics ->
     #     decode174_91 -> subtractft4), wrapped behind a C ABI in ft4_cabi.f90.
     ${CMAKE_CURRENT_SOURCE_DIR}/ft4_cabi.f90
@@ -170,7 +170,7 @@ set(LIBTEMPO_SOURCES
     ${LIB}/ft4/get_ft4_bitmetrics.f90     # bit metrics (calls normalizebmet from ft8b)
     ${LIB}/ft4/subtractft4.f90            # signal subtraction (calls gen_ft4wave)
 
-    # --- FST4 native decode (lib/fst4 + fst4_decode.f90) : Nexus, RX-ONLY ---
+    # --- FST4 native decode (lib/fst4 + fst4_decode.f90) : SLOCTOP, RX-ONLY ---
     #     Same clean OO+callback shape as FT4 (no nzhsym/a7/shmem), wrapped behind
     #     a C ABI in fst4_cabi.f90. Decode only: there is no fst4_encode /
     #     fst4_gen_wave, and the Rust ModeKind reports Capabilities{tx:false} so
@@ -223,7 +223,7 @@ set(LIBTEMPO_SOURCES
     #     inference from the surrounding work, not a per-file determination, and a
     #     deliberate operator decision. See NOTICE, which says so plainly and
     #     names the cleaner path (Karn's libfec ships a stated-LGPL fano.c).
-    ${CMAKE_CURRENT_SOURCE_DIR}/wspr_cabi.c  # Nexus ENCODE shim -> get_wspr_channel_symbols
+    ${CMAKE_CURRENT_SOURCE_DIR}/wspr_cabi.c  # SLOCTOP ENCODE shim -> get_wspr_channel_symbols
                                           #   (already compiled below: the DECODER
                                           #   calls it at wsprd.c:1433 to subtract a
                                           #   decoded signal, so encode/decode share
@@ -244,7 +244,7 @@ set(LIBTEMPO_SOURCES
     #     NOT listed: wsprd/metric_tables.c is `#include`d into wsprd.c:835, and
     #     wsprd/nhash.c is already compiled above for MSK144's hashing.
 
-    # --- JT65 native decode (jt65_decode.f90 + lib/ftrsd) : Nexus, RX-ONLY ---
+    # --- JT65 native decode (jt65_decode.f90 + lib/ftrsd) : SLOCTOP, RX-ONLY ---
     #     The classic EME / weak-signal mode: 65-tone MFSK, a (63,12) Reed-Solomon
     #     code, and the LEGACY 72-bit packjt message layer (character*22 decodes),
     #     not the 77-bit packjt77 everything else here uses.
@@ -304,7 +304,7 @@ set(LIBTEMPO_SOURCES
     ${LIB}/slope.f90                      # linear detrend
     ${LIB}/ccf2.f90                       # cross-correlation (fchisq65.f90:58)
 
-    # --- MSK144 native decode (mskrtd + msk144/msk40 family) : Nexus, RX-ONLY ---
+    # --- MSK144 native decode (mskrtd + msk144/msk40 family) : SLOCTOP, RX-ONLY ---
     #     The METEOR-SCATTER mode. 72 ms frames repeated through the period, so a
     #     single ionised trail lasting a tenth of a second can carry a message.
     #
@@ -372,7 +372,7 @@ set(LIBTEMPO_SOURCES
     #     Decodium's own runtime calls — NOT the OO ft2_decode module.
     #
     #     ⚠️ normalizebmet is DELIBERATELY NOT VENDORED from Decodium's lib/ft2:
-    #     Nexus already links the free-standing normalizebmet from ft8/ft8b.f90
+    #     SLOCTOP already links the free-standing normalizebmet from ft8/ft8b.f90
     #     (FT4 and FST4 call it), and a second definition is a duplicate symbol.
     #     Decodium's own builds resolve to the ft8b copy too (verified in their
     #     shipped archives), so skipping the file reproduces their runtime
@@ -397,7 +397,7 @@ set(LIBTEMPO_SOURCES
     #     (ft2_params.f90 is an include, pulled by the files above; gfsk_pulse.f90
     #     in the same directory is already linked by the FT4 block.)
 
-    # --- Q65 native decode (lib/qra/q65 + q65_decode.f90) : Nexus, RX-ONLY ---
+    # --- Q65 native decode (lib/qra/q65 + q65_decode.f90) : SLOCTOP, RX-ONLY ---
     #     Q65 is the first vendored mode with a substantial C layer: the Q-ary RA
     #     LDPC codec is Nico Palermo's (IV3NWV) qracodes, C rather than Fortran,
     #     reached through the q65_subs.c shim. See NOTICE — it is a SEPARATE
@@ -652,7 +652,7 @@ target_link_libraries(ft4_acquire PRIVATE tempo_static m gfortran)
 # Verification executable F: native FT8 FALSE-ALARM gate — decode noise, expect
 # silence. The acquire tests above only measure yield (did we still find the
 # signal); nothing asserted that the decoder does not invent signals that are not
-# there. In Nexus a false decode reaches log_qso and the connector upload funnel,
+# there. In SLOCTOP a false decode reaches log_qso and the connector upload funnel,
 # so it is the more expensive direction of the two.
 # ---------------------------------------------------------------------------
 add_executable(ft8_false_alarm ${CMAKE_CURRENT_SOURCE_DIR}/../tests/ft8_false_alarm.c)

@@ -1,9 +1,9 @@
 /*
- * Nexus: native FT4 FALSE-ALARM test — decode noise, expect silence.
+ * SLOCTOP: native FT4 FALSE-ALARM test — decode noise, expect silence.
  *
  * FT4 mirror of ft8_false_alarm.c. Same argument: ft4_acquire.c proves the
  * decoder still finds signals that are there; nothing proved it does not invent
- * signals that are not. A false decode in Nexus reaches log_qso and then the
+ * signals that are not. A false decode in SLOCTOP reaches log_qso and then the
  * connector upload funnel (LoTW, QRZ, ClubLog, eQSL, PSK Reporter), so it
  * fabricates a contact in the operator's log and in someone else's award record.
  *

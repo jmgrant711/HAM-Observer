@@ -4,7 +4,7 @@ import { t } from '../i18n'
 import { searchSettings, type SettingsHit } from '../settings/registry'
 
 /**
- * Find a setting by name — the answer to "I know Nexus can do this, I cannot find where".
+ * Find a setting by name — the answer to "I know SLOCTOP can do this, I cannot find where".
  *
  * This is item B6 of the approved 0.17 settings plan, three batches late. The audit that
  * produced that plan called 230 controls without search "disqualifying"; it is 280-odd now, and

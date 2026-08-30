@@ -1,4 +1,4 @@
-! Nexus: C ABI wrapper for native JT65 decode, built on the vendored WSJT-X GPL
+! SLOCTOP: C ABI wrapper for native JT65 decode, built on the vendored WSJT-X GPL
 ! modem sources (jt65_decode.f90 + lib/ftrsd).
 !
 ! JT65 is the classic weak-signal / EME mode: 65-tone MFSK, one tone per 372 ms,

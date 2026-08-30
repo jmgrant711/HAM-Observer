@@ -301,12 +301,12 @@ mod tests {
     #[test]
     fn the_login_goes_out_unprompted_on_the_first_feed() {
         // APRS-IS never prompts. A client that waits for one waits forever.
-        let mut s = Session::new("user KD9TAW pass -1 vers Nexus 0.21.1\r\n");
+        let mut s = Session::new("user KD9TAW pass -1 vers SLOCTOP 0.21.1\r\n");
         let out = s.feed(b"");
         assert_eq!(
             out,
             vec![Action::Send(
-                b"user KD9TAW pass -1 vers Nexus 0.21.1\r\n".to_vec()
+                b"user KD9TAW pass -1 vers SLOCTOP 0.21.1\r\n".to_vec()
             )]
         );
         assert!(s.feed(b"").is_empty(), "and only once");
@@ -419,7 +419,7 @@ mod tests {
         pump(
             &wire[..],
             &mut sent,
-            "user KD9TAW pass 12345 vers Nexus 0.21.1\r\n",
+            "user KD9TAW pass 12345 vers SLOCTOP 0.21.1\r\n",
             &mut |line| got.push(String::from_utf8_lossy(line).into_owned()),
             &stop,
             &state,
@@ -431,7 +431,7 @@ mod tests {
         assert_eq!(got, vec!["XE2N-10>APDW16,qAR,XE2N-10:!2537.90NR10014.20W&"]);
         let sent = String::from_utf8_lossy(&sent);
         assert!(
-            sent.starts_with("user KD9TAW pass 12345 vers Nexus 0.21.1\r\n"),
+            sent.starts_with("user KD9TAW pass 12345 vers SLOCTOP 0.21.1\r\n"),
             "{sent}"
         );
         assert!(
@@ -459,7 +459,7 @@ mod tests {
         pump(
             &wire[..],
             &mut sent,
-            "user N0CALL pass -1 vers Nexus 0.21.1\r\n",
+            "user N0CALL pass -1 vers SLOCTOP 0.21.1\r\n",
             &mut |_| {},
             &AtomicBool::new(false),
             &state,
@@ -468,7 +468,7 @@ mod tests {
         )
         .unwrap();
         let sent = String::from_utf8_lossy(&sent);
-        assert_eq!(sent, "user N0CALL pass -1 vers Nexus 0.21.1\r\n");
+        assert_eq!(sent, "user N0CALL pass -1 vers SLOCTOP 0.21.1\r\n");
         assert_eq!(state.uploaded.load(Ordering::Relaxed), 0);
         assert!(!state.verified.load(Ordering::Relaxed));
         assert_eq!(

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 //
 // Field report 2026-08: a Hermes Lite 2 owner running Thetis could not make CAT work in
-// Nexus (it worked in WSJT-X), and got it going by picking a FlexRadio profile. Two things
+// SLOCTOP (it worked in WSJT-X), and got it going by picking a FlexRadio profile. Two things
 // in this panel were part of that: "Network (FlexRadio / remote)" told an SDR operator the
 // row was not for them, and the two Flex native-stream toggles were gated on the rig model's
 // NAME containing "flex" — which the PowerSDR entry's label matched, offering a SmartSDR
@@ -176,7 +176,7 @@ describe('the port hint tells the truth about TCI', () => {
   // ⚠️ THIS HINT HAS BEEN WRONG TWICE, IN OPPOSITE DIRECTIONS. Both are pinned here so a
   // third wording cannot revive either.
   //
-  //   1. It shipped saying the TCI Server box is "a WebSocket protocol Nexus can't drive".
+  //   1. It shipped saying the TCI Server box is "a WebSocket protocol SLOCTOP can't drive".
   //      Too strong: Hamlib has a TCI backend, so the flat denial was false.
   //   2. It was then rewritten to send the operator to model 7 — on the evidence that
   //      `strings libhamlib-4.dll` contains `tci1x.c`. That inference does not hold. Source

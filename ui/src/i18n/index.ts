@@ -2,7 +2,7 @@
 //
 // Zero dependencies, on purpose. The alternatives (react-i18next, LinguiJS, react-intl) all
 // carry a plugin/backend architecture — loaders that fetch catalogs, language detectors, ICU
-// message compilers — that this application must not have: Nexus runs in a field-day tent with
+// message compilers — that this application must not have: SLOCTOP runs in a field-day tent with
 // no network, so every catalog is a static import, and the plural data every one of those
 // libraries ships is already in the webview as `Intl.PluralRules`. What is left after removing
 // what we must not use is this file. See `docs/guide/i18n.md` for the full comparison.
@@ -112,10 +112,10 @@ export function availableLocales(): string[] {
 }
 
 /** Fired on a real locale CHANGE, same-window. A `storage` event only reaches OTHER windows,
- *  and Nexus's pop-outs are other windows — both are listened for (see `useLocale`). */
-export const LOCALE_EVENT = 'nexus-locale-changed'
+ *  and SLOCTOP's pop-outs are other windows — both are listened for (see `useLocale`). */
+export const LOCALE_EVENT = 'sloctop-locale-changed'
 /** Where the operator's choice persists. Read synchronously at startup, before first paint. */
-export const LOCALE_KEY = 'nexus.locale'
+export const LOCALE_KEY = 'sloctop.locale'
 
 /**
  * Switch the prose locale. An unknown locale is IGNORED and English stays active — a typo in a
@@ -142,7 +142,7 @@ export function setLocale(locale: string): void {
  * Apply the stored locale, or the OS one when there is no stored choice.
  *
  * Called once before first paint. The OS default is deliberate — an operator running a German
- * Windows gets a German Nexus without being asked, which is the "works without being configured"
+ * Windows gets a German SLOCTOP without being asked, which is the "works without being configured"
  * premise — and it is matched by LANGUAGE ONLY (`de-AT` → `de`): a region-specific catalog we do
  * not ship must not silently fall back to English when the language one exists.
  */

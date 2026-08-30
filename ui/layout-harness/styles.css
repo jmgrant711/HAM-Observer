@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Nexus UI — hand-written CSS, themed via CSS variables.
+   SLOCTOP UI — hand-written CSS, themed via CSS variables.
    Themes: Light (sunlight), Dark (shack).
    Modern flat hierarchy, one accent, semantic state colors, system sans.
    =========================================================================== */
@@ -7041,7 +7041,7 @@ input.cw-pitch::-webkit-inner-spin-button {
   color: var(--text-faint);
 }
 /* "Log a contact from another radio" — opt-in override of band / freq / mode / UTC time for a
-   QSO made on a rig NOT connected to Nexus (e.g. a V/UHF radio). Collapsed by default; the
+   QSO made on a rig NOT connected to SLOCTOP (e.g. a V/UHF radio). Collapsed by default; the
    closed form logs the live rig + now, exactly as before. */
 .le-override {
   margin-top: var(--space-1);
@@ -12358,7 +12358,7 @@ select.settings-input {
   flex-wrap: wrap;
 }
 
-/* Receive-only tiers (Q65, MSK144, FST4, FST4W, JT65, WSPR). Nexus decodes these
+/* Receive-only tiers (Q65, MSK144, FST4, FST4W, JT65, WSPR). SLOCTOP decodes these
    and will not transmit them, so the tile reads visually as "listening" — a
    dashed edge and an RX slot label — rather than looking like a mode you can
    call CQ on. The guard itself is modes::tx_mode() in the engine; this is only

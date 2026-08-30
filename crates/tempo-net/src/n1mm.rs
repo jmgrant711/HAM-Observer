@@ -2,14 +2,14 @@
 //! (official: n1mmwp.hamdocs.com/appendices/external-udp-broadcasts/).
 //!
 //! N1MM-networked clubs run aggregation dashboards (n1mm_view-style) that
-//! consume these datagrams; emitting them per Field Day QSO makes Nexus a
+//! consume these datagrams; emitting them per Field Day QSO makes SLOCTOP a
 //! first-class station on that network. Emit-only: N1MM itself never accepts
 //! inbound contactinfo (its UDP intake is spectrum/freq data only).
 //!
 //! The same datagram serves a SECOND audience, which is why the fields here are
 //! not all contest fields: live map/dashboard consumers (OpenHamClock,
 //! GridTracker) plot each broadcast contact as it is logged, contest or not. So
-//! Nexus emits contactinfo on two paths — per Field Day contact from the radio
+//! SLOCTOP emits contactinfo on two paths — per Field Day contact from the radio
 //! loop, and (when the operator enables it) per ORDINARY logged QSO from the
 //! shell's log forwarder. Those two read disjoint logs, so a contact is never
 //! broadcast twice; the invariant is pinned by
@@ -48,7 +48,7 @@ pub struct N1mmContact {
     /// and wrong for every other: a two-radio operator's whole session was attributed to radio
     /// 1, and SILENTLY — the receiving logger has no way to tell a wrong radio number from a
     /// right one, so nothing surfaces until someone reads the log and the bands do not make
-    /// sense. Nexus supports simultaneous radios, so this is ordinary operating, not a corner.
+    /// sense. SLOCTOP supports simultaneous radios, so this is ordinary operating, not a corner.
     pub radionr: u32,
     /// RX/TX frequency in units of 10 Hz (N1MM convention).
     pub freq_10hz: u64,

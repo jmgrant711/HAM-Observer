@@ -62,13 +62,13 @@ describe('the surface this window is', () => {
     // …and the keys they produce are genuinely distinct, which is the property that matters.
     const keyOf = (search: string) => {
       window.history.replaceState({}, '', search)
-      return scopedKey('nexus.waterfall.zoom', 'surface')
+      return scopedKey('sloctop.waterfall.zoom', 'surface')
     }
     const wf = keyOf('/?panel=waterfall')
     const op = keyOf('/?panel=operate')
     const bare = keyOf('/')
     expect(new Set([wf, op, bare]).size).toBe(3)
-    expect(bare).toBe('nexus.waterfall.zoom') // main stays BARE — zero migration
+    expect(bare).toBe('sloctop.waterfall.zoom') // main stays BARE — zero migration
   })
 
   it('still separates instances of the SAME view, for when w<n> is un-gated', () => {
@@ -95,33 +95,33 @@ describe('isolation: a second window cannot overwrite the first', () => {
   })
 
   it('keeps two extra surfaces apart from each other, not just from main', () => {
-    asSurface('w2', () => surfaceSet('nexus.split.operate.waterfall', '40'))
-    asSurface('w3', () => surfaceSet('nexus.split.operate.waterfall', '15'))
-    expect(asSurface('w2', () => surfaceGet('nexus.split.operate.waterfall'))).toBe('40')
-    expect(asSurface('w3', () => surfaceGet('nexus.split.operate.waterfall'))).toBe('15')
+    asSurface('w2', () => surfaceSet('sloctop.split.operate.waterfall', '40'))
+    asSurface('w3', () => surfaceSet('sloctop.split.operate.waterfall', '15'))
+    expect(asSurface('w2', () => surfaceGet('sloctop.split.operate.waterfall'))).toBe('40')
+    expect(asSurface('w3', () => surfaceGet('sloctop.split.operate.waterfall'))).toBe('15')
   })
 
   it('inherits the main window once, then diverges for good', () => {
-    // Why inherit at all: nexus.connect.projection exists PRECISELY so a torn-off map
+    // Why inherit at all: sloctop.connect.projection exists PRECISELY so a torn-off map
     // opens on the projection you were already using, instead of a cold per-surface read
     // resetting it to whatever the intent preset says. Inheriting is free in the other
     // direction: the first write in the pop-out makes it that window's own.
     // (This used to cite pota's preset as the flat world map — pota is a globe as of
     // 2026-07-26, but the inheritance guarantee is what this test is about either way.)
-    surfaceSet('nexus.connect.projection', 'globe')
-    expect(asSurface('w2', () => surfaceGet('nexus.connect.projection'))).toBe('globe')
-    asSurface('w2', () => surfaceSet('nexus.connect.projection', 'world'))
-    surfaceSet('nexus.connect.projection', 'aeqd')
-    expect(asSurface('w2', () => surfaceGet('nexus.connect.projection'))).toBe('world')
-    expect(surfaceGet('nexus.connect.projection')).toBe('aeqd')
+    surfaceSet('sloctop.connect.projection', 'globe')
+    expect(asSurface('w2', () => surfaceGet('sloctop.connect.projection'))).toBe('globe')
+    asSurface('w2', () => surfaceSet('sloctop.connect.projection', 'world'))
+    surfaceSet('sloctop.connect.projection', 'aeqd')
+    expect(asSurface('w2', () => surfaceGet('sloctop.connect.projection'))).toBe('world')
+    expect(surfaceGet('sloctop.connect.projection')).toBe('aeqd')
   })
 
   it('never invents a suffixed key for the main surface', () => {
     // The zero-migration guarantee at the storage layer, not just the key layer: an
     // upgraded operator's disk must gain no `.main` twin of anything.
-    surfaceSet('nexus.view', 'logbook')
+    surfaceSet('sloctop.view', 'logbook')
     surfaceSet('tempo-right-rail-w', '340')
-    expect(Object.keys(localStorage).sort()).toEqual(['nexus.view', 'tempo-right-rail-w'])
+    expect(Object.keys(localStorage).sort()).toEqual(['sloctop.view', 'tempo-right-rail-w'])
   })
 
   it('survives storage being blocked, on both the read and the write', () => {
@@ -133,8 +133,8 @@ describe('isolation: a second window cannot overwrite the first', () => {
       },
     })
     try {
-      expect(() => surfaceSet('nexus.view', 'operate')).not.toThrow()
-      expect(surfaceGet('nexus.view')).toBeNull()
+      expect(() => surfaceSet('sloctop.view', 'operate')).not.toThrow()
+      expect(surfaceGet('sloctop.view')).toBeNull()
     } finally {
       Object.defineProperty(window, 'localStorage', real)
     }
@@ -150,7 +150,7 @@ describe('an upgraded operator: a pop-out cannot rewrite what is already on disk
     // rewritten value here, not as a theory about which call site was migrated.
     localStorage.setItem('tempo-right-rail-w', '420')
     localStorage.setItem('tempo-left-rail-w', '300')
-    localStorage.setItem('nexus-ui-scale-mode', '125')
+    localStorage.setItem('sloctop-ui-scale-mode', '125')
     const before = { ...localStorage }
 
     window.history.replaceState({}, '', '/?panel=needed') // a torn-off window = surface `needed`
@@ -162,13 +162,13 @@ describe('an upgraded operator: a pop-out cannot rewrite what is already on disk
     // Main's values: untouched, byte for byte.
     expect(localStorage.getItem('tempo-right-rail-w')).toBe('420')
     expect(localStorage.getItem('tempo-left-rail-w')).toBe('300')
-    expect(localStorage.getItem('nexus-ui-scale-mode')).toBe('125')
+    expect(localStorage.getItem('sloctop-ui-scale-mode')).toBe('125')
     expect(Object.fromEntries(Object.keys(before).map((k) => [k, localStorage.getItem(k)]))).toEqual(
       before,
     )
     // The pop-out's own choices landed beside them, never on top of them.
     expect(localStorage.getItem('tempo-right-rail-w.needed')).toBe('280')
-    expect(localStorage.getItem('nexus-ui-scale-mode.needed')).toBe('75')
+    expect(localStorage.getItem('sloctop-ui-scale-mode.needed')).toBe('75')
     // …and it invented nothing else: every new key is a twin suffixed with THIS surface.
     // Suffixing with the surface rather than a bare instance is what keeps a second pop-out
     // (say the torn-off waterfall) from landing on this one's keys as well as on main's.
@@ -180,13 +180,13 @@ describe('an upgraded operator: a pop-out cannot rewrite what is already on disk
 describe('shared state stays shared', () => {
   it('a station-level list written in a pop-out is visible from the main window', () => {
     asSurface('w2', () => saveWatchlist([newWatchFilter('call', 'T33T')]))
-    expect(localStorage.getItem('nexus.watchlist')).not.toBeNull()
+    expect(localStorage.getItem('sloctop.watchlist')).not.toBeNull()
     expect(loadWatchlist().map((f) => f.value)).toEqual(['T33T'])
   })
 
   it('a global key resolves identically from every surface', () => {
     for (const inst of ['main', 'w2', 'w3', 'r5']) {
-      expect(scopedKey('nexus.dxped.alarms.fired', 'global', inst)).toBe('nexus.dxped.alarms.fired')
+      expect(scopedKey('sloctop.dxped.alarms.fired', 'global', inst)).toBe('sloctop.dxped.alarms.fired')
     }
   })
 
@@ -194,10 +194,10 @@ describe('shared state stays shared', () => {
     // The failure this prevents: three windows open, a DXpedition window opens, and the
     // operator gets the same "work it now" alert three times because each window thinks
     // it fired first. The seen set must key identically from every surface.
-    asSurface('w2', () => writeSeen('nexus-journey-seen', new Set(['first-dx'])))
-    expect(localStorage.getItem('nexus-journey-seen')).toBe('["first-dx"]')
-    expect([...(readSeen('nexus-journey-seen') ?? [])]).toEqual(['first-dx'])
-    expect([...(asSurface('w3', () => readSeen('nexus-journey-seen')) ?? [])]).toEqual(['first-dx'])
+    asSurface('w2', () => writeSeen('sloctop-journey-seen', new Set(['first-dx'])))
+    expect(localStorage.getItem('sloctop-journey-seen')).toBe('["first-dx"]')
+    expect([...(readSeen('sloctop-journey-seen') ?? [])]).toEqual(['first-dx'])
+    expect([...(asSurface('w3', () => readSeen('sloctop-journey-seen')) ?? [])]).toEqual(['first-dx'])
   })
 
   it('sessionStorage is already per-webview, so the localStorage half must carry dedupe', () => {

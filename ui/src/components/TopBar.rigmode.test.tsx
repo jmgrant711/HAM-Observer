@@ -70,7 +70,7 @@ describe('TopBar mode readout', () => {
     expect(screen.queryByRole('group', { name: 'Phone mode' })).toBeNull()
   })
 
-  it('flags the rig sitting in a different mode than Nexus believes', () => {
+  it('flags the rig sitting in a different mode than SLOCTOP believes', () => {
     renderBar(radio({ sideband: 'USB', rigMode: 'FM', rigConfirmed: true }))
     expect(screen.getByText('rig: FM')).toBeTruthy()
   })
@@ -80,7 +80,7 @@ describe('TopBar mode readout', () => {
     expect(screen.queryByText(/^rig:/)).toBeNull()
   })
 
-  // PKTUSB/USB-D is USB with the rear jack live — the same sideband, and what Nexus
+  // PKTUSB/USB-D is USB with the rear jack live — the same sideband, and what SLOCTOP
   // deliberately commands for FT8/FT4. Flagging it outside a cockpit would cry wolf on
   // every digital QSO.
   it('treats the data variants as the same sideband family', () => {
@@ -88,7 +88,7 @@ describe('TopBar mode readout', () => {
     expect(screen.queryByText(/^rig:/)).toBeNull()
   })
 
-  // …and FM has a data variant too, since Nexus started commanding PKTFM for an SSTV image on
+  // …and FM has a data variant too, since SLOCTOP started commanding PKTFM for an SSTV image on
   // an FM channel. A Hamlib backend reports an FTDX10 in DATA-FM as PKTFM, so without this the
   // bar cried wolf for the length of every picture.
   it('treats FM-D / PKTFM as the FM family', () => {
@@ -101,7 +101,7 @@ describe('TopBar mode readout', () => {
 
   it('…and still flags a rig that is genuinely on the wrong side of an FM channel', () => {
     // The negative half: collapsing the family must not collapse everything. A rig left in
-    // USB-D while Nexus believes FM is the reported bug, not a naming variant.
+    // USB-D while SLOCTOP believes FM is the reported bug, not a naming variant.
     renderBar(radio({ sideband: 'FM', rigMode: 'PKTUSB', rigConfirmed: true }))
     expect(screen.getByText('rig: PKTUSB')).toBeTruthy()
   })

@@ -9,7 +9,7 @@
 //!
 //! FIELD REPORT (DA6IT, Yaesu FTX-1, 2026-07): the FTX-1's built-in Standard COM port
 //! fails to open at exactly 1200 baud — Windows returns "A device attached to the system
-//! is not functioning" — while 2400/4800/9600/19200/38400 all open fine. Nexus hardcoded
+//! is not functioning" — while 2400/4800/9600/19200/38400 all open fine. SLOCTOP hardcoded
 //! 1200 at all three call sites, so CW keying, FSK RTTY, and serial PTT were dead on a
 //! brand-new rig because of a parameter that carries no meaning on the wire.
 //!
@@ -30,7 +30,7 @@
 
 /// Baud rates tried, in order, when opening a control-line-only port: the first is the
 /// default, the rest are the fallback ladder. Most- to least- universally accepted,
-/// ending at the value Nexus used to hardcode.
+/// ending at the value SLOCTOP used to hardcode.
 pub const BAUD_LADDER: [u32; 5] = [9600, 19200, 4800, 2400, 1200];
 
 /// Read timeout for a control-line-only port. Nothing is ever read from it; this just
@@ -66,7 +66,7 @@ impl ControlLinePins for Box<dyn serialport::SerialPort> {
 /// keyline, serial PTT keys the PTT line, the native CI-V daemon keys nothing at all — so
 /// the line each of them does NOT manage stays asserted for the whole session. On a
 /// conventional interface (DTR = key, RTS = PTT) that is the rig held in transmit from the
-/// moment you connect, with nothing in Nexus that would take it back down.
+/// moment you connect, with nothing in SLOCTOP that would take it back down.
 ///
 /// Deasserted is the correct idle for every one of those wirings: key up, PTT off, FSK mark.
 ///
@@ -186,7 +186,7 @@ mod tests {
     #[test]
     fn ladder_leads_with_9600_and_still_ends_at_1200() {
         // 9600 is the rate keyline interfaces universally accept; 1200 is the historical
-        // Nexus value and must stay reachable for any interface that only likes it.
+        // SLOCTOP value and must stay reachable for any interface that only likes it.
         assert_eq!(BAUD_LADDER[0], 9600);
         assert_eq!(BAUD_LADDER[BAUD_LADDER.len() - 1], 1200);
     }

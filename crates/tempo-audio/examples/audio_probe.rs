@@ -1,4 +1,4 @@
-//! Multi-radio Phase 0 — does Nexus's OWN cpal path hold two radios' codecs open at once?
+//! Multi-radio Phase 0 — does SLOCTOP's OWN cpal path hold two radios' codecs open at once?
 //!
 //! Two WSJT-X instances running two USB codecs proves nothing about this: those are two
 //! PROCESSES on PortAudio/Qt. This probe answers the actual question — one process,
@@ -9,7 +9,7 @@
 //!   cargo run -p tempo-audio --features device,serial --example audio_probe -- <settings.json>
 //!
 //! It is deliberately an example and not a flag on the shipped binary: examples are not
-//! compiled into `Nexus`, so this code can never run on an operator's station by accident,
+//! compiled into `SLOCTOP`, so this code can never run on an operator's station by accident,
 //! and unlike `src-tauri` (a standalone non-workspace crate that needs a WebView toolchain)
 //! it builds and lints on the dev box.
 //!
@@ -90,10 +90,10 @@ fn main() {
         .find(|a| !a.starts_with("--"))
         .map(PathBuf::from)
         .unwrap_or_else(settings_path);
-    println!("Nexus audio probe — multi-radio Phase 0");
-    // Nexus (or WSJT-X) already holding a codec turns a working card into a failed open —
+    println!("SLOCTOP audio probe — multi-radio Phase 0");
+    // SLOCTOP (or WSJT-X) already holding a codec turns a working card into a failed open —
     // a false NEGATIVE on the one question this probe exists to answer.
-    println!("CLOSE Nexus and any other radio software first, or the result is meaningless.");
+    println!("CLOSE SLOCTOP and any other radio software first, or the result is meaningless.");
     if devices_spec.is_none() {
         println!("settings: {}", path.display());
         if !path.exists() {
@@ -107,7 +107,7 @@ fn main() {
         }
     }
     // Parse READ-ONLY. Settings::load() renames an unparseable file to .json.corrupt and
-    // returns defaults (settings.rs:1648) — after which Nexus would save those defaults back
+    // returns defaults (settings.rs:1648) — after which SLOCTOP would save those defaults back
     // over the path, resetting license_class to Open and silently re-opening TX privileges.
     // A diagnostic must never be able to do that to a live station config.
     let mut settings: Settings = if devices_spec.is_some() {

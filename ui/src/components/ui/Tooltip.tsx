@@ -1,4 +1,4 @@
-// Radix Tooltip styled with Nexus tokens. Headless primitive → accessibility
+// Radix Tooltip styled with SLOCTOP tokens. Headless primitive → accessibility
 // (keyboard, ARIA, dismissal) for free; styling is ours. See ui/DESIGN.md.
 import * as RT from '@radix-ui/react-tooltip'
 import type { ReactNode } from 'react'

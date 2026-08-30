@@ -129,7 +129,7 @@
   "aprsChannelMhz": null,
   "aprsSymbolCode": ">",
   "aprsSymbolTable": "/",
-  "aprsComment": "Nexus APRS",
+  "aprsComment": "SLOCTOP APRS",
   "aprsPath": [
     "WIDE1-1",
     "WIDE2-1"

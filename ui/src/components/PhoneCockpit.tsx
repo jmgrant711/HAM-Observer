@@ -456,13 +456,13 @@ export function PhoneCockpit({ snap, theme, pendingWork, onConsumeWork, onSnap, 
   const [spotOpen, setSpotOpen] = useState(false) // spot-to-cluster popup
   const [spotCall, setSpotCall] = useState('') // seed: '' from the toolbar, the typed call from LogEntry
   // Wheel-to-tune over the bandscope, sharing the tuning strip's step selector.
-  // Tuning step, persisted per cockpit ('nexus.phone.tuneStep'): the cockpit unmounts on every
+  // Tuning step, persisted per cockpit ('sloctop.phone.tuneStep'): the cockpit unmounts on every
   // mode switch, so plain state reset the step to 100 Hz on each round-trip (FTDX10
   // report 2026-07-21 — the third remount-state-loss bug today). localStorage so a
-  // CW operator's 10 Hz survives restarts too, like nexus.cw.sensitivity.
+  // CW operator's 10 Hz survives restarts too, like sloctop.cw.sensitivity.
   const [tuneStep, setTuneStep] = useState(() => {
     try {
-      const v = Number(localStorage.getItem('nexus.phone.tuneStep'))
+      const v = Number(localStorage.getItem('sloctop.phone.tuneStep'))
       return Number.isFinite(v) && v > 0 ? v : 100
     } catch {
       return 100
@@ -470,7 +470,7 @@ export function PhoneCockpit({ snap, theme, pendingWork, onConsumeWork, onSnap, 
   })
   useEffect(() => {
     try {
-      localStorage.setItem('nexus.phone.tuneStep', String(tuneStep))
+      localStorage.setItem('sloctop.phone.tuneStep', String(tuneStep))
     } catch {
       /* ignore */
     }
@@ -1423,7 +1423,7 @@ export function PhoneCockpit({ snap, theme, pendingWork, onConsumeWork, onSnap, 
         axis="y"
         varName="--ph-scope-h"
         target={cockpitRef}
-        storageKey="nexus.split.phone.scope"
+        storageKey="sloctop.split.phone.scope"
         min={SCOPE_SPLIT_MIN}
         max={SCOPE_SPLIT_MAX}
         defaultPct={22}
@@ -1541,7 +1541,7 @@ export function PhoneCockpit({ snap, theme, pendingWork, onConsumeWork, onSnap, 
           // at every window size and no scroller could take it back — and its first half
           // ("Hold the button or the Space bar") repeated this very tooltip. The row went;
           // the sentence did not, because "you talk on the rig's mic" is what stops an
-          // operator keying up believing Nexus carries his audio. Pinned in
+          // operator keying up believing SLOCTOP carries his audio. Pinned in
           // PhoneCockpit.structure.test.tsx.
           title={
             !snap.radio.txAllowed

@@ -32,12 +32,12 @@ use std::time::Duration;
 /// the version here is the API-CLIENT version — deliberately NOT the app
 /// version, and bumped only if the integration itself changes (update the
 /// approved value with RepeaterBook first).
-const UA: &str = "Nexus/1.0 (hamradiotools.io; kd9taw@protonmail.com)";
+const UA: &str = "SLOCTOP/1.0 (hamradiotools.io; kd9taw@protonmail.com)";
 
 /// Rate-limit sentinel: the shell matches this to serve stale cache + back off.
 pub const ERR_RATE_LIMITED: &str = "RepeaterBook: rate limited";
 
-/// The Nexus RepeaterBook proxy (centralized model): a Cloudflare Worker on
+/// The SLOCTOP RepeaterBook proxy (centralized model): a Cloudflare Worker on
 /// hamradiotools.io holding the approved `app_` token as a SERVER-side secret
 /// (never in this client, per RepeaterBook's terms) with a 7-day edge cache
 /// per state. Returns 503 until activated — the shell then falls back to
@@ -47,9 +47,9 @@ const PROXY_URL: &str = "https://rb.hamradiotools.io/rb/export";
 /// Proxy client key, baked at build time from `NEXUS_RB_CLIENT_KEY`.
 ///
 /// ⚠️ DETERRENCE, NOT AUTHENTICATION, and it must never be described as
-/// authentication. Nexus is a distributed desktop application: anything shipped
+/// authentication. SLOCTOP is a distributed desktop application: anything shipped
 /// in the binary can be extracted from it, so this cannot establish that a
-/// caller IS Nexus. It filters casual scrapers off the proxy and identifies our
+/// caller IS SLOCTOP. It filters casual scrapers off the proxy and identifies our
 /// traffic, nothing more. Real per-caller authentication needs a per-user
 /// credential, which is exactly what the personal `rbuapp_` path already is.
 ///
@@ -58,7 +58,7 @@ const PROXY_URL: &str = "https://rb.hamradiotools.io/rb/export";
 /// a build whose shared path 403s against a configured Worker.
 const CLIENT_KEY: Option<&str> = option_env!("NEXUS_RB_CLIENT_KEY");
 
-/// Fetch one state's export through the Nexus proxy (no RepeaterBook token on
+/// Fetch one state's export through the SLOCTOP proxy (no RepeaterBook token on
 /// this side). Same body/parse contract as [`fetch_state`].
 pub fn fetch_state_proxy(state_id: &str) -> Result<String, String> {
     let key = CLIENT_KEY

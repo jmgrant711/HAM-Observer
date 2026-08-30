@@ -1,6 +1,6 @@
 // Signed self-update: download quietly, install only when the operator says so.
 //
-// THE RULE THIS ENCODES (operator decision, 2026-07-25): Nexus never installs on its own
+// THE RULE THIS ENCODES (operator decision, 2026-07-25): SLOCTOP never installs on its own
 // schedule and never on launch. Installing restarts the app, and this app keys a transmitter —
 // a restart at the wrong instant can strand PTT, abandon a QSO mid-sequence, or drop a run. So
 // the download happens silently in the background (it is inert, nothing restarts), and the
@@ -104,7 +104,7 @@ export function useSelfUpdate(): SelfUpdate {
         // something they explicitly pressed is worth their attention (see `install` below).
         if (!alive) return
         // eslint-disable-next-line no-console
-        console.warn('nexus: update check failed (silent):', e)
+        console.warn('sloctop: update check failed (silent):', e)
         setPhase('idle')
       }
     }
@@ -159,7 +159,7 @@ export function useSelfUpdate(): SelfUpdate {
           await handle.current?.install?.()
           // The plugin does NOT restart the app on macOS or the Linux AppImage — install()
           // swaps the bundle on disk and resolves with the OLD build still running, so
-          // without this call the banner sat at "Nexus will restart…" forever (mac QA
+          // without this call the banner sat at "SLOCTOP will restart…" forever (mac QA
           // audit, 2026-08-17). The restart is ours to do, and it goes through the
           // backend's ordinary quit cleanup (TX unkey wait, journal flushes, geometry) —
           // the same path a window close takes. On Windows the NSIS installer exits the

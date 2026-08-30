@@ -8,7 +8,7 @@ use std::collections::VecDeque;
 ///
 /// ⚠️ EXCLUSIVE, NOT PARALLEL. While a tee is installed, [`AudioBackend::play`] hands the over to
 /// the tee and NOT to the output device. It was parallel, and that was a shipped defect: the Flex
-/// setup Nexus itself creates with one click points the output device at the "DAX TX" endpoint, so
+/// setup SLOCTOP itself creates with one click points the output device at the "DAX TX" endpoint, so
 /// the same over reached the radio TWICE by two routes with different rates, resampler states and
 /// latencies — and when the operator's output is speakers instead, every native over played out
 /// loud in the room (2026-08-17 Flex audit, finding #1051).
@@ -74,7 +74,7 @@ pub trait AudioBackend {
     }
     /// Set the RX capture gain (a multiplier ≥ 1.0 applied to the captured samples
     /// before decode). Headroom for a low-output interface — e.g. a rig codec whose
-    /// line-out reads quiet in Nexus. No-op default; the real sound card overrides it.
+    /// line-out reads quiet in SLOCTOP. No-op default; the real sound card overrides it.
     fn set_rx_gain(&mut self, _gain: f32) {}
     /// Discard any queued-but-not-yet-played TX audio immediately (a hard Stop TX
     /// mid-transmission). Default no-op; the real sound card clears its output

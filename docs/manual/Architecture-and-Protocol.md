@@ -1,16 +1,16 @@
 # Architecture and Protocol
 
-> **Scope:** This page covers the **TempoFast/TempoDeep protocol layer** (the Tempo chat layer) specifically — waveforms, message formats, HARQ, and ecosystem interop. For app-level architecture (the Nexus multi-mode desktop shell, all-mode stack, and component layout), see [`docs/ARCHITECTURE.md`](https://sourceforge.net/p/nexus-ham-radio/code/ci/main/tree/docs/ARCHITECTURE.md).
+> **Scope:** This page covers the **TempoFast/TempoDeep protocol layer** (the Tempo chat layer) specifically — waveforms, message formats, HARQ, and ecosystem interop. For app-level architecture (the SLOCTOP multi-mode desktop shell, all-mode stack, and component layout), see [`docs/ARCHITECTURE.md`](https://sourceforge.net/p/nexus-ham-radio/code/ci/main/tree/docs/ARCHITECTURE.md).
 
 An operator-friendly tour of how the TempoFast/TempoDeep protocol layer is built and how its messages move. This is the *summary* — for the full design, the tiering rationale, and the DSP derivations, read the developer reference: [`docs/ARCHITECTURE.md`](https://sourceforge.net/p/nexus-ham-radio/code/ci/main/tree/docs/ARCHITECTURE.md).
 
-> **Validation status.** Nexus's two waveforms, including **live IR-HARQ** and **full-passband TempoDeep acquisition**, have closed real links on the air: first TempoFast decode 2026-07-21, first two-station Tempo QSO 2026-07-26. Their performance figures come from **simulation and the Windows cross-build** (AWGN and fading), so decode rate against signal level on real paths is the open gate and nothing here is an on-air sensitivity claim. **The FT8/FT4 tier is the production core of the application**, not a future phase; the "Phase 2" framing in older revisions of this document is obsolete.
+> **Validation status.** SLOCTOP's two waveforms, including **live IR-HARQ** and **full-passband TempoDeep acquisition**, have closed real links on the air: first TempoFast decode 2026-07-21, first two-station Tempo QSO 2026-07-26. Their performance figures come from **simulation and the Windows cross-build** (AWGN and fading), so decode rate against signal level on real paths is the open gate and nothing here is an on-air sensitivity claim. **The FT8/FT4 tier is the production core of the application**, not a future phase; the "Phase 2" framing in older revisions of this document is obsolete.
 
 ---
 
 ## The layers
 
-Nexus is a stack: a web UI on top, a Rust core in the middle, and a Fortran/C modem at the bottom.
+SLOCTOP is a stack: a web UI on top, a Rust core in the middle, and a Fortran/C modem at the bottom.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -68,7 +68,7 @@ Everything is built on the **77-bit message** — the same WSJT-X-compatible pay
 
 ## Rig control
 
-Nexus handles rig control in-app. For **CAT** it **launches Hamlib's `rigctld`** itself (default local TCP `127.0.0.1:4532`) and talks the line protocol (`T 1`/`T 0` PTT, `F <hz>` set freq, `M <mode> <pb>` set mode) — installer builds bundle `rigctld` so this works offline. Alternatively it keys PTT via **serial RTS/DTR**, or relies on **VOX**. The radio loop maps your Settings to a rig config, sets dial/mode, and keys/decodes per slot, retuning live when you change band/sideband. See [Rig and Audio Setup](Rig-and-Audio-Setup.md).
+SLOCTOP handles rig control in-app. For **CAT** it **launches Hamlib's `rigctld`** itself (default local TCP `127.0.0.1:4532`) and talks the line protocol (`T 1`/`T 0` PTT, `F <hz>` set freq, `M <mode> <pb>` set mode) — installer builds bundle `rigctld` so this works offline. Alternatively it keys PTT via **serial RTS/DTR**, or relies on **VOX**. The radio loop maps your Settings to a rig config, sets dial/mode, and keys/decodes per slot, retuning live when you change band/sideband. See [Rig and Audio Setup](Rig-and-Audio-Setup.md).
 
 ---
 
@@ -76,7 +76,7 @@ Nexus handles rig control in-app. For **CAT** it **launches Hamlib's `rigctld`**
 
 `tempo-net` speaks the wire protocols the ham ecosystem already understands, so JTAlert / GridTracker / N1MM+ / loggers interoperate unmodified:
 
-- **WSJT-X-compatible UDP API** — magic `0xADBCCBDA`, schema `3`, sender id `"Nexus"`, default target `127.0.0.1:2237`. Nexus **emits** Heartbeat / Status / Decode / QSOLogged / Close, and **listens for** inbound **Reply** (double-click-to-call), **HaltTx**, and **FreeText** control datagrams. Status reflects dial/mode/TX state with `tr_period` = 4 (TempoFast) or 15 (robust), and `special_op = 3` during Field Day.
+- **WSJT-X-compatible UDP API** — magic `0xADBCCBDA`, schema `3`, sender id `"SLOCTOP"`, default target `127.0.0.1:2237`. SLOCTOP **emits** Heartbeat / Status / Decode / QSOLogged / Close, and **listens for** inbound **Reply** (double-click-to-call), **HaltTx**, and **FreeText** control datagrams. Status reflects dial/mode/TX state with `tr_period` = 4 (TempoFast) or 15 (robust), and `special_op = 3` during Field Day.
 - **PSK Reporter** — uploads heard stations to `report.pskreporter.info:4739`, rate-limited (flushes at most every 5 minutes).
 
 ---

@@ -90,7 +90,7 @@ exists. And if a retransmission goes unacknowledged, an TempoFast station falls 
 resending RV0 — so even a legacy-style receiver can average two standard copies.
 Nothing about IR-HARQ breaks a simpler decoder.
 
-In Nexus, IR-HARQ is **live and on by default.** The QSO sequencer escalates the
+In SLOCTOP, IR-HARQ is **live and on by default.** The QSO sequencer escalates the
 redundancy version automatically (RV0 → RV1 → RV2 as sends go unanswered, resetting
 when the exchange completes), a decode badge shows how many versions were combined,
 and there is a HARQ on/off toggle for A/B comparison.

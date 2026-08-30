@@ -1,6 +1,6 @@
 //! Test-CAT baud-ladder diagnosis — the "zero bytes" root-causer, for ANY serial rig.
 //!
-//! ⭐ **WHY THIS IS THE WHOLE FEATURE NOW** (operator decision, 2026-08-06). Nexus used to
+//! ⭐ **WHY THIS IS THE WHOLE FEATURE NOW** (operator decision, 2026-08-06). SLOCTOP used to
 //! impose a CAT rate when the operator picked a rig, from rate rows transcribed out of 61
 //! hardware manuals. Four rounds of fixes each repaired the named rig and broke another, and the
 //! fourth review found the IC-746 row simply WRONG (`[9600, 19200]`; the manual's Set-Mode item
@@ -32,7 +32,7 @@
 //!
 //! FIELD FAILURE this exists for (IC-7610, 2026-07): the rig's USB CI-V port ships
 //! factory-set to "Link to [REMOTE]", which caps it at the REMOTE-jack rate (≤ 19200,
-//! usually Auto), while Nexus is configured for the 115200 the native scope needs. A
+//! usually Auto), while SLOCTOP is configured for the 115200 the native scope needs. A
 //! CI-V rig that can't clock our request never transmits ANYTHING — so the operator sees
 //! "rig reply incomplete … (got \"\")" with zero bytes, in Hamlib mode and native mode
 //! alike, and nothing says which side to fix. The same zero-byte signature also comes
@@ -886,14 +886,14 @@ pub fn compose_ladder_message(
         // The address is still worth naming — a bus set to a different address is silent in
         // exactly this way — but WHERE it is set is the radio's manual, not ours to guess.
         _ if mac => format!(
-            "Also check that the radio is on. Nexus asked at CI-V address {civ_addr:02X}h, the \
+            "Also check that the radio is on. SLOCTOP asked at CI-V address {civ_addr:02X}h, the \
              default Hamlib publishes for this model — a radio answering at a different address \
              stays silent. If no cu.* port appears at all, confirm the rig shows up in System \
              Information » USB and check Detect for a driver hint: macOS ships the Silicon Labs \
              and FTDI drivers in-kernel, but a WCH bridge can still want one on older macOS."
         ),
         _ => format!(
-            "Also check that the radio is on. Nexus asked at CI-V address {civ_addr:02X}h, the \
+            "Also check that the radio is on. SLOCTOP asked at CI-V address {civ_addr:02X}h, the \
              default Hamlib publishes for this model — a radio answering at a different address \
              stays silent. If no COM ports appear at all, install the USB-serial driver for the \
              rig's bridge chip — Detect names the chip and links its driver."
@@ -2170,7 +2170,7 @@ mod tests {
         // The sweep stops at the first ProberMissing — the tool is gone, not the rate.
         let mut probes = 0;
         let cure = "Hamlib's rigctl isn't installed. In Terminal: brew install hamlib, then \
-                    restart Nexus. (No such file or directory (os error 2))";
+                    restart SLOCTOP. (No such file or directory (os error 2))";
         let r = run_ladder_over(
             "/dev/cu.usbserial-1420",
             38400,

@@ -1,4 +1,4 @@
-//! Nexus WSPR/FST4W BEACON TRANSMIT CLI — the encode arm of the parity lab.
+//! SLOCTOP WSPR/FST4W BEACON TRANSMIT CLI — the encode arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
 //! > **Encode here → decode with stock WSJT-X `wsprd` (or `jt9 -W` for FST4W).**

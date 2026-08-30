@@ -1,4 +1,4 @@
-//! BPSK31 demodulator — written from scratch for Nexus (no ported code).
+//! BPSK31 demodulator — written from scratch for SLOCTOP (no ported code).
 //!
 //! Signal path, one sample at a time at the 12 kHz app modem rate:
 //!   1. **NCO mix** at the tuned audio frequency (+ the live AFC correction) to

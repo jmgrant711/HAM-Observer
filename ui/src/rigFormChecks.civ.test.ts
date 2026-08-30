@@ -3,7 +3,7 @@
 // The screen used to decide whether to offer native CI-V by pattern-matching the model NAME
 // (`/IC-?\s?(7300|7610|9700|705|905)\b/i`) while the engine decided by model NUMBER. A radio
 // stored as `Icom 7610`, `IC-7610M`, or with an empty model name passed the engine's test and
-// failed the screen's, so the toggle disappeared for a radio Nexus fully supports — reported by
+// failed the screen's, so the toggle disappeared for a radio SLOCTOP fully supports — reported by
 // an IC-7610 operator, 2026-08-19.
 //
 // This reads the Rust source and fails if the two lists drift, which is the only way a mirrored

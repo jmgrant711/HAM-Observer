@@ -238,7 +238,7 @@ pub const EQSL_IMPORT_URL: &str = "https://www.eqsl.cc/qslcard/ImportADIF.cfm";
 /// it. ADIF length prefixes are BYTE lengths (ASCII calls/passwords).
 pub fn build_upload_body(user: &str, pswd: &str, record_adif: &str) -> String {
     let payload = format!(
-        "Nexus eQSL upload\n<EQSL_USER:{}>{}\n<EQSL_PSWD:{}>{}\n<EOH>\n{}\n",
+        "SLOCTOP eQSL upload\n<EQSL_USER:{}>{}\n<EQSL_PSWD:{}>{}\n<EOH>\n{}\n",
         user.len(),
         user,
         pswd.len(),

@@ -4,29 +4,29 @@ Short, honest answers. For depth, follow the links.
 
 ---
 
-### Is Nexus free? What license?
+### Is SLOCTOP free? What license?
 
-Yes. Nexus is **GPLv3** open-source software. Source lives at [kd9taw/nexus](https://sourceforge.net/projects/nexus-ham-radio). You can build it yourself, fork it, and redistribute it under the same terms. There is no subscription, no telemetry, and no account required to use any feature.
+Yes. SLOCTOP is **GPLv3** open-source software. Source lives at [kd9taw/nexus](https://sourceforge.net/projects/nexus-ham-radio). You can build it yourself, fork it, and redistribute it under the same terms. There is no subscription, no telemetry, and no account required to use any feature.
 
 ---
 
-### What operating systems does Nexus run on?
+### What operating systems does SLOCTOP run on?
 
 **Windows, macOS, Linux and Raspberry Pi** all ship, built from the same tree every release: an NSIS installer, a signed and notarized Apple Silicon `.dmg` (since 1.5.0), an AppImage, a PC `.deb`, and a `.deb` per live Raspberry Pi OS base. Intel Macs are source-build only, and no mobile or web client exists — see [Roadmap](Roadmap.md).
 
 ---
 
-### Does Nexus replace WSJT-X?
+### Does SLOCTOP replace WSJT-X?
 
-Not exactly — the goal is parity, not replacement. The FT8/FT4 auto-sequencer in Nexus was modelled directly on WSJT-X's `processMessage` state table: same seven QSO states (Listening through Done), same AP pass schedule, same sender lock, same return-to-CQ, same double-click semantics, same keyboard shortcuts (`Esc`, `F4`, `F6`, `Alt+1`–`6`), same Band Activity flow (oldest at top, auto-scroll). A WSJT-X operator arriving in Nexus will hit the same gestures and see the same sequence.
+Not exactly — the goal is parity, not replacement. The FT8/FT4 auto-sequencer in SLOCTOP was modelled directly on WSJT-X's `processMessage` state table: same seven QSO states (Listening through Done), same AP pass schedule, same sender lock, same return-to-CQ, same double-click semantics, same keyboard shortcuts (`Esc`, `F4`, `F6`, `Alt+1`–`6`), same Band Activity flow (oldest at top, auto-scroll). A WSJT-X operator arriving in SLOCTOP will hit the same gestures and see the same sequence.
 
-Deliberate differences: Nexus always decodes every RX slot (no Monitor-on/off toggle), adds a Classic/Roster layout toggle and in-app LoTW/QRZ/eQSL/ClubLog connectors, annotates every decode row with DXCC/worked-before/new-country tags, and adds the Tempo (TempoFast/TempoDeep) and CW/Phone cockpits in the same session. If you run WSJT-X today and want to keep doing so, Nexus can act as a companion that shares your radio and log — see the next two questions.
+Deliberate differences: SLOCTOP always decodes every RX slot (no Monitor-on/off toggle), adds a Classic/Roster layout toggle and in-app LoTW/QRZ/eQSL/ClubLog connectors, annotates every decode row with DXCC/worked-before/new-country tags, and adds the Tempo (TempoFast/TempoDeep) and CW/Phone cockpits in the same session. If you run WSJT-X today and want to keep doing so, SLOCTOP can act as a companion that shares your radio and log — see the next two questions.
 
 ---
 
 ### Will JTAlert and GridTracker still work?
 
-Yes. Nexus outputs the standard WSJT-X UDP datagram set on `127.0.0.1:2237` (Decode type 2, Status type 1, QsoLogged type 5, Heartbeat). It also accepts inbound HaltTx, Clear, Replay, Location, HighlightCallsign, FreeText, and Reply. (`Location` type 11 updates the operator's Maidenhead grid from a GPS feeder.) Type numbers are pinned to the canonical 0–15 range. During Field Day, the Status message sets `special_op = 3` so JTAlert and GridTracker auto-activate their FD behaviour. You may need to point JTAlert at port `2237` if you changed the WSJT-X default in your setup — check Settings → Logging & Connectors ▸ Integrations & Feeds.
+Yes. SLOCTOP outputs the standard WSJT-X UDP datagram set on `127.0.0.1:2237` (Decode type 2, Status type 1, QsoLogged type 5, Heartbeat). It also accepts inbound HaltTx, Clear, Replay, Location, HighlightCallsign, FreeText, and Reply. (`Location` type 11 updates the operator's Maidenhead grid from a GPS feeder.) Type numbers are pinned to the canonical 0–15 range. During Field Day, the Status message sets `special_op = 3` so JTAlert and GridTracker auto-activate their FD behaviour. You may need to point JTAlert at port `2237` if you changed the WSJT-X default in your setup — check Settings → Logging & Connectors ▸ Integrations & Feeds.
 
 ---
 
@@ -35,23 +35,23 @@ Yes. Nexus outputs the standard WSJT-X UDP datagram set on `127.0.0.1:2237` (Dec
 Yes, via two paths:
 
 - **UDP QsoLogged datagrams** go to `127.0.0.1:2237` just like WSJT-X. N1MM+, HRD, and Log4OM can receive these and log the contact on their side.
-- **CAT broker**: Nexus can serve a rigctld-compatible TCP broker (off by default; enable in Settings → Radio ▸ Transmit limits & sharing ▸ Share this radio with other programs) so WSJT-X, N1MM+, and other loggers share the radio through Nexus. The broker handles `f/F`, `m/M`, `t/T`, `v/V`, `s`, `\dump_state`, `\chk_vfo`, `\get_powerstat`, and `q`. Genuinely unimplemented Hamlib commands (e.g. `L RFPOWER`) return `RPRT -11`.
+- **CAT broker**: SLOCTOP can serve a rigctld-compatible TCP broker (off by default; enable in Settings → Radio ▸ Transmit limits & sharing ▸ Share this radio with other programs) so WSJT-X, N1MM+, and other loggers share the radio through SLOCTOP. The broker handles `f/F`, `m/M`, `t/T`, `v/V`, `s`, `\dump_state`, `\chk_vfo`, `\get_powerstat`, and `q`. Genuinely unimplemented Hamlib commands (e.g. `L RFPOWER`) return `RPRT -11`.
 
-For Field Day specifically, Nexus pushes each contact to N3FJP over TCP (ADDDIRECT + CHECKLOG, default port 1100) and broadcasts N1MM+ contactinfo UDP datagrams (default port 12060). See [Field Day](Field-Day.md).
+For Field Day specifically, SLOCTOP pushes each contact to N3FJP over TCP (ADDDIRECT + CHECKLOG, default port 1100) and broadcasts N1MM+ contactinfo UDP datagrams (default port 12060). See [Field Day](Field-Day.md).
 
 ---
 
 ### Do I need to install Hamlib separately?
 
-**On Windows, no.** The installer bundles `rigctld.exe` plus the required DLLs (`libhamlib-4.dll`, `libusb-1.0.dll`, and the MinGW runtime). Nexus spawns and manages rigctld internally on port 4532 — you never run it manually. On Linux, install the system Hamlib once (the `.deb` pulls `libhamlib-utils` in for you; AppImage users run `sudo apt install libhamlib-utils`). On macOS, `brew install hamlib` in Terminal, then restart Nexus — Nexus searches the Homebrew/MacPorts prefixes itself, so no PATH setup is needed (a Finder-launched app never sees your shell PATH anyway).
+**On Windows, no.** The installer bundles `rigctld.exe` plus the required DLLs (`libhamlib-4.dll`, `libusb-1.0.dll`, and the MinGW runtime). SLOCTOP spawns and manages rigctld internally on port 4532 — you never run it manually. On Linux, install the system Hamlib once (the `.deb` pulls `libhamlib-utils` in for you; AppImage users run `sudo apt install libhamlib-utils`). On macOS, `brew install hamlib` in Terminal, then restart SLOCTOP — SLOCTOP searches the Homebrew/MacPorts prefixes itself, so no PATH setup is needed (a Finder-launched app never sees your shell PATH anyway).
 
-The bundled Hamlib model table covers approximately 50 radios (Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Xiegu, QRP Labs, and others), verified against Hamlib 4.7.1. For a radio not on that list, run an external `rigctld` for it and connect Nexus as **NET rigctl** (model 2, in the dropdown).
+The bundled Hamlib model table covers approximately 50 radios (Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Xiegu, QRP Labs, and others), verified against Hamlib 4.7.1. For a radio not on that list, run an external `rigctld` for it and connect SLOCTOP as **NET rigctl** (model 2, in the dropdown).
 
 ---
 
 ### Is TempoFast legal to transmit?
 
-TempoFast and TempoDeep are digital data emissions and fall under Part 97 rules for data. Nexus ships **proposed, editable** default calling frequencies chosen to fall inside US General-class data privileges and clear of established watering holes (FT8/FT4/JS8/WSPR, CW calling, FM calling, APRS, satellite). **You are responsible for operating within your own license privileges and local/national band plan.** US Technician licensees: only the 10 m and 6 m Nexus channels are within your HF/VHF data privileges. R1/R3 operators must vet against their national plan.
+TempoFast and TempoDeep are digital data emissions and fall under Part 97 rules for data. SLOCTOP ships **proposed, editable** default calling frequencies chosen to fall inside US General-class data privileges and clear of established watering holes (FT8/FT4/JS8/WSPR, CW calling, FM calling, APRS, satellite). **You are responsible for operating within your own license privileges and local/national band plan.** US Technician licensees: only the 10 m and 6 m SLOCTOP channels are within your HF/VHF data privileges. R1/R3 operators must vet against their national plan.
 
 The Coordinated QSY (Roam) feature — if enabled — is plain-text, in-the-clear announced frequency coordination, not encryption or secret hopping. It is legal announced QSY under FCC Part 97. See [Frequency Plan](Frequency-Plan.md).
 
@@ -67,7 +67,7 @@ If you get it on the air, honest decode reports (band, dial, distance, condition
 
 ### Why does eQSL not count toward DXCC here?
 
-ARRL's DXCC rules accept only LoTW, paper QSL, and approved bureau cards for award credit. eQSL cards are not an accepted confirmation source. Nexus enforces this correctly: an eQSL confirmation sets `confirmed = true` (you did make the contact) but `award_confirmed = false` (it does not count toward DXCC, WAZ, WAS, Honor Roll, or Challenge). Award tallies use `award_confirmed` exclusively, so eQSL-confirmed contacts never inflate your DXCC count. This is the technically correct behaviour — most logging software uses a single confirmed flag and silently over-counts.
+ARRL's DXCC rules accept only LoTW, paper QSL, and approved bureau cards for award credit. eQSL cards are not an accepted confirmation source. SLOCTOP enforces this correctly: an eQSL confirmation sets `confirmed = true` (you did make the contact) but `award_confirmed = false` (it does not count toward DXCC, WAZ, WAS, Honor Roll, or Challenge). Award tallies use `award_confirmed` exclusively, so eQSL-confirmed contacts never inflate your DXCC count. This is the technically correct behaviour — most logging software uses a single confirmed flag and silently over-counts.
 
 ---
 
@@ -77,7 +77,7 @@ In your **OS keychain**, not in the settings file or any app directory. On Windo
 
 ---
 
-### Will Nexus transmit on its own when I launch it?
+### Will SLOCTOP transmit on its own when I launch it?
 
 No. The engine starts passive on every launch regardless of saved settings. For FT8/FT4, no transmission fires until you double-click a decode. For Tempo (TempoFast/TempoDeep), the CQ beacon is opt-in and is forced off at startup even if it was enabled in a previous session. Phone and CW cockpits arm TX on section entry (consistent with a live-key rig), but PTT does not close until you press the button or the spacebar. The TX watchdog halts all modes after 6 minutes of continuous unattended transmission.
 
@@ -85,7 +85,7 @@ No. The engine starts passive on every launch regardless of saved settings. For 
 
 ### I am a non-US operator. Does the license lockout block me?
 
-The default license class is **Open** (no lockout), so Nexus does not restrict transmit on a fresh install. The lockout enforces US FCC Part 97 Region 2 sub-band rules only (Technician / General / Amateur Extra segments, including the 2026 60 m subband). Non-US operators should leave the class set to Open or select Open in Settings → Station. No other national band plans are currently modelled in the privilege engine.
+The default license class is **Open** (no lockout), so SLOCTOP does not restrict transmit on a fresh install. The lockout enforces US FCC Part 97 Region 2 sub-band rules only (Technician / General / Amateur Extra segments, including the 2026 60 m subband). Non-US operators should leave the class set to Open or select Open in Settings → Station. No other national band plans are currently modelled in the privilege engine.
 
 ---
 
@@ -99,19 +99,19 @@ SuperFox mode is **permanently removed**: the QPC table file carries a license t
 
 ### What about contest modes?
 
-Nexus ships a dedicated **Field Day** mode for ARRL FD (June) and Winter Field Day (January): dupe-checked all-mode log, correct per-QSO scoring (CW/digital = 2 pts, phone = 1 pt), 15-bonus checklist, N3FJP TCP push, N1MM+ UDP broadcast, Cabrillo 3.0 and ADIF export. The TempoFast digital exchange sequence is auto-handled once you initiate; fully unattended operation is intentionally not implemented.
+SLOCTOP ships a dedicated **Field Day** mode for ARRL FD (June) and Winter Field Day (January): dupe-checked all-mode log, correct per-QSO scoring (CW/digital = 2 pts, phone = 1 pt), 15-bonus checklist, N3FJP TCP push, N1MM+ UDP broadcast, Cabrillo 3.0 and ADIF export. The TempoFast digital exchange sequence is auto-handled once you initiate; fully unattended operation is intentionally not implemented.
 
 Other contest modes (NA VHF, RTTY Roundup, WW Digi, ARRL Sweepstakes, etc.) are not yet implemented. Serial-number exchange fields, contest-specific dupe logic, and Cabrillo profiles for those events are not present. See [Field Day](Field-Day.md).
 
 ---
 
-### Can Nexus decode CW (receive Morse)?
+### Can SLOCTOP decode CW (receive Morse)?
 
 Yes — a live single-signal decoder follows the station at your marker pitch and shows the decoded text and WPM, with a sensitivity slider (it is not a full-band skimmer). The narrow AF scope (300–1100 Hz) zero-beats a signal against the pitch hairline. Three keyer back-ends are available for transmit: CAT (Hamlib `send_morse`), Soundcard (generated audio, 5 ms raised-cosine shaping), and a K1EL WinKeyer. Paddle/iambic input through the app is not supported — connect paddles to the rig or the WinKeyer directly. See [CW](CW.md).
 
 ---
 
-### Does Nexus run on Linux or macOS?
+### Does SLOCTOP run on Linux or macOS?
 
 The desktop shell is packaged for **Windows, macOS (Apple Silicon), Linux and Raspberry Pi**, all from the same tree. The macOS build ships since 1.5.0 as a signed, notarized `.dmg` and self-updates; Intel Macs build from source. You can also build any platform from source — see [Building from Source](Building-from-Source.md).
 
@@ -119,7 +119,7 @@ The desktop shell is packaged for **Windows, macOS (Apple Silicon), Linux and Ra
 
 ### Where is my log file?
 
-Nexus stores the logbook as an **ADIF v3.1.4** file in the app data directory (on Windows: `%APPDATA%\tempo\log.adi`). The file is plain-text ADIF and can be imported into any standard logger. Import deduplicates on call + band + mode + UTC day, so re-importing your own log is safe.
+SLOCTOP stores the logbook as an **ADIF v3.1.4** file in the app data directory (on Windows: `%APPDATA%\tempo\log.adi`). The file is plain-text ADIF and can be imported into any standard logger. Import deduplicates on call + band + mode + UTC day, so re-importing your own log is safe.
 
 QSO recordings (if started in the Phone cockpit) are written to timestamped WAV files in a `recordings/` subdirectory alongside the settings file. The WAV header is checkpointed approximately every second so an abnormal exit leaves a readable file; recording auto-stops after 2 hours to prevent unbounded disk fill.
 
@@ -127,7 +127,7 @@ QSO recordings (if started in the Phone cockpit) are written to timestamped WAV 
 
 ### Do auto-upload connectors (LoTW, QRZ, ClubLog, eQSL) run automatically?
 
-Only if you enable them. Auto-upload on log for QRZ Logbook, ClubLog, and eQSL is **off by default** (three separate boolean flags in Settings → Logging & Connectors ▸ Connections). LoTW upload is manual by default: you trigger it from the Awards page or the per-row button in the Logbook, and Nexus shells out to your installed TQSL binary with `-d -u -x -a compliant`. TQSL must be installed separately from ARRL; Nexus does not bundle it. There is also an opt-in **Upload to LoTW automatically** switch (Settings → Logging & Connectors ▸ Confirmations ▸ LoTW) that runs that same batch on a timer every few hours; it needs a Station Location, it is refused while "Sign from ADIF location" is on, and one refused batch stops it until you fix the cause.
+Only if you enable them. Auto-upload on log for QRZ Logbook, ClubLog, and eQSL is **off by default** (three separate boolean flags in Settings → Logging & Connectors ▸ Connections). LoTW upload is manual by default: you trigger it from the Awards page or the per-row button in the Logbook, and SLOCTOP shells out to your installed TQSL binary with `-d -u -x -a compliant`. TQSL must be installed separately from ARRL; SLOCTOP does not bundle it. There is also an opt-in **Upload to LoTW automatically** switch (Settings → Logging & Connectors ▸ Confirmations ▸ LoTW) that runs that same batch on a timer every few hours; it needs a Station Location, it is refused while "Sign from ADIF location" is on, and one refused batch stops it until you fix the cause.
 
 Note that **ClubLog also requires a developer API key**. Official installer builds bundle one, so you only need your ClubLog email and Application Password. If you build from source (the key is never committed to the public repository), pushes fail with an error directing you to obtain a free key at `clublog.org/requestapikey.php` and add it in Settings. QRZ and eQSL do not have this requirement.
 
@@ -137,15 +137,15 @@ Confirmation syncs (LoTW download, eQSL InBox) are likewise triggered manually o
 
 ### How does the rig-detection "Detect my radio" button work?
 
-Click **Detect** in Settings → Radio ▸ Rig & CAT. Nexus reads USB descriptors: if the bridge-chip vendor ID matches Silicon Labs CP210x, FTDI, WCH CH340, or Prolific PL2303, it provides an OS-aware driver hint. If the USB product string fuzzy-matches a known model name (e.g. `IC-7300`), it fills the Hamlib model number. It also attempts to pair the audio codec by matching USB product strings or falling back to any device whose name contains `USB Audio` or `USB Codec`. On generic-cable rigs (e.g. a CH340 cable reporting only "USB Serial") you get the serial port and audio suggestion but must select the rig model manually.
+Click **Detect** in Settings → Radio ▸ Rig & CAT. SLOCTOP reads USB descriptors: if the bridge-chip vendor ID matches Silicon Labs CP210x, FTDI, WCH CH340, or Prolific PL2303, it provides an OS-aware driver hint. If the USB product string fuzzy-matches a known model name (e.g. `IC-7300`), it fills the Hamlib model number. It also attempts to pair the audio codec by matching USB product strings or falling back to any device whose name contains `USB Audio` or `USB Codec`. On generic-cable rigs (e.g. a CH340 cable reporting only "USB Serial") you get the serial port and audio suggestion but must select the rig model manually.
 
 ---
 
-### Can I share the radio with WSJT-X while running Nexus?
+### Can I share the radio with WSJT-X while running SLOCTOP?
 
-Yes — enable the **CAT broker** in Settings → Radio ▸ Transmit limits & sharing ▸ **Share this radio with other programs**. Nexus listens on a configurable port (default 4532) as a rigctld-compatible TCP server. WSJT-X or any Hamlib NET rigctl client points at `localhost:4532` and Nexus proxies frequency, mode, and PTT commands through to the actual rig. The broker is off by default; enabling it while WSJT-X is already bound to the same port will conflict, so bring up Nexus first or change one of the port numbers.
+Yes — enable the **CAT broker** in Settings → Radio ▸ Transmit limits & sharing ▸ **Share this radio with other programs**. SLOCTOP listens on a configurable port (default 4532) as a rigctld-compatible TCP server. WSJT-X or any Hamlib NET rigctl client points at `localhost:4532` and SLOCTOP proxies frequency, mode, and PTT commands through to the actual rig. The broker is off by default; enabling it while WSJT-X is already bound to the same port will conflict, so bring up SLOCTOP first or change one of the port numbers.
 
-In Companion source mode, Nexus can also ride an upstream WSJT-X or JTDX decode stream over UDP port 2237 without running its own modem, so both apps decode independently from the same audio stream piped from the rig.
+In Companion source mode, SLOCTOP can also ride an upstream WSJT-X or JTDX decode stream over UDP port 2237 without running its own modem, so both apps decode independently from the same audio stream piped from the rig.
 
 ---
 

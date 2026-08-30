@@ -1,7 +1,7 @@
 //! DXKeeper (DXLab Suite, AA6YQ) — real-time QSO push over its TCP Network Service.
 //!
 //! Protocol per DXLab's *DXKeeper TCP/IP Directives* (v7, 2026-07-01,
-//! `dxlabsuite.com/dxkeeper/DXKeeper TCPIP Messages.pdf`). Nexus is the TCP **client**;
+//! `dxlabsuite.com/dxkeeper/DXKeeper TCPIP Messages.pdf`). SLOCTOP is the TCP **client**;
 //! DXKeeper runs the listener (enable it under Configuration ▸ Defaults ▸ Network Service).
 //!
 //! ## The port is base + 1, not the base
@@ -27,7 +27,7 @@
 //!    proves the bytes left this process, *not* that the QSO landed. Real errors appear only
 //!    in DXKeeper's own Server Log (Network Service ▸ Display Log).
 //! 4. **`externallog`, not `log`.** Only `externallog` carries the per-QSO upload flags.
-//!    Nexus already owns the LoTW / eQSL / ClubLog / QRZ connectors, so those flags go out as
+//!    SLOCTOP already owns the LoTW / eQSL / ClubLog / QRZ connectors, so those flags go out as
 //!    `N` — otherwise every QSO uploads twice to four services.
 //!
 //! Caveat we cannot fix from this side, per the spec: if DXKeeper's own QSL Configuration has
@@ -66,7 +66,7 @@ fn adif_field(name: &str, value: &str) -> String {
 /// `<parameters:N>` byte count, so it is added here, in the one place that also computes
 /// that count.
 ///
-/// `upload_flags` is false when Nexus owns the upload connectors (the normal case), which
+/// `upload_flags` is false when SLOCTOP owns the upload connectors (the normal case), which
 /// sends `N` for eQSL / LoTW / ClubLog / QRZ so the QSO is not uploaded twice.
 pub fn build_externallog(adif_record: &str, upload_flags: bool) -> String {
     let yn = if upload_flags { "Y" } else { "N" };
@@ -145,7 +145,7 @@ pub fn test_connection(host: &str, base_port: u16) -> Result<String, String> {
     connect(host, port).map_err(|e| {
         format!(
             "No DXKeeper on {host}:{port} — {e}. Enable Configuration ▸ Defaults ▸ \
-             Network Service in DXKeeper, and check its Base Port (Nexus adds 1)."
+             Network Service in DXKeeper, and check its Base Port (SLOCTOP adds 1)."
         )
     })?;
     Ok(format!(

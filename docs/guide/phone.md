@@ -51,7 +51,7 @@ the box, or a consequence to unticking it — the entry says so in a line under 
   recording you are part-way through making; the entry says both before you tick
   it, and **Undo last change** — which can put the pane away again — carries the
   same line before you press it. Whichever way the pane closes, including simply
-  leaving the Phone screen, Nexus tells you what it ended: the over it cut short,
+  leaving the Phone screen, SLOCTOP tells you what it ended: the over it cut short,
   or the recording it discarded. Nothing else changes: PTT, Tune and Stop TX are
   not panels and have no entry, so no layout you save can put them out of reach.
 
@@ -88,7 +88,7 @@ keyer's F-keys are always reachable rather than rendered past the edge. **PTT**,
    - or let the configured rig method key it (CAT, serial RTS/DTR, or VOX) — set
      in [Settings ▸ Radio ▸ Rig & CAT](settings-reference.md#rig--cat).
    For hands-free operating, toggle **Lock**.
-3. Talk on the rig's microphone. Nexus handles the canned messages, recording,
+3. Talk on the rig's microphone. SLOCTOP handles the canned messages, recording,
    scope, and CAT/PTT — the voice path itself is the rig's own mic.
 4. The cockpit **unconditionally drops PTT when you navigate away**, so there is
    no stuck-transmitter path.
@@ -101,14 +101,14 @@ keyer's F-keys are always reachable rather than rendered past the edge. **PTT**,
 2. For a repeater, set the **Repeater shift** (simplex / plus / minus — the
    offset is the band standard, e.g. 600 kHz on 2 m, 5 MHz on 70 cm) and the
    **CTCSS (PL) tone** in the same Settings tab.
-3. Tune to the repeater's output frequency and operate — Nexus applies the shift
+3. Tune to the repeater's output frequency and operate — SLOCTOP applies the shift
    and access tone through CAT.
 
 ### Use the voice keyer
 
 The voice keyer has six F-key slots: **CQ, My Call, Report, QRZ?, 73, Again**.
 
-1. **Record in-app** or **import any WAV** (Nexus resamples and downmixes
+1. **Record in-app** or **import any WAV** (SLOCTOP resamples and downmixes
    automatically). Choose your recording mic in
    [Settings ▸ Phone](settings-reference.md#phone-ssb--fm) — on a
    digital setup the default input is the rig's RX audio, so point "Voice mic
@@ -121,7 +121,7 @@ The voice keyer has six F-key slots: **CQ, My Call, Report, QRZ?, 73, Again**.
 If you never use it, untick **Voice Keyer** in ⊞ Panels and the pane goes away.
 Closing the pane is itself a stop: a message that is playing is aborted rather
 than left transmitting behind a pane you just closed. A recording running at that
-moment is thrown away — Nexus says so when it happens, and the menu entry says so
+moment is thrown away — SLOCTOP says so when it happens, and the menu entry says so
 first. Leaving the Phone screen does the same thing, for the same reason: there is
 no abort button off-screen.
 
@@ -150,7 +150,7 @@ License-class enforcement hard-blocks PTT outside your privileges — see
 ## Honest limits
 
 - **No live mic-through-app audio bridge.** You use the rig's mic for live voice;
-  Nexus handles canned messages, recording, the scope, and CAT/PTT — not a
+  SLOCTOP handles canned messages, recording, the scope, and CAT/PTT — not a
   software voice path to the transmitter. This applies to SSB and FM alike.
 
 ## Related guides

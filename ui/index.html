@@ -7,27 +7,37 @@
     <script>
       (function () {
         try {
+          // One-time copy of pre-rename localStorage keys so density/scale/watchlist survive.
+          var oldKeys = []
+          for (var i = 0; i < localStorage.length; i++) oldKeys.push(localStorage.key(i))
+          oldKeys.forEach(function (k) {
+            if (!k) return
+            var nk = null
+            if (k.indexOf('nexus-') === 0) nk = 'sloctop-' + k.slice(6)
+            else if (k.indexOf('nexus.') === 0) nk = 'sloctop.' + k.slice(6)
+            if (nk && localStorage.getItem(nk) == null) localStorage.setItem(nk, localStorage.getItem(k))
+          })
           var d = document.documentElement
           var t = localStorage.getItem('tempo-theme')
           if (t === 'light' || t === 'dark' || t === 'ham') d.setAttribute('data-theme', t)
           else d.setAttribute('data-theme', 'ham')
-          var den = localStorage.getItem('nexus-density')
+          var den = localStorage.getItem('sloctop-density')
           if (den === 'guided' || den === 'standard' || den === 'dense') d.setAttribute('data-density', den)
-          if (localStorage.getItem('nexus-motion') === 'reduce') d.setAttribute('data-motion', 'reduce')
+          if (localStorage.getItem('sloctop-motion') === 'reduce') d.setAttribute('data-motion', 'reduce')
           // Field mode (outdoor/POTA): high-contrast tokens key off this attribute, and the
           // zoom seed below mirrors its larger fit — BOTH halves must seed or field mode
           // flashes the indoor look on every launch.
-          var fieldOn = localStorage.getItem('nexus-field-mode') === '1'
+          var fieldOn = localStorage.getItem('sloctop-field-mode') === '1'
           if (fieldOn) d.setAttribute('data-contrast', 'high')
           // First-paint zoom seed — keep in sync with useScale.ts (SCALE_STEPS, the
-          // per-surface natural fit model, keys nexus-ui-scale-mode /
-          // nexus-ui-scale-cap): a pinned Manual scale applies directly (capped in a
+          // per-surface natural fit model, keys sloctop-ui-scale-mode /
+          // sloctop-ui-scale-cap): a pinned Manual scale applies directly (capped in a
           // pop-out, see below); otherwise auto-fit to the window (min(w/natW, h/natH),
           // snapped DOWN to a step, capped, floor 65).
           var STEPS = [65, 70, 75, 80, 85, 90, 100, 110, 125, 150, 175]
           // Per-surface mode key (mirror windowScope surfaceKey/surfaceGet, incl. the
           // instance-token grammar): a pop-out (?panel=) may carry its own pin under
-          // 'nexus-ui-scale-mode.<panel>[.<instance>]'; fall back to the bare (main)
+          // 'sloctop-ui-scale-mode.<panel>[.<instance>]'; fall back to the bare (main)
           // key only when this surface never wrote one — otherwise a pop-out with a
           // divergent pin first-painted at the main window's zoom, then jumped.
           var q = new URLSearchParams(window.location.search)
@@ -36,8 +46,8 @@
           var sfx = panel
             ? '.' + panel + (inst && /^(w(0|[1-9][0-9]{0,2})|r(0|[1-9][0-9]{0,8}))$/.test(inst) ? '.' + inst : '')
             : ''
-          var modeRaw = sfx ? localStorage.getItem('nexus-ui-scale-mode' + sfx) : null
-          if (modeRaw == null) modeRaw = localStorage.getItem('nexus-ui-scale-mode')
+          var modeRaw = sfx ? localStorage.getItem('sloctop-ui-scale-mode' + sfx) : null
+          if (modeRaw == null) modeRaw = localStorage.getItem('sloctop-ui-scale-mode')
           var mode = Number(modeRaw)
           // This window's fit ceiling (fitScale at the max step, floor 65). Auto is
           // bounded by it; so is a PIN in a pop-out (no scale UI there to recover
@@ -68,7 +78,7 @@
           if (STEPS.indexOf(mode) !== -1) {
             z = panel && mode > fitCeil ? fitCeil : mode
           } else {
-            var cap = Number(localStorage.getItem('nexus-ui-scale-cap'))
+            var cap = Number(localStorage.getItem('sloctop-ui-scale-cap'))
             if (STEPS.indexOf(cap) === -1) cap = 100
             if (fieldOn) cap = STEPS[STEPS.length - 1]
             z = Math.min(cap, fitCeil)
@@ -106,15 +116,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0e151f" />
-    <title>Nexus — unified ham digital-ops nerve center</title>
+    <title>SLOCTOP — unified ham digital-ops nerve center</title>
     <meta
       name="description"
-      content="Nexus is a unified, native ham digital-operations app — FT8/FT4 decode, waterfall, spots, map, propagation, logbook, and awards in one place, plus Tempo two-way free-text calling."
+      content="SLOCTOP is a unified, native ham digital-operations app — FT8/FT4 decode, waterfall, spots, map, propagation, logbook, and awards in one place, plus Tempo two-way free-text calling."
     />
 
     <!-- Open Graph / social unfurl -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nexus — unified ham digital-ops nerve center" />
+    <meta property="og:title" content="SLOCTOP — unified ham digital-ops nerve center" />
     <meta
       property="og:description"
       content="FT8/FT4 + waterfall + spots + map + propagation + logbook + awards in one native app, plus Tempo two-way free-text calling. Zero-config setup, automatic propagation intelligence."
@@ -125,7 +135,7 @@
       content="https://raw.githubusercontent.com/kd9taw/nexus/main/docs/img/social-card.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nexus — unified ham digital-ops nerve center" />
+    <meta name="twitter:title" content="SLOCTOP — unified ham digital-ops nerve center" />
     <meta
       name="twitter:description"
       content="FT8/FT4 + waterfall + spots + map + propagation + logbook + awards in one native app, plus Tempo two-way calling."

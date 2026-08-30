@@ -252,7 +252,7 @@ other slot.)
 2. **No UI.** `directedMaxCalls` exists only in a test fixture — absent from `types.ts` and the
    settings panel. Changing it means hand-editing `settings.json`.
 3. **A bug the new rule fixes:** in `AwaitRoger` there is no grid arm, so a DX who did not copy your
-   report and re-sends their grid never advances the state — and Nexus stops calling a station it is
+   report and re-sends their grid never advances the state — and SLOCTOP stops calling a station it is
    decoding perfectly every cycle.
 
 ### Shape of the build
@@ -266,7 +266,7 @@ would leave a re-click silently transmitting nothing.** Surface it as the existi
 out) and for CQ resume; resetting it on a plain decode would silently un-arm auto-logging.
 
 ### WSJT-X deviation, deliberate
-Stock WSJT-X has no per-station give-up at all — only the 6-minute TX watchdog. Nexus already
+Stock WSJT-X has no per-station give-up at all — only the 6-minute TX watchdog. SLOCTOP already
 deviates. This rule touches only whether an over is emitted, never the message sequence, state
 machine, slot timing or message selection, and it is strictly in the transmit-*less* direction: it
 can never transmit where WSJT-X would not, only stop earlier.
@@ -295,7 +295,7 @@ not:
 
 ### How they actually get lost
 1. **Changing the Tauri identifier orphans everything.** It is still `com.kd9taw.tempo` while the
-   product is Nexus. Any tidy-up to `com.kd9taw.nexus` silently wipes all 37 keys on every installed
+   product is SLOCTOP. Any tidy-up to `com.kd9taw.nexus` silently wipes all 37 keys on every installed
    machine, with no error and no migration. ⭐ **Do not rename it without shipping a migration first.**
 2. Uninstall-then-reinstall (rather than upgrade in place) can clear the WebView2 data folder.
 3. `localStorage` is origin-scoped — changing the asset protocol or origin loses the lot.
@@ -386,7 +386,7 @@ issue O22 1 bug \
   "The N1MM/N3FJP broadcast hardcodes radio number 1" <<'BODY'
 `crates/tempo-net/src/n1mm.rs` emits a literal `<radionr>1</radionr>` in every broadcast.
 
-For a single-radio station that is correct by accident. For any multi-radio station — which Nexus
+For a single-radio station that is correct by accident. For any multi-radio station — which SLOCTOP
 supports, including simultaneous radios — every packet claims radio 1 regardless of which rig made
 the contact, so an N1MM or N3FJP instance consuming the feed attributes the whole session to one
 radio.
@@ -464,7 +464,7 @@ BODY
 issue O3 2 enhancement \
   "The app data folder is still called \"tempo\" — moving it is a migration, not a rename" <<'BODY'
 The application data directory and the Tauri identifier (`com.kd9taw.tempo`) still carry the
-pre-rename project name, on a product whose every other surface says Nexus.
+pre-rename project name, on a product whose every other surface says SLOCTOP.
 
 ### Why this is not a rename
 That directory holds everything the operator owns and cannot regenerate: `settings.json` (rig
@@ -495,7 +495,7 @@ Asked: is there a way to change the APRS map to a street map?
 
 **Today: no, and it is not a hidden setting.** `ui/src/components/MapView.tsx` is Canvas2D with
 d3-geo — no tiles, no WebGL. The world is bundled GeoJSON (country outlines plus CQ zones).
-Grepping `ui/src` for `tileLayer`, `{z}/{x}/{y}` or a tile host returns nothing. Every map in Nexus
+Grepping `ui/src` for `tileLayer`, `{z}/{x}/{y}` or a tile host returns nothing. Every map in SLOCTOP
 — Connect, band map, satellites, APRS — is that one component.
 
 **Why APRS is the case that actually needs it.** For HF propagation a coastline map is correct: you
@@ -520,7 +520,7 @@ care about paths and grids, not roads. APRS is the opposite — it plots a mobil
    operator (a field in Settings). This is the load-bearing question.
 2. **Tiles only on the APRS map, or everywhere?** A tile basemap under the HF propagation map is
    noise; under APRS it is the point. Suggested: APRS plus satellite ground tracks, opt-in.
-3. **Offline behaviour.** Nexus is used at field sites with no network. The vector map must remain
+3. **Offline behaviour.** SLOCTOP is used at field sites with no network. The vector map must remain
    the fallback, not a blank grey grid.
 4. **Attribution surface** — provider credit visible on the map, plus a NOTICE entry (the
    OSS-integration checklist applies).
@@ -528,7 +528,7 @@ BODY
 
 issue O6 2 enhancement \
   "Push logs to World Radio League" <<'BODY'
-Asked: integrate Nexus with WRL and push logs to it.
+Asked: integrate SLOCTOP with WRL and push logs to it.
 
 **This is the easy direction and almost all of it already exists** — adding a service here is
 filling in a template, not building a mechanism.
@@ -566,7 +566,7 @@ BODY
 
 issue O7 2 enhancement \
   "Inbound log sync: pull QSOs in from other loggers" <<'BODY'
-Asked: Nexus syncs logs *out* well — what about inbound syncing from other programs, or a universal
+Asked: SLOCTOP syncs logs *out* well — what about inbound syncing from other programs, or a universal
 way other programs could sync in?
 
 ### What already exists — more than it looks
@@ -576,8 +576,8 @@ way other programs could sync in?
 - **LoTW and eQSL pull too**, but only *confirmations* — they match against QSOs we already hold.
   That is a different job from "here are contacts you do not have".
 - **⭐ A universal path half-exists already.** `crates/tempo-app/src/station.rs` watches the shared
-  `log.adi` for freshness: if another writer appends to the same ADIF, Nexus folds those records in.
-  It was built for a second Nexus instance, but **any program writing that file gets picked up
+  `log.adi` for freshness: if another writer appends to the same ADIF, SLOCTOP folds those records in.
+  It was built for a second SLOCTOP instance, but **any program writing that file gets picked up
   today.** Worth documenting as the zero-effort answer before building anything — for a logger that
   can write ADIF to a chosen path it may already be the whole feature.
 - No World Radio League connector, and no watch-a-folder-of-ADIFs path.
@@ -594,7 +594,7 @@ deliberately, not by accident.** Read `crates/tempo-core/src/reconcile.rs` and i
 
 ### The decisions, in order
 1. **What is authoritative on a conflict?** Same QSO, different RST or comment, in two systems.
-   Nexus wins / remote wins / newest-modified wins / ask. Silently picking one is how an operator
+   SLOCTOP wins / remote wins / newest-modified wins / ask. Silently picking one is how an operator
    loses an edit they made deliberately.
 2. **Universal mechanism** — a watched ADIF folder (drop-in, works with any logger that can export,
    no API, no credentials, probably the highest value per line of code); a local HTTP endpoint other
@@ -653,7 +653,7 @@ to a phone, where a quarter of a gigabyte can arrive with no warning and no way 
   banner then offers **"Download (240 MB)"** rather than "Install and restart", and pressing it runs
   the same download path already there. **Show the size in the button** — the whole point is
   informed consent, and the content length is already captured.
-- Settings ▸ Updates, worded for the actual situation: "Nexus downloads new versions in the
+- Settings ▸ Updates, worded for the actual situation: "SLOCTOP downloads new versions in the
   background so installing is instant. Turn this off on a metered or slow connection — you'll be
   told a version is ready and can start the download yourself."
 - The install gate is untouched: it already refuses while transmitting, tuning, in a QSO or running
@@ -704,7 +704,7 @@ BODY
 
 issue O18 2 bug \
   "ADIF import drops SUBMODE and never reads APP_TEMPO_MODE" <<'BODY'
-The ADIF importer discards `SUBMODE` and never reads the application-specific mode field that Nexus
+The ADIF importer discards `SUBMODE` and never reads the application-specific mode field that SLOCTOP
 itself writes on export.
 
 **Harmless today** — a census of a real 11k-QSO log found zero affected rows — but it poisons future
@@ -851,7 +851,7 @@ BODY
 
 issue O27 2 enhancement \
   "CM108 HID PTT for Digirig Lite and modded dongles" <<'BODY'
-Nexus does not implement CM108 HID keying. That is stated honestly in the interface detection today
+SLOCTOP does not implement CM108 HID keying. That is stated honestly in the interface detection today
 (a Digirig Lite is named and told to use VOX or CAT rather than being offered a serial line it does
 not have), so nothing is silently broken — this is a missing capability, not a defect.
 
@@ -889,8 +889,8 @@ BODY
 
 issue O30 2 documentation \
   "The Tempo product brief still shows pre-rename screenshots" <<'BODY'
-`docs/Tempo-Product-Brief.md` and its HTML twin show pre-Nexus-rename UI, from captures several
-months old, on a 1.0 product whose every other surface says Nexus.
+`docs/Tempo-Product-Brief.md` and its HTML twin show pre-SLOCTOP-rename UI, from captures several
+months old, on a 1.0 product whose every other surface says SLOCTOP.
 
 Either refresh the captures or retire the document. Also stale on the same pass: the POTA/SOTA,
 satellites and Connect panels on the site are still from a much older release — the satellite
@@ -901,7 +901,7 @@ not a text edit.
 BODY
 
 issue O31 2 enhancement \
-  "Pull POTA logs back into Nexus" <<'BODY'
+  "Pull POTA logs back into SLOCTOP" <<'BODY'
 Part of the unified-logbook batch. Manual QSO entry and confirmation pull-back from QRZ, LoTW and
 eQSL have shipped; this and settings profiles are what remain.
 

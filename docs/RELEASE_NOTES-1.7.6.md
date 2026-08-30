@@ -1,4 +1,4 @@
-# Nexus 1.7.6 — the things you reported
+# SLOCTOP 1.7.6 — the things you reported
 
 *2026-08-21*
 
@@ -35,7 +35,7 @@ the dial for you. The FT screen then thought there was nothing left to do.
 
 **The filter width the radio actually took is checked now, not assumed.** Some rigs accept a mode
 change with a filter width, answer "done", and quietly keep the filter they had — so FT8 ended up
-listening through a 6 kHz SSB filter with nothing on screen saying so. Nexus reads the width back
+listening through a 6 kHz SSB filter with nothing on screen saying so. SLOCTOP reads the width back
 after a mode change and re-asserts it once if the radio kept its own; if the second attempt is
 ignored too, it tells you the actual width rather than implying it worked. A rig that rounds to
 the nearest filter it owns is left alone — asking for 3 kHz and getting 2.7 is the radio doing
@@ -61,7 +61,7 @@ The keyer is opened and told your speed as soon as it can key.
 
 **OmniRig stops being told to check its serial port.** If Test CAT could not read a frequency
 over OmniRig, the message advised checking the serial port, baud rate and CI-V — none of which
-Nexus uses on an OmniRig connection, as that same Settings page says. It points at what matters
+SLOCTOP uses on an OmniRig connection, as that same Settings page says. It points at what matters
 now: which OmniRig slot, and whether OmniRig's own window shows the radio online.
 
 **PSK and Tempo have manual chapters.** PSK31/QPSK31 shipped four releases ago with no chapter

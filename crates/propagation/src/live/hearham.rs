@@ -7,7 +7,7 @@
 
 use std::time::Duration;
 
-const UA: &str = "Nexus (radio programming; https://hamradiotools.io; kd9taw@protonmail.com)";
+const UA: &str = "SLOCTOP (radio programming; https://hamradiotools.io; kd9taw@protonmail.com)";
 const URL: &str = "https://hearham.com/api/repeaters/v1";
 
 /// Fetch the full hearham repeater list (JSON body). Long timeout — this is a

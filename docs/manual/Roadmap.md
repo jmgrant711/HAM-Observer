@@ -1,6 +1,6 @@
 # Roadmap
 
-Nexus is a GPLv3 all-mode amateur-radio operations center. This page documents what shipped in the 2026 arc, what is queued next, and the principles that govern what gets built.
+SLOCTOP is a GPLv3 all-mode amateur-radio operations center. This page documents what shipped in the 2026 arc, what is queued next, and the principles that govern what gets built.
 
 ---
 
@@ -17,7 +17,7 @@ The following areas are fully implemented and running on Windows. Every item bel
 - **Connect map + opening intelligence:** Canvas2D world map in three projections (orthographic globe, azimuthal-equidistant beam map, equirectangular relief), 12 togglable layers (greyline, relief, band-heat aura, aurora oval, MUF heatmap, live spots, DXped markers, etc.), PSK Reporter MQTT firehose + HTTP + RBN/cluster telnet merged into a single anomaly-based opening detector, opening classifier labeling Es/F2-TEP/Aurora/Tropo from geometry and space-weather, Band Advisor ladder, Getting-Out panel, per-path outlook (HeuristicEngine, labeled "modelled"), Now-Bar visible everywhere, double-click-to-work from map dots.
 - **Awards + online-service connectors:** Offline DXCC/WAZ/WAS/Honor Roll awards from `cty.dat`; LoTW two-pull incremental sync + TQSL upload; QRZ callbook autofill + Logbook API push; ClubLog realtime push with 403 auto-suspend (official installers bundle the developer API key; source builds supply `CLUBLOG_API_KEY` at build time or configure it in Settings); eQSL InBox sync + outbound push; all credentials in the OS keychain (Windows Credential Manager / macOS Keychain / Linux Secret Service); source-aware `award_confirmed` separate from `confirmed` so eQSL contacts never inflate DXCC counts; per-QSO upload-state stamped in ADIF `APP_TEMPO_UL_*` fields.
 - **Journey gamification layer:** Local-only, no accounts, no network; XP/level spine, auto-detected Firsts (first DX, first CW, first park, etc.), tiered Ladders toward official awards, fill-the-map Collections, Feats (QRP, gray-line, miles-per-watt, POTA), Personal bests, opt-in weekly streak; credits imported logs immediately on first load.
-- **Zero-config setup + rig control:** USB rig detection by vendor ID (CP210x / FTDI / CH340 / Prolific), fuzzy USB product-string match against ~50 Hamlib model numbers verified against Hamlib 4.7.1, automatic audio CODEC pairing, OS-aware driver guidance; Hamlib `rigctld` bundled in the Windows installer (no separate install); first-run wizard (everything on by default); license-class transmit lockout enforcing FCC Part 97 sub-band rules including the 2026 60 m subband; built-in rigctld-compatible CAT broker (off by default) so WSJT-X/N1MM+ can share the radio through Nexus.
+- **Zero-config setup + rig control:** USB rig detection by vendor ID (CP210x / FTDI / CH340 / Prolific), fuzzy USB product-string match against ~50 Hamlib model numbers verified against Hamlib 4.7.1, automatic audio CODEC pairing, OS-aware driver guidance; Hamlib `rigctld` bundled in the Windows installer (no separate install); first-run wizard (everything on by default); license-class transmit lockout enforcing FCC Part 97 sub-band rules including the 2026 60 m subband; built-in rigctld-compatible CAT broker (off by default) so WSJT-X/N1MM+ can share the radio through SLOCTOP.
 - **Rotator + satellites:** Hamlib rotator control via bundled `rotctld` (manual point-at-azimuth widget, per-row point buttons from the Needed board, ~14 rotator models), plus a Satellites section with pass prediction, favorites, and az-el rotor auto-track.
 - **Exports + config profiles:** `ALL.TXT` decode log in the WSJT-X file layout (`write_all_txt`, off by default), per-QSO WAV save, and named config profiles — full-Settings snapshots switched per event or per rig in one move.
 
@@ -29,7 +29,7 @@ These items are not yet built. They are listed in rough priority order within th
 
 **The gating item — on-air TempoFast/TempoDeep validation**
 
-Everything else in digital modes is downstream of this. Nexus ships bench-validated TempoFast (AWGN 50 % ≈ −15 dB) and TempoDeep (≈ −18.6 dB AWGN, ~3.7 dB fading penalty) modems with IR-HARQ combining (~+2.5 dB measured through the full live pipeline). What simulation cannot answer is decode-rate vs. SNR on real, varied HF paths across different operators and antenna systems. Both tiers have closed real links on the air, including a completed two-station QSO on 6 m. Until on-air validation produces honest reports — band, dial, tier, distance, conditions, decode counts vs. expectation — the TempoFast/TempoDeep modes should not be treated as operationally reliable. This is the single highest-priority unsolved problem.
+Everything else in digital modes is downstream of this. SLOCTOP ships bench-validated TempoFast (AWGN 50 % ≈ −15 dB) and TempoDeep (≈ −18.6 dB AWGN, ~3.7 dB fading penalty) modems with IR-HARQ combining (~+2.5 dB measured through the full live pipeline). What simulation cannot answer is decode-rate vs. SNR on real, varied HF paths across different operators and antenna systems. Both tiers have closed real links on the air, including a completed two-station QSO on 6 m. Until on-air validation produces honest reports — band, dial, tier, distance, conditions, decode counts vs. expectation — the TempoFast/TempoDeep modes should not be treated as operationally reliable. This is the single highest-priority unsolved problem.
 
 **Operating modes**
 - Contest modes (NA VHF, RTTY Roundup, WW Digi) — serial exchange, contest dupe logic, dedicated log.
@@ -52,7 +52,7 @@ The auto-sequencer core (`processMessage` state table, AP decoder pass schedule,
 The Needed board, the opening detector, and the propagation advisor surface only what is empirically supported: near-receiver geometry from PSK Reporter, RBN multi-spotter corroboration for VHF, operator-anchored anomaly statistics. No model output is ever labeled as observed data; the HeuristicEngine path outlook is consistently marked "modelled" in the UI.
 
 **Part 97 is not optional.**
-License-class transmit lockout is enforced in the engine, not only in the UI. eQSL `award_confirmed` is kept separate from LoTW/paper `award_confirmed` because the rules say so. Field Day power multipliers are clamped to the three legal ARRL tiers in Rust, not trusting the settings file. No feature will be added that would require a Nexus operator to violate FCC Part 97 or ARRL contest rules to use it.
+License-class transmit lockout is enforced in the engine, not only in the UI. eQSL `award_confirmed` is kept separate from LoTW/paper `award_confirmed` because the rules say so. Field Day power multipliers are clamped to the three legal ARRL tiers in Rust, not trusting the settings file. No feature will be added that would require a SLOCTOP operator to violate FCC Part 97 or ARRL contest rules to use it.
 
 ---
 

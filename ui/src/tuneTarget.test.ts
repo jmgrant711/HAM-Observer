@@ -11,7 +11,7 @@ const t = (button: number, mods: Partial<{ ctrl: boolean; shift: boolean; meta: 
 
 describe('waterfall tune gestures', () => {
   // LEFT = RX is identical in stock WSJT-X and JTDX, so it is universal muscle memory and the
-  // one gesture that must never move. Nexus once shipped left=TX / right=RX — its own
+  // one gesture that must never move. SLOCTOP once shipped left=TX / right=RX — its own
   // invention — which moved the WRONG marker for an operator arriving from either client.
   it('left click always moves RX', () => {
     expect(t(LEFT)).toBe('rx')

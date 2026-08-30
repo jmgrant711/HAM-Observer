@@ -384,7 +384,7 @@ describe('no doc denies a mode that types.ts ships', () => {
     )
   }
 
-  // "The in-app note still says Nexus does not transmit JT65" REPORTS someone else's
+  // "The in-app note still says SLOCTOP does not transmit JT65" REPORTS someone else's
   // claim — usually to correct it. A reporting verb ahead of the denial marks it as
   // quoted, not asserted.
   const REPORTED = /\b(?:says?|said|claims?|claimed|reads?|warns?|states?)\b/i
@@ -421,7 +421,7 @@ describe('no doc denies a mode that types.ts ships', () => {
     expect(TIERS).toContain('FT8')
   })
 
-  it('no doc says Nexus does not do a shipped mode', () => {
+  it('no doc says SLOCTOP does not do a shipped mode', () => {
     expect(denials).toEqual([])
   })
 })
@@ -562,7 +562,7 @@ describe('Needed-and-Hunting.md matches NEED_TIER', () => {
 //   matrix all pass. It also skips denials attributed to another surface ("the tooltip
 //   says …"), which is how a doc honestly reports a stale in-app string.
 // - It reads only Markdown under docs/. In-app strings are not checked against anything —
-//   SettingsPanel.tsx's JT65 hint claiming Nexus "does not transmit it" is exactly this
+//   SettingsPanel.tsx's JT65 hint claiming SLOCTOP "does not transmit it" is exactly this
 //   class of contradiction and no guard in this repo sees it.
 // - Column-3 macro text is compared only where the column is headed "Content".
 //   docs/guide/cw.md heads its column "Sends" and glosses the macro in prose, so its

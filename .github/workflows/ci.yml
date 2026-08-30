@@ -223,7 +223,7 @@ jobs:
         run: node scripts/gen-wiki.mjs --check
 
       # docs/shipped.json is read by the WEBSITE, in another repo, to check that its
-      # features page still lists everything Nexus ships. A stale manifest there is a
+      # features page still lists everything SLOCTOP ships. A stale manifest there is a
       # website that quietly under-claims — which is how PSK31 went four releases and
       # FT2 two without appearing on the page whose job is listing them.
       - name: docs/shipped.json is generated from the app's own lists
@@ -565,7 +565,7 @@ jobs:
           --output type=local,dest=pi-out/${{ matrix.base }}
           .
 
-      # tauri names BOTH bases' output Nexus_<ver>_arm64.deb. Publishing them
+      # tauri names BOTH bases' output SLOCTOP_<ver>_arm64.deb. Publishing them
       # side by side without a suffix means one silently overwrites the other and
       # a tester has no way to tell which OS their download was built for.
       - name: Tag the artifact with its base, and verify it is genuinely arm64
@@ -587,10 +587,10 @@ jobs:
           # build-linux.sh both guard the inputs; this checks the output, because the failure
           # this catches (a package that installs and runs with the decoder silently absent)
           # is invisible to every other check. 2026-07-20: shipped exactly that, 14 MB light.
-          m=/tmp/debcheck/usr/lib/Nexus/resources/deepcw/model.onnx
+          m=/tmp/debcheck/usr/lib/SLOCTOP/resources/deepcw/model.onnx
           [ -s "$m" ] || { echo "DeepCW model missing from the package"; exit 1; }
           echo "a7b3b4aa2610d3e88b8c7d4420eceee31be2d0ae595b3413264334f3ffb1eab5  $m" | sha256sum -c -
-          mv "$deb" "pi-out/${{ matrix.base }}/Nexus_${ver}_pi_arm64_${{ matrix.base }}.deb"
+          mv "$deb" "pi-out/${{ matrix.base }}/SLOCTOP_${ver}_pi_arm64_${{ matrix.base }}.deb"
           sha256sum pi-out/${{ matrix.base }}/*.deb
 
       - name: Upload .deb
@@ -662,7 +662,7 @@ jobs:
             XDG_DATA_HOME="$FAKEHOME/.local/share" \
             XDG_CACHE_HOME="$FAKEHOME/.cache" \
             WEBKIT_DISABLE_COMPOSITING_MODE=1 \
-            NEXUS_E2E_BINARY=src-tauri/target/debug/Nexus \
+            NEXUS_E2E_BINARY=src-tauri/target/debug/SLOCTOP \
             node e2e/smoke.mjs
 
       - name: Failure screenshot (what the operator would have seen)

@@ -12,6 +12,7 @@ vi.mock('../api', () => ({
   dvDisconnect: vi.fn(() => Promise.resolve({})),
   dvPtt: vi.fn(() => Promise.resolve({})),
   haltTx: vi.fn(() => Promise.resolve({})),
+  dvLevels: vi.fn(() => Promise.resolve({ tx: 0, rx: 0 })),
 }))
 
 afterEach(cleanup)
@@ -45,5 +46,26 @@ describe('DigitalVoiceCockpit', () => {
     expect(screen.getByRole('button', { name: 'PTT' })).toBeTruthy()
     expect(screen.getByText(/Headset mic · Headset Mic/)).toBeTruthy()
     expect(screen.getByText(/Headset speakers · Headset Speakers/)).toBeTruthy()
+  })
+
+  it('shows receive and transmit level bars', () => {
+    render(
+      <DigitalVoiceCockpit
+        kind="echolink"
+        snap={
+          {
+            ...snap,
+            dv: { kind: 'echolink', link: 'linked', ptt: false, note: '', heard: [], dest: { id: '*ECHOTEST*', name: 'EchoTest' } },
+          } as unknown as AppSnapshot
+        }
+        settings={{ ...settings, dvEcholinkPassword: 'x' } as Settings}
+        onSnap={() => {}}
+        active
+      />,
+    )
+    expect(screen.getByRole('group', { name: 'Digital-voice receive and transmit levels' })).toBeTruthy()
+    expect(screen.getByRole('meter', { name: 'Receive' })).toBeTruthy()
+    expect(screen.getByRole('meter', { name: 'Transmit' })).toBeTruthy()
+    expect(screen.getByText(/0 UDP packets from the node/)).toBeTruthy()
   })
 })

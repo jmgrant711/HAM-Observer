@@ -3,7 +3,7 @@
 // THE PHONE OPERATOR'S MICROPHONE (2026-08-17 Flex audit, completeness-critic gap #6).
 //
 // Switching on **Flex native DAX audio** sends `transmit set dax=1` to the radio. That is a
-// RADIO-WIDE setting, not a Nexus one: while it stands, the Flex's modulator takes its audio
+// RADIO-WIDE setting, not a SLOCTOP one: while it stands, the Flex's modulator takes its audio
 // from DAX and IGNORES the physical microphone — on every slice, in every program, SmartSDR's
 // own MOX included. The toggle exists for FT8, and for FT8 it is exactly right.
 //

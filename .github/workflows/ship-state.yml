@@ -120,7 +120,7 @@ jobs:
           import json, os, re, subprocess, urllib.request
           from datetime import datetime, timezone
 
-          REPO = os.environ.get("GITHUB_REPOSITORY", "kd9taw/Nexus")
+          REPO = os.environ.get("GITHUB_REPOSITORY", "kd9taw/SLOCTOP")
           TOKEN = os.environ.get("GH_TOKEN", "")
           NO_REPLY_H = 24.0
           NOW = datetime.now(timezone.utc)
@@ -231,7 +231,7 @@ jobs:
                   br = jget("https://sourceforge.net/projects/nexus-ham-radio/best_release.json")
                   fn = ((br.get("platform_releases") or {}).get("windows") or {}).get("filename") \
                        or (br.get("release") or {}).get("filename") or ""
-                  m = re.search(r"Nexus_(\d+\.\d+\.\d+)", fn)
+                  m = re.search(r"SLOCTOP_(\d+\.\d+\.\d+)", fn)
                   return m.group(1) if m else "unparsed"
               feed("sourceforge", _sf)
 
@@ -366,7 +366,7 @@ jobs:
 
               return body
 
-          head = "Nexus ship state · %s UTC" % NOW.strftime("%Y-%m-%d %H:%M")
+          head = "SLOCTOP ship state · %s UTC" % NOW.strftime("%Y-%m-%d %H:%M")
           try:
               lines = [head] + build()
           except Exception as e:      # noqa: BLE001
@@ -396,7 +396,7 @@ jobs:
         run: |
           if [ ! -s "$DIGEST" ]; then
             {
-              echo "Nexus ship state"
+              echo "SLOCTOP ship state"
               echo
               echo "THE DIGEST STEP PRODUCED NOTHING AT ALL - it did not even manage to"
               echo "report its own failure. The workflow itself is broken, not the repo."
@@ -406,7 +406,7 @@ jobs:
           # The job summary is written unconditionally, so the digest survives even
           # when there is nowhere to send it.
           {
-            echo '## Nexus ship state'
+            echo '## SLOCTOP ship state'
             echo
             echo '```'
             cat "$DIGEST"
@@ -431,7 +431,7 @@ jobs:
           # disarmed at the API level rather than by hoping.
           d = d.replace("`", "'")[:1800]
           json.dump({"content": "```\n" + d + "\n```",
-                     "username": "Nexus ship state",
+                     "username": "SLOCTOP ship state",
                      "allowed_mentions": {"parse": []}},
                     open(os.environ["PAYLOAD"], "w"))
           PY

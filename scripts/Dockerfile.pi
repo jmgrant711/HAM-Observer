@@ -1,17 +1,17 @@
 # syntax=docker/dockerfile:1
-# aarch64 build of Nexus for Raspberry Pi 3/4/5 (64-bit Raspberry Pi OS, Bookworm) → .deb.
+# aarch64 build of SLOCTOP for Raspberry Pi 3/4/5 (64-bit Raspberry Pi OS, Bookworm) → .deb.
 #
 # Build (from repo root, needs QEMU binfmt: `docker run --privileged --rm tonistiigi/binfmt --install arm64`):
 #   docker buildx build --platform linux/arm64 -f scripts/Dockerfile.pi \
 #       --target export --output type=local,dest=pi-out/bookworm .
-# → pi-out/bookworm/Nexus_<ver>_arm64.deb
+# → pi-out/bookworm/SLOCTOP_<ver>_arm64.deb
 #
 # Pi OS moved to Trixie (Debian 13) in late 2025 while a large installed base is still on
 # Bookworm (12), and a .deb built on one won't reliably install on the other (libc/GTK/webkit
 # ABI). So this is a BUILD MATRIX, not a port — same source, two bases:
 #   --build-arg BASE=bookworm  --output type=local,dest=pi-out/bookworm
 #   --build-arg BASE=trixie    --output type=local,dest=pi-out/trixie
-# Separate dest dirs because tauri names both files identically (Nexus_<ver>_arm64.deb) —
+# Separate dest dirs because tauri names both files identically (SLOCTOP_<ver>_arm64.deb) —
 # a shared dest would have one silently overwrite the other.
 #
 # Verified 2026-07-19: every build dep below resolves on BOTH bases, incl.

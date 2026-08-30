@@ -1,5 +1,5 @@
 //! QPSK31 — the FEC layer of the PSK31 pair (Keyboard Modes Phase 3), written
-//! from scratch for Nexus (no ported code; the constants below are interop
+//! from scratch for SLOCTOP (no ported code; the constants below are interop
 //! facts derived from the published reference implementations, recorded with
 //! their sources).
 //!

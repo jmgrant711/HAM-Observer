@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Nexus E2E smoke — launches the REAL app binary through tauri-driver
+// SLOCTOP E2E smoke — launches the REAL app binary through tauri-driver
 // (WebDriver) and proves the three things unit tests structurally cannot:
 // the app starts, the UI renders, and the panels that crashed in the field
 // still open. Plain Node + fetch — no test framework, no npm dependencies —
@@ -20,7 +20,7 @@ import { resolve } from 'node:path'
 
 const BINARY = process.env.NEXUS_E2E_BINARY
 if (!BINARY) {
-  console.error('NEXUS_E2E_BINARY is required (path to the built Nexus binary)')
+  console.error('NEXUS_E2E_BINARY is required (path to the built SLOCTOP binary)')
   process.exit(2)
 }
 const PORT = Number(process.env.E2E_PORT ?? 4444)

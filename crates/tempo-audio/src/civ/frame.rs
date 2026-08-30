@@ -30,7 +30,7 @@ pub const OK: u8 = 0xFB;
 /// Negative acknowledge (a command was rejected).
 pub const NG: u8 = 0xFA;
 
-/// The controller (PC) CI-V address Nexus transmits as. `0xE0` is the Icom default for a
+/// The controller (PC) CI-V address SLOCTOP transmits as. `0xE0` is the Icom default for a
 /// computer on the bus; the radio replies addressed to this.
 pub const CONTROLLER: u8 = 0xE0;
 

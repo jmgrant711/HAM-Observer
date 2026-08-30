@@ -1,15 +1,15 @@
-# Nexus Architecture — the Tempo chat layer and modem core
+# SLOCTOP Architecture — the Tempo chat layer and modem core
 
 > Deep design document for the **Tempo chat layer** (TempoFast/TempoDeep waveforms, chat,
 > store-and-forward) and the modem/audio/rig substrate it shares with the rest
-> of **Nexus**, the all-mode amateur radio operations center this project became.
+> of **SLOCTOP**, the all-mode amateur radio operations center this project became.
 >
 > **Author / contact:** KD9TAW &lt;kd9taw@protonmail.com&gt;
 > **Repository:** https://sourceforge.net/projects/nexus-ham-radio
 > **License:** GPL-3.0-only (full text in [`COPYING`](../COPYING)).
 
 This document explains *why* this layer is shaped the way it is and *how* the
-layers fit together. It predates the Nexus expansion, and its deep dives (tiering
+layers fit together. It predates the SLOCTOP expansion, and its deep dives (tiering
 rationale, DSP, HARQ, slot engine, rig control, build system) remain accurate for
 the subsystems they cover. For the current app-level surface — the FT8/FT4
 WSJT-X-parity cockpit, CW/Phone, the Needed board, POTA/SOTA, Field Day, awards,
@@ -24,7 +24,7 @@ and the Connect map — see the [README](../README.md) crate map and the
 > on-air gains are unproven. Nothing here should be read as an on-air sensitivity
 > claim for TempoFast/TempoDeep — **on-air decode-rate-vs-SNR is their open gate.**
 > (The **FT8/FT4 tier**, by contrast, is now fully wired — encode, decode, and a
-> WSJT-X-parity operating surface — and is the production core of Nexus; the
+> WSJT-X-parity operating surface — and is the production core of SLOCTOP; the
 > "Phase 2" framing in older revisions of this document is obsolete.)
 
 ---
@@ -530,15 +530,15 @@ window (`idt_lo = 0`, `idt_hi = wave.len() − frame_len()`). The default carrie
 
 ## 7. Rig control
 
-Nexus handles rig control **in-app** — the operator does not run `rigctld`
+SLOCTOP handles rig control **in-app** — the operator does not run `rigctld`
 themselves (`crates/tempo-audio/src/rig.rs`, `rigctld_proc.rs`). PTT methods:
 
-- **CAT** — Nexus **launches Hamlib's `rigctld`** (`spawn_rigctld` builds the
+- **CAT** — SLOCTOP **launches Hamlib's `rigctld`** (`spawn_rigctld` builds the
   `-m <model> [-r <port> -s <baud>] -t <tcp_port>` command line) and talks to it
   over **TCP** (line protocol: `T 1`/`T 0` PTT, `F <hz>` set freq, `M <mode> <pb>`
   set mode; `RPRT 0` = success). Using `rigctld` rather than linking `libhamlib`
-  keeps Nexus free of a C build dependency. The handle is **kill-on-drop**, so the
-  daemon dies with Nexus.
+  keeps SLOCTOP free of a C build dependency. The handle is **kill-on-drop**, so the
+  daemon dies with SLOCTOP.
 - **Serial RTS / DTR** — keys PTT by asserting a serial control line (feature
   `serial`, via the `serialport` crate). Without the feature it logs and falls
   back to a VOX-style no-op so the engine still runs.
@@ -584,7 +584,7 @@ network**.
 
 ## 9. Windows build / cross-compile design
 
-Nexus's **primary OS is Windows**, but the build host may be Linux/WSL2
+SLOCTOP's **primary OS is Windows**, but the build host may be Linux/WSL2
 (cross-compile). The modem is Fortran + C/C++ + FFTW, so the Windows build uses
 the **GNU toolchain** (MSVC has no Fortran) and the Rust **`x86_64-pc-windows-gnu`**
 target.
@@ -646,7 +646,7 @@ stages the Hamlib Windows runtime (`rigctld.exe`, `rigctl.exe`, `libhamlib-4.dll
 `libwinpthread-1.dll`, `libusb-1.0.dll`, `libgcc_s_seh-1.dll`, plus its license
 files — checksum-verified, not committed). At runtime `resolve_rigctld()` prefers
 this bundled copy (§7), so CAT works offline. Hamlib is GPL/LGPL — compatible with
-Nexus's GPLv3.
+SLOCTOP's GPLv3.
 
 ### 9.5 Build entry points
 
@@ -658,7 +658,7 @@ Nexus's GPLv3.
   `gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 gfortran-mingw-w64-x86-64 cmake
   ninja-build nodejs npm nsis`, the `x86_64-pc-windows-gnu` Rust target, tauri-cli;
   FFTW3f cross-built by the script.
-- Output: the NSIS installer `Nexus_0.2.0_x64-setup.exe` (per-user; bundles
+- Output: the NSIS installer `SLOCTOP_0.2.0_x64-setup.exe` (per-user; bundles
   offline WebView2 + Hamlib), `nexus.exe`, and the **5 fully-static modem test
   exes** (each statically linking the gfortran runtime; see §10).
 
@@ -690,7 +690,7 @@ the bundled UI rather than a blank page).
 **bench numbers, not on-air measurements**. TempoFast AWGN 50% ≈ −15 dB; TempoDeep AWGN 50%
 ≈ −18.6 dB with a ~3.7 dB fading penalty. IR-HARQ and full-passband TempoDeep are live
 (§6) but their gains are simulation-measured only. **On-air decode-rate-vs-SNR is
-pending** and is the remaining gate before relying on Nexus operationally.
+pending** and is the remaining gate before relying on SLOCTOP operationally.
 Published binaries are cross-compiled beta.
 
 ---
@@ -719,7 +719,7 @@ Not yet built (tracked as Phase 2):
 
 ## 12. License & heritage
 
-Nexus is free software under the **GNU GPL v3 or later** (`COPYING`), inherited
+SLOCTOP is free software under the **GNU GPL v3 or later** (`COPYING`), inherited
 from its upstream lineage:
 
 - **WSJT-X** (Joe Taylor K1JT and the WSJT Development Group, GPLv3) — the FT8/FT4
@@ -735,6 +735,6 @@ from its upstream lineage:
 
 This is experimental amateur-radio software; operate within your license
 privileges and local regulations. ARRL Field Day prohibits fully-automated
-contacts, so Nexus's Field Day workflow is operator-initiated by design.
+contacts, so SLOCTOP's Field Day workflow is operator-initiated by design.
 
 **Author / open-source contact:** KD9TAW &lt;kd9taw@protonmail.com&gt;

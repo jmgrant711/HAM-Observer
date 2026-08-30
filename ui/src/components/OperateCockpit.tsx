@@ -416,13 +416,13 @@ export function OperateCockpit({
   const [recBusy, setRecBusy] = useState(false)
   // Tuning step (Hz) for the header's TuningStrip nudge/step — shared with the
   // step selector, same control CW/Phone carry (dial-nudge + VFO/RIT/XIT).
-  // Tuning step, persisted per cockpit ('nexus.operate.tuneStep'): the cockpit unmounts on every
+  // Tuning step, persisted per cockpit ('sloctop.operate.tuneStep'): the cockpit unmounts on every
   // mode switch, so plain state reset the step to 100 Hz on each round-trip (FTDX10
   // report 2026-07-21 — the third remount-state-loss bug today). localStorage so a
-  // CW operator's 10 Hz survives restarts too, like nexus.cw.sensitivity.
+  // CW operator's 10 Hz survives restarts too, like sloctop.cw.sensitivity.
   const [tuneStep, setTuneStep] = useState(() => {
     try {
-      const v = Number(localStorage.getItem('nexus.operate.tuneStep'))
+      const v = Number(localStorage.getItem('sloctop.operate.tuneStep'))
       return Number.isFinite(v) && v > 0 ? v : 100
     } catch {
       return 100
@@ -430,7 +430,7 @@ export function OperateCockpit({
   })
   useEffect(() => {
     try {
-      localStorage.setItem('nexus.operate.tuneStep', String(tuneStep))
+      localStorage.setItem('sloctop.operate.tuneStep', String(tuneStep))
     } catch {
       /* ignore */
     }
@@ -1092,7 +1092,7 @@ export function OperateCockpit({
                 /* MSK144 is a TIME display, not a frequency one — every signal sits at
                  * 1500 Hz and lives for milliseconds, so the waterfall shows one unmoving
                  * stripe while the actual event (the ping) is invisible. WSJT-X hides its
-                 * waterfall here and shows the Fast Graph; so does Nexus. Same strip, same
+                 * waterfall here and shows the Fast Graph; so does SLOCTOP. Same strip, same
                  * splitter — only the picture changes. */
                 <FastGraph
                   periodS={snap.link.periodSecs || 15}
@@ -1122,7 +1122,7 @@ export function OperateCockpit({
               axis="y"
               varName="--cockpit-wf-h"
               target={bodyRef}
-              storageKey="nexus.split.operate.waterfall"
+              storageKey="sloctop.split.operate.waterfall"
               min={88}
               max={420}
               defaultPct={22}

@@ -316,7 +316,7 @@ mod tests {
             Address::new("APRS", 0),
             Address::new("N0CALL", 9),
             vec![Address::new("WIDE1", 1), Address::new("WIDE2", 1)],
-            b">Nexus APRS test",
+            b">SLOCTOP APRS test",
         );
         let bytes = f.encode();
         let back = Frame::decode(&bytes).expect("valid frame decodes");

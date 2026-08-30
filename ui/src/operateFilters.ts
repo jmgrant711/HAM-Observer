@@ -4,7 +4,7 @@
 // so every restart put them back to "show everything" and the operator re-ticked them at
 // the start of each session (operator report).
 //
-// PER-SURFACE, the same classification as `neededFilters` (NeededPanel) and `nexus.ota.*`
+// PER-SURFACE, the same classification as `neededFilters` (NeededPanel) and `sloctop.ota.*`
 // (PotaSotaView): a filter that answers "what does THIS pane show" belongs to its surface,
 // and only person/station-wide preferences (nav order, theme, density, waterfall
 // calibration) are shared. That is not theoretical here — `?panel=operate` is a real
@@ -35,15 +35,15 @@ export interface RosterFilters {
  *  touches a checkbox sees no change. */
 export const DEFAULT_ROSTER_FILTERS: RosterFilters = { neededOnly: false, hideWorked: false, hideBlocked: false }
 
-export const ROSTER_FILTER_KEY = 'nexus.roster.filters'
-export const DECODE_FILTER_KEY = 'nexus.decodes.filter'
+export const ROSTER_FILTER_KEY = 'sloctop.roster.filters'
+export const DECODE_FILTER_KEY = 'sloctop.decodes.filter'
 export {
   DECODE_HIDE_B4_KEY,
   DECODE_HIDE_B4_BAND_KEY,
   DECODE_HIDE_B4_OTHER_KEY,
 } from './b4Hide'
-export const DECODE_HIDE_BLOCKED_KEY = 'nexus.decodes.hideBlocked'
-export const DECODE_HIDE_CONFIRMED_KEY = 'nexus.decodes.hideConfirmed'
+export const DECODE_HIDE_BLOCKED_KEY = 'sloctop.decodes.hideBlocked'
+export const DECODE_HIDE_CONFIRMED_KEY = 'sloctop.decodes.hideConfirmed'
 
 /** Band Activity's "hide blocked calls" modifier — same shape as hide-B4. Off = blocked
  *  calls render dimmed (the long-standing look); on = they are gone from the pane. */

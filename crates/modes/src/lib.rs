@@ -1,4 +1,4 @@
-//! Nexus mode + signal-source abstractions — the architectural spine of the
+//! SLOCTOP mode + signal-source abstractions — the architectural spine of the
 //! digital-ops nerve center.
 //!
 //! Two pluggable seams let the rest of the app stay mode- and source-agnostic:
@@ -291,7 +291,7 @@ mod tests {
         // re-centring, not a slot contract; a slot-aligned window reads slot-start
         // audio as dt ≈ −0.5, ours and theirs alike). The first version of this
         // test asserted dt ≈ 0 with a 0.5 s lead — encoding with our lead and
-        // decoding with our decoder, it proved only that Nexus agreed with Nexus.
+        // decoding with our decoder, it proved only that SLOCTOP agreed with SLOCTOP.
         //
         // Round trip: encode -> Mode::gen_wave -> the radio loop plays the buffer
         // straight (sample 0 = slot t=0) -> Mode::decode_frame, read dt back.

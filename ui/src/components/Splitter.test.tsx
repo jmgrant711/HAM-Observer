@@ -45,14 +45,14 @@ describe('Splitter mount replay', () => {
   it('clamps a stored out-of-range % against the CURRENT container box at mount', () => {
     // Persisted 90% (legal at some other geometry) against a 1000px-tall container with
     // a 420px cap: mount must apply 42%, not replay the raw 90%.
-    localStorage.setItem('nexus.split.test.scope', '90')
+    localStorage.setItem('sloctop.split.test.scope', '90')
     const el = targetEl(1000)
     render(
       <Splitter
         axis="y"
         varName="--test-h"
         target={{ current: el }}
-        storageKey="nexus.split.test.scope"
+        storageKey="sloctop.split.test.scope"
         min={100}
         max={420}
         defaultPct={22}
@@ -62,7 +62,7 @@ describe('Splitter mount replay', () => {
     expect(el.style.getPropertyValue('--test-h')).toBe('42%')
     // The clamp is apply-side only — the operator's stored value survives untouched
     // (it comes back into force on a geometry where it is legal again).
-    expect(localStorage.getItem('nexus.split.test.scope')).toBe('90')
+    expect(localStorage.getItem('sloctop.split.test.scope')).toBe('90')
   })
 
   it('applies the default % when nothing is stored', () => {
@@ -72,7 +72,7 @@ describe('Splitter mount replay', () => {
         axis="y"
         varName="--test-h"
         target={{ current: el }}
-        storageKey="nexus.split.test.scope"
+        storageKey="sloctop.split.test.scope"
         min={100}
         max={420}
         defaultPct={22}

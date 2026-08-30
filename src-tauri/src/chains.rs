@@ -225,7 +225,7 @@ pub(crate) fn chain_of_label(label: &str) -> ChainRef {
 ///
 /// Both non-`main` instances are refused, for the SAME reason rather than one being a lesser
 /// case: the plumbing a second surface needs does not exist, and each would fail in a way the
-/// operator would read as a Nexus bug rather than a missing feature.
+/// operator would read as a SLOCTOP bug rather than a missing feature.
 ///
 /// * `r<id>` — `subscribeSnapshot` returns one station-wide `AppSnapshot` with one `radio`
 ///   block, and no command takes a radio id. So the window would render the ACTIVE radio and

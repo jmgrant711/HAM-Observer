@@ -439,7 +439,7 @@ describe('burst level advice is measured at BURST time, not gap time', () => {
 
 // ⭐ THIRD ON-AIR REPORT, 0.21.x, Yaesu FTdx10 — an HF/50 MHz radio with no 2 m at all.
 // Opening the APRS cockpit auto-tuned 144.390, the radio refused it, and the CAT link was dead
-// until Nexus restarted. The chip's job here is narrow but important: say the honest thing, and
+// until SLOCTOP restarted. The chip's job here is narrow but important: say the honest thing, and
 // do NOT offer a [Tune] button whose only possible outcome is another refusal.
 //
 // The fail-open rule is the load-bearing part. Coverage is UNKNOWN far more often than it is

@@ -176,7 +176,7 @@ import { maybeCheckForUpdate } from './features/updateCheck'
 
 const ONBOARD_KEY = 'tempo-onboarded'
 // First-run setup wizard: shown once on a fresh install, re-openable from Settings.
-const WIZARD_KEY = 'nexus.features.wizardSeen'
+const WIZARD_KEY = 'sloctop.features.wizardSeen'
 function wizardSeen(): boolean {
   try {
     return localStorage.getItem(WIZARD_KEY) === '1'
@@ -196,7 +196,7 @@ function markWizardSeen(): void {
 // reload — it'd be shown forever otherwise.
 function storageWritable(): boolean {
   try {
-    const k = 'nexus.__probe'
+    const k = 'sloctop.__probe'
     localStorage.setItem(k, '1')
     localStorage.removeItem(k)
     return true
@@ -314,7 +314,7 @@ export default function App() {
     const h = typeof window !== 'undefined' ? window.location.hash.slice(1) : ''
     return resolveBootView(
       h,
-      surfaceGet('nexus.view'),
+      surfaceGet('sloctop.view'),
       sectionFeatures().map((f) => f.id),
       (id) => features.enabled[id as FeatureId] !== false,
       features.landing,
@@ -358,7 +358,7 @@ export default function App() {
   // effect rather than 16 `setView` call sites — every navigation path, present and future,
   // is covered by construction. Writing the restored value again on mount is a harmless no-op.
   useEffect(() => {
-    surfaceSet('nexus.view', view)
+    surfaceSet('sloctop.view', view)
   }, [view])
 
   useEffect(() => {
@@ -403,12 +403,12 @@ export default function App() {
   // an explicit 'classic' choice is kept, everyone else gets Roster.
   // PER-SURFACE: which panel dominates the Operate grid is this window's layout.
   const [operateLayout, setOperateLayout] = useState<'classic' | 'roster'>(() => {
-    const v = surfaceGet('nexus.operateLayout')
+    const v = surfaceGet('sloctop.operateLayout')
     return v === 'classic' || v === 'roster' ? v : 'roster'
   })
   const handleOperateLayout = useCallback((m: 'classic' | 'roster') => {
     setOperateLayout(m)
-    surfaceSet('nexus.operateLayout', m)
+    surfaceSet('sloctop.operateLayout', m)
   }, [])
   // Which Operate panels the operator keeps (⊞ Panels). Owned HERE, beside the
   // `.operate-host` keep-alive below — never inside the cockpit, which remounts and
@@ -438,7 +438,7 @@ export default function App() {
     try {
       // coerceArea (test-pinned) also migrates the retired 'connect' area to
       // FT8/FT4 (Connect is now a global view).
-      return coerceArea(localStorage.getItem('nexus.workspace'))
+      return coerceArea(localStorage.getItem('sloctop.workspace'))
     } catch {
       return 'dx' /* unreadable storage */
     }
@@ -466,7 +466,7 @@ export default function App() {
     if (features.enabled.needed === false) return
     neededPoppedRef.current = true
     try {
-      if (localStorage.getItem('nexus.needed.autopop') === 'off') return
+      if (localStorage.getItem('sloctop.needed.autopop') === 'off') return
     } catch {
       /* storage blocked — keep the default behavior */
     }
@@ -476,7 +476,7 @@ export default function App() {
   const handleWorkspace = useCallback((w: 'dx' | 'msg') => {
     setArea(w)
     try {
-      localStorage.setItem('nexus.workspace', w)
+      localStorage.setItem('sloctop.workspace', w)
     } catch {
       /* ignore */
     }
@@ -906,12 +906,12 @@ export default function App() {
   // Ding/dong when the dial crosses your TX privileges (default on).
   useBandEdgeTones(snap?.radio.txAllowed, settings?.bandEdgeTones ?? true)
   // User watch list (localStorage) — fed to the decode alerter. Re-synced when the manager
-  // edits it (it dispatches `nexus:watchlist-changed`), so alerts pick up changes live.
+  // edits it (it dispatches `sloctop:watchlist-changed`), so alerts pick up changes live.
   const [watchlist, setWatchlist] = useState<WatchFilter[]>(() => loadWatchlist())
   useEffect(() => {
     const resync = () => setWatchlist(loadWatchlist())
-    window.addEventListener('nexus:watchlist-changed', resync)
-    return () => window.removeEventListener('nexus:watchlist-changed', resync)
+    window.addEventListener('sloctop:watchlist-changed', resync)
+    return () => window.removeEventListener('sloctop:watchlist-changed', resync)
   }, [])
   const [onboardDismissed, setOnboardDismissed] = useState<boolean>(
     () => localStorage.getItem(ONBOARD_KEY) === '1',
@@ -1957,7 +1957,7 @@ export default function App() {
         : 'FT8'
       setArea('dx')
       try {
-        localStorage.setItem('nexus.workspace', 'dx')
+        localStorage.setItem('sloctop.workspace', 'dx')
       } catch {
         /* ignore */
       }
@@ -2480,7 +2480,7 @@ export default function App() {
           needByCall={needByCall}
           onWorkSpot={handleWorkMapSpot}
           needAlerts={visibleAlerts}
-          // Rotor is configured EITHER by picking a model (Nexus launches the
+          // Rotor is configured EITHER by picking a model (SLOCTOP launches the
           // bundled rotctld) OR by the advanced external host — host-only was
           // the pre-rotctld gate and silently disabled point-at for model users.
           onPoint={
@@ -2711,7 +2711,7 @@ export default function App() {
           defers a retune while a slot is actively transmitting (rigs reject VFO/mode changes
           mid-TX), so a click during our own over is applied at the next safe moment rather than
           keying across it. This removes a UI refusal, not a TX-path guard.
-          Still notify-never-act ([[feedback-alerts-notify-never-act]]): Nexus does not move the
+          Still notify-never-act ([[feedback-alerts-notify-never-act]]): SLOCTOP does not move the
           radio on its own here — this is a button the operator presses. */}
       <PounceBanner alert={pounceAlert} onDismiss={dismissPounce} onWork={handlePounceWork} myGrid={snap.mygrid} />
 

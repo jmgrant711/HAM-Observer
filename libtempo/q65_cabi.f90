@@ -1,4 +1,4 @@
-! Nexus: C ABI wrapper for native Q65 decode, built on the vendored WSJT-X GPL
+! SLOCTOP: C ABI wrapper for native Q65 decode, built on the vendored WSJT-X GPL
 ! modem sources (lib/qra/q65 + q65_decode.f90) and Nico Palermo's (IV3NWV)
 ! qracodes C layer. Modelled on fst4_cabi.f90: q65_decode::decode is a clean
 ! self-contained OO decoder driven through a callback, with no nzhsym streaming

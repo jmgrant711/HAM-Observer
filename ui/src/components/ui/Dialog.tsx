@@ -1,4 +1,4 @@
-// Radix Dialog styled with Nexus tokens — the modal/command-palette primitive
+// Radix Dialog styled with SLOCTOP tokens — the modal/command-palette primitive
 // (the P2 command palette will build on this). Accessible focus-trap + ESC for
 // free. See ui/DESIGN.md.
 import * as RD from '@radix-ui/react-dialog'

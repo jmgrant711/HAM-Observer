@@ -347,7 +347,7 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     tab: 'logging',
     keywords: ['wsjt-x', 'udp', 'gridtracker', 'jtalert', 'hrd', 'ham radio deluxe', 'psk',
       'pskreporter', 'cluster', 'rbn', 'reverse beacon', 'spot source', 'all.txt', 'wav',
-      'recording', 'propagation', 'diagnostic log', 'nexus-diag.log', 'log file', 'debug log',
+      'recording', 'propagation', 'diagnostic log', 'sloctop-diag.log', 'log file', 'debug log',
       'troubleshooting', 'bug report', 'crash'],
   },
   {
@@ -418,7 +418,8 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     id: 'workspace',
     label: 'Workspace',
     tab: 'appearance',
-    keywords: ['theme', 'dark', 'light', 'ham', 'black', 'red', 'ui scale', 'text size',
+    keywords: ['theme', 'dark', 'light', 'ham', 'olive', 'black', 'red', 'green', 'orange',
+      'ui scale', 'text size',
       'font size', 'zoom', 'density', 'compact', 'pane', 'layout', 'waterfall', 'callsign',
       'hover'],
   },

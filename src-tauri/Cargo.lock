@@ -4979,7 +4979,7 @@ dependencies = [
 
 [[package]]
 name = "tempo"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "keyring",
  "propagation",
@@ -5022,6 +5022,7 @@ dependencies = [
  "serialport",
  "tempo-app",
  "tempo-core",
+ "tempo-gsm",
  "tempo-net",
  "tempo-sstv",
  "windows 0.54.0",
@@ -5048,6 +5049,10 @@ dependencies = [
 [[package]]
 name = "tempo-fast-sys"
 version = "0.2.0"
+
+[[package]]
+name = "tempo-gsm"
+version = "0.1.0"
 
 [[package]]
 name = "tempo-net"

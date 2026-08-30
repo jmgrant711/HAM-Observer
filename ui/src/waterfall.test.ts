@@ -129,7 +129,7 @@ describe('applyGainZero (manual contrast)', () => {
   })
 
   it('THE HARM: a persisted Zero must not delete an ordinary station from the display', () => {
-    // The repro, in the operator's terms. `nexus.waterfall.zero` is ONE app-wide key
+    // The repro, in the operator's terms. `sloctop.waterfall.zero` is ONE app-wide key
     // (Waterfall.tsx GAIN_KEY/ZERO_KEY), so a slider dragged right once — before the park
     // existed, when it meant something else — rides Operate, RTTY, SSTV and every popped-out
     // waterfall forever. Under `zero * span * 0.5` that put the black point 12.7 dB over the
@@ -1372,7 +1372,7 @@ describe('rig scope vertical scale (a loud signal must draw TALL)', () => {
 
   it('draws a +40 dB signal far taller than a +12 dB one', () => {
     // THE REPORT, as an assertion (operator 2026-08-15, FTDX10): "I see big vertical spikes
-    // where the voice is; on Nexus it seems like it's all smoothed out without the aggressive
+    // where the voice is; on SLOCTOP it seems like it's all smoothed out without the aggressive
     // peaks." Under the old fitted window BOTH of these normalised to exactly 1.000, because
     // the ceiling WAS the peak — the control below proves that rather than asserting it.
     const weak = scope(audioRow(-95, 12, 6)).peak

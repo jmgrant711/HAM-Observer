@@ -1,6 +1,6 @@
 # Install & Verify
 
-Everything you need to install Nexus, verify the download, upgrade, uninstall, and
+Everything you need to install SLOCTOP, verify the download, upgrade, uninstall, and
 know where your data lives. Windows is written out step by step below; Linux and
 Raspberry Pi are packaged too and are covered where they differ. If you just want to
 get on the air, the [Quick Start](Quick-Start) covers install in three paragraphs;
@@ -35,7 +35,7 @@ come here for the complete picture.
   On **Linux and the Pi**, CAT uses the system Hamlib instead: the `.deb` pulls
   `libhamlib-utils` in automatically, and AppImage users run
   `sudo apt install libhamlib-utils` once. On **macOS**, CAT uses Homebrew's Hamlib:
-  `brew install hamlib` in Terminal, then restart Nexus (Nexus searches the
+  `brew install hamlib` in Terminal, then restart SLOCTOP (SLOCTOP searches the
   Homebrew/MacPorts prefixes itself — no PATH setup needed).
 
 The installer is roughly **250 MB** because it carries the WebView2 runtime,
@@ -52,12 +52,12 @@ files you download by hand):
 
 | File | Platform |
 |---|---|
-| `Nexus_<version>_x64-setup.exe` | Windows 10/11 x64 — NSIS, per-user, bundles WebView2 and Hamlib |
-| `Nexus_<version>_aarch64.dmg` | macOS on Apple Silicon — signed + notarized; `brew install hamlib` for CAT |
-| `Nexus_<version>_amd64.AppImage` | Linux on a PC, portable — one file, updates itself in place (Ubuntu 24.04 or newer) |
-| `Nexus_<version>_pc_amd64.deb` | Debian / Ubuntu on a PC (Ubuntu 24.04 / Debian 13 or newer) |
-| `Nexus_<version>_pi_arm64_bookworm.deb` | Raspberry Pi OS bookworm, 64-bit |
-| `Nexus_<version>_pi_arm64_trixie.deb` | Raspberry Pi OS trixie, 64-bit |
+| `SLOCTOP_<version>_x64-setup.exe` | Windows 10/11 x64 — NSIS, per-user, bundles WebView2 and Hamlib |
+| `SLOCTOP_<version>_aarch64.dmg` | macOS on Apple Silicon — signed + notarized; `brew install hamlib` for CAT |
+| `SLOCTOP_<version>_amd64.AppImage` | Linux on a PC, portable — one file, updates itself in place (Ubuntu 24.04 or newer) |
+| `SLOCTOP_<version>_pc_amd64.deb` | Debian / Ubuntu on a PC (Ubuntu 24.04 / Debian 13 or newer) |
+| `SLOCTOP_<version>_pi_arm64_bookworm.deb` | Raspberry Pi OS bookworm, 64-bit |
+| `SLOCTOP_<version>_pi_arm64_trixie.deb` | Raspberry Pi OS trixie, 64-bit |
 
 The `.deb` names changed at 1.0.0. Before that the PC and Pi packages were told apart
 only by `amd64` versus `arm64`, so picking the right one meant already knowing that
@@ -83,13 +83,13 @@ a `SHA-256` alongside the `.exe`.
 In PowerShell, from the folder where you saved the installer:
 
 ```powershell
-Get-FileHash .\Nexus_<version>_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\SLOCTOP_<version>_x64-setup.exe -Algorithm SHA256
 ```
 
 On macOS or Linux, in a terminal:
 
 ```sh
-shasum -a 256 Nexus_<version>_aarch64.dmg
+shasum -a 256 SLOCTOP_<version>_aarch64.dmg
 ```
 
 Compare the printed hash against the value on the release page — they must match
@@ -114,7 +114,7 @@ If you would rather avoid the prompt entirely, you can
 
 ### Where it installs
 
-Nexus installs **per-user** — no administrator rights, no system-wide changes. The
+SLOCTOP installs **per-user** — no administrator rights, no system-wide changes. The
 program files land under your user profile (`%LOCALAPPDATA%\Programs\` for the
 default NSIS per-user install), and a Start-menu entry is created for your account
 only.
@@ -124,31 +124,31 @@ only.
 The DMG is **signed and notarized**, so there is no Gatekeeper warning to click
 through:
 
-1. Open `Nexus_<version>_aarch64.dmg`.
-2. Drag **Nexus** into **Applications**, then eject the disk image.
-3. Launch Nexus from Applications (or Spotlight). Running it from inside the mounted
+1. Open `SLOCTOP_<version>_aarch64.dmg`.
+2. Drag **SLOCTOP** into **Applications**, then eject the disk image.
+3. Launch SLOCTOP from Applications (or Spotlight). Running it from inside the mounted
    disk image works once, but self-update needs the app in Applications, so move it
    first.
 4. For CAT rig control, install Hamlib once: `brew install hamlib` in Terminal, then
-   restart Nexus. (Homebrew itself is at [brew.sh](https://brew.sh).)
+   restart SLOCTOP. (Homebrew itself is at [brew.sh](https://brew.sh).)
 
 On first launch macOS asks for **microphone access** — that is the rig's RX audio
-path; Nexus decodes nothing without it. If you declined it, re-enable it under
+path; SLOCTOP decodes nothing without it. If you declined it, re-enable it under
 **System Settings ▸ Privacy & Security ▸ Microphone** and relaunch.
 
 **If your rig is on the network** (a FlexRadio, or `rigctld` on another machine),
-macOS 15 also gates that behind the **Local Network** permission — and Nexus does
+macOS 15 also gates that behind the **Local Network** permission — and SLOCTOP does
 not yet ship the usage string that asks for it, so you may get no prompt at all.
 A denial is silent, not an error: Detect finds nothing on the LAN and CAT reports
 that nothing answered. Check **System Settings ▸ Privacy & Security ▸ Local
-Network**, enable **Nexus** if it is listed, and relaunch. A rig on `127.0.0.1`
+Network**, enable **SLOCTOP** if it is listed, and relaunch. A rig on `127.0.0.1`
 is unaffected.
 
 ---
 
 ## Upgrading
 
-**Nexus updates itself on Windows, on macOS, and on the Linux AppImage.** A new version
+**SLOCTOP updates itself on Windows, on macOS, and on the Linux AppImage.** A new version
 downloads quietly in the background and then offers to install. Nothing installs
 behind your back and nothing happens on a schedule: the button waits for you, and it
 stands down while you are transmitting, tuning, in a contact or running CQ, and tells
@@ -156,7 +156,7 @@ you which — restarting mid-contact would lose the contact. Every update is sig
 verified before it is applied, and an altered installer is refused.
 
 **The `.deb` packages are managed by your package system** — the PC one and both
-Raspberry Pi ones. Nexus notifies you that a new version exists rather than replacing
+Raspberry Pi ones. SLOCTOP notifies you that a new version exists rather than replacing
 a file apt owns.
 
 To upgrade by hand at any time, download the newer file and install it over the
@@ -172,7 +172,7 @@ header against the release you installed.
 ## Uninstalling
 
 On Windows, uninstall from **Settings ▸ Apps ▸ Installed apps** (or the Start-menu
-uninstaller) like any other program. On macOS, drag **Nexus** from Applications to
+uninstaller) like any other program. On macOS, drag **SLOCTOP** from Applications to
 the Trash. On Linux and the Pi, remove the package with
 your package manager (`apt remove`), or delete the AppImage file. Every route removes
 the program files but **leaves your data** — settings and logbook — in place, so
@@ -206,7 +206,7 @@ Two things worth understanding:
 
 - **`log.adi` is the irreplaceable file.** Everything else can be rebuilt or
   re-entered; your contacts can't. Back it up. It's plain ADIF, so any logger can
-  read it, and Nexus round-trips it faithfully.
+  read it, and SLOCTOP round-trips it faithfully.
 - **UI preferences don't roam with settings.** Theme, UI scale, and layout live in the
   webview's own store — WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux
   and the Pi — not in
@@ -229,7 +229,7 @@ Before a reinstall, a PC migration, or just periodically, copy:
 - `settings.json` — your rig/station config, to save re-entering it
 
 Both live in `%APPDATA%\tempo\` on Windows and `~/.config/tempo/` on macOS, Linux
-and the Pi. To restore, install Nexus, then drop those files back into that folder before
+and the Pi. To restore, install SLOCTOP, then drop those files back into that folder before
 launching. Online-service credentials will need to be re-entered from Settings,
 since they don't leave the origin machine's keychain.
 
@@ -244,4 +244,4 @@ since they don't leave the origin machine's keychain.
 
 ---
 
-*Nexus is GPL-3.0-only. Built by KD9TAW.*
+*SLOCTOP is GPL-3.0-only. Built by KD9TAW.*

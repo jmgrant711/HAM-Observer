@@ -38,7 +38,7 @@ describe('isValidGrid', () => {
 })
 
 // The RECORD-side check. Two rulings on purpose, and the difference is what the
-// value is FOR: `isValidGrid` gates the operator's OWN square, which Nexus
+// value is FOR: `isValidGrid` gates the operator's OWN square, which SLOCTOP
 // stores and prints at 4/6; this one gates a square he was PASSED, which goes to
 // ADIF's GRIDSQUARE and may be 4, 6 or 8 characters.
 describe('isValidLoggedGrid', () => {

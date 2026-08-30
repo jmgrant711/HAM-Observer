@@ -1,4 +1,4 @@
-# Nexus 1.3.0 — Settings you can find your way around, and RTTY that keys like MMTTY
+# SLOCTOP 1.3.0 — Settings you can find your way around, and RTTY that keys like MMTTY
 
 *2026-08-13*
 
@@ -8,7 +8,7 @@ for Digital, a search box that finds a control by the words printed on it, and e
 TX button — key up once and type, the way MMTTY does it. And you can finally tune off the
 ham bands from the app and listen there without the app throwing your context away.
 
-**Take this one if you set Nexus up recently and could not find something, or if you run
+**Take this one if you set SLOCTOP up recently and could not find something, or if you run
 RTTY.** Everything here is upgrade-safe: no setting moves value, only location.
 
 ---
@@ -58,7 +58,7 @@ diddle (the LTRS idle every RTTY station sends), so the far end holds sync inste
 you drop out at the end of every line. Click TX again and it sends the rest of what you typed
 and unkeys. Enter-per-line still works exactly as before when the TX button is off.
 
-Because this is the one transmission in Nexus that keys with no fixed end, it is wrapped in
+Because this is the one transmission in SLOCTOP that keys with no fixed end, it is wrapped in
 more stops than anything else, not fewer. Stop TX, the dock's Esc/Stop macro, the TX-enable
 switch and **Esc** each cut it instantly. So does anything that takes RTTY off the rig
 without you pressing a stop — leaving the RTTY section, tuning to a frequency you are not
@@ -79,11 +79,11 @@ Second, the parts of the app that ask "is this station new *on this band*" now s
 while there is no band to ask about. The all-time questions still answer, so an entity you
 have never worked anywhere is still flagged wherever you hear it.
 
-Transmitting is deliberately unchanged. Nexus does not refuse to transmit merely because a
+Transmitting is deliberately unchanged. SLOCTOP does not refuse to transmit merely because a
 frequency is off *its* band table — that table is written around the US allocations, and the
 table is not the law everywhere. The UK 60 m allocation starts at 5.2585 MHz, below the 5.3
 the table calls the bottom of 60 m, so a blanket refusal would have blocked operators working
-their own legal frequencies. If you have told Nexus your US licence class it still fails
+their own legal frequencies. If you have told SLOCTOP your US licence class it still fails
 closed off-band, exactly as before.
 
 ## A beam heading next to every country
@@ -133,25 +133,25 @@ you have not picked one — open APRS in Europe and it lands on 144.800 with not
 Connections painted every dot from "is a password saved?", which is not the question anyone
 opens that panel to ask. Revoke your ClubLog app-password, rotate a QRZ Logbook key, mistype
 an HRDLog upload code — the secret is still in your keychain, so the dot stayed green while
-nothing reached the service. Each row now reports the last time Nexus really talked to that
+nothing reached the service. Each row now reports the last time SLOCTOP really talked to that
 service, including **stored — not verified yet** in amber for a credential nothing has been
 sent through. No news is not good news, and it no longer pretends to be.
 
 **"Sync LoTW now" is now "Download confirmations".** It only ever pulled confirmations down;
 operators reasonably read "sync" as two-way and believed their contacts had gone to ARRL.
 
-**Nexus can hand your log to TQSL on a timer.** Off until you turn it on. It refuses to run
+**SLOCTOP can hand your log to TQSL on a timer.** Off until you turn it on. It refuses to run
 while *Sign from ADIF location* is on, because a timer that fired after you moved would sign
 last week's contacts with this week's grid.
 
 ## Also fixed
 
 - **Clicking a spot no longer sends the radio haywire.** On a rig with no data submode — an
-  FT-950 was the report — Nexus re-commanded the dial about fifty times a second,
+  FT-950 was the report — SLOCTOP re-commanded the dial about fifty times a second,
   indefinitely, so the readout stopped following the knob and the meters froze.
 - **Linux: the sound card you picked actually opens now.** Since 1.0.1 the device menu listed
   cards correctly, but the code that opened your pick checked it against a probe list that
-  held each card open, so your saved pick never matched and Nexus fell back to the default.
+  held each card open, so your saved pick never matched and SLOCTOP fell back to the default.
   (#2, #8)
 - **Test CAT tells you when it couldn't run**, instead of sending you to re-check settings
   that were fine.

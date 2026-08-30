@@ -3,7 +3,7 @@
 // main pane (clean LIST with an inline editor by default, a CHIRP-style GRID on
 // demand); one-click Tune (App's recallMemory applies freq + mode + shift + tone
 // and auto-switches to the right cockpit); full CHIRP CSV round-trip so channels
-// flow Nexus ⇄ CHIRP ⇄ real radios. Store + model live in features/memories.ts
+// flow SLOCTOP ⇄ CHIRP ⇄ real radios. Store + model live in features/memories.ts
 // (shared with the cockpit MemoryStrip and the Program section's save).
 //
 // ⚠️ THIS FILE IS ON THE MIGRATED LIST (i18n/hardcoded-strings.test.ts). Every operator-visible
@@ -229,7 +229,7 @@ export function MemoriesView({
   const groupName = bank.groups.find((g) => g.id === groupSel)?.name
   // The export FILE NAME is built from an invariant slug, never from the view's displayed name:
   // the ASCII squeeze in `exportCsv` would strip a translated name to nothing on any locale that
-  // does not write in ASCII, and every export would come out called `nexus-memories-.csv`.
+  // does not write in ASCII, and every export would come out called `sloctop-memories-.csv`.
   const selSlug =
     sel === 'all' ? 'all' : sel === 'fav' ? 'favorites' : sel === 'nets' ? 'nets' : (groupName ?? 'group')
   // One whole placeholder per view rather than a name spliced into "Search …": lower-casing a
@@ -388,7 +388,7 @@ export function MemoriesView({
       pushToast(t('memories.export.empty'), 'info', 2500)
       return
     }
-    const name = `nexus-memories-${selSlug.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`
+    const name = `sloctop-memories-${selSlug.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`
     void saveTextToDownloads(name, toChirpCsv(shown))
       .then((path) =>
         pushToast(t('memories.export.done', { count: shown.length, path }), 'success', 5000),

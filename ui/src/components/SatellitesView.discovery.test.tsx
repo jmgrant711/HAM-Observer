@@ -117,7 +117,7 @@ const discRows = (c: HTMLElement) => Array.from(c.querySelectorAll('.sats-sched 
 
 beforeEach(() => {
   localStorage.clear()
-  localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44', 'AO-91']))
+  localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44', 'AO-91']))
   document.documentElement.removeAttribute('data-viewport')
   api.getSatellites.mockReset()
   api.getSatellites.mockImplementation(() => Promise.resolve(theView()))
@@ -215,7 +215,7 @@ describe('PIN (b): starring a discovery row promotes the bird into the schedule'
 
 describe('default-state exceptions', () => {
   it('zero favourites: the schedule renders with an inline line and the band OPEN', async () => {
-    localStorage.setItem('nexus.sats.chasing', '[]') // cleared set — the seed must not refire
+    localStorage.setItem('sloctop.sats.chasing', '[]') // cleared set — the seed must not refire
     const { container } = render(<SatellitesView />)
     await waitFor(() =>
       expect(container.querySelectorAll('.sats-sched tbody.more tr.sats-disc').length).toBeGreaterThan(0),
@@ -231,7 +231,7 @@ describe('default-state exceptions', () => {
 
   it('sm/xs: collapsed always, even at zero favourites (the page scroller owns the column)', async () => {
     document.documentElement.setAttribute('data-viewport', 'sm')
-    localStorage.setItem('nexus.sats.chasing', '[]')
+    localStorage.setItem('sloctop.sats.chasing', '[]')
     const { container } = render(<SatellitesView />)
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /other birds overhead/i })).toBeTruthy(),
@@ -249,7 +249,7 @@ describe('default-state exceptions', () => {
 
 describe('the open band survives the first star (the disclosure latch)', () => {
   it('starring a discovery row at zero favourites promotes it WITHOUT collapsing the band', async () => {
-    localStorage.setItem('nexus.sats.chasing', '[]') // cleared set — the seed must not refire
+    localStorage.setItem('sloctop.sats.chasing', '[]') // cleared set — the seed must not refire
     const { container } = render(<SatellitesView />)
     // Zero favourites at md+: the band is open by default and all four birds qualify.
     await waitFor(() =>
@@ -278,7 +278,7 @@ describe('the open band survives the first star (the disclosure latch)', () => {
 
 describe('unstarring the LAST favourite', () => {
   it('never paints stale fav rows or Next-up from the dead schedule state', async () => {
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44']))
     api.getSatPassNeeds.mockImplementation((names: string[]) =>
       Promise.resolve([pass('RS-44', 44909, 62, 12)].filter((p) => names.includes(p.name))),
     )

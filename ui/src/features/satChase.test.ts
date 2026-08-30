@@ -59,11 +59,11 @@ describe('satChase NORAD recording (phase 4 rename survival, UI half)', () => {
   })
 
   it('corrupt storage reads as empty, never throws', () => {
-    memStore.setItem('nexus.sats.chasingNorad', '{not json')
+    memStore.setItem('sloctop.sats.chasingNorad', '{not json')
     expect(satChasingNorads()).toEqual({})
-    memStore.setItem('nexus.sats.chasingNorad', '["array","not","map"]')
+    memStore.setItem('sloctop.sats.chasingNorad', '["array","not","map"]')
     expect(satChasingNorads()).toEqual({})
-    memStore.setItem('nexus.sats.chasingNorad', '{"AO-91":"not-a-number","SO-50":22826}')
+    memStore.setItem('sloctop.sats.chasingNorad', '{"AO-91":"not-a-number","SO-50":22826}')
     expect(satChasingNorads()).toEqual({ 'SO-50': 22826 })
   })
 })
@@ -136,8 +136,8 @@ describe('★ filter derivation (the Connect satellite surfaces)', () => {
   })
 
   it('heals a pre-fix DOUBLE-star (both names, one catalog number) in one click', () => {
-    memStore.setItem('nexus.sats.chasing', JSON.stringify(['AO-91', 'AO-91 (FOX-1B)']))
-    memStore.setItem('nexus.sats.chasingNorad', JSON.stringify({ 'AO-91': 43017 }))
+    memStore.setItem('sloctop.sats.chasing', JSON.stringify(['AO-91', 'AO-91 (FOX-1B)']))
+    memStore.setItem('sloctop.sats.chasingNorad', JSON.stringify({ 'AO-91': 43017 }))
     expect(toggleSatChasing('AO-91 (FOX-1B)', 43017)).toBe(false)
     expect(satChasingSet().size).toBe(0)
   })
@@ -160,7 +160,7 @@ describe('★ filter derivation (the Connect satellite surfaces)', () => {
     expect(satFavOnly()).toBe(true)
     setSatFavOnly(false)
     expect(satFavOnly()).toBe(false)
-    expect(memStore.getItem('nexus.sats.favOnly')).toBe('0')
+    expect(memStore.getItem('sloctop.sats.favOnly')).toBe('0')
     setSatFavOnly(true)
     expect(satFavOnly()).toBe(true)
   })

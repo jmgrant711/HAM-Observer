@@ -1,4 +1,4 @@
-//! Differential gate: every Nexus predicate that claims to transcribe a WSJT-X regex is checked
+//! Differential gate: every SLOCTOP predicate that claims to transcribe a WSJT-X regex is checked
 //! against what the REAL Qt regex actually answered, over a 25,365-input corpus.
 //!
 //! WHY THIS EXISTS. We vendored WSJT-X's DSP and its 77-bit packer byte-identical, but not its
@@ -27,11 +27,11 @@
 //!
 //! HOW THE COMPARISON IS STATED, and this is the load-bearing design decision. A flat
 //! `nexus == upstream` assertion is not the truth and would have to be suppressed within a week:
-//! **Nexus normalises its input and upstream does not.** Both Rust predicates begin
+//! **SLOCTOP normalises its input and upstream does not.** Both Rust predicates begin
 //! `call.trim().to_ascii_uppercase()`; `Radio::is_77bit_nonstandard_callsign` matches
 //! the callsign-alphabet class against the raw string, case-SENSITIVELY and with no leading-space
 //! tolerance at all. So on `"w1aw/w4"` upstream says "not nonstandard" (it is not even in the
-//! callsign alphabet) while Nexus says "nonstandard" — thousands of such rows across the 5,233
+//! callsign alphabet) while SLOCTOP says "nonstandard" — thousands of such rows across the 5,233
 //! un-normalised inputs here, none of them a defect. The gate therefore asserts two separate,
 //! precise things:
 //!
@@ -46,7 +46,7 @@
 //! What survives both is declared literally in [`DECLARED_DIVERGENCES`] with its reason. Today
 //! that is one thing: **Unicode case folding.** Qt builds PCRE2 in UTF mode, so
 //! `CaseInsensitiveOption` folds U+017F LONG S to S and U+212A KELVIN SIGN to K, and upstream's
-//! `stdCall` accepts `ſ9XYZ`; `to_ascii_uppercase` cannot and does not. Nexus's answer routes
+//! `stdCall` accepts `ſ9XYZ`; `to_ascii_uppercase` cannot and does not. SLOCTOP's answer routes
 //! such a call down the hashed forms, which is the safe direction, and no decoded frame can
 //! contain one (the 77-bit alphabet is 42 ASCII characters) — it takes a hand-typed DX call.
 //!
@@ -61,7 +61,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use tempo_core::message::{base_call, is_77bit_nonstandard_call, is_std_call};
 
-/// Inputs where Nexus disagrees with upstream for a reason that is NOT normalisation, with what
+/// Inputs where SLOCTOP disagrees with upstream for a reason that is NOT normalisation, with what
 /// each side says and why.
 ///
 /// This list is as much the point of the gate as the assertions are: the written record of every
@@ -71,7 +71,7 @@ use tempo_core::message::{base_call, is_77bit_nonstandard_call, is_std_call};
 /// `(input, upstream_std_call, upstream_nonstandard77, why)`.
 const DECLARED_DIVERGENCES: &[(&str, bool, bool, &str)] = &[
     // Qt's CaseInsensitiveOption folds through Unicode; `to_ascii_uppercase` does not. Upstream
-    // reads these as standard calls; Nexus reads them as nonstandard and hashes them, which is
+    // reads these as standard calls; SLOCTOP reads them as nonstandard and hashes them, which is
     // the safe direction. Unreachable from a decoded frame — the 77-bit alphabet is ASCII — so
     // it takes a hand-typed DX call to reach one. Written with escapes on purpose: these
     // characters are visually identical to the ASCII letters they fold to, which is the whole
@@ -96,15 +96,15 @@ const DECLARED_DIVERGENCES: &[(&str, bool, bool, &str)] = &[
     ),
 ];
 
-/// `base_call` vs upstream `Radio::base_callsign` — the divergences Nexus OWNS.
+/// `base_call` vs upstream `Radio::base_callsign` — the divergences SLOCTOP OWNS.
 ///
-/// Upstream splits on the FIRST '/' and keeps the LONGER side; Nexus keeps the last
-/// callsign-shaped segment. On air Nexus's rule is the better one (`W1AW/PORTABLE` is W1AW
+/// Upstream splits on the FIRST '/' and keeps the LONGER side; SLOCTOP keeps the last
+/// callsign-shaped segment. On air SLOCTOP's rule is the better one (`W1AW/PORTABLE` is W1AW
 /// working portable, not a station called PORTABLE) but "better" and "the same" are different
 /// claims and the doc comment used to make the wrong one. `(input, upstream, nexus)`.
 const DECLARED_BASE_DIVERGENCES: &[(&str, &str, &str)] = &[
     // Upstream takes the longer side of the FIRST slash, so an operator announcing how he is
-    // operating gets logged under the announcement. Nexus takes the last callsign-shaped
+    // operating gets logged under the announcement. SLOCTOP takes the last callsign-shaped
     // segment, so `W1AW/PORTABLE` stays W1AW — which is what the addressed-to-me and
     // from-the-DX tests need, and why the rule was written this way.
     ("W1AW/PORTABLE", "PORTABLE", "W1AW"),
@@ -380,7 +380,7 @@ fn is_77bit_nonstandard_call_transcribes_upstream_on_the_normalised_domain() {
 /// `normalise(x)`, exactly.
 ///
 /// Upstream has no such step: `stdCall`'s pattern tolerates leading/trailing ASCII whitespace
-/// and folds case itself, while the two Radio.cpp regexes tolerate neither. Nexus's `trim()` is
+/// and folds case itself, while the two Radio.cpp regexes tolerate neither. SLOCTOP's `trim()` is
 /// Unicode White_Space (wider than Qt's non-UCP `\s`) and its uppercase is ASCII-only (narrower
 /// than PCRE2's UTF-mode fold). All three differences are real and all three are pinned here:
 /// drop the `trim()`, swap it for `trim_ascii()`, or start normalising something else, and this
@@ -433,7 +433,7 @@ fn off_the_normalised_domain_both_predicates_answer_for_the_normalised_input() {
     );
     assert!(
         unexpected.is_empty(),
-        "{} inputs where Nexus's answer is NOT upstream's answer for the normalised form \
+        "{} inputs where SLOCTOP's answer is NOT upstream's answer for the normalised form \
          ({checked} checked, {unresolvable} unresolvable):\n{}\n\
          The normalisation rule changed, or a predicate stopped applying it.",
         unexpected.len(),
@@ -464,7 +464,7 @@ fn every_declared_divergence_still_diverges() {
         );
         assert!(
             is_std_call(input) != std || is_77bit_nonstandard_call(input) != nonstd,
-            "{} is declared a divergence but Nexus now agrees with upstream on both columns — \
+            "{} is declared a divergence but SLOCTOP now agrees with upstream on both columns — \
              delete its row ({why})",
             show(input)
         );
@@ -507,8 +507,8 @@ fn the_two_predicates_are_not_the_same_predicate() {
 /// `base_call` vs `Radio::base_callsign`.
 ///
 /// **This one is not a transcription, and its doc comment said it was until this gate measured
-/// it.** Upstream splits on the FIRST '/' and keeps the LONGER side; Nexus keeps the last
-/// callsign-shaped segment. Nexus's rule is the better one on air, but "better" and "the same"
+/// it.** Upstream splits on the FIRST '/' and keeps the LONGER side; SLOCTOP keeps the last
+/// callsign-shaped segment. SLOCTOP's rule is the better one on air, but "better" and "the same"
 /// are different claims. Every divergence over the curated real-world/synthetic subset is
 /// declared, and the gate fails both when a new one appears and when a declared one quietly
 /// goes away.

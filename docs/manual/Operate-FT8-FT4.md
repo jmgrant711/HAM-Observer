@@ -1,6 +1,6 @@
 # Operate — FT8/FT4
 
-The Nexus FT8/FT4 cockpit delivers WSJT-X-parity digital operating inside a modern Tauri/React desktop shell: the same proven seven-state auto-sequencer, the same AP decode feeding, the same keyboard shortcuts — plus an always-on decoder, built-in DXCC/worked-before annotations, and native LoTW/QRZ/eQSL/ClubLog connectors.
+The SLOCTOP FT8/FT4 cockpit delivers WSJT-X-parity digital operating inside a modern Tauri/React desktop shell: the same proven seven-state auto-sequencer, the same AP decode feeding, the same keyboard shortcuts — plus an always-on decoder, built-in DXCC/worked-before annotations, and native LoTW/QRZ/eQSL/ClubLog connectors.
 
 ---
 
@@ -161,7 +161,7 @@ Enable Hound in the **Special Ops** selector in the cockpit header when working 
 
 **Initial TX spread**: your first calls to the Fox land above 1000 Hz, spread by a session-salted hash of your callsign modulo 1900. This keeps your offset below the 2900 Hz ceiling and ensures two Hounds with similar calls do not land on the same audio offset across events.
 
-**Auto-move on Fox answer**: when the Fox sends you a report, Nexus automatically moves your TX frequency to the Fox's audio offset for the RR73/73 exchange — no manual waterfall click required.
+**Auto-move on Fox answer**: when the Fox sends you a report, SLOCTOP automatically moves your TX frequency to the Fox's audio offset for the RR73/73 exchange — no manual waterfall click required.
 
 **Multi-payload Fox frames** (e.g., `K1ABC RR73; W9XYZ <FOX> -08`) are split at ingest. The sender-less confirmation half has the Fox's callsign reattached so the standard sequencer closes your QSO correctly. A standalone bystander message with `;` is passed through untouched — no false log entry is created.
 
@@ -171,22 +171,22 @@ Enable Hound in the **Special Ops** selector in the cockpit header when working 
 
 ## Companion mode
 
-Companion mode lets Nexus ride an upstream WSJT-X, JTDX, or MSHV decode stream over UDP without running its own audio decoder or duplicating the rig connection.
+Companion mode lets SLOCTOP ride an upstream WSJT-X, JTDX, or MSHV decode stream over UDP without running its own audio decoder or duplicating the rig connection.
 
-Set source to **Companion** in Settings. Nexus listens on the standard WSJT-X UDP port (`127.0.0.1:2237` by default) and ingests `Decode` datagrams. The sequencer, annotations, Band Activity pane, and logging all work normally. The waterfall strip shows no locally generated spectrum.
+Set source to **Companion** in Settings. SLOCTOP listens on the standard WSJT-X UDP port (`127.0.0.1:2237` by default) and ingests `Decode` datagrams. The sequencer, annotations, Band Activity pane, and logging all work normally. The waterfall strip shows no locally generated spectrum.
 
 In Companion mode:
 - F6 / Decode is silently a no-op (no local audio to re-decode)
 - The early decode pass does not run (decodes arrive at the upstream app's cadence)
 - PSK Reporter spots are **not** re-emitted (the upstream app handles spotting)
 
-Use Companion when you want Nexus's DXCC/awards/logging layer on top of a running WSJT-X instance without touching your existing audio and CAT setup.
+Use Companion when you want SLOCTOP's DXCC/awards/logging layer on top of a running WSJT-X instance without touching your existing audio and CAT setup.
 
 ---
 
 ## Hash table seeding
 
-At startup Nexus reads compound calls (slashed calls such as `W1AW/7`) from your logbook and feeds them to the FT8 encoder's hash table — up to 50 calls. This means `<W1AW/7>` tokens in subsequent decodes resolve to full callsigns immediately, without requiring that station to transmit to you in the current session first.
+At startup SLOCTOP reads compound calls (slashed calls such as `W1AW/7`) from your logbook and feeds them to the FT8 encoder's hash table — up to 50 calls. This means `<W1AW/7>` tokens in subsequent decodes resolve to full callsigns immediately, without requiring that station to transmit to you in the current session first.
 
 ---
 
@@ -195,7 +195,7 @@ At startup Nexus reads compound calls (slashed calls such as `W1AW/7`) from your
 - A band or tier change wipes the Band Activity pane instantly.
 - The always-on decoder runs every RX slot regardless of TX state — there is no Monitor-off mode and no accidental deaf period during transmit.
 - PSK Reporter spots are batched and flushed at most every **300 seconds** (hardcoded). Early-pass decodes reach PSK Reporter at the same moment they appear in the UI.
-- The WSJT-X UDP ecosystem is fully wired: Nexus emits `Decode` (type 2), `Status` (type 1), `QsoLogged` (type 5), `Clear` (type 3, mirrored when the operator erases the Band Activity pane), and `Heartbeat`; it accepts `HaltTx`, `Clear`, `Replay`, `Location`, `HighlightCallsign`, `FreeText`, and `Reply`. Type numbers are pinned to the canonical 0–15 range for correct JTAlert and other third-party tool interop.
+- The WSJT-X UDP ecosystem is fully wired: SLOCTOP emits `Decode` (type 2), `Status` (type 1), `QsoLogged` (type 5), `Clear` (type 3, mirrored when the operator erases the Band Activity pane), and `Heartbeat`; it accepts `HaltTx`, `Clear`, `Replay`, `Location`, `HighlightCallsign`, `FreeText`, and `Reply`. Type numbers are pinned to the canonical 0–15 range for correct JTAlert and other third-party tool interop.
 
 ---
 

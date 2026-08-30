@@ -7,7 +7,7 @@ import { durableGet, durableSet, durableRemove } from './features/durableStore'
 // SHARED across windows — the rail order is a person/station preference, the SAME in every
 // window — so this uses a plain global key, NOT windowScope/surfaceKey (which would make each
 // pop-out remember its own rail order).
-const KEY = 'nexus.navOrder'
+const KEY = 'sloctop.navOrder'
 
 /**
  * Reorder `defaultIds` (the section order shipped in the build) by the operator's `saved` order.

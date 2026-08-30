@@ -1,4 +1,4 @@
-# Six-hourly regeneration of the amateur-satellite CATALOG mirror that Nexus
+# Six-hourly regeneration of the amateur-satellite CATALOG mirror that SLOCTOP
 # installs refresh from (see scripts/gen-tles.mjs for the why, the sources and
 # the sanity gates). CI is the ONE consumer that touches Celestrak and SatNOGS
 # — five sequential requests per run, paced — so every install doesn't have
@@ -82,6 +82,6 @@ jobs:
           gh release view tles >/dev/null 2>&1 \
             || gh release create tles \
                  --title "Amateur satellite catalog + TLE mirror" \
-                 --notes "Auto-generated every 6 h: the amateur satellite population derived from the SatNOGS DB (CC BY-SA 4.0, (c) SatNOGS / Libre Space Foundation contributors), with orbital elements assembled from the Celestrak amateur and satnogs groups (data courtesy of CelesTrak, Dr. T.S. Kelso) and the SatNOGS TLE API. Nexus installs refresh from this mirror instead of each fetching upstream directly. As an adaptation of BY-SA material these assets are published under CC BY-SA 4.0; the same statement travels inside tles.json's own \`attribution\` field, which is the authoritative one (these notes are written once, at creation)." \
+                 --notes "Auto-generated every 6 h: the amateur satellite population derived from the SatNOGS DB (CC BY-SA 4.0, (c) SatNOGS / Libre Space Foundation contributors), with orbital elements assembled from the Celestrak amateur and satnogs groups (data courtesy of CelesTrak, Dr. T.S. Kelso) and the SatNOGS TLE API. SLOCTOP installs refresh from this mirror instead of each fetching upstream directly. As an adaptation of BY-SA material these assets are published under CC BY-SA 4.0; the same statement travels inside tles.json's own \`attribution\` field, which is the authoritative one (these notes are written once, at creation)." \
                  --latest=false
           gh release upload tles out/tles.json out/tles.txt --clobber

@@ -76,7 +76,7 @@ use tempo_sstv::idcard::{
 };
 use tempo_sstv::{draw_id, encode_image, for_mode, SourceImage, SstvDecoder, SstvEvent, SstvMode};
 
-/// Nexus TX/RX audio rate (Hz) — what `sstv_send` passes `encode_image`.
+/// SLOCTOP TX/RX audio rate (Hz) — what `sstv_send` passes `encode_image`.
 const RATE: u32 = 12_000;
 /// The operator this repo ships as.
 const CALL: &str = "KD9TAW";

@@ -476,7 +476,7 @@ mod tests {
             hint("hdmi:CARD=NVidia,DEV=0", "HDA NVidia, HDMI 0\nHDMI Audio Output", Some(Playback)),
             hint("hw:CARD=NVidia,DEV=3", "HDA NVidia, HDMI 0\nDirect hardware device without any conversions", Some(Playback)),
             hint("plughw:CARD=NVidia,DEV=3", "HDA NVidia, HDMI 0\nHardware device with all software conversions", Some(Playback)),
-            // ---- card 3 Device [USB Audio Device] — the ONE card Nexus showed before ----
+            // ---- card 3 Device [USB Audio Device] — the ONE card SLOCTOP showed before ----
             hint("default:CARD=Device", "USB Audio Device, USB Audio\nDefault Audio Device", None),
             hint("sysdefault:CARD=Device", "USB Audio Device, USB Audio\nDefault Audio Device", None),
             hint("front:CARD=Device,DEV=0", "USB Audio Device, USB Audio\nFront output / input", None),

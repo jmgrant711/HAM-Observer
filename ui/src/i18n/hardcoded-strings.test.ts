@@ -204,7 +204,7 @@ const MIGRATED = [
   // exported CSV as well as shown in the footer, so they are constants, not entries. A
   // FILE NAME must not be built from a translated word — the export slug is invariant now,
   // because the old ASCII squeeze would have reduced a non-Latin view name to
-  // `nexus-memories-.csv`. And a name spliced into "Search …" was replaced by one whole
+  // `sloctop-memories-.csv`. And a name spliced into "Search …" was replaced by one whole
   // placeholder per view: lower-casing a translated noun is wrong wherever nouns capitalise.
   // The five hand-rolled plurals in MemoriesView became `{{count}}` entries; the two-count
   // reports (imported/skipped, added/refreshed, saved/already-there) are one entry per count.

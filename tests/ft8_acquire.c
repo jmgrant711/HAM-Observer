@@ -1,5 +1,5 @@
 /*
- * Nexus: native FT8 full-frame acquisition + decode-parity test.
+ * SLOCTOP: native FT8 full-frame acquisition + decode-parity test.
  *
  * Pipeline (fully self-contained — no external .wav needed):
  *   for each of 3 known FT8 messages:

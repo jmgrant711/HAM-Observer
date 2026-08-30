@@ -442,7 +442,7 @@ impl Station {
     }
 
     /// True when either call carries a slash at all. **Receive-side tolerance only**:
-    /// a partner who chose the hashed forms — a station running a Nexus from before
+    /// a partner who chose the hashed forms — a station running a SLOCTOP from before
     /// this fix, say — answers a `/P` QSO grid-less, and the [`Self::observe`] arms
     /// keyed on this must still advance the exchange. Never decides what we send.
     fn is_compound_qso(&self) -> bool {
@@ -474,7 +474,7 @@ impl Station {
     ///   its own. Guarding the degraded arms on the slash test is why those pairs
     ///   livelocked — every over was legal, and no arm would look at it.
     /// * [`Self::is_compound_qso`] — receive-side tolerance for a partner who degrades
-    ///   where we would not: a `/P` station running a Nexus from before `c745a842`
+    ///   where we would not: a `/P` station running a SLOCTOP from before `c745a842`
     ///   answers a plain-form QSO grid-less, and we must still advance.
     fn degraded_vocabulary(&self) -> bool {
         self.needs_hashed_form() || self.is_compound_qso()
@@ -864,7 +864,7 @@ impl Station {
                 // We are `Confirming`, so we have sent our closing over and cleared `pending`.
                 // If the DX now repeats their report — bare, or R-prefixed — they did not hear
                 // it, and the only useful thing we can do is send it again. Without these arms
-                // the message fell to `_ => {}`: Nexus went silent at exactly the moment the
+                // the message fell to `_ => {}`: SLOCTOP went silent at exactly the moment the
                 // partner was asking it to speak, and (having already logged) went back to
                 // calling CQ. From the operator's chair that is the contact being abandoned
                 // mid-close, which is what kr4fqg reported.
@@ -1212,7 +1212,7 @@ mod start_context_tests {
     /// are working cannot auto-sequence against. The QSO stalls on their side for a reason that
     /// is invisible on yours.
     ///
-    /// Nexus's CQ TEXT builder already truncated (engine.rs, `chars().take(4)`); the QSO exchange
+    /// SLOCTOP's CQ TEXT builder already truncated (engine.rs, `chars().take(4)`); the QSO exchange
     /// did not, so an operator with a six-character locator in Settings called CQ correctly and
     /// then put six characters on the air in Tx1. Every constructor goes through `air_grid` now.
     ///
@@ -1310,7 +1310,7 @@ mod start_context_tests {
     ///
     /// kr4fqg: "the system misses retransmissions of signal reports on FT, closing the contact
     /// and moving to the next." He proposed moving the LOGGING trigger; that would be the wrong
-    /// fix — Nexus already logs where WSJT-X logs, on transmitting the first 73/RR73 and on
+    /// fix — SLOCTOP already logs where WSJT-X logs, on transmitting the first 73/RR73 and on
     /// receiving one. The actual gap is here: `Confirming` answers only the three closing words,
     /// so a partner who did not copy our roger and re-sends their report falls through to
     /// `_ => {}` and we go silent at exactly the moment they are asking us to speak.

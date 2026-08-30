@@ -6,7 +6,7 @@ export type Presence = 'active' | 'idle' | 'stale'
 
 export type Tier = 'TempoFast' | 'TempoDeep' | 'FT8' | 'FT4' | 'FT2' | 'FST4' | 'FST4W' | 'Q65' | 'MSK144' | 'JT65' | 'WSPR'
 
-/** Tiers Nexus DECODES but will not transmit. Mirrors `Capabilities { tx: false }`
+/** Tiers SLOCTOP DECODES but will not transmit. Mirrors `Capabilities { tx: false }`
  * in the `modes` crate — the engine is the enforcement (it refuses to arm TX or
  * start a CQ run on these); this list exists so the UI does not OFFER controls the
  * engine will refuse. Keep the two in step when a mode gains a transmitter. */
@@ -1025,7 +1025,7 @@ export interface RadioStatus {
    * state, so section-dependent surfaces (the Satellites log strip's mode fold) don't
    * need a settings round-trip. */
   operatingMode?: string
-  /** The rig keyed by something that is NOT Nexus (mic PTT / straight key), read back
+  /** The rig keyed by something that is NOT SLOCTOP (mic PTT / straight key), read back
    * over CAT (#57). Display-only — the TX badge and meter pane light for it. */
   rigKeyed?: boolean
   /** HRD Logbook link: true = delivered, false = HRD unreachable (queued), null = off. */
@@ -1304,7 +1304,7 @@ export interface PskState {
 }
 
 /** One saved SSTV image in the local gallery (a BMP in the sstv-gallery folder
- * of the Nexus local data dir, beside its gallery.json metadata). */
+ * of the SLOCTOP local data dir, beside its gallery.json metadata). */
 export interface SstvGalleryEntry {
   /** Absolute path of the saved image file. */
   path: string
@@ -1931,12 +1931,12 @@ export interface AssistanceEvent {
   /** Whether Unassisted mode was declared at this instant. */
   unassisted: boolean
   sources: AssistanceSourceState[]
-  /** What happened ('UNASSISTED entry declared by the operator', 'Nexus started', …). */
+  /** What happened ('UNASSISTED entry declared by the operator', 'SLOCTOP started', …). */
   note: string
 }
 
 /** Per-connector status: whether a credential is stored, and — the part the dot is painted
- *  from — what happened the last time Nexus actually talked to the service. The displayed
+ *  from — what happened the last time SLOCTOP actually talked to the service. The displayed
  *  state is derived in `settings/connHealth.ts`, not sent as a string, so the derivation is
  *  unit-testable and cannot drift from a Rust enum.
  *
@@ -2309,7 +2309,7 @@ export interface Settings {
   aprsIsWeather?: boolean
   /** Include objects and items (repeaters, NWS alerts, event markers). */
   aprsIsObjects?: boolean
-  /** Include APRS text messages. Display only — Nexus does not reply to an internet message. */
+  /** Include APRS text messages. Display only — SLOCTOP does not reply to an internet message. */
   aprsIsMessages?: boolean
   /** Run as a receive-only iGate: contribute packets THIS station heard on the air to APRS-IS.
    * Publishes under your callsign, so it is a separate opt-in from the feed itself. */
@@ -2450,26 +2450,26 @@ export interface Settings {
   /** "My interface keys PTT on the CAT port's RTS line" — a fact only the operator can supply.
    *
    * A one-cable interface (Digirig class) keys RTS on the same port that carries CAT, so RTS
-   * must be held low or the rig transmits from the moment the port opens. Nexus cannot detect
+   * must be held low or the rig transmits from the moment the port opens. SLOCTOP cannot detect
    * this: a stock Digirig enumerates with the same USB identity as an FTDX10, so no rule can
    * separate "cable that keys RTS" from "radio that needs its hardware handshake". Ticking this
-   * lets Nexus drop the declared handshake to hold the line — which is why it defaults off. */
+   * lets SLOCTOP drop the declared handshake to hold the line — which is why it defaults off. */
   catRtsKeysPtt: boolean
   /** Serial baud rate. */
   baud: number
   /** Rig connection: "serial" (default), "network" (rigctld → rigAddr over TCP, e.g. a
    * FlexRadio via SmartSDR), or "omnirig" (VE3NEA's Windows COM rig-control server drives the
-   * radio; Nexus serves the rigctld protocol over it — Windows only). */
+   * radio; SLOCTOP serves the rigctld protocol over it — Windows only). */
   rigConn: string
   /** Network rig address host:port when rigConn === "network" (e.g. "192.168.1.50:4992"). */
   rigAddr: string
   /** Which OmniRig slot to drive when rigConn === "omnirig": 1 = RIG 1 (default), 2 = RIG 2. */
   omnirigSlot: number
-  /** Let Nexus set the rig's mode (forces the DATA submode). Off by default —
-   * Nexus obeys whatever mode the rig is already in (max compatibility). */
+  /** Let SLOCTOP set the rig's mode (forces the DATA submode). Off by default —
+   * SLOCTOP obeys whatever mode the rig is already in (max compatibility). */
   /** TCP port that rigctld listens on / Tempo launches it with. */
   rigctldPort: number
-  /** Native Icom CI-V: Nexus owns the CI-V serial port itself (real scope waveform +
+  /** Native Icom CI-V: SLOCTOP owns the CI-V serial port itself (real scope waveform +
    * instant dial tracking) instead of launching rigctld. Per-radio; default off. */
   icomNativeCat: boolean
   /** Which Icom DATA mode to select for digital (1|2|3). 1 = today's behaviour. */
@@ -2498,7 +2498,7 @@ export interface Settings {
   dataModesPlainSsb: boolean
   /** Antenna rotator: rotctld daemon `host:port` (empty = no rotator). */
   /** Integrated rotator: Hamlib rotator model # (0 = none) + serial port +
-   * baud — Nexus launches the bundled rotctld itself, like the rig. */
+   * baud — SLOCTOP launches the bundled rotctld itself, like the rig. */
   rotatorModel?: number
   rotatorPort?: string
   rotatorBaud?: number
@@ -2566,8 +2566,8 @@ export interface Settings {
   /** Opt-in to the Flex native SmartSDR panadapter (unverified on hardware; off by default). */
   flexNativePan: boolean
   flexNativeAudio: boolean
-  /** Let a broker client (WSJT-X/N1MM) key PTT when Nexus is idle. OFF by
-   * default — Nexus owns TX unless the operator opts in. */
+  /** Let a broker client (WSJT-X/N1MM) key PTT when SLOCTOP is idle. OFF by
+   * default — SLOCTOP owns TX unless the operator opts in. */
   catBrokerPtt?: boolean
   // --- audio ---
   /** Input (RX) audio device name. "" = system default. */
@@ -2784,7 +2784,7 @@ export interface Settings {
   // --- Wanted watch list / alert filters (W1.5) ---
   /** Watch list: exact calls or trailing-* wildcard prefixes that raise a loud alert. */
   wantedCalls: string[]
-  /** Pounce — how rare a spot must be before Nexus interrupts you the moment it appears. */
+  /** Pounce — how rare a spot must be before SLOCTOP interrupts you the moment it appears. */
   pounceThreshold?: 'off' | 'atno' | 'atnoOrZone' | 'atnoZoneOrState'
   // --- confirmations (LoTW) ---
   /** LoTW account username (often, but not always, the callsign). The password is
@@ -2940,7 +2940,7 @@ export interface RadioProfile {
    * PER-RADIO because it names WHICH radio inside OmniRig this profile is. */
   omnirigSlot: number
   rigctldPort: number
-  /** Native Icom CI-V: Nexus owns the CI-V serial port itself (real scope waveform +
+  /** Native Icom CI-V: SLOCTOP owns the CI-V serial port itself (real scope waveform +
    * instant dial tracking) instead of launching rigctld. Per-radio; default off. */
   icomNativeCat: boolean
   /** Which Icom DATA mode to select for digital (1|2|3). 1 = today's behaviour. */

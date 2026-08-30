@@ -110,7 +110,9 @@ pub fn login_cmd(
 ) -> Vec<u8> {
     let call = callsign.trim().to_ascii_uppercase();
     let msg = match status {
-        LoginStatus::Online => format!("ONLINE3.40({local_time_hhmm})"),
+        // SVXLink's working client sends ONLINE3.38 (BUSY is 3.40). The directory
+        // is picky about the status token; 3.40-online was being rejected.
+        LoginStatus::Online => format!("ONLINE3.38({local_time_hhmm})"),
         LoginStatus::Busy => format!("BUSY3.40({local_time_hhmm})"),
         LoginStatus::Offline => "OFF-V3.40".to_string(),
     };
@@ -470,15 +472,58 @@ pub fn parse_sdes_name(buf: &[u8]) -> Option<String> {
     })
 }
 
+fn rtcp_version(b: u8) -> u8 {
+    (b >> 6) & 3
+}
+
+/// EchoLink's official client historically sent RTCP version 1; SVXLink sends 3
+/// (`RTP_VERSION`). Accept 1, 2 and 3 so we don't drop a live peer's SDES.
+fn rtcp_version_ok(b: u8) -> bool {
+    matches!(rtcp_version(b), 1 | 2 | 3)
+}
+
+/// True if this looks like a compound RTCP datagram EchoLink would accept:
+/// version 1/2/3, no padding on the first packet, first type SR or RR.
+fn rtcp_first_ok(buf: &[u8]) -> bool {
+    buf.len() >= 4
+        && rtcp_version_ok(buf[0])
+        && (buf[0] & 0x20) == 0
+        && (buf[1] == RTCP_SR || buf[1] == RTCP_RR)
+}
+
+fn rtcp_contains_type(buf: &[u8], ptype: u8) -> bool {
+    if !rtcp_first_ok(buf) {
+        return false;
+    }
+    let end = buf.len();
+    let mut p = 0usize;
+    while p + 4 <= end {
+        if buf[p + 1] == ptype {
+            return true;
+        }
+        let sublen = ((u16::from_be_bytes([buf[p + 2], buf[p + 3]]) as usize) + 1) * 4;
+        if sublen < 4 {
+            break;
+        }
+        p += sublen;
+        if p + 4 > end || !rtcp_version_ok(buf[p]) {
+            break;
+        }
+    }
+    false
+}
+
 /// Returns the list of (item_type, text) SDES items in an RTCP datagram.
 fn parse_sdes_items(buf: &[u8]) -> Option<Vec<(u8, Vec<u8>)>> {
     let mut p = 0usize;
     let end = buf.len();
     let mut out = Vec::new();
     // Skip the leading null RR (and any leading SR/RR) subpackets.
-    while p + 4 <= end && ((buf[p] >> 6) & 3) == RTP_VERSION {
+    // SVXLink `parseSDES` accepts RTCP version 1 *or* 3 — official EchoLink
+    // still emits version 1 on some nodes.
+    while p + 4 <= end && rtcp_version_ok(buf[p]) {
         let sublen = ((u16::from_be_bytes([buf[p + 2], buf[p + 3]]) as usize) + 1) * 4;
-        if sublen == 0 || p + sublen > end {
+        if sublen < 4 || p + sublen > end {
             return None;
         }
         if buf[p + 1] == RTCP_SDES && (buf[p] & 0x1F) > 0 {
@@ -505,30 +550,16 @@ fn parse_sdes_items(buf: &[u8]) -> Option<Vec<(u8, Vec<u8>)>> {
 }
 
 /// True if the datagram contains a BYE packet.
+/// Mirrors SVXLink `isRTCPByepacket`.
 pub fn is_bye(buf: &[u8]) -> bool {
-    let end = buf.len();
-    if end < 4 {
-        return false;
-    }
-    if ((buf[0] >> 6) & 3) != RTP_VERSION || (buf[0] & 0x20) != 0 {
-        return false;
-    }
-    if buf[1] != RTCP_SR && buf[1] != RTCP_RR {
-        return false;
-    }
-    let mut p = 0usize;
-    let mut saw = false;
-    loop {
-        if buf[p + 1] == RTCP_BYE {
-            saw = true;
-        }
-        let sublen = ((u16::from_be_bytes([buf[p + 2], buf[p + 3]]) as usize) + 1) * 4;
-        p += sublen;
-        if p + 4 > end || ((buf[p] >> 6) & 3) != RTP_VERSION {
-            break;
-        }
-    }
-    saw
+    rtcp_contains_type(buf, RTCP_BYE)
+}
+
+/// True if the datagram contains an SDES packet.
+/// Mirrors SVXLink `isRTCPSdespacket` — a connect/keep-alive even when the NAME
+/// item is missing or unparsable.
+pub fn is_sdes(buf: &[u8]) -> bool {
+    rtcp_contains_type(buf, RTCP_SDES)
 }
 
 /// The connection state machine for one EchoLink P2P leg (outgoing). This is the
@@ -620,11 +651,11 @@ mod tests {
 
     #[test]
     fn login_cmd_online_matches_format() {
-        let cmd = login_cmd(&LoginStatus::Online, "w9fst", "secret", "14:07", "Nexus DV");
+        let cmd = login_cmd(&LoginStatus::Online, "w9fst", "secret", "14:07", "SLOCTOP DV");
         let mut expected = b"lW9FST".to_vec();
         expected.push(0xAC);
         expected.push(0xAC);
-        expected.extend_from_slice(b"secret\rONLINE3.40(14:07)\rNexus DV\r");
+        expected.extend_from_slice(b"secret\rONLINE3.38(14:07)\rSLOCTOP DV\r");
         assert_eq!(cmd, expected);
         // Spot-check the literal bytes so the 0xAC separator is really there.
         assert_eq!(&cmd[..6], b"lW9FST");
@@ -777,6 +808,27 @@ mod tests {
     #[test]
     fn sdes_is_not_bye() {
         assert!(!is_bye(&make_sdes("W9FST", "")));
+    }
+
+    fn with_rtcp_version(mut pkt: Vec<u8>, ver: u8) -> Vec<u8> {
+        // Compound packet: RR prefix then SDES/BYE header at offset 8.
+        pkt[0] = (ver << 6) | (pkt[0] & 0x3F);
+        if pkt.len() > 8 {
+            pkt[8] = (ver << 6) | (pkt[8] & 0x3F);
+        }
+        pkt
+    }
+
+    #[test]
+    fn is_sdes_accepts_our_packet_and_version_1() {
+        let v3 = make_sdes("W9FST", "Grant");
+        assert!(is_sdes(&v3));
+        assert!(!is_sdes(&make_bye()));
+        let v1 = with_rtcp_version(v3.clone(), 1);
+        assert!(is_sdes(&v1), "official EchoLink historically sends RTCP v1");
+        assert!(parse_sdes_name(&v1).is_some());
+        let v2 = with_rtcp_version(v3, 2);
+        assert!(is_sdes(&v2));
     }
 
     #[test]

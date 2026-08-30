@@ -703,16 +703,16 @@ pub fn engine_lock(m: &std::sync::Mutex<Engine>) -> std::sync::MutexGuard<'_, En
 /// start falls back silently), so only the loop can answer it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SatCatBackend {
-    /// Nexus's own CI-V daemon owns the serial port — the one backend that can
+    /// SLOCTOP's own CI-V daemon owns the serial port — the one backend that can
     /// engage the rig's satellite mode and select-write the Sub band, checking
     /// every step against the radio's own read-back.
     NativeCiv,
     /// ANYTHING ELSE on that socket. The loop picks this arm from
     /// `rigctld_proc.and_then(CatDaemon::native).is_none()`, which is three
-    /// different stations: the `rigctld` Nexus spawned, the `rigctld` it fell
+    /// different stations: the `rigctld` SLOCTOP spawned, the `rigctld` it fell
     /// back to when a native start failed (silently — `spawn_cat_daemon`
     /// records the error and carries on), and a rigctld someone else launched
-    /// that Nexus merely attached to, where it cannot even read the model.
+    /// that SLOCTOP merely attached to, where it cannot even read the model.
     ///
     /// The variant is named for the common case; the REFUSAL must not be. The
     /// one fact true across all three — and the only one
@@ -728,7 +728,7 @@ pub enum SatCatBackend {
 /// ⭐ ONE SENTENCE SET, TRUE FOR EVERY RIG THAT CAN REACH IT — the mapping can
 /// be picked on any radio, so every clause here is a fact about NEXUS, never
 /// about the rig in front of the operator:
-///  - Nexus drives this layout only on its native CI-V backend
+///  - SLOCTOP drives this layout only on its native CI-V backend
 ///    (`Engine::sat_split_tx_vfo` returns `Ok("Sub")` for that arm alone);
 ///  - that backend is not what is serving — the exact content of
 ///    [`SatCatBackend::Hamlib`], which is `CatDaemon::native()` coming back
@@ -741,7 +741,7 @@ pub enum SatCatBackend {
 ///    every Main/Sub mapping is `SatVfoMap::drives_downlink()`.
 ///
 /// ⚠️ IT DOES NOT NAME THE BACKEND THAT IS SERVING. It used to say "Hamlib
-/// rigctld is serving this radio", which Nexus cannot know: the same arm is
+/// rigctld is serving this radio", which SLOCTOP cannot know: the same arm is
 /// reached when it attached to a rigctld someone else launched — a daemon whose
 /// model it never read — and when its own native start failed and fell back
 /// without telling this code. `cat_backend_label` is the one place that holds
@@ -762,7 +762,7 @@ pub enum SatCatBackend {
 /// report reached us. `pub` so the radio loop's end-to-end scene can assert
 /// against these invariant facts, and so this file's own tests can hold them.
 pub const MAIN_SUB_HAMLIB_REFUSAL: &str =
-    "Main = downlink / Sub = uplink was not driven — Nexus drives that layout only through its \
+    "Main = downlink / Sub = uplink was not driven — SLOCTOP drives that layout only through its \
      own native CI-V backend, and that backend is not what is serving this radio. Nothing was \
      written to the radio and nothing was transmitted; your receive dial is still being \
      corrected.";
@@ -804,7 +804,7 @@ const MAIN_SUB_NO_NATIVE_CIV_PATH: &str =
 /// ([`crate::settings::Settings::sat_main_sub_rig`]) — the only rigs
 /// [`Engine::ab_cross_band_refusal`] can reach.
 ///
-/// Same rule: only what Nexus knows. "No verified cross-band A/B split for this
+/// Same rule: only what SLOCTOP knows. "No verified cross-band A/B split for this
 /// radio" is a statement about this build (the IC-9700 is where it was measured
 /// and the other three are refused with it, untested); it does not assert a
 /// register layout the tree evidences for one model only.
@@ -829,7 +829,7 @@ const MAIN_SUB_NO_NATIVE_CIV_PATH: &str =
 /// Like its sibling it carries only the facts; the cure clause is appended per
 /// rig by [`Engine::ab_cross_band_refusal`], the only producer of this message.
 const AB_CROSS_BAND_REFUSAL: &str =
-    "This uplink was not driven — Nexus has no verified cross-band VFO A/B satellite split for \
+    "This uplink was not driven — SLOCTOP has no verified cross-band VFO A/B satellite split for \
      this radio, and it could not confirm both legs of this pass are on one band. Nothing was \
      written to the radio and nothing was transmitted; nothing else about this pass changed.";
 
@@ -844,7 +844,7 @@ const AB_CROSS_BAND_REFUSAL: &str =
 /// the new mapping meets [`MAIN_SUB_HAMLIB_REFUSAL`] — which then names the
 /// switch. Two honest steps, neither of them a promise the station cannot keep.
 const AB_PICK_MAIN_SUB: &str =
-    "Main = downlink / Sub = uplink is the layout Nexus can drive on this radio — pick it in \
+    "Main = downlink / Sub = uplink is the layout SLOCTOP can drive on this radio — pick it in \
      Settings ▸ Radio ▸ Satellite Doppler, or from the mapping selector on the pass rail.";
 
 /// …and the dead end on the other two (and on a network-wired IC-9700/IC-905):
@@ -855,7 +855,7 @@ const AB_PICK_MAIN_SUB: &str =
 /// A/B and uplink-only land back on this same rule, Main/Sub has no backend,
 /// and Main = uplink / Sub = downlink is refused by the rig's own contract.
 const AB_NO_DRIVABLE_MAPPING: &str =
-    "Nexus drives Main = downlink / Sub = uplink only through its own native CI-V backend, and \
+    "SLOCTOP drives Main = downlink / Sub = uplink only through its own native CI-V backend, and \
      that backend has no path to this radio — so no VFO mapping carries this pass's uplink here.";
 
 /// Which decode pass a [`DecodeJob`] is — selects the a7 cross-cycle flag and how
@@ -1284,7 +1284,7 @@ pub fn n1mm_broadcast_target(s: &Settings) -> Option<String> {
 /// Is an automatic LoTW batch upload due right now?
 ///
 /// Pure and testable for the same reason as [`n1mm_broadcast_target`] above: the
-/// question "should Nexus hand the operator's log to TQSL unattended?" is worth more
+/// question "should SLOCTOP hand the operator's log to TQSL unattended?" is worth more
 /// than a condition buried in a worker thread. Five separate refusals, and two of them
 /// are safety rather than housekeeping:
 ///
@@ -1334,7 +1334,7 @@ pub fn n1mm_contact_for(
         mycall: mycall.to_string(),
         call: rec.call.clone(),
         band: tempo_net::band_for_interop(&rec.band),
-        // The logged mode token, passed through as-is. A Nexus-native tier
+        // The logged mode token, passed through as-is. A SLOCTOP-native tier
         // (TempoFast / FT1 / DX1) is reported under its real name rather than
         // mapped onto a mode it is not — a map that says "FT8" for an FT1 contact
         // is a wrong answer, where an unknown-but-true label is merely unfamiliar.
@@ -1701,7 +1701,7 @@ pub struct Engine {
     /// radio loop, which is the side that owns the bound socket. Same shape as
     /// [`Self::pending_udp_clear`] and for the same reason: the engine decides, the loop sends.
     ///
-    /// ⚠️ **This is what N1MM+, HRD and Log4OM actually log from.** Nexus also broadcasts an
+    /// ⚠️ **This is what N1MM+, HRD and Log4OM actually log from.** SLOCTOP also broadcasts an
     /// N1MM `<contactinfo>` datagram per QSO, but N1MM itself never accepts that inbound — it is
     /// for club dashboards (see `tempo_net::n1mm`'s header). Until this queue existed,
     /// `send_qso_logged` had exactly ONE call site, inside the Field Day block, so an ordinary
@@ -1964,7 +1964,7 @@ pub struct Engine {
     /// Rig CAT transmit meters from the radio-loop poll — the mirror image of the S-meter:
     /// read ONLY while keyed, `None` while receiving or when the rig doesn't report them.
     /// SWR ratio (1.0–6.0), ALC 0.0–1.0, Po in watts, COMP in dB. Observed-only.
-    /// The rig keyed by something that is NOT Nexus (mic PTT / straight key), read back
+    /// The rig keyed by something that is NOT SLOCTOP (mic PTT / straight key), read back
     /// over CAT — see [`Self::observe_rig_ptt`]. Display-only.
     rig_keyed: bool,
     rig_tx_swr: Option<f32>,
@@ -2001,7 +2001,7 @@ pub struct Engine {
     /// The radio's RECEIVE frequency ranges (Hz, inclusive), read once per CAT confirmation from
     /// Hamlib's capability table. `None` = unknown (not probed, no CAT, or an unparseable reply).
     ///
-    /// This is what lets Nexus know a radio cannot reach 2 m BEFORE commanding it there — the
+    /// This is what lets SLOCTOP know a radio cannot reach 2 m BEFORE commanding it there — the
     /// FTdx10 report, where opening APRS auto-tuned 144.390 at an HF-only radio. **`None` must
     /// always fail OPEN** (see [`Self::rig_covers_mhz`]).
     rig_rx_ranges: Option<Vec<(u64, u64)>>,
@@ -2026,7 +2026,7 @@ pub struct Engine {
     broker_ptt: bool,
     /// A CONTEXT CHANGE has happened since the last operator arm — the station moved band or
     /// radio under a broker client that never asked for it. Refuses a FOREIGN key until the
-    /// operator arms transmit again (`set_tx_enabled(true)`); Nexus's own mic is unaffected.
+    /// operator arms transmit again (`set_tx_enabled(true)`); SLOCTOP's own mic is unaffected.
     ///
     /// It exists because [`Engine::halt_tx_for_context_change`] keeps the Enable-TX latch up in
     /// the manual modes, and `broker_ptt` gates on that same latch: without this, restoring the
@@ -3920,7 +3920,7 @@ impl Engine {
         let tier = self.app.tier();
         if self.tier_is_rx_only(tier) {
             return Err(format!(
-                "{} is receive-only — Nexus decodes it but does not transmit it. \
+                "{} is receive-only — SLOCTOP decodes it but does not transmit it. \
                  Switch to FT8, FT4 or a Tempo tier to call.",
                 tier.label()
             ));
@@ -6207,7 +6207,7 @@ impl Engine {
     /// The TONE is where the bird and APRS part company, and it used to be forced to 0.0 for both.
     /// APRS is toneless packet and must stay that way. An FM BIRD is a repeater in orbit, and
     /// several of them gate on CTCSS exactly like a terrestrial one — ISS wants 67.0 Hz, SO-50
-    /// wants 67.0 Hz — so "no tone, always" meant Nexus could never open them
+    /// wants 67.0 Hz — so "no tone, always" meant SLOCTOP could never open them
     /// ([`tempo_core::doppler::uplink_tone_hz`] for the curated set; an unlisted bird still gets
     /// 0.0, which is what every bird got before).
     ///
@@ -6488,8 +6488,8 @@ impl Engine {
 
     /// PTT arbitration for a FOREIGN app on the CAT broker (WSJT-X/N1MM sharing
     /// the rig). Allowed ONLY when the operator opted in (settings.cat_broker_ptt),
-    /// TX is enabled/legal, and Nexus itself is idle (no manual phone PTT held) —
-    /// Nexus's own key always wins; a refused request returns false so the broker
+    /// TX is enabled/legal, and SLOCTOP itself is idle (no manual phone PTT held) —
+    /// SLOCTOP's own key always wins; a refused request returns false so the broker
     /// answers the client honestly. Un-key is always honored (safety).
     pub fn broker_ptt(&mut self, on: bool) -> bool {
         if !on {
@@ -6502,7 +6502,7 @@ impl Engine {
         // EXCEPT the broker's own already-held key: a re-asserted `T 1` from the
         // current holder (a retry, a periodic assert) is idempotent — real
         // rigctld answers RPRT 0 to a redundant key-down, and refusing it fails
-        // the client mid-over while the rig stays keyed. Nexus's own mic wins.
+        // the client mid-over while the rig stays keyed. SLOCTOP's own mic wins.
         let re_assert = self.broker_ptt && !self.manual_ptt;
         // …and never onto a context the client never asked for. The station may have changed
         // band or radio under it since the last operator arm (`broker_context_hold`), in which
@@ -6738,7 +6738,7 @@ impl Engine {
     /// watts, COMP dB. Each is independently `Some`/`None` so a rig that reports only some of
     /// them still shows those. The poll reads these ONLY while keyed, mirroring the S-meter.
     /// The rig's OWN PTT, as read back over CAT (#57): TRUE means the transmitter is keyed
-    /// by something that is not Nexus — mic PTT, a straight key at the radio. Display-only
+    /// by something that is not SLOCTOP — mic PTT, a straight key at the radio. Display-only
     /// state: it feeds the cockpit TX badge and lets the TX-meter pane show a mic-keyed
     /// over; it gates nothing and keys nothing (the radio loop's read is `t`, never `T`).
     pub fn observe_rig_ptt(&mut self, on: bool) {
@@ -7507,7 +7507,7 @@ impl Engine {
         //
         // With the stamp live, a contact logged from the Satellites section reaches BOTH
         // ledgers the descope starved: LoTW satellite credit (the pair uploads clean) and
-        // Nexus's own Satellite VUCC / sat-needs boards (`qso_is_sat` reads PROP_MODE).
+        // SLOCTOP's own Satellite VUCC / sat-needs boards (`qso_is_sat` reads PROP_MODE).
         // docs/guide/satellites.md and the CHANGELOG no longer tell the operator to edit
         // ADIF by hand; the Sat VUCC card's caveat line is gone with them.
         if rec.prop_mode.is_none() && rec.sat_name.is_none() {
@@ -8501,7 +8501,7 @@ impl Engine {
             return; // nothing to say — never put a bare "DE <MYCALL>" carrier on the air
         }
         // Receive-only tier: nothing to broadcast on. This is reachable WITHOUT any
-        // Nexus UI action — a companion app's FreeText-with-send datagram (JTAlert,
+        // SLOCTOP UI action — a companion app's FreeText-with-send datagram (JTAlert,
         // GridTracker) lands straight here — so the guard has to be in the engine,
         // not only in the buttons. Without it the text is queued, echoed into the
         // band feed as if sent, and silently dropped at the wave builder.
@@ -9558,7 +9558,7 @@ impl Engine {
     /// owns the dial and no uplink is plumbed is a real question and an
     /// OPERATOR's to answer, not a quiet change: SSB satellite work IS the mic,
     /// worked from the Phone cockpit, and on a rig the operator put into
-    /// satellite mode by hand Nexus has written no uplink it could check for —
+    /// satellite mode by hand SLOCTOP has written no uplink it could check for —
     /// so a guard keyed on "did WE write the uplink" would take the mic away
     /// mid-pass, which is the exact dead-mic symptom this file's context-halt
     /// work exists to end.
@@ -10228,7 +10228,7 @@ impl Engine {
     /// Why an A/B mapping cannot carry THIS pass's uplink, or `None` when it
     /// can — which is the overwhelming majority of the time.
     ///
-    /// One rig class, one condition: on the four Main/Sub satellite Icoms Nexus
+    /// One rig class, one condition: on the four Main/Sub satellite Icoms SLOCTOP
     /// has no verified CROSS-BAND A/B split. The IC-9700 is where that was
     /// measured — `0F 01` + `25 01` address the CURRENT band's other VFO, which
     /// is how 0.24.2's uplink went nowhere — and the other three are refused
@@ -10256,7 +10256,7 @@ impl Engine {
     /// uplink-only, where `sent.downlink_hz` is 0 because no downlink was ever
     /// written: there is no second leg to compare, so on these four rigs that
     /// mapping is refused for the whole pass, cross-band or not. That is the
-    /// honest reading of the same rule — Nexus cannot prove one band — and it
+    /// honest reading of the same rule — SLOCTOP cannot prove one band — and it
     /// is what [`AB_CROSS_BAND_REFUSAL`] says.
     ///
     /// The cure clause is per rig ([`Self::sat_native_civ_cure`]) and only two
@@ -22257,7 +22257,7 @@ mod tests {
         // Un-key always lands.
         assert!(e.broker_ptt(false));
         assert!(!e.manual_ptt());
-        // Nexus's own manual PTT wins — a broker key while held is refused.
+        // SLOCTOP's own manual PTT wins — a broker key while held is refused.
         e.set_ptt(true);
         assert!(!e.broker_ptt(true), "operator PTT beats a foreign key");
         e.set_ptt(false);
@@ -23379,7 +23379,7 @@ mod tests {
 
     /// ⛔ THE LOGBOOK-INTEGRITY GUARD. A logbook that invents a contact is worse than one
     /// that drops it: the operator uploads it to LoTW and QRZ, the other station never
-    /// worked them, and nothing in Nexus can be looked at to find out why.
+    /// worked them, and nothing in SLOCTOP can be looked at to find out why.
     ///
     /// `report_impossible_exchange` used to be "the partner advanced us AND no number
     /// could ride" — and the partner's messages alone move our state. So calling a
@@ -24107,7 +24107,7 @@ mod tests {
     /// N1MM/N3FJP standing forwarders need a Field-Day exclusion before it lands.
     /// ISSUE #37: "I try to broadcast a new QSO that appears in the log correctly to N1MM. This
     /// works perfect with WSJT-X to N1MM but with the same (suggested) settings it does not work
-    /// out of Nexus."
+    /// out of SLOCTOP."
     ///
     /// He was right and the settings were right. `send_qso_logged` had exactly ONE call site in
     /// the tree, inside the Field Day block of the radio loop, so an ordinary contact emitted
@@ -24115,7 +24115,7 @@ mod tests {
     /// link looked alive — and never the type 5 a logger actually logs from. `docs/manual/FAQ.md`
     /// told operators this path was supported.
     ///
-    /// Nexus's OTHER logger push, the N1MM `<contactinfo>` broadcast, does fire for ordinary
+    /// SLOCTOP's OTHER logger push, the N1MM `<contactinfo>` broadcast, does fire for ordinary
     /// QSOs and cannot help: N1MM never accepts that inbound (`tempo_net::n1mm`'s header says so
     /// outright) — it is for club dashboards.
     ///
@@ -24149,8 +24149,8 @@ mod tests {
     /// main screen of log4om but I don't get the send receive report." Every other field in the
     /// WSJT-X type 5 `QSOLogged` datagram arrived; only the two reports did not.
     ///
-    /// The datagram was never the problem — WSJT-X's own Qt `MessageServer` reads Nexus's type 5
-    /// back field-for-field — and the sequencer captures both reports. What Nexus wrote INTO them
+    /// The datagram was never the problem — WSJT-X's own Qt `MessageServer` reads SLOCTOP's type 5
+    /// back field-for-field — and the sequencer captures both reports. What SLOCTOP wrote INTO them
     /// was `i32::to_string()`: `-7`, where the same contact's on-air message said `-07` and where
     /// WSJT-X logs `-07` (it slices the report straight out of the message text,
     /// `mainwindow.cpp:4767`). `tempo_core::message::fmt_report` has formatted reports "the way
@@ -25106,7 +25106,7 @@ mod tests {
     }
 
     /// M18: a full-log ADIF rewrite from a stale in-memory copy must not silently
-    /// drop QSOs that another Nexus instance (sharing the same file) appended.
+    /// drop QSOs that another SLOCTOP instance (sharing the same file) appended.
     #[test]
     fn full_log_rewrite_preserves_another_instances_appends() {
         let path =
@@ -25589,7 +25589,7 @@ mod tests {
     }
 
     /// Per-band keying is only correct if both sides spell a band the same way, and
-    /// they don't: Nexus writes "20m" but a LoTW/QRZ export writes "20M", and
+    /// they don't: SLOCTOP writes "20m" but a LoTW/QRZ export writes "20M", and
     /// `parse_adif` passes BAND through verbatim. An imported log must still suppress
     /// the badges it satisfies, or every HF decode would read as a new one.
     #[test]
@@ -26783,7 +26783,7 @@ mod tests {
     ///
     /// `widegraph.cpp` dataSink2 sums `m_waterfallAvg` consecutive spectra into `splot[]` and
     /// divides by the count before drawing (default 5, widegraph.cpp:66, operator-settable).
-    /// Nexus's producer publishes every 20 ms (`tempo_audio::rxdsp::TICK_MS`) and the FT
+    /// SLOCTOP's producer publishes every 20 ms (`tempo_audio::rxdsp::TICK_MS`) and the FT
     /// waterfall reads every 120 ms, so five of every six frames went on the floor: each drawn
     /// row was ONE 171 ms FFT snapshot at ~1 effective look, and the noise floor BOILED frame to
     /// frame instead of graining (operator, 2026-08-03: the waterfall "looks so 8 bit").
@@ -28386,7 +28386,7 @@ mod tests {
 
     #[test]
     fn qrz_two_way_sync_adds_new_and_confirms_existing_without_award() {
-        // Seed a local unconfirmed QSO (as if logged in Nexus).
+        // Seed a local unconfirmed QSO (as if logged in SLOCTOP).
         let mut e = Engine::new("K2DEF", "FN31", 0);
         let mut local = e.qso_record("W1AW".into(), None, Some(-5));
         local.band = "20m".into();
@@ -28396,7 +28396,7 @@ mod tests {
         assert_eq!(e.get_log().len(), 1);
 
         // A QRZ FETCH body: the same QSO now QRZ-confirmed, PLUS a brand-new QSO the
-        // operator logged elsewhere (e.g. a phone app) that Nexus has never seen.
+        // operator logged elsewhere (e.g. a phone app) that SLOCTOP has never seen.
         let day = "20231114"; // matches 1_700_000_000's UTC day
         let adif = format!(
             "<EOH>\n\
@@ -31071,8 +31071,8 @@ mod tests {
         // and each branch was wrong for somebody — "turn on Native CI-V"
         // pointed an IC-910/IC-9100 operator at a switch their radio has no
         // path to; the dead-end variant told an FT-847 to give back an uplink
-        // Nexus drives for it. The mapping can be picked on ANY radio, so every
-        // clause of the opening is a fact about Nexus and holds for all of
+        // SLOCTOP drives for it. The mapping can be picked on ANY radio, so every
+        // clause of the opening is a fact about SLOCTOP and holds for all of
         // them. (What the rig DOES change is the cure clause appended after it,
         // which is chosen by the daemon's own reachability rule and pinned by
         // `the_satellite_refusals_name_the_cure_on_the_rigs_that_have_one`.)
@@ -31086,13 +31086,13 @@ mod tests {
             assert!(msg.starts_with(MAIN_SUB_HAMLIB_REFUSAL), "model {model}");
             // ⭐ AND IT MAY NOT NAME THE BACKEND THAT IS SERVING — asserted over
             // the WHOLE message the operator reads, cure clause included. It
-            // said "Hamlib rigctld is serving this radio", which Nexus does not
+            // said "Hamlib rigctld is serving this radio", which SLOCTOP does not
             // know: `SatCatBackend::Hamlib` is `CatDaemon::native()` returning
-            // `None`, and that is THREE stations — the rigctld Nexus spawned,
+            // `None`, and that is THREE stations — the rigctld SLOCTOP spawned,
             // the one it silently fell back to when its own daemon failed to
-            // start, and one someone else launched that Nexus only attached to,
+            // start, and one someone else launched that SLOCTOP only attached to,
             // whose model it has never read. The negative is the assertion:
-            // what Nexus holds is that its OWN backend is not serving, and
+            // what SLOCTOP holds is that its OWN backend is not serving, and
             // `cat_backend_label` (via Test CAT) is the one place the four-way
             // answer lives.
             for claim in ["Hamlib", "rigctld"] {
@@ -31134,11 +31134,11 @@ mod tests {
     fn the_satellite_refusals_name_the_cure_on_the_rigs_that_have_one() {
         // ⭐ THE FIELD REPORT'S SECOND HALF (IC-9700, 0.27.0, native CI-V
         // serving): the refusal was CORRECT and the operator still could not
-        // act on it. Every clause was a true fact about Nexus and none of them
+        // act on it. Every clause was a true fact about SLOCTOP and none of them
         // said what to change — which is how the original "the rig refused the
         // split" report reached us in the first place.
         //
-        // The cure is named where Nexus can show one EXISTS, and nowhere else.
+        // The cure is named where SLOCTOP can show one EXISTS, and nowhere else.
         // The question that decides it is the daemon's own reachability rule
         // (`Settings::sat_native_civ_reachable` — the model table ∩ a
         // non-network transport), because the Main/Sub layout is drivable only
@@ -31162,7 +31162,7 @@ mod tests {
 
             // (b) Its sibling, reached once the operator HAS picked Main/Sub
             //     while something other than the native daemon is serving. The
-            //     switch that puts Nexus's own backend on this radio exists
+            //     switch that puts SLOCTOP's own backend on this radio exists
             //     here, so it is named.
             let msg = main_sub_station(model)
                 .sat_split_tx_vfo(145_965_000, HAMLIB)
@@ -31239,7 +31239,7 @@ mod tests {
         // ⭐ OFFERING A CORRECTION TO A CHOICE THAT CANNOT WORK IS NOT
         // OVERWRITING THE OPERATOR'S CHOICE. The field-report station one step
         // on: he switched to Main = downlink / Sub = uplink by hand and the
-        // pass worked — and Nexus knew the whole time both that his A/B
+        // pass worked — and SLOCTOP knew the whole time both that his A/B
         // mapping could not carry this bird and which mapping could. The offer
         // was suppressed only because he had already chosen, a rule that is
         // right everywhere except here.
@@ -31325,7 +31325,7 @@ mod tests {
     fn the_native_daemons_reachability_rule_gates_the_uplink_offer() {
         // The predicate the DAEMON itself uses (`native_civ_addr` →
         // `Transport::is_network` → `settings::rig_conn_is_network`), consumed
-        // here so Nexus never PRE-FILLS a Main/Sub mapping for a station where
+        // here so SLOCTOP never PRE-FILLS a Main/Sub mapping for a station where
         // it has no path: `sat_uplink_offer` may only return Confirm where the
         // native backend can actually serve the radio.
         //
@@ -31396,7 +31396,7 @@ mod tests {
     /// An IC-905 bird whose uplink (6 cm, 5.67 GHz) and downlink (23 cm) are
     /// BOTH named since Batch 3 — the INFORMED cross-band refusal: two known,
     /// different bands, refused because the rig class's A/B cross-band split is
-    /// unverified, not because Nexus couldn't classify the legs.
+    /// unverified, not because SLOCTOP couldn't classify the legs.
     const SHF_UP: tempo_core::doppler::Transponder = tempo_core::doppler::Transponder {
         uplink_centre_hz: 5_670_000_000,
         downlink_centre_hz: 1_265_000_000,
@@ -31580,7 +31580,7 @@ mod tests {
         assert!(
             AB_CROSS_BAND_REFUSAL
                 .contains("could not confirm both legs of this pass are on one band"),
-            "the band clause states Nexus's knowledge, not the bird's layout"
+            "the band clause states SLOCTOP's knowledge, not the bird's layout"
         );
 
         // Every OTHER radio keeps the cross-band A/B split it has always had —

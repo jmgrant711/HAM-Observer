@@ -1,6 +1,6 @@
-# Protocols in Nexus — which mode, when
+# Protocols in SLOCTOP — which mode, when
 
-Nexus operates four digital tiers over one shared message layer. Two are the proven
+SLOCTOP operates four digital tiers over one shared message layer. Two are the proven
 WSJT-X standards you already know; two are new and still experimental. This page is
 the picker. The short version:
 
@@ -32,7 +32,7 @@ are 50%-decode points in a 2500 Hz reference bandwidth.
 | Retransmission combining | no | no | **yes — IR-HARQ** | no |
 | AWGN threshold | ~−21 dB | ~−17.5 dB | ~−15 dB *(sim)* | ~−18.6 dB *(sim)* |
 | Fading behavior | coherent-class (10+ dB hit) | — | fragile (coherent) | **~3.7 dB penalty** *(sim)* |
-| Interop | WSJT-X ecosystem | WSJT-X ecosystem | Nexus (new waveform) | Nexus (new waveform) |
+| Interop | WSJT-X ecosystem | WSJT-X ecosystem | SLOCTOP (new waveform) | SLOCTOP (new waveform) |
 
 ## How to choose
 
@@ -60,11 +60,11 @@ send back.
 
 Two practical notes:
 
-- TempoFast and TempoDeep use **new waveforms**, so they transmit on Nexus's own **calling
+- TempoFast and TempoDeep use **new waveforms**, so they transmit on SLOCTOP's own **calling
   frequencies**, deliberately clear of the FT8/FT4/JS8/WSPR watering holes — see
   [FREQUENCIES.md](../FREQUENCIES.md). These are proposed, editable defaults, not
   regulatory channels.
-- The license-class transmit lockout applies to every tier: Nexus refuses to
+- The license-class transmit lockout applies to every tier: SLOCTOP refuses to
   transmit outside your privileges — a software guard in every TX path.
 
 ---

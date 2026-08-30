@@ -161,9 +161,9 @@ Cost before the fix, per observation RMS (Hz):
     SEEDS            18.9 -> 20.5      GEOSAT         52.3 -> 56.1
     CUTE-1.7         23.0 -> 20.3      OBJECT BT      59.4 -> 80.1
                                        mean           31.9 -> 36.9
-    (Skyfield reference -> Nexus with the truncated epoch)
+    (Skyfield reference -> SLOCTOP with the truncated epoch)
 
-After the fix Nexus reproduces the Skyfield column to 0.1 Hz on every observation.
+After the fix SLOCTOP reproduces the Skyfield column to 0.1 Hz on every observation.
 
 Why the existing model-versus-model test could not see it: `sat_golden.rs`'s generator stamped
 each sample with the SAME truncated epoch while evaluating Skyfield at the true one, so the two

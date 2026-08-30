@@ -1,11 +1,11 @@
-//! Nexus-as-configured Q65 decoder CLI — the Q65 arm of the parity lab.
+//! SLOCTOP-as-configured Q65 decoder CLI — the Q65 arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
-//! Why this exists: Nexus ships Q65 RECEIVE-ONLY, so there is no `q65_encode` in
+//! Why this exists: SLOCTOP ships Q65 RECEIVE-ONLY, so there is no `q65_encode` in
 //! libtempo and no way to synthesise a Q65 signal in-tree. Every Q65 test before
 //! this one proves the decoder RUNS and stays silent on noise — not that it
 //! decodes anything. Measuring sensitivity needs stock `q65sim` for signals and
-//! stock `jt9 -3` as the reference decoder, with this CLI as the Nexus side.
+//! stock `jt9 -3` as the reference decoder, with this CLI as the SLOCTOP side.
 //!
 //! Mirrors decode_wav_fst4.rs, with the Q65 specifics:
 //!

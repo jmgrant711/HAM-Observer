@@ -35,7 +35,7 @@ struct Sink {
 /// Which way a chunk of bytes crossed the wire.
 #[derive(Clone, Copy)]
 pub enum Dir {
-    /// Controller → radio (a command Nexus sent).
+    /// Controller → radio (a command SLOCTOP sent).
     Tx,
     /// Radio → controller (a reply, transceive push, or scope frame — plus our own echo
     /// on the half-duplex bus).
@@ -54,9 +54,9 @@ pub fn start(path: &Path) -> std::io::Result<()> {
     let mut w = BufWriter::new(file);
     writeln!(
         w,
-        "# Nexus CI-V bus diagnostic log\n\
+        "# SLOCTOP CI-V bus diagnostic log\n\
          # columns: +<ms since start>  <direction>  <bytes>B  <hex>  ; <decoded>\n\
-         # TX\u{2192}rig = a command Nexus sent; RX\u{2190}rig = bytes from the radio.\n\
+         # TX\u{2192}rig = a command SLOCTOP sent; RX\u{2190}rig = bytes from the radio.\n\
          # Reproduce the issue, then turn logging off and send this file."
     )?;
     w.flush()?;

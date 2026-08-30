@@ -415,7 +415,7 @@ mod tests {
         );
     }
 
-    /// The i3=4 nonstandard/compound-call forms Nexus generates must round-trip through
+    /// The i3=4 nonstandard/compound-call forms SLOCTOP generates must round-trip through
     /// the real modem INTACT — compound call in full, the hashed call's brackets
     /// preserved, the prefix NOT silently stripped. (A bare "PJ4/K1ABC W9XYZ -10" would
     /// strip to "K1ABC …"; these bracketed forms must not.)

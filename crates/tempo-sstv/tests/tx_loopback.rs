@@ -21,7 +21,7 @@
 
 use tempo_sstv::{encode_image, for_mode, SourceImage, SstvDecoder, SstvEvent, SstvMode};
 
-/// Nexus TX/RX audio rate (Hz) — `tempo_fast::SAMPLE_RATE`.
+/// SLOCTOP TX/RX audio rate (Hz) — `tempo_fast::SAMPLE_RATE`.
 const RATE: u32 = 12_000;
 
 /// A known test image at the mode's exact geometry: horizontal red gradient,

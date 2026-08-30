@@ -5,7 +5,7 @@
 //! type, COM port, baud, polling), and every client program drives it through the same
 //! server instead of fighting for the serial port.
 //!
-//! **The shape, and why it is this shape.** Nexus's whole CAT stack — [`crate::rig::Rig`],
+//! **The shape, and why it is this shape.** SLOCTOP's whole CAT stack — [`crate::rig::Rig`],
 //! `probe_cat`, the dual-radio monitors, the handoff, every transmit path — speaks the
 //! rigctld TEXT protocol to `127.0.0.1:<port>` and does not care what serves it. So OmniRig
 //! is not a new transport: it is a second thing that can LISTEN on a radio's rigctld port,
@@ -47,7 +47,7 @@ use std::time::Duration;
 
 use crate::rigctld_server::{serve_connection, RigBackend};
 
-/// The COM ProgID Nexus creates. **v1 only** — `OmniRig.OmniRigX` is the v1 server; a v2
+/// The COM ProgID SLOCTOP creates. **v1 only** — `OmniRig.OmniRigX` is the v1 server; a v2
 /// path is deliberately not built (operator ruling).
 pub const PROGID: &str = "OmniRig.OmniRigX";
 
@@ -63,12 +63,12 @@ const CALL_TIMEOUT: Duration = Duration::from_millis(1500);
 /// A property read talks to a server that is already up. Creating the object may have to START
 /// one: Windows launches `OmniRig.exe`, which loads its Delphi runtime, reads its rig-definition
 /// INI files and opens the serial port before it answers. On a cold machine that is seconds, not
-/// milliseconds, and 1.5 s of budget meant Nexus gave up while OmniRig was still coming up.
+/// milliseconds, and 1.5 s of budget meant SLOCTOP gave up while OmniRig was still coming up.
 ///
 /// Field report (FT-890, 2026-08-20/21): the diagnostic log shows "OmniRig did not finish
 /// starting within the call budget" seven times, interleaved with successes minutes later — and
-/// the operator found that launching JTDX first made Nexus work every time. That is the same
-/// fact from the other side: once JTDX has started OmniRig, Nexus only ATTACHES to the running
+/// the operator found that launching JTDX first made SLOCTOP work every time. That is the same
+/// fact from the other side: once JTDX has started OmniRig, SLOCTOP only ATTACHES to the running
 /// server, which is fast and always fit inside 1.5 s.
 ///
 /// This is deliberately NOT the loop's budget. It is spent once, on the connect path, where the
@@ -96,7 +96,7 @@ pub mod param {
 }
 
 /// Which of OmniRig's two rig slots this radio drives. OmniRig has exactly two, RIG 1 and
-/// RIG 2, each with its own port and rig type; the operator picks one per Nexus radio
+/// RIG 2, each with its own port and rig type; the operator picks one per SLOCTOP radio
 /// (default RIG1).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RigSlot {
@@ -144,7 +144,7 @@ pub enum OmniError {
     /// OmniRig is running, but this slot is not usable. Carries OmniRig's OWN status text.
     RigOffline(String),
     /// Windows refused to LAUNCH the OmniRig server for us because it wants elevation
-    /// (`ERROR_ELEVATION_REQUIRED`, 0x800702E4). This is not a missing Nexus setting and it is
+    /// (`ERROR_ELEVATION_REQUIRED`, 0x800702E4). This is not a missing SLOCTOP setting and it is
     /// not a broken install — it is Windows declining to start one process at a higher
     /// integrity level on behalf of a lower one, and COM cannot raise a UAC prompt to fix it.
     /// It has its own arm because its cure has nothing in common with the other four: the
@@ -171,8 +171,8 @@ impl std::fmt::Display for OmniError {
             OmniError::RigOffline(s) => write!(f, "OmniRig says: {s}"),
             OmniError::NeedsElevation => write!(
                 f,
-                "Windows would not let Nexus start OmniRig, because OmniRig.exe is MARKED to \
-                 run as administrator and Nexus is not (0x800702E4). OmniRig does not need \
+                "Windows would not let SLOCTOP start OmniRig, because OmniRig.exe is MARKED to \
+                 run as administrator and SLOCTOP is not (0x800702E4). OmniRig does not need \
                  administrator to talk to a radio — a serial port never has — so the mark is \
                  almost always left over from old troubleshooting, or added by Windows itself \
                  after a crash. Clearing it fixes this for good and needs no elevation at all:\n\
@@ -302,9 +302,9 @@ impl OmniMode {
         })
     }
 
-    /// The rigctld mode word Nexus (and any Hamlib client) sends → an OmniRig mode.
+    /// The rigctld mode word SLOCTOP (and any Hamlib client) sends → an OmniRig mode.
     ///
-    /// The DATA submodes matter most: everything Nexus does on the sound card (FT8/FT4,
+    /// The DATA submodes matter most: everything SLOCTOP does on the sound card (FT8/FT4,
     /// RTTY-AFSK, SSTV, PSK) commands `PKTUSB`/`PKTLSB`, and OmniRig's `PM_DIG_U`/`PM_DIG_L`
     /// are exactly that — the rig's DATA/PKT submode. Plain `USB`/`LSB` stay plain.
     pub fn from_rigctld(word: &str) -> Option<Self> {
@@ -325,7 +325,7 @@ impl OmniMode {
     }
 
     /// The rigctld mode word to REPORT for an OmniRig mode. `PM_DIG_*` reports as
-    /// `PKTUSB`/`PKTLSB` — the names the rest of Nexus speaks, and what the radio loop
+    /// `PKTUSB`/`PKTLSB` — the names the rest of SLOCTOP speaks, and what the radio loop
     /// compares its commanded mode against (see `CivBackend::mode`, same rule).
     pub fn to_rigctld(self) -> &'static str {
         match self {
@@ -341,7 +341,7 @@ impl OmniMode {
     }
 }
 
-/// **The COM boundary.** Everything Nexus asks of OmniRig, and nothing else.
+/// **The COM boundary.** Everything SLOCTOP asks of OmniRig, and nothing else.
 ///
 /// Implemented once for real by [`com::OmniRigCom`] (`#[cfg(windows)]`) and once by a mock
 /// in this module's tests.
@@ -540,8 +540,8 @@ impl Drop for OmniWorker {
 pub struct OmniBackend {
     link: OmniLink,
     slot: RigSlot,
-    /// True while Nexus itself intends to transmit — the broker's disconnect fail-safe unkey
-    /// stands down then (Nexus's own `Rig` is a client of this shim, and a transient
+    /// True while SLOCTOP itself intends to transmit — the broker's disconnect fail-safe unkey
+    /// stands down then (SLOCTOP's own `Rig` is a client of this shim, and a transient
     /// reconnect must not steal the over). Same contract as `CivBackend::tx_intent`.
     tx_intent: Arc<AtomicBool>,
     /// Last mode OmniRig reported. A read failure serves this rather than inventing one; the
@@ -761,7 +761,7 @@ impl OmniDaemon {
         self.backend.require_online()
     }
 
-    /// Tell the shim whether Nexus itself is transmitting, so the broker's disconnect
+    /// Tell the shim whether SLOCTOP itself is transmitting, so the broker's disconnect
     /// fail-safe unkey stands down while we are on the air. Same call as
     /// `CivDaemon::set_tx_intent`.
     pub fn set_tx_intent(&self, on: bool) {
@@ -891,13 +891,13 @@ mod tests {
     /// creating the object may make Windows LAUNCH OmniRig.exe, which loads a Delphi runtime,
     /// reads its rig files and opens a serial port first. An FT-890 operator's log carried
     /// seven "did not finish starting within the call budget" failures, and he found that
-    /// starting JTDX first made Nexus connect every time — because after that Nexus only
+    /// starting JTDX first made SLOCTOP connect every time — because after that SLOCTOP only
     /// attaches to a server already running, which always fitted in 1.5 s.
     /// THE ELEVATION MESSAGE MUST LEAD WITH THE CURE THAT WORKS.
     ///
-    /// It used to open with "start OmniRig yourself and leave it running — Nexus attaches to
+    /// It used to open with "start OmniRig yourself and leave it running — SLOCTOP attaches to
     /// the copy already up". That is not reliable advice: if OmniRig is running ELEVATED and
-    /// Nexus is not, Windows blocks COM across integrity levels, so attaching can fail exactly
+    /// SLOCTOP is not, Windows blocks COM across integrity levels, so attaching can fail exactly
     /// like launching did. An operator who follows the first sentence and still fails learns
     /// that the message does not know either.
     ///
@@ -990,7 +990,7 @@ mod tests {
         assert_eq!(reply("s", &b), "1\nVFOA\n");
     }
 
-    /// Every rigctld mode word Nexus commands survives the trip to OmniRig and back, and an
+    /// Every rigctld mode word SLOCTOP commands survives the trip to OmniRig and back, and an
     /// unmappable one is REFUSED rather than approximated. Both directions — a mapping shown
     /// only to accept is half a test.
     #[test]
@@ -1127,9 +1127,9 @@ mod tests {
             "keeps the code support asks for: {msg}"
         );
         // ⚠️ THIS ASSERTION WAS REVERSED ON 2026-08-21, deliberately. It used to require the
-        // message to lead with "start OmniRig yourself and leave it running — Nexus attaches to
+        // message to lead with "start OmniRig yourself and leave it running — SLOCTOP attaches to
         // the copy already up". That advice is not reliable: when OmniRig is running ELEVATED
-        // and Nexus is not, Windows blocks COM across integrity levels, so attaching can fail
+        // and SLOCTOP is not, Windows blocks COM across integrity levels, so attaching can fail
         // for the very same reason launching did. An FT-890 operator hit this repeatedly.
         // What actually cures it is clearing the RUNASADMIN mark, so that leads now, and the
         // registry location goes with it because the Properties checkbox does not always show a

@@ -1,7 +1,7 @@
 //! SSTV image + gallery persistence — the pure half of the SSTV RX path.
 //!
 //! The `sstvrx` decode thread calls these to persist each completed image to
-//! the operator-browsable local data dir (`<local-appdata>/Nexus/sstv-gallery/`,
+//! the operator-browsable local data dir (`<local-appdata>/SLOCTOP/sstv-gallery/`,
 //! the ALL.TXT location pattern) and to keep `gallery.json` — the small metadata
 //! sidecar living BESIDE the images (atomic tmp+rename, the `openings_log.json`
 //! pattern) — in step with the engine's session gallery list.
@@ -233,7 +233,7 @@ mod tests {
             [128, 127, 129],
         ];
         let meta = [
-            ("Software", "Nexus test".to_string()),
+            ("Software", "SLOCTOP test".to_string()),
             ("Comment", "14.2300 MHz dial".to_string()),
         ];
         write_png(&path, 3, 2, &px, &meta).unwrap();
@@ -262,7 +262,7 @@ mod tests {
             .iter()
             .map(|c| (c.keyword.clone(), c.text.clone()))
             .collect();
-        assert_eq!(text.get("Software").map(String::as_str), Some("Nexus test"));
+        assert_eq!(text.get("Software").map(String::as_str), Some("SLOCTOP test"));
         assert_eq!(
             text.get("Comment").map(String::as_str),
             Some("14.2300 MHz dial")

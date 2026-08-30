@@ -115,12 +115,12 @@ import { useMotion } from './useMotion'
 type SpotTarget = { call: string; band: string; mode: string | null; freqMhz: number | null }
 type OperateLayout = 'classic' | 'roster'
 
-// PER-SURFACE, like App's 'nexus.operateLayout'. NB these are two differently-spelled keys
+// PER-SURFACE, like App's 'sloctop.operateLayout'. NB these are two differently-spelled keys
 // for one concept and already disagreed before this change — deliberately left as-is here,
 // because merging them would alter what the main window reads off disk.
 function loadOperateLayout(): OperateLayout {
   // Roster is the default; only an explicit 'classic' choice keeps Classic.
-  return surfaceGet('nexus.operate.layout') === 'classic' ? 'classic' : 'roster'
+  return surfaceGet('sloctop.operate.layout') === 'classic' ? 'classic' : 'roster'
 }
 
 /** A torn-off window is a SEPARATE JS REALM, not another branch of the main window's tree, so
@@ -163,7 +163,7 @@ function DetachedPanelBody({ panel }: { panel: string }) {
   // has an always-visible manual "re-dock" as the fallback if this never fires.
   useEffect(() => {
     if (panel !== 'waterfall') return
-    const KEY = 'nexus.waterfall.detached'
+    const KEY = 'sloctop.waterfall.detached'
     localStorage.setItem(KEY, '1')
     const clear = () => localStorage.setItem(KEY, '0')
     window.addEventListener('beforeunload', clear)
@@ -302,7 +302,7 @@ function DetachedPanelBody({ panel }: { panel: string }) {
   }
   const changeLayout = (m: OperateLayout) => {
     setOperateLayout(m)
-    surfaceSet('nexus.operate.layout', m)
+    surfaceSet('sloctop.operate.layout', m)
   }
 
   // The per-type alert band scopes, exactly as App builds them — a torn-off surface must

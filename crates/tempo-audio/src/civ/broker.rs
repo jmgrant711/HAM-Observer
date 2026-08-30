@@ -1,7 +1,7 @@
 //! The native CI-V daemon — **what listens on the radio's rigctld TCP port** when
 //! `icom_native_cat` is on.
 //!
-//! Nexus's entire CAT stack (`Rig`, `probe_cat`, the dual-radio monitors, the handoff)
+//! SLOCTOP's entire CAT stack (`Rig`, `probe_cat`, the dual-radio monitors, the handoff)
 //! talks the rigctld TEXT protocol to `127.0.0.1:<port>` and never cares what serves it.
 //! [`CivDaemon`] binds that port and answers with [`CivBackend`] — every verb translated
 //! to CI-V over the serial engine that owns the COM port. The prize over real rigctld:
@@ -61,13 +61,13 @@ pub struct CivBackend {
     /// Split state the UI/`s` verb reads back (the rig's `0F` read is skipped — the
     /// last commanded state is authoritative for the session, like the Hamlib cache).
     split: AtomicBool,
-    /// True while Nexus itself intends to transmit. Shared with the owning [`CivDaemon`] so the
-    /// broker's disconnect fail-safe unkey can skip while Nexus is on the air (its own Rig is a
+    /// True while SLOCTOP itself intends to transmit. Shared with the owning [`CivDaemon`] so the
+    /// broker's disconnect fail-safe unkey can skip while SLOCTOP is on the air (its own Rig is a
     /// client here, and a transient reconnect must not steal the over). See `owner_transmitting`.
     tx_intent: Arc<AtomicBool>,
     /// Satellite-mode split state — and the lock is LOAD-BEARING, not
     /// decoration: the daemon serves one shared backend to a thread per TCP
-    /// connection, so without it a `f` poll (Nexus's own Rig, or WSJT-X) can
+    /// connection, so without it a `f` poll (SLOCTOP's own Rig, or WSJT-X) can
     /// land between `07 D1` and `07 D0` inside a Sub-band write and read the
     /// UPLINK as the dial — which `sat_observe_operator_tune` treats as "the
     /// operator tuned away" and hands the pass back. Every selected-VFO verb
@@ -397,7 +397,7 @@ impl RigBackend for CivBackend {
             Some(m) => m,
             None => (st.mode.unwrap_or(Mode::Usb), st.filter),
         };
-        // Report soundcard-digital as PKTUSB/PKTLSB/PKTFM, the names the rest of Nexus
+        // Report soundcard-digital as PKTUSB/PKTLSB/PKTFM, the names the rest of SLOCTOP
         // speaks. FM-D belongs here for the same reason the other two do — the app compares
         // this read-back against the mode it commanded, and a rig answering a bare "FM" to a
         // commanded PKTFM reads as a mode mismatch.
@@ -532,7 +532,7 @@ impl RigBackend for CivBackend {
             "SWR" => self.tx_meter(commands::METER_SWR, commands::swr_from_raw, 2),
             "ALC" => self.tx_meter(commands::METER_ALC, commands::alc_frac_from_raw, 3),
             // Answer BOTH tokens with true watts: Hamlib's plain RFPOWER_METER is a normalized
-            // 0..1 fraction while _WATTS is watts, and Nexus polls _WATTS so the reading is watts
+            // 0..1 fraction while _WATTS is watts, and SLOCTOP polls _WATTS so the reading is watts
             // on any rig. The native daemon has only the one calibrated Po meter, so it serves
             // watts for either name (a Hamlib rig lacking _WATTS returns None → the row hides).
             "RFPOWER_METER" | "RFPOWER_METER_WATTS" => {
@@ -766,8 +766,8 @@ pub struct CivDaemon {
     civ_addr: u8,
     tcp_stop: Arc<AtomicBool>,
     tcp_thread: Option<JoinHandle<()>>,
-    /// Shared with the broker backend: set true while Nexus is transmitting so the disconnect
-    /// fail-safe unkey doesn't fire on Nexus's own Rig reconnect (the CI-V PTT-flicker fix).
+    /// Shared with the broker backend: set true while SLOCTOP is transmitting so the disconnect
+    /// fail-safe unkey doesn't fire on SLOCTOP's own Rig reconnect (the CI-V PTT-flicker fix).
     tx_intent: Arc<AtomicBool>,
 }
 
@@ -806,7 +806,7 @@ impl CivDaemon {
                                 // without this reset every accepted connection's first idle
                                 // read hit WouldBlock, serve_connection's line loop treated it
                                 // as an error and closed the connection after ~one command.
-                                // Nexus's own Rig client then churned reconnects (os error
+                                // SLOCTOP's own Rig client then churned reconnects (os error
                                 // 10053) — and when the dropped connection had just asserted
                                 // PTT (`T 1`), the disconnect fail-safe unkeyed the radio: the
                                 // IC-9700 native-CI-V "PTT flicker".
@@ -860,7 +860,7 @@ impl CivDaemon {
             .map_err(std::io::Error::other)?;
         // The native daemon keys NOTHING — it speaks CI-V and lets the rig do PTT — so both
         // control lines would sit asserted for the whole session on an interface wired to key
-        // from either. Same rule as every other port Nexus opens; see
+        // from either. Same rule as every other port SLOCTOP opens; see
         // `control_line::idle_both_lines`. (This path carries real data at the operator's
         // baud, so it cannot go through `open_control_line_port` and its baud ladder.)
         crate::control_line::idle_both_lines(&mut port);
@@ -888,8 +888,8 @@ impl CivDaemon {
         self.engine.set_scope_enabled(on);
     }
 
-    /// Tell the broker whether Nexus itself is transmitting, so the disconnect fail-safe unkey
-    /// stands down while we're on the air (a reconnect of Nexus's own Rig must not drop the over).
+    /// Tell the broker whether SLOCTOP itself is transmitting, so the disconnect fail-safe unkey
+    /// stands down while we're on the air (a reconnect of SLOCTOP's own Rig must not drop the over).
     /// The service loop calls this each tick with its keyed state.
     pub fn set_tx_intent(&self, on: bool) {
         self.tx_intent.store(on, Ordering::Relaxed);

@@ -7,7 +7,7 @@
 // fleet behavior) make every-install-fetches-directly a scaling liability.
 // This script runs in CI every 6 h (.github/workflows/tles.yml) and publishes
 // a rolling GitHub Release asset that hamradiotools.io/nexus/tles.json 302s
-// to. Nexus installs refresh against the mirror with conditional GETs (the
+// to. SLOCTOP installs refresh against the mirror with conditional GETs (the
 // release asset serves an ETag; an unchanged set costs a ~300-byte 304) and
 // touch Celestrak directly only as a narrow client-side fallback.
 //
@@ -794,7 +794,7 @@ export function assemble({
   // in passes it silently. The previous manifest names its birds, so name the
   // ones that are gone — the job log is where a curation regression is caught.
   const listedNow = new Set(finalCatalog.map((r) => r.norad))
-  // The one place the derivation can disagree with the list Nexus used to
+  // The one place the derivation can disagree with the list SLOCTOP used to
   // ship: an object Celestrak files under GROUP=amateur that SatNOGS gives no
   // amateur transmitter at all. Two of 97, measured — but a silent drop of
   // birds operators already had is exactly what must not happen quietly.

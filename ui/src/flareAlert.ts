@@ -36,7 +36,7 @@ export function resetFlareAlerts(): void {
 
 /**
  * The one flux value everything renders/alerts on: the dev override when set
- * (`localStorage['nexus.dev.xray']`, W/m² — the sun is not on demand), else the
+ * (`localStorage['sloctop.dev.xray']`, W/m² — the sun is not on demand), else the
  * 60 s fast-lane reading when we have one (same GOES feed, fresher), else the
  * prop snapshot's value. Null = no reading at all (offline, first poll).
  */
@@ -45,7 +45,7 @@ export function effectiveXray(
   snap: number | null | undefined,
 ): number | null {
   try {
-    const dev = Number(localStorage.getItem('nexus.dev.xray'))
+    const dev = Number(localStorage.getItem('sloctop.dev.xray'))
     if (Number.isFinite(dev) && dev > 0) return dev
   } catch {
     /* storage blocked — live values still apply */

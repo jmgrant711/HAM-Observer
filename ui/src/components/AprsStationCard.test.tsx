@@ -51,7 +51,7 @@ const card = (over: Partial<AprsStation> = {}, me: typeof ME | null = ME) =>
 afterEach(cleanup)
 beforeEach(() => {
   vi.clearAllMocks()
-  localStorage.setItem('nexus.units', 'imperial')
+  localStorage.setItem('sloctop.units', 'imperial')
 })
 
 describe('pure helpers', () => {
@@ -220,7 +220,7 @@ describe('raw packet and actions', () => {
     const link = screen.getByRole('link', { name: /aprs\.fi/i })
     expect(link.getAttribute('href')).toBe('https://aprs.fi/#!call=W9AA-9')
     expect(link.getAttribute('rel')).toMatch(/noreferrer/)
-    // Named as third-party, so nobody mistakes it for Nexus data.
+    // Named as third-party, so nobody mistakes it for SLOCTOP data.
     expect(link.getAttribute('title')).toMatch(/third-party/i)
   })
 })

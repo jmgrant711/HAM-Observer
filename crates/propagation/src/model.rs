@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::geo::maidenhead_to_latlon;
 
-/// HF/VHF bands Nexus reasons about (FT8/FT4 relevant).
+/// HF/VHF bands SLOCTOP reasons about (FT8/FT4 relevant).
 ///
 /// `Ord` follows declaration order (low band → high) and exists so collections
 /// keyed on Band can be `BTreeMap`/`BTreeSet`: several operator-visible answers
@@ -142,7 +142,7 @@ impl Band {
 }
 
 /// DXCC mode-award class. Awards (and "new mode" needs) are tracked by class —
-/// CW / Phone / Digital — not by individual submode. Nexus operates Digital, so
+/// CW / Phone / Digital — not by individual submode. SLOCTOP operates Digital, so
 /// its work-now cards evaluate [`ModeClass::Digital`]; an imported ADIF log's
 /// CW/SSB contacts still classify correctly.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]

@@ -1,4 +1,4 @@
-# Nexus desktop shell (Tauri v2).
+# SLOCTOP desktop shell (Tauri v2).
 #
 # This crate is deliberately STANDALONE — note the empty `[workspace]` table
 # below. It is NOT a member of the root `../Cargo.toml` workspace. Keeping it
@@ -13,9 +13,9 @@ version = "2.1.0"
 edition = "2021"
 license = "GPL-3.0-only"
 authors = ["KD9TAW <kd9taw@protonmail.com>"]
-repository = "https://github.com/kd9taw/nexus"
-homepage = "https://github.com/kd9taw/nexus"
-description = "Nexus — all-mode ham radio operations center; Tauri v2 desktop shell"
+repository = "https://github.com/jmgrant711/SLOCTOP"
+homepage = "https://github.com/jmgrant711/SLOCTOP"
+description = "SLOCTOP — all-mode ham radio operations center; Tauri v2 desktop shell"
 # Pin a modern-enough toolchain; Tauri v2 requires a recent stable Rust.
 rust-version = "1.77"
 
@@ -39,14 +39,24 @@ rust-version = "1.77"
 significant_drop_in_scrutinee = "deny"
 
 [[bin]]
-name = "Nexus"
+name = "SLOCTOP"
 path = "src/main.rs"
 
 [lib]
-# The Tauri app logic lives in the library so it can be unit-tested and
-# (on mobile) reused as the entry point. `main.rs` is a thin wrapper.
+# The Tauri app logic lives in the library so it can be unit-tested.
+# `main.rs` is a thin wrapper. Desktop only needs an rlib: the Windows
+# installer links SLOCTOP.exe against it.
+#
+# Do NOT add `cdylib` (or `staticlib`) back on windows-gnu. rustc emits a
+# .def that exports every public symbol from this crate and its graph
+# (Tauri commands, tract/onnx, windows-sys, …). GNU ld then dies with
+# `export ordinal too large: 328476` — PE ordinals are 16-bit, max 65535.
+# That is what blocked the 2.1.0 installer on MSYS2 UCRT64. Android/iOS
+# are the only consumers of cdylib/staticlib; they are not a ship target
+# on this tree. If mobile comes back, gate those crate-types on the
+# mobile build, do not restore them for the Windows NSIS path.
 name = "tempo_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+crate-type = ["rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

@@ -8,7 +8,7 @@ import { sectionFeatures } from './registry'
 const SECTIONS = sectionFeatures().map((f) => f.id) as string[]
 const allOn = () => true
 
-describe('resolveBootView (nexus.view clamp-on-load)', () => {
+describe('resolveBootView (sloctop.view clamp-on-load)', () => {
   it('restores a valid persisted section', () => {
     // `connect` is the exact id from the 0.24.6 field report. It is VALID, so the
     // clamp must keep restoring it — the crash lived inside the view, and the fix
@@ -47,7 +47,7 @@ describe('resolveBootView (nexus.view clamp-on-load)', () => {
   })
 })
 
-describe('coerceArea (nexus.workspace clamp-on-load)', () => {
+describe('coerceArea (sloctop.workspace clamp-on-load)', () => {
   it('keeps the two live areas and clamps everything else to dx', () => {
     expect(coerceArea('dx')).toBe('dx')
     expect(coerceArea('msg')).toBe('msg')

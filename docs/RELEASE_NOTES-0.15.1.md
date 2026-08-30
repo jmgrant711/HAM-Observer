@@ -1,4 +1,4 @@
-# Nexus 0.15.1 — a nav rail you can reorder, per-mode power limits, a clearer decode feed
+# SLOCTOP 0.15.1 — a nav rail you can reorder, per-mode power limits, a clearer decode feed
 
 *2026-07-22*
 
@@ -22,7 +22,7 @@ That's now fixed app-wide.
 ## ⚡ A power ceiling per mode
 
 Settings ▸ Rig now takes a separate **maximum power** for Phone, CW, and Digital. Set one and
-Nexus clamps commanded RF power to it — and, importantly, **re-clamps when you switch into a
+SLOCTOP clamps commanded RF power to it — and, importantly, **re-clamps when you switch into a
 capped mode** from a hotter one. It's a safety rail for the duty-cycle-heavy modes: a full-power
 SSB setting can't quietly carry into an FT8 or RTTY run.
 

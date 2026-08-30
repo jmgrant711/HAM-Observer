@@ -1,6 +1,6 @@
 # Spots
 
-Spots is the raw feed: every DX-cluster and Reverse Beacon Network spot Nexus has
+Spots is the raw feed: every DX-cluster and Reverse Beacon Network spot SLOCTOP has
 taken in over the last twenty minutes, in one table, unranked. It is the "what's
 on the air" list — the [Needed board](needed-dx.md) is the "what should I work"
 list. Nothing here is scored against your log, nothing is hidden because you
@@ -52,7 +52,7 @@ stays fresh instead of filling the screen.
 - **Band** — the band-plan label, `—` when the frequency is off the plan.
 - **Freq** — MHz to three decimals.
 - **Mode** — the specific mode when the RBN wire carried one (FT8, FT4, RTTY, PSK,
-  CW), otherwise the class Nexus derives from the frequency: CW, Phone or Digital.
+  CW), otherwise the class SLOCTOP derives from the frequency: CW, Phone or Digital.
   Hovering says which you are looking at ("FT8 spot (Digital)"). A human node's
   free-text mode is never read as a mode.
 - **Spotter** — who reported it most recently.
@@ -72,7 +72,7 @@ Comment don't sort.
 - **Mode chips** — the specific modes actually in the feed right now, in operating
   order (CW, Phone, then the digital submodes). These work the other way round:
   everything is shown by default and clicking a chip *hides* that mode ("Hide FT4
-  spots"). Nexus stores what you hid, not what you kept, so a mode that first
+  spots"). SLOCTOP stores what you hid, not what you kept, so a mode that first
   turns up mid-session shows rather than arriving silently hidden.
 - **US state chips** — the states resolved for the spots in hand (from the FCC
   callsign→state index, refined by a cached grid for a station you have heard
@@ -101,7 +101,7 @@ when you quit.
 
 ### Work a spot
 
-1. Click the row anywhere except the callsign. Nexus QSYs band, mode and exact
+1. Click the row anywhere except the callsign. SLOCTOP QSYs band, mode and exact
    frequency in one step and opens the cockpit matching the spot's mode class:
    CW → CW, Phone → Phone, everything else → the digital cockpit.
 2. On an FT8 or FT4 row the tier switches first, then the QSY to the spot's exact
@@ -137,7 +137,7 @@ What's left is a working list, and it stays that way while you move around the a
 ### Chase a state for WAS
 
 Open **Filter**, pick the state chips you still need, and sort by Age. Only spots
-whose state Nexus could resolve remain — a cluster spot of a station it can't place
+whose state SLOCTOP could resolve remain — a cluster spot of a station it can't place
 is not shown as "maybe", it's gone while the filter is on.
 
 ### Find one station in a contest weekend
@@ -163,7 +163,7 @@ arrive."
   (7.085, say) falls in the data window and reads Digital. That is deliberate: the
   free-text mode token in a spot comment is unreliable everywhere else, so the
   number on the dial is trusted instead.
-- **Beacons and bulletins are not badged on this board.** Nexus does identify
+- **Beacons and bulletins are not badged on this board.** SLOCTOP does identify
   NCDXF/IARU beacon slots and W1AW bulletin frequencies, and badges them in the
   Phone and CW cockpits' Band Activity strip — this table shows them as ordinary
   rows, so a click can QSY you to a one-way transmission that will never come back

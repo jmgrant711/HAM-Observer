@@ -20,7 +20,7 @@ pub struct CivState {
     pub smeter_raw: Option<u16>,
     pub rf_power_raw: Option<u16>,
     /// USB-D/LSB-D soundcard-digital mode (`1A 06`) — combined with `mode` to report
-    /// PKTUSB/PKTLSB the way the rest of Nexus expects.
+    /// PKTUSB/PKTLSB the way the rest of SLOCTOP expects.
     pub data_mode: Option<bool>,
 }
 

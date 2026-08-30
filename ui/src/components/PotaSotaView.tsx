@@ -142,7 +142,7 @@ export function PotaSotaView({ snap, onHunt, onSnap }: Props) {
   // PER-SURFACE, all of them: program, filters and sort describe what THIS board is
   // showing. A POTA board beside a SOTA board is the multi-window payoff.
   const [program, setProgram] = useState<Program>(() => {
-    const raw = surfaceGet('nexus.ota.program')
+    const raw = surfaceGet('sloctop.ota.program')
     return raw === 'POTA' || raw === 'SOTA' || raw === 'Both' ? raw : 'POTA'
   })
   const [spots, setSpots] = useState<OtaSpot[]>([])
@@ -151,7 +151,7 @@ export function PotaSotaView({ snap, onHunt, onSnap }: Props) {
   // Band filter — set of band strings; empty = All.
   const [bandFilter, setBandFilter] = useState<string[]>(() => {
     try {
-      const raw = surfaceGet('nexus.ota.bandFilter')
+      const raw = surfaceGet('sloctop.ota.bandFilter')
       const v: unknown = raw == null ? null : JSON.parse(raw)
       return Array.isArray(v) && v.every((x) => typeof x === 'string') ? v : []
     } catch {
@@ -166,27 +166,27 @@ export function PotaSotaView({ snap, onHunt, onSnap }: Props) {
   // filed against the Spots panel. Stored raw like modeFilter below (no JSON) so a
   // hand-edited or stale value simply falls back to the default.
   const [sortKey, setSortKey] = useState<OtaSort>(() => {
-    const raw = surfaceGet('nexus.ota.sortKey')
+    const raw = surfaceGet('sloctop.ota.sortKey')
     return isOtaSort(raw) ? raw : 'value'
   })
-  const [sortAsc, setSortAsc] = useState(() => surfaceGet('nexus.ota.sortAsc') === '1')
+  const [sortAsc, setSortAsc] = useState(() => surfaceGet('sloctop.ota.sortAsc') === '1')
   useEffect(() => {
-    surfaceSet('nexus.ota.sortKey', sortKey)
+    surfaceSet('sloctop.ota.sortKey', sortKey)
   }, [sortKey])
   useEffect(() => {
-    surfaceSet('nexus.ota.sortAsc', sortAsc ? '1' : '0')
+    surfaceSet('sloctop.ota.sortAsc', sortAsc ? '1' : '0')
   }, [sortAsc])
   useEffect(() => {
-    surfaceSet('nexus.ota.program', program)
+    surfaceSet('sloctop.ota.program', program)
   }, [program])
   useEffect(() => {
-    surfaceSet('nexus.ota.bandFilter', JSON.stringify(bandFilter))
+    surfaceSet('sloctop.ota.bandFilter', JSON.stringify(bandFilter))
   }, [bandFilter])
   const [modeFilter, setModeFilter] = useState<string>(
-    () => surfaceGet('nexus.ota.modeFilter') ?? 'All',
+    () => surfaceGet('sloctop.ota.modeFilter') ?? 'All',
   )
   useEffect(() => {
-    surfaceSet('nexus.ota.modeFilter', modeFilter)
+    surfaceSet('sloctop.ota.modeFilter', modeFilter)
   }, [modeFilter])
 
   const loadSpots = useCallback(async (p: Program) => {

@@ -1151,7 +1151,7 @@ impl Logbook {
         }
     }
 
-    /// What actually happened, per connector, the last time Nexus talked to it.
+    /// What actually happened, per connector, the last time SLOCTOP talked to it.
     ///
     /// The Settings ▸ Connections panel used to answer a different question than the one
     /// it was built for: its dot came from a keychain read, so a revoked ClubLog password
@@ -1328,7 +1328,7 @@ impl Logbook {
 /// as `adif_header()` + N×`adif_record()` (TQSL needs a full ADIF file, not bare
 /// records).
 pub fn adif_header() -> String {
-    "Nexus logbook\n<ADIF_VER:5>3.1.4\n<PROGRAMID:5>Nexus\n<EOH>\n".to_string()
+    "SLOCTOP logbook\n<ADIF_VER:5>3.1.4\n<PROGRAMID:5>SLOCTOP\n<EOH>\n".to_string()
 }
 
 /// One `<FIELD:len>value` tag.
@@ -2009,7 +2009,7 @@ fn record_from(mut f: std::collections::HashMap<String, String>) -> Option<QsoRe
         .map(|s| parse_credit(&s))
         .unwrap_or_default();
     let upload = UploadState {
-        // Prefer Nexus's own upload record; otherwise honor the standard ADIF
+        // Prefer SLOCTOP's own upload record; otherwise honor the standard ADIF
         // `LOTW_QSL_SENT=Y` — the QSO was already uploaded to LoTW by whatever tool
         // wrote the ADIF, so an imported log isn't counted as needing a LoTW upload it
         // already had (the inflated "Upload to LoTW (N)" count on an imported log).
@@ -2264,8 +2264,8 @@ mod tests {
     /// two strings. Re-importing a log round-tripped through such a logger must not double it.
     #[test]
     fn a_bpsk31_respelling_does_not_double_the_qso_on_reimport() {
-        let adif_a = "Nexus\n<EOH>\n<CALL:5>W9XYZ<BAND:3>20m<MODE:5>PSK31<QSO_DATE:8>20260801<TIME_ON:6>121500<EOR>";
-        let adif_b = "Nexus\n<EOH>\n<CALL:5>W9XYZ<BAND:3>20m<MODE:6>BPSK31<QSO_DATE:8>20260801<TIME_ON:6>121500<EOR>";
+        let adif_a = "SLOCTOP\n<EOH>\n<CALL:5>W9XYZ<BAND:3>20m<MODE:5>PSK31<QSO_DATE:8>20260801<TIME_ON:6>121500<EOR>";
+        let adif_b = "SLOCTOP\n<EOH>\n<CALL:5>W9XYZ<BAND:3>20m<MODE:6>BPSK31<QSO_DATE:8>20260801<TIME_ON:6>121500<EOR>";
         let mut lb = Logbook::new();
         let (added, _, _) = lb.import_adif(adif_a);
         assert_eq!(added.len(), 1, "control: the first import stores the QSO");
@@ -2294,7 +2294,7 @@ mod tests {
             )
         };
         // Same station/band/mode/day, but 14:00:00 and 15:00:00 — two distinct contacts.
-        let adif = format!("Nexus\n<EOH>\n{}{}", mk(14 * 3600), mk(15 * 3600));
+        let adif = format!("SLOCTOP\n<EOH>\n{}{}", mk(14 * 3600), mk(15 * 3600));
         let mut lb = Logbook::new();
         let (added, skipped, _) = lb.import_adif(&adif);
         assert_eq!(
@@ -2304,7 +2304,7 @@ mod tests {
         );
         assert_eq!(skipped, 0);
         // An identical second (a true re-import of the very same QSO) still collapses to one.
-        let same = format!("Nexus\n<EOH>\n{}{}", mk(14 * 3600), mk(14 * 3600));
+        let same = format!("SLOCTOP\n<EOH>\n{}{}", mk(14 * 3600), mk(14 * 3600));
         let mut lb2 = Logbook::new();
         let (added2, skipped2, _) = lb2.import_adif(&same);
         assert_eq!(
@@ -2868,7 +2868,7 @@ mod tests {
 
     #[test]
     fn a_qso_nexus_logged_writes_neither_satellite_field() {
-        // The ADIF half of the removed engine stamp. Nexus writes PROP_MODE /
+        // The ADIF half of the removed engine stamp. SLOCTOP writes PROP_MODE /
         // SAT_NAME for no contact it logs itself — satellite tagging is not
         // done yet, and every push path (LoTW/eQSL/ClubLog/QRZ/Cloudlog)
         // serializes through this function, so a leak here tags an operator's
@@ -3209,7 +3209,7 @@ mod tests {
         // uploads as W1AX; fix it to W1AW. The services still hold W1AX — the
         // record must RE-QUEUE (upload stamps cleared), and any confirmation
         // matched against the busted call is credit this QSO never earned, so
-        // it goes too. The old behavior preserved both: Nexus showed W1AW,
+        // it goes too. The old behavior preserved both: SLOCTOP showed W1AW,
         // LoTW held W1AX forever, and the QSO could never confirm.
         let mut lb = Logbook::new();
         let mut original = rec("W1AX", "20m", 1_700_000_000); // busted call: should be W1AW

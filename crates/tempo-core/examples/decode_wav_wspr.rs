@@ -1,9 +1,9 @@
-//! Nexus-as-configured WSPR decoder CLI — the WSPR arm of the parity lab.
+//! SLOCTOP-as-configured WSPR decoder CLI — the WSPR arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
 //! ⭐ THE REFERENCE HERE IS NOT jt9. WSJT-X has no library-shaped WSPR decoder —
 //! it runs the `wsprd` EXECUTABLE as a subprocess — so stock `wsprd` itself is
-//! the reference. That is also precisely what Nexus had to convert into a
+//! the reference. That is also precisely what SLOCTOP had to convert into a
 //! callable core, which makes this the only check that the conversion preserved
 //! the decoder rather than merely compiling.
 //!

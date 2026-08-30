@@ -1,6 +1,6 @@
 # Tempo Chat — TempoFast/TempoDeep Messaging Layer
 
-Tempo is Nexus's chat-first weak-signal text layer: two waveform tiers, a presence roster, store-and-forward directed messaging, an IR-HARQ rescue mechanism, and opt-in Coordinated QSY — all built on the WSJT-X 77-bit message format.
+Tempo is SLOCTOP's chat-first weak-signal text layer: two waveform tiers, a presence roster, store-and-forward directed messaging, an IR-HARQ rescue mechanism, and opt-in Coordinated QSY — all built on the WSJT-X 77-bit message format.
 
 > **Honest framing.** Tempo works on the air: the first TempoFast decode was 2026-07-21 and the first two-station QSO (KD9TAW and N9UM, 6 m) completed 2026-07-26. Every SNR threshold and HARQ gain figure on this page is still a bench number from simulation, so decode rate against signal level on a real path is the primary remaining gate. If you get Tempo on the air, honest reports are exactly what the project needs. Check the clock reading at **both** ends first: a few tenths of a second of UTC error is invisible on FT8 and was fatal to Tempo before 0.19.6. See [Roadmap](Roadmap.md).
 
@@ -54,7 +54,7 @@ Sending a directed message to a specific callsign queues it for **presence-gated
 **Bounded chat cadence (2026-07 rework).** A message transmits at most **`chat_max_cycles`** times (default 3 on TempoFast, 5 on TempoDeep), with a real **16-second listening gap** measured from the *end* of each burst, and Tempo **yields two of its own TX slots to RX after every burst** so a conversation alternates overs instead of monopolizing the channel. The resend schedule stops early on either of two signals:
 
 - **Delivered ✓** — the recipient's id-bearing `RR73` ACK came back. The only source of "Delivered".
-- **Confirmed** (implicit, on by default via `chat_implicit_ack`) — after your message transmitted, the peer sent a *complete directed message* back to you. They demonstrably hear you, so resends stop — shown as "confirmed", never "Delivered ✓". This works even when the other station isn't running Nexus. A bare identify frame never counts.
+- **Confirmed** (implicit, on by default via `chat_implicit_ack`) — after your message transmitted, the peer sent a *complete directed message* back to you. They demonstrably hear you, so resends stop — shown as "confirmed", never "Delivered ✓". This works even when the other station isn't running SLOCTOP. A bare identify frame never counts.
 
 A message that exhausts its budget shows **"no ack"** — tap the bubble to re-send it with a fresh budget (same bubble, no re-typing). A late ACK within the grace window still upgrades a no-ack bubble to Delivered. The chat **CQ run is budgeted** too: it stops after N consecutive unanswered calls (the `cq_max_calls` setting; default 10). Chat cadence never affects FT8/FT4 — the WSJT-X repeat rules there are pinned by a byte-level golden test.
 
@@ -88,7 +88,7 @@ Chat and Field Day modes always send RV0 — the escalating ARQ only applies in 
 
 ### HARQ rescue counter
 
-The engine tracks a **session IR-HARQ rescue count** — the number of frames recovered by combining two or more retransmissions. This counter appears in the Nexus UI. A HARQ badge on a decode row (e.g. `HARQ.RV1`) shows how many redundancy versions were combined for that frame.
+The engine tracks a **session IR-HARQ rescue count** — the number of frames recovered by combining two or more retransmissions. This counter appears in the SLOCTOP UI. A HARQ badge on a decode row (e.g. `HARQ.RV1`) shows how many redundancy versions were combined for that frame.
 
 **Simulated gains (bench figures, not on-air measurements):**
 - Combiner gain in AWGN: **+1.3 dB**

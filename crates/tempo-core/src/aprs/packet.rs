@@ -222,7 +222,7 @@ fn decode_body(dest_call: &str, info: &[u8]) -> AprsBody {
     AprsBody::Info(parser::parse(info))
 }
 
-/// The Nexus experimental APRS TOCALL (destination) for beacons we originate. `APZxxx` is the
+/// The SLOCTOP experimental APRS TOCALL (destination) for beacons we originate. `APZxxx` is the
 /// registered prefix for experimental/homebrew software.
 pub const NEXUS_TOCALL: &str = "APZNEX";
 
@@ -243,7 +243,7 @@ pub fn position_beacon(
         symbol_table,
         symbol_code,
         timestamp: None,
-        messaging: true, // advertise that we accept APRS messages (Nexus can receive + ack them)
+        messaging: true, // advertise that we accept APRS messages (SLOCTOP can receive + ack them)
         comment: comment.to_string(),
     })
     .encode();
@@ -283,13 +283,13 @@ mod tests {
             Address::new("APRS", 0),
             Address::new("N0CALL", 9),
             vec![],
-            b"!4903.5\xB0N/07201.75W-Nexus test",
+            b"!4903.5\xB0N/07201.75W-SLOCTOP test",
         );
         let pkt = AprsPacket::from_frame(&frame);
         assert_eq!(pkt.source.call, "N0CALL");
 
         let mut line = b"N0CALL-9>APRS,TCPIP*:".to_vec();
-        line.extend_from_slice(b"!4903.5\xB0N/07201.75W-Nexus test");
+        line.extend_from_slice(b"!4903.5\xB0N/07201.75W-SLOCTOP test");
         let pkt = AprsPacket::from_tnc2(&line).expect("well-formed TNC2 line");
         assert_eq!(pkt.source.call, "N0CALL");
     }
@@ -672,7 +672,7 @@ mod tests {
         let frame = message_frame(
             Address::new("N0CALL", 0),
             "kd9taw",
-            "hi from Nexus",
+            "hi from SLOCTOP",
             "007",
             vec![Address::new("WIDE1", 1)],
         );
@@ -684,7 +684,7 @@ mod tests {
         match &pkt.body {
             AprsBody::Info(AprsInfo::Message(m)) => {
                 assert_eq!(m.addressee, "KD9TAW"); // upper-cased
-                assert_eq!(m.text, "hi from Nexus");
+                assert_eq!(m.text, "hi from SLOCTOP");
                 assert_eq!(m.id.as_deref(), Some("007"));
             }
             other => panic!("expected message, got {other:?}"),
@@ -699,7 +699,7 @@ mod tests {
             -72.029166,
             '/',
             '-',
-            "Nexus beacon",
+            "SLOCTOP beacon",
             vec![Address::new("WIDE1", 1), Address::new("WIDE2", 1)],
         );
         let bytes = beacon.encode();
@@ -710,7 +710,7 @@ mod tests {
         assert!((lat - 49.0583333).abs() < 1e-4);
         assert!((lon - (-72.029166)).abs() < 1e-4);
         match pkt.body {
-            AprsBody::Info(AprsInfo::Position(p)) => assert_eq!(p.comment, "Nexus beacon"),
+            AprsBody::Info(AprsInfo::Position(p)) => assert_eq!(p.comment, "SLOCTOP beacon"),
             other => panic!("expected position, got {other:?}"),
         }
     }

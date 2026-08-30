@@ -1,4 +1,4 @@
-# Nexus architecture map
+# SLOCTOP architecture map
 
 One page to orient before editing. The authoritative crate list is `ls crates/`; each crate's
 `//!` module header is its contract — read it first.

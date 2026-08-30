@@ -110,13 +110,18 @@ impl DvSession {
             return Err("Set your callsign in Settings ▸ Station first".into());
         }
         self.status.kind = kind;
+        let echolink_parrot = kind == DvKind::Echolink
+            && (dest.id.to_ascii_uppercase().contains("ECHOTEST") || dest.id.trim() == "9999");
         self.status.dest = Some(dest);
         self.status.link = DvLink::Linked;
         self.status.ptt = false;
         self.status.note = match kind {
             DvKind::Echolink => {
-                "Linked. EchoLink audio (GSM) is next on this branch — PTT already arms halt."
-                    .into()
+                if echolink_parrot {
+                    "Linked. EchoTest is silent until you hold PTT and talk — then you should hear yourself and the receive bar should move.".into()
+                } else {
+                    "Linked. Headset is live. Idle conferences stay quiet until someone talks — hold PTT (or Space) to transmit.".into()
+                }
             }
             DvKind::Dmr => {
                 "Linked. BrandMeister/TGIF vocoder path is next — directory, talkgroup and PTT are live."
@@ -213,6 +218,11 @@ mod tests {
         let d = catalog(DvKind::Echolink)[0].clone();
         s.connect(DvKind::Echolink, d, "W9FST").unwrap();
         assert_eq!(s.status.link, DvLink::Linked);
+        assert!(
+            s.status.note.to_ascii_lowercase().contains("silent"),
+            "EchoTest note should warn that RX is quiet until PTT: {}",
+            s.status.note
+        );
         s.set_ptt(true).unwrap();
         assert!(s.status.ptt);
         s.release_ptt();

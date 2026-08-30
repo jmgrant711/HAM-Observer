@@ -1,6 +1,6 @@
 // Pounce — the "a new one just appeared" alert, received as a PUSH.
 //
-// Every other surface in Nexus polls. This one does not, deliberately: the whole value of the
+// Every other surface in SLOCTOP polls. This one does not, deliberately: the whole value of the
 // feature is that the alert lands the MOMENT the spot does, and a poll is late by construction.
 // The backend scores each inbound cluster/RBN spot and emits `pounce` only when something clears
 // the operator's rarity threshold, already de-duplicated per call/band/mode — so everything

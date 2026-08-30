@@ -1,4 +1,4 @@
-# Nexus 1.7.0 — PSK31 and QPSK31, OmniRig, and macOS as a real platform
+# SLOCTOP 1.7.0 — PSK31 and QPSK31, OmniRig, and macOS as a real platform
 
 *2026-08-18*
 
@@ -8,12 +8,12 @@ Three new capabilities, and a lot of repair behind them.
 scratch. Open the PSK screen on the Digital rail, tune 14.070, click a warble on the waterfall
 and text prints. Transmit is the way PSK31 is actually operated — type and press Enter, use the
 F1–F4 macros, or hold the carrier up with continuous TX and type into it. QPSK31 sits behind
-the mode selector with the sideband-reverse toggle it needs. Nexus transmits at a modest drive
+the mode selector with the sideband-reverse toggle it needs. SLOCTOP transmits at a modest drive
 and the dock reminds you to keep ALC near zero, because an overdriven PSK31 signal splatters
 into the operators either side of you.
 
-**OmniRig.** If you already run VE3NEA's OmniRig, Nexus can use it: pick OmniRig in Settings ▸
-Radio ▸ Rig & CAT and choose RIG 1 or RIG 2. The radio is set up *in OmniRig*, so Nexus stops
+**OmniRig.** If you already run VE3NEA's OmniRig, SLOCTOP can use it: pick OmniRig in Settings ▸
+Radio ▸ Rig & CAT and choose RIG 1 or RIG 2. The radio is set up *in OmniRig*, so SLOCTOP stops
 asking for the model and port it does not own. Windows only.
 
 **macOS.** The Mac build shipped at 1.5.0; this is the release that makes it livable. Every
@@ -32,12 +32,12 @@ baud now comes from the model. Also: a pointing command that gets no answer is a
 of a silent success, "Allow flip" actually works so an overhead pass no longer wraps the mast,
 and a failed park no longer drives the antenna flat into the wind.
 
-**FlexRadio.** A full audit found 103 confirmed problems. The opt-in native path assumed Nexus
+**FlexRadio.** A full audit found 103 confirmed problems. The opt-in native path assumed SLOCTOP
 was the only program connected to the radio — it would adopt and then delete SmartSDR's own
 panadapter, bind another program's audio stream, and ignore your drive setting entirely on
 transmit. The everyday Hamlib path had its own: configuring a second radio silently wiped your
 Flex address, and a level the radio refused was re-sent fifty times a second for the rest of the
-session. Separately, **CW below 10 MHz did not put an SDR into CW at all** — Nexus asks for CW-L
+session. Separately, **CW below 10 MHz did not put an SDR into CW at all** — SLOCTOP asks for CW-L
 and four profiles, SmartSDR CAT among them, do not offer it under that name.
 
 **An FT8 transmission could land in the wrong slot.** An operator watched his radio transmit in

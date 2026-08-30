@@ -113,7 +113,7 @@ describe('light theme readability', () => {
 
 describe('the focus ring is visible on every surface it lands on', () => {
   // WCAG 1.4.11 (non-text contrast): a focus indicator needs 3:1 against what is behind
-  // it. Nexus paints ONE ring token everywhere (`:focus-visible { outline: 2px solid
+  // it. SLOCTOP paints ONE ring token everywhere (`:focus-visible { outline: 2px solid
   // var(--focus-ring) }`, styles.css ~102), so it has to clear that bar on every surface a
   // focusable control sits on — the page, a panel, and the elevated overlays (the ⊞ Panels
   // popover is `--bg-elev-2`).

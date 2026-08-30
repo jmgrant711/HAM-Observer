@@ -174,7 +174,7 @@ pub fn sat_track_mode(has_rotor: bool, drives_a_leg: bool, has_transponder: bool
     }
 }
 
-/// What Nexus can honestly PROPOSE for the uplink half on the radio in use —
+/// What SLOCTOP can honestly PROPOSE for the uplink half on the radio in use —
 /// the input to the readiness rail's one-time confirmation.
 ///
 /// A confident default for a known full-duplex rig is not a licence to guess
@@ -206,7 +206,7 @@ pub enum SatUplinkOffer {
 /// other way.
 pub const MAIN_SUB_SAT_RIGS: [u32; 4] = [3081, 3044, 3068, 3090];
 
-/// The subset of [`MAIN_SUB_SAT_RIGS`] that Nexus's OWN CI-V daemon can ever
+/// The subset of [`MAIN_SUB_SAT_RIGS`] that SLOCTOP's OWN CI-V daemon can ever
 /// serve — the intersection with `tempo_audio::rigmodels::icom_scope_model`,
 /// which is the table `native_civ_addr` gates on. **IC-9700 (3081) and
 /// IC-905 (3090) only.**
@@ -254,7 +254,7 @@ pub fn rig_conn_is_network(rig_conn: &str, rig_addr: &str) -> bool {
 }
 
 /// Is this rig driven through **OmniRig** — VE3NEA's Windows COM rig-control
-/// server — instead of by a rigctld Nexus launches?
+/// server — instead of by a rigctld SLOCTOP launches?
 ///
 /// ⭐ THE SINGLE SOURCE OF TRUTH for that question, for the same reason
 /// [`rig_conn_is_network`] is: `tempo_audio::service::Transport::is_omnirig`
@@ -262,14 +262,14 @@ pub fn rig_conn_is_network(rig_conn: &str, rig_addr: &str) -> bool {
 /// cannot answer differently.
 ///
 /// Unlike the network test this needs NO second field: OmniRig owns the rig
-/// type, the COM port and the baud, so there is nothing on the Nexus side that
+/// type, the COM port and the baud, so there is nothing on the SLOCTOP side that
 /// could be missing. Case-insensitive, because an imported/hand-edited config
 /// may carry "OmniRig".
 pub fn rig_conn_is_omnirig(rig_conn: &str) -> bool {
     rig_conn.eq_ignore_ascii_case("omnirig")
 }
 
-/// Could Nexus's OWN CI-V daemon ever serve a radio wired like this — i.e. is
+/// Could SLOCTOP's OWN CI-V daemon ever serve a radio wired like this — i.e. is
 /// "turn on Native CI-V" a cure that EXISTS for it?
 ///
 /// The two gates `tempo_audio::service::native_civ_addr` applies, in one
@@ -284,7 +284,7 @@ pub fn native_civ_reachable(rig_model: u32, rig_conn: &str, rig_addr: &str) -> b
     NATIVE_CIV_SAT_RIGS.contains(&rig_model)
         && !rig_conn_is_network(rig_conn, rig_addr)
         // OmniRig is the third transport and it is a dead end for the CI-V daemon for the
-        // same reason `network` is: OmniRig holds the COM port, so Nexus can never open it
+        // same reason `network` is: OmniRig holds the COM port, so SLOCTOP can never open it
         // to speak CI-V itself. Without this the satellite offer would pre-fill a Main/Sub
         // mapping whose write has no path at all.
         && !rig_conn_is_omnirig(rig_conn)
@@ -371,7 +371,7 @@ impl Settings {
 
     /// What can honestly be proposed for the uplink on the ACTIVE radio.
     ///
-    /// Derived from the rig's Hamlib model — the identity Nexus persists per
+    /// Derived from the rig's Hamlib model — the identity SLOCTOP persists per
     /// profile. The native CI-V broker can answer the same question by READING
     /// satellite mode (`16 5A`) off the radio, which is better evidence, but it
     /// lives in the device layer and only after a split has been attempted;
@@ -442,7 +442,7 @@ impl Settings {
 
     /// Is the active radio one of the four Main/Sub satellite Icoms? On the
     /// IC-9700 the A/B pair is PER BAND (`0F 01` + `25 01` address the CURRENT
-    /// band's other VFO — the 0.24.2 bug), and Nexus has no verified cross-band
+    /// band's other VFO — the 0.24.2 bug), and SLOCTOP has no verified cross-band
     /// A/B split for any of the four, which is why `Engine::sat_split_tx_vfo`
     /// refuses one rather than sending it hopefully.
     pub fn sat_main_sub_rig(&self) -> bool {
@@ -524,7 +524,7 @@ pub struct Settings {
     /// ragchew QTH exchange. Empty until set. `#[serde(default)]` so older settings load.
     #[serde(default)]
     pub op_state: String,
-    /// Allow a foreign app on the CAT broker (WSJT-X/N1MM) to key PTT when Nexus
+    /// Allow a foreign app on the CAT broker (WSJT-X/N1MM) to key PTT when SLOCTOP
     /// is idle. ON by default (operator sign-off 2026-08-09): the broker is the
     /// advertised share endpoint, and a shared client keeps the keying it had via
     /// the Hamlib port. Every engine-side TX gate still applies. The serde default
@@ -658,8 +658,8 @@ pub struct Settings {
     /// "your integration doesn't work" reports.
     #[serde(default = "default_dxkeeper_base_port")]
     pub dxkeeper_base_port: u16,
-    /// Let DXKeeper do the LoTW/eQSL/ClubLog/QRZ uploads instead of Nexus. OFF by default:
-    /// Nexus owns those connectors, so leaving this on would upload every QSO twice to four
+    /// Let DXKeeper do the LoTW/eQSL/ClubLog/QRZ uploads instead of SLOCTOP. OFF by default:
+    /// SLOCTOP owns those connectors, so leaving this on would upload every QSO twice to four
     /// services.
     #[serde(default)]
     pub dxkeeper_uploads: bool,
@@ -719,7 +719,7 @@ pub struct Settings {
     /// unrecognised — including the empty string — as `"low"`.
     ///
     /// **Why it exists.** A serial port's driver raises RTS and DTR on open and Hamlib does not
-    /// put them back down (it lowers only a line it is itself keying), so on Nexus's `vox`
+    /// put them back down (it lowers only a line it is itself keying), so on SLOCTOP's `vox`
     /// default an interface wired to key from RTS was **keyed by the act of connecting**, all
     /// session. 1.0.2 holds both low; that is what `"low"` means and it is right for almost
     /// every station.
@@ -733,14 +733,14 @@ pub struct Settings {
     ///   would be a downgrade.
     ///
     /// WSJT-X ("Force Control Lines: DTR/RTS = High | Low | blank") and fldigi both expose the
-    /// same per-line three-way; they default to leave-alone, Nexus defaults to low.
+    /// same per-line three-way; they default to leave-alone, SLOCTOP defaults to low.
     ///
     /// ⚠️ Global, not per-radio, and that is a compromise rather than a finding: this is a
     /// property of the CABLE on a given radio's CAT port, so a two-radio station with a
     /// line-powered accessory on only one of them cannot express that yet.
     ///
     /// Neither value can key a line Hamlib is using: `rig_open` refuses `rts_state`/`dtr_state`
-    /// on the keying line and on a hardware-handshake RTS, and Nexus asks the daemon which
+    /// on the keying line and on a hardware-handshake RTS, and SLOCTOP asks the daemon which
     /// lines it will accept before emitting anything.
     #[serde(default)]
     pub cat_rts_state: String,
@@ -751,7 +751,7 @@ pub struct Settings {
     /// we cannot detect.
     ///
     /// ⚠️ THIS EXISTS BECAUSE AUTODETECTION CANNOT WORK HERE (issue #44). A single-cable
-    /// interface like a Digirig Mobile keys RTS on the same port that carries CAT, and Nexus
+    /// interface like a Digirig Mobile keys RTS on the same port that carries CAT, and SLOCTOP
     /// must then hold RTS low or the rig transmits from the moment the port opens. But a stock
     /// Digirig enumerates as a plain `CP2102 USB to UART Bridge` — byte-for-byte the USB
     /// identity an FTDX10 and several Xiegu radios present — so no VID/PID or product-string
@@ -762,7 +762,7 @@ pub struct Settings {
     ///
     /// So we ask. The operator can see which cable is plugged in; we cannot.
     ///
-    /// DEFAULT FALSE, and that matters: ticking it lets Nexus drop the rig's declared hardware
+    /// DEFAULT FALSE, and that matters: ticking it lets SLOCTOP drop the rig's declared hardware
     /// handshake so RTS becomes holdable, which is precisely the thing that must never happen
     /// to a rig that did not ask for it.
     #[serde(default)]
@@ -894,7 +894,7 @@ pub struct Settings {
     /// Local TCP port Tempo uses for rigctld (it spawns rigctld on this port).
     pub rigctld_port: u16,
     /// Antenna rotator, the INTEGRATED way: a Hamlib rotator model number
-    /// (0 = no rotator) + serial port + baud — Nexus launches the bundled
+    /// (0 = no rotator) + serial port + baud — SLOCTOP launches the bundled
     /// `rotctld` itself, exactly like the rig's rigctld. No command lines.
     #[serde(default)]
     pub rotator_model: u32,
@@ -994,7 +994,7 @@ pub struct Settings {
     pub sat_pass_alert_sound_off: bool,
 
     /// Run the rigctld-compatible CAT **broker** so other apps (WSJT-X / N1MM /
-    /// loggers) share the radio THROUGH Nexus, on `cat_broker_port`. ON by default
+    /// loggers) share the radio THROUGH SLOCTOP, on `cat_broker_port`. ON by default
     /// (#53): the broker answers from cached engine state and survives every
     /// Hamlib-daemon teardown, so it — not the daemon's port — is what the share
     /// block advertises. No field-level serde default: the container default
@@ -1023,7 +1023,7 @@ pub struct Settings {
     /// and transmit audio is routed to the radio over DAX as well — which disconnects the rig's
     /// microphone for as long as the toggle is on. That is deliberate (operator ruling 2026-07-26):
     /// one toggle means native audio both ways, since a half-native path is a configuration that
-    /// mostly exists to be got wrong. Turning it off, switching radio or exiting Nexus puts the mic
+    /// mostly exists to be got wrong. Turning it off, switching radio or exiting SLOCTOP puts the mic
     /// back. Mirrors `flex_native_pan`.
     #[serde(default)]
     pub flex_native_audio: bool,
@@ -1042,7 +1042,7 @@ pub struct Settings {
     #[serde(default)]
     pub radio_pegged: bool,
     /// Opt-in: run two radios at the SAME TIME, one per app window. When true AND ≥2 radios are
-    /// configured, launching Nexus shows a "which radio?" picker (each window drives one radio,
+    /// configured, launching SLOCTOP shows a "which radio?" picker (each window drives one radio,
     /// sharing one logbook). Off by default, so a single-radio station — or one with two radios
     /// it never runs together — is never bothered with the picker. See [[reference-multiradio-architecture]].
     #[serde(default)]
@@ -1141,14 +1141,14 @@ pub struct Settings {
     /// Include objects and items (repeaters, NWS alerts, event markers).
     #[serde(default = "default_true")]
     pub aprs_is_objects: bool,
-    /// Include APRS text messages. Display only — Nexus does not reply to an internet message.
+    /// Include APRS text messages. Display only — SLOCTOP does not reply to an internet message.
     #[serde(default = "default_true")]
     pub aprs_is_messages: bool,
     /// Run as a receive-only iGate: contribute packets THIS station heard on the air to APRS-IS.
     ///
     /// Off by default, and rightly so — it publishes under the operator's callsign to a global
     /// network. Requires a real callsign (the passcode is derived from it) and the RF decoder
-    /// actually running, since there is nothing to contribute otherwise. Nexus never gates the
+    /// actually running, since there is nothing to contribute otherwise. SLOCTOP never gates the
     /// other way: internet→RF transmits unattended, which the alerts doctrine forbids.
     #[serde(default)]
     pub aprs_is_uplink: bool,
@@ -1247,7 +1247,7 @@ pub struct Settings {
     /// the sound card.
     pub tx_level: f32,
     /// RX capture gain: a ≥1.0 multiplier applied to received audio before decode. Headroom for a
-    /// quiet interface (e.g. a rig codec whose line-out reads low in Nexus). 1.0 = unchanged.
+    /// quiet interface (e.g. a rig codec whose line-out reads low in SLOCTOP). 1.0 = unchanged.
     pub rx_gain: f32,
     /// Headphone monitor (DARK, off by default): live pass-through of the exact RX
     /// audio the decoder hears to a chosen output device, so the operator can HEAR
@@ -1372,7 +1372,7 @@ pub struct Settings {
     /// Tempo chat: treat a COMPLETED inbound directed message from the peer (heard after
     /// our message last went out) as an implicit "they can hear me" — stop the resend
     /// schedule and show "confirmed". The id-bearing RR73 remains the only source of
-    /// "Delivered ✓". Default ON (also works against non-Nexus peers that never ACK).
+    /// "Delivered ✓". Default ON (also works against non-SLOCTOP peers that never ACK).
     #[serde(default = "default_true")]
     pub chat_implicit_ack: bool,
     /// Auto-CQ run resilience: if a caller answers but then goes silent mid-QSO,
@@ -1440,7 +1440,7 @@ pub struct Settings {
     pub ap_decode: bool,
     /// Restrict AP to the CQ hypothesis only (the decoders' `lapcqonly`;
     /// FT8 + FT4). WSJT-X flips this automatically after >5 idle minutes as a
-    /// stale-context guard; Nexus exposes it as an explicit expert choice. OFF
+    /// stale-context guard; SLOCTOP exposes it as an explicit expert choice. OFF
     /// (all AP hypotheses) is stock and the default. Emits as `apCqOnly`.
     #[serde(default)]
     pub ap_cq_only: bool,
@@ -1455,7 +1455,7 @@ pub struct Settings {
     /// searched. OFF (full passband) is stock and the default. NOTE: stock
     /// WSJT-X's own "Single decode" checkbox is inert for FT8/FT4 (verified in
     /// 3.0.2 — decoder.f90 only reads the bit for JT65/Q65/FST4), so this is a
-    /// deliberate Nexus improvement, not parity. Emits as `singleDecode`.
+    /// deliberate SLOCTOP improvement, not parity. Emits as `singleDecode`.
     #[serde(default)]
     pub single_decode: bool,
     /// WSJT-X "Special operating activity": Hound = work a DXpedition Fox
@@ -1648,7 +1648,7 @@ pub struct Settings {
     #[serde(default)]
     pub wanted_calls: Vec<String>,
 
-    /// Pounce — how rare a spot must be before Nexus interrupts you the moment it appears.
+    /// Pounce — how rare a spot must be before SLOCTOP interrupts you the moment it appears.
     /// Defaults to all-time-new DXCC only: at a serious total an ATNO is genuinely rare, so the
     /// alert stays trustworthy. An alert that cries wolf gets ignored and is then worthless.
     #[serde(default)]
@@ -1725,7 +1725,7 @@ pub struct Settings {
     /// Pull confirmations DOWN from the QRZ logbook automatically, on a timer.
     ///
     /// The manual sync has always existed; this is the "as people confirm on QRZ,
-    /// they should flow to Nexus" half. Off by default — it is repeated traffic to
+    /// they should flow to SLOCTOP" half. Off by default — it is repeated traffic to
     /// someone else's server, so the operator opts in.
     ///
     /// Uses a MODSINCE delta once seeded, so a run costs only what changed. QRZ
@@ -2238,7 +2238,7 @@ impl RoutingRule {
 /// One radio's complete, independently-configurable connection profile. A single-radio station has
 /// exactly one (migrated from the flat `Settings` rig/audio fields); adding a 2nd radio in Settings
 /// appends another. Serde-defaulted throughout so partial/older records load.
-/// serde default for `icom_data_mode`: D1, which is what every Icom has and what Nexus has
+/// serde default for `icom_data_mode`: D1, which is what every Icom has and what SLOCTOP has
 /// always selected.
 fn one() -> u8 {
     1
@@ -2272,7 +2272,7 @@ pub struct RadioProfile {
     pub rig_addr: String,
     /// Which OmniRig slot this radio drives when `rig_conn == "omnirig"`: **1 = RIG 1**
     /// (default), **2 = RIG 2**. OmniRig has exactly those two, each with its own rig type
-    /// and COM port, so a two-radio station can put one Nexus radio on each.
+    /// and COM port, so a two-radio station can put one SLOCTOP radio on each.
     ///
     /// PER-RADIO because it has to be — it names WHICH radio inside OmniRig this profile is.
     /// 0 (a settings file written before the field existed) reads as RIG 1, the default; see
@@ -2281,14 +2281,14 @@ pub struct RadioProfile {
     pub omnirig_slot: u8,
     /// UNIQUE across enabled profiles (validated) — each radio's own rigctld TCP port.
     pub rigctld_port: u16,
-    /// Native Icom CI-V: Nexus itself owns this radio's serial CI-V port (instead of
+    /// Native Icom CI-V: SLOCTOP itself owns this radio's serial CI-V port (instead of
     /// launching rigctld) and serves the same protocol on `rigctld_port` — unlocking the
     /// rig's real spectrum-scope waveform + instant transceive dial tracking. Only honored
     /// for a scope-capable Icom on a serial connection; off (default) = classic rigctld.
     /// Which Icom DATA mode to select for digital operating: 1, 2 or 3.
     ///
     /// ⚠️ **1 IS TODAY'S BEHAVIOUR AND THE DEFAULT.** On the multi-data-mode Icoms (IC-7610,
-    /// IC-9700, IC-705, IC-905) the CI-V byte Nexus has always sent as "data mode on" is in
+    /// IC-9700, IC-705, IC-905) the CI-V byte SLOCTOP has always sent as "data mode on" is in
     /// fact the data mode NUMBER, so every one of those radios lands on D1 — and an operator
     /// who wires USB audio to D2 finds the radio moved back under them on every mode assert.
     /// An IC-7610 operator reported exactly that (2026-08-19): "in ft mode the radio goes to
@@ -2490,7 +2490,7 @@ fn default_aprs_symbol_table() -> String {
 }
 
 fn default_aprs_comment() -> String {
-    "Nexus APRS".to_string()
+    "SLOCTOP APRS".to_string()
 }
 
 /// The near-universal two-hop path. ⚠️ NAMED, not `#[serde(default)]` — see the field
@@ -2621,7 +2621,7 @@ pub fn serial_port_conflicts(radios: &[RadioProfile]) -> Option<String> {
 /// rigctld/rotctld/broker ports between profiles and never looks at `rig_addr`, so two enabled Flex
 /// profiles both left on SmartSDR CAT's default `127.0.0.1:5002` — the natural mistake when an
 /// operator duplicates a profile for a second slice and forgets the port — passed every check.
-/// Nexus then launches two rigctld daemons that both open one SmartSDR CAT slice port, and the two
+/// SLOCTOP then launches two rigctld daemons that both open one SmartSDR CAT slice port, and the two
 /// chains fight over dial and mode; the symptom reads as a flaky radio.
 ///
 /// A WARNING, never a save-block, and deliberately softer than the serial one: a shared address is
@@ -2774,7 +2774,7 @@ impl Default for Settings {
             mygrid: String::new(),
             dxkeeper_host: String::new(), // empty = off
             dxkeeper_base_port: default_dxkeeper_base_port(),
-            dxkeeper_uploads: false, // Nexus owns the upload connectors
+            dxkeeper_uploads: false, // SLOCTOP owns the upload connectors
             op_name: String::new(),
             op_state: String::new(),
             // ON by default — the operator's explicit sign-off (2026-08-09): with the broker
@@ -2829,7 +2829,7 @@ impl Default for Settings {
             // THIS value, so the fix reaches existing stations without a migration.
             cat_rts_state: "low".to_string(),
             cat_dtr_state: "low".to_string(),
-            // Default OFF, deliberately. Ticking it lets Nexus drop a rig's DECLARED hardware
+            // Default OFF, deliberately. Ticking it lets SLOCTOP drop a rig's DECLARED hardware
             // handshake so RTS becomes holdable — right for a Digirig-class cable, and exactly
             // what must never happen to a rig that did not ask for it (the FTDX10/FT-991 bench
             // regression). An operator who ticks nothing gets today's behaviour unchanged.
@@ -4288,7 +4288,7 @@ mod tests {
     }
 
     /// The connection-kind rules, both directions, plus the one consequence that would
-    /// otherwise be found on the air: OmniRig holds the COM port, so Nexus's own CI-V daemon
+    /// otherwise be found on the air: OmniRig holds the COM port, so SLOCTOP's own CI-V daemon
     /// can never reach that radio and the satellite offer must not pre-fill a mapping whose
     /// write has no path.
     #[test]
@@ -5408,7 +5408,7 @@ mod tests {
             "\"aprsChannelMhz\":null",
             "\"aprsSymbolCode\":\">\"",
             "\"aprsSymbolTable\":\"/\"",
-            "\"aprsComment\":\"Nexus APRS\"",
+            "\"aprsComment\":\"SLOCTOP APRS\"",
             "\"aprsPath\":[\"WIDE1-1\",\"WIDE2-1\"]",
             "\"aprsSsid\":null",
         ] {
@@ -5464,7 +5464,7 @@ mod tests {
         assert_eq!(old.aprs_ssid, None, "None = follow my callsign");
         assert_eq!(old.aprs_symbol_table, "/");
         assert_eq!(old.aprs_symbol_code, ">");
-        assert_eq!(old.aprs_comment, "Nexus APRS");
+        assert_eq!(old.aprs_comment, "SLOCTOP APRS");
 
         // The other direction of each gate — an explicit choice must survive, including
         // the empty path, or "direct" would be unrepresentable.
@@ -6454,7 +6454,7 @@ mod tests {
     fn ensure_distinct_radio_ports_repairs_zero_port() {
         // Regression: a profile with rigctld_port == 0 (e.g. an older/imported config) is "distinct"
         // from its siblings, so validate_radio_ports passes and the old early-return skipped repair —
-        // leaving Nexus to connect to 127.0.0.1:0, which fails with WSAEADDRNOTAVAIL (os error 10049).
+        // leaving SLOCTOP to connect to 127.0.0.1:0, which fails with WSAEADDRNOTAVAIL (os error 10049).
         // The repair must reassign a 0 port even when nothing collides.
         let mut s = Settings::default();
         s.ensure_radio_profiles(); // radio 0 @ 4532

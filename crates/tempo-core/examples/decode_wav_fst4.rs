@@ -1,12 +1,12 @@
-//! Nexus-as-configured FST4 decoder CLI — the FST4 arm of the parity lab.
+//! SLOCTOP-as-configured FST4 decoder CLI — the FST4 arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
-//! Why this exists at all: Nexus ships FST4 RECEIVE-ONLY, so there is no
+//! Why this exists at all: SLOCTOP ships FST4 RECEIVE-ONLY, so there is no
 //! `fst4_encode` in libtempo and no way to synthesise an FST4 signal in-tree.
 //! Every FST4 test before this one proved the decoder RUNS and stays silent on
 //! noise — not that it decodes anything. Measuring sensitivity needs stock
 //! `fst4sim` for signals and stock `jt9 -7` as the reference decoder, with this
-//! CLI as the Nexus side of the comparison.
+//! CLI as the SLOCTOP side of the comparison.
 //!
 //! Mirrors decode_wav_ft8.rs / decode_wav_ft4.rs, with the FST4 specifics:
 //!

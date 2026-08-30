@@ -1,8 +1,8 @@
 # Building from Source
 
-You don't need to build Nexus to use it — most operators should just grab the installer (see [Getting Started](Getting-Started.md)). Build from source if you'd rather not run an unsigned binary, want to develop, or are porting.
+You don't need to build SLOCTOP to use it — most operators should just grab the installer (see [Getting Started](Getting-Started.md)). Build from source if you'd rather not run an unsigned binary, want to develop, or are porting.
 
-Nexus's modem (`libtempo`) is **Fortran + C/C++ + FFTW**, so the Windows build uses the **GNU toolchain** (MSVC has no Fortran) and the Rust **`x86_64-pc-windows-gnu`** target. The full, authoritative build guide is [`WINDOWS.md`](../../WINDOWS.md); developer setup and crate layout are in [`CONTRIBUTING.md`](../../CONTRIBUTING.md). This page condenses both.
+SLOCTOP's modem (`libtempo`) is **Fortran + C/C++ + FFTW**, so the Windows build uses the **GNU toolchain** (MSVC has no Fortran) and the Rust **`x86_64-pc-windows-gnu`** target. The full, authoritative build guide is [`WINDOWS.md`](../../WINDOWS.md); developer setup and crate layout are in [`CONTRIBUTING.md`](../../CONTRIBUTING.md). This page condenses both.
 
 ---
 
@@ -97,7 +97,7 @@ Before opening a PR, the project asks for a clean `cargo fmt --all`, `cargo clip
 
 ## What gets built
 
-- `Nexus_<version>_x64-setup.exe` — the NSIS installer (per-user; bundles offline WebView2 + Hamlib `rigctld`).
+- `SLOCTOP_<version>_x64-setup.exe` — the NSIS installer (per-user; bundles offline WebView2 + Hamlib `rigctld`).
 - `nexus.exe` — the app.
 - `win_smoke.exe` — a fully-static modem self-test.
 

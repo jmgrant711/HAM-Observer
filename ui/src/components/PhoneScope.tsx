@@ -52,18 +52,18 @@ const DIAL_PLATE = 'DIAL'
 /** Persisted 3D-view toggle for the rig scope (shared by the Phone + CW cockpits; per-surface
  * so a popped-out cockpit keeps its own choice). Static literal — the storage-scope test
  * classifies surfaceGet/Set keys by matching this declaration. */
-const PHSCOPE_DSS_KEY = 'nexus.phonescope.dss'
+const PHSCOPE_DSS_KEY = 'sloctop.phonescope.dss'
 
 /** Persisted analysis-window choice for the rig scope. Static literal for the same reason as
  * PHSCOPE_DSS_KEY — the storage-scope test matches this declaration. */
-const PHSCOPE_WIN_KEY = 'nexus.phonescope.win'
+const PHSCOPE_WIN_KEY = 'sloctop.phonescope.win'
 
 /** Persisted scroll direction for the rig scope's waterfall band — same contract as the FT8
  * waterfall's FLOW_KEY (operator ask, 2026-08-16: the toggle everywhere a waterfall scrolls,
  * default DOWN to match). Only the exact string 'up' opts out; anything else is the default,
  * so a stale/foreign value can never pick a direction nobody chose. Static literal — the
  * storage-scope test classifies keys off this declaration. */
-const PHSCOPE_FLOW_KEY = 'nexus.phonescope.flow'
+const PHSCOPE_FLOW_KEY = 'sloctop.phonescope.flow'
 
 /**
  * The window-length control, in the order it cycles.
@@ -567,7 +567,7 @@ export function PhoneScope({
       // A FIXED WINDOW ABOVE THE NOISE — not a re-fit to this row's own peak.
       //
       // ⚠️ THIS IS WHAT MAKES A LOUD SIGNAL DRAW TALL (operator, 2026-08-15: "on my FTDX10 I see
-      // big vertical spikes where the voice is; on Nexus it seems like it's all smoothed out
+      // big vertical spikes where the voice is; on SLOCTOP it seems like it's all smoothed out
       // without the aggressive peaks"). It used to be `agcRange(visible)` — floor at the 5th
       // percentile, ceiling at the 99.5th — which had two independent faults, both measured:
       //   * the CEILING WAS THE SIGNAL, so every peak normalised to exactly 1.000 whether it was

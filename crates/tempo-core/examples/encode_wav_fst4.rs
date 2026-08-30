@@ -1,4 +1,4 @@
-//! Nexus FST4 TRANSMIT CLI — the encode arm of the parity lab.
+//! SLOCTOP FST4 TRANSMIT CLI — the encode arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
 //! Writes a slot-length WAV containing one FST4 transmission, produced by exactly

@@ -1,10 +1,10 @@
 # Operate — FT8/FT4 digital
 
-The Operate cockpit is the production core of Nexus: FT8 and FT4 operating
+The Operate cockpit is the production core of SLOCTOP: FT8 and FT4 operating
 brought to operational parity with stock WSJT-X, verified line-by-line against
 a 207-row behavior matrix and run on the air daily. If you already operate
 WSJT-X, everything here works the way you expect — the sequencer state table,
-the decode cadence, the split arithmetic, the UDP wire format. Nexus modernizes
+the decode cadence, the split arithmetic, the UDP wire format. SLOCTOP modernizes
 the *shell* around that behavior, never the protocol behavior other operators
 and tools depend on.
 
@@ -64,7 +64,7 @@ Roster when you're scanning a busy band for the one call worth working.
 
 1. Find the station in Band Activity or the roster. New-DXCC/new-grid rows are
    tagged; a **B4** chip means you've worked them before.
-2. **Double-click the decode.** Nexus jumps to exactly the Tx step stock WSJT-X
+2. **Double-click the decode.** SLOCTOP jumps to exactly the Tx step stock WSJT-X
    would choose given what that station last sent, and — with "Double-click arms
    TX" on (the default) — enables TX so your reply goes straight out.
 3. The sequencer runs the exchange automatically: your report → their
@@ -102,13 +102,13 @@ double-clicking a spot on the [Connect map](connect.md).
 1. Turn on **DXpedition mode ▸ Hound** in
    [Settings ▸ Digital](settings-reference.md#digital-ft8ft4) (or start
    it from a [DXpedition board](dxpeditions.md) row).
-2. Nexus spreads your initial calls above 1000 Hz (session-salted so callers
+2. SLOCTOP spreads your initial calls above 1000 Hz (session-salted so callers
    don't stack) and **auto-moves your TX to the Fox's frequency** the moment
    you're answered.
 3. Multi-payload Fox frames are split and attributed safely — a bystander's "73"
    can never fabricate a confirmation in your log.
 
-Nexus implements the **Hound** side. The **Fox** role (running the DXpedition
+SLOCTOP implements the **Hound** side. The **Fox** role (running the DXpedition
 end) is not implemented.
 
 ### Split, decode depth, and re-decode
@@ -126,8 +126,8 @@ end) is not implemented.
 
 ## Working with the rest of the shack
 
-Nexus speaks WSJT-X's UDP protocol byte-for-byte, so **GridTracker, JTAlert, and
-your logger see Nexus as WSJT-X**. Outbound Heartbeat / Status / Decode /
+SLOCTOP speaks WSJT-X's UDP protocol byte-for-byte, so **GridTracker, JTAlert, and
+your logger see SLOCTOP as WSJT-X**. Outbound Heartbeat / Status / Decode /
 QsoLogged and inbound HaltTx / Clear / Replay / Location / HighlightCallsign all
 use the canonical type numbers, and PSK Reporter spotting batches on the stock
 schedule.
@@ -143,7 +143,7 @@ the source in
 - **No contest modes** in the digital cockpit beyond Field Day (no NA VHF,
   RTTY RU, WW Digi).
 - **Fox role aside, the mode list is complete**: FT8, FT4, FST4, FST4W, Q65, MSK144, JT65 and
-  WSPR all decode *and* transmit, alongside Nexus's own TempoFast/TempoDeep.
+  WSPR all decode *and* transmit, alongside SLOCTOP's own TempoFast/TempoDeep.
 
 ---
 
@@ -151,7 +151,7 @@ the source in
 
 Flip the mode switch to **Tempo** and the operating cockpit becomes a
 chat-first, per-station conversation surface. This is the original Tempo product,
-and still the novel part of Nexus: two experimental weak-signal protocols that
+and still the novel part of SLOCTOP: two experimental weak-signal protocols that
 carry the same WSJT-X 77-bit message set as FT8, so structured exchanges stay
 bit-compatible with the FT8 ecosystem.
 
@@ -163,7 +163,7 @@ Two tiers share the cockpit, selected on the dial:
 - **TempoDeep** — a **15-second** non-coherent 8-FSK robust tier, built to shrug off
   fading (~3.7 dB fading penalty in simulation where coherent modes lose 10+).
 
-Nexus remembers your tier per area, so setting the dial to one tier and stepping
+SLOCTOP remembers your tier per area, so setting the dial to one tier and stepping
 away to another section brings you back to the same tier.
 
 On top of the waveform:

@@ -100,11 +100,11 @@ export function countryLabel(c: ExcludableCountry): string {
 
 const BY_KEY = new Map(EXCLUDABLE_COUNTRIES.map((c) => [c.key, c]))
 
-export const COUNTRY_EXCLUDE_KEY = 'nexus.decodes.countryExclude'
+export const COUNTRY_EXCLUDE_KEY = 'sloctop.decodes.countryExclude'
 /** Same-window broadcast. The native `storage` event does NOT fire in the document that
  *  wrote the value, so it alone cannot keep two panes in ONE window in step — the
- *  `nexus.waterfall.palette` precedent. */
-const COUNTRY_EXCLUDE_EVENT = 'nexus:country-exclude'
+ *  `sloctop.waterfall.palette` precedent. */
+const COUNTRY_EXCLUDE_EVENT = 'sloctop:country-exclude'
 
 /**
  * The ticked country keys.
@@ -234,12 +234,12 @@ export interface CountryExcludeState {
  * truth for what is ticked.
  */
 /** Pause the country exclusion WITHOUT losing the ticks (F4MQS: Clear discarded them). */
-export const COUNTRY_EXCLUDE_PAUSED_KEY = 'nexus.decodes.countryExclude.paused'
+export const COUNTRY_EXCLUDE_PAUSED_KEY = 'sloctop.decodes.countryExclude.paused'
 
 /** Arbitrary DXCC entities picked beyond the curated 18 (F4MQS). Stored as entity NAMES
  *  (cty.dat's own, exactly what a decode row's `country` carries) in a SEPARATE key, so the
  *  curated-key flow and its cty.dat pin tests are untouched. */
-export const COUNTRY_EXCLUDE_ENTITIES_KEY = 'nexus.decodes.countryExclude.entities'
+export const COUNTRY_EXCLUDE_ENTITIES_KEY = 'sloctop.decodes.countryExclude.entities'
 
 function loadExcludedEntityNames(): ReadonlySet<string> {
   try {

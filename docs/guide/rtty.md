@@ -57,7 +57,7 @@ as they do elsewhere.
 
 The scope is a fixed share of the window — 22% of the effective viewport height,
 with a floor that yields on a short or heavily zoomed display so it can never eat
-the transcript. **RTTY is the one scope in Nexus with no operator splitter**:
+the transcript. **RTTY is the one scope in SLOCTOP with no operator splitter**:
 there is no grip to drag, so the scope/transcript split is what the window gives
 you. On a short window the whole cockpit scrolls rather than clipping anything.
 
@@ -201,7 +201,7 @@ queueing an over behind it. Enter-per-line works exactly as before with the
 latch down. Continuous TX and the auto-sequencer will not run at the same time,
 and each says so if you try.
 
-This is the one transmission in Nexus with no fixed end, so it carries more
+This is the one transmission in SLOCTOP with no fixed end, so it carries more
 stops than the rest. **Stop TX**, the dock's **Esc / Stop** macro, the header's
 **TX On** latch and the **Esc** key each cut it immediately, and so does
 anything that takes RTTY off the rig without you pressing a stop at all —
@@ -222,7 +222,7 @@ extends.
    in the 4000-character transcript, so it can be several minutes old — **Clear**
    drops a stale one. Until there is one the button sits disabled showing a dash,
    explaining itself on hover: "No CQ heard yet — Answer lights up when the
-   decoder surfaces one." Nexus only looks for CQs at all while Auto is on.
+   decoder surfaces one." SLOCTOP only looks for CQs at all while Auto is on.
 3. The row then shows the live state — Calling CQ, Answering, Exchange sent,
    Confirmed, Done — plus the station being worked and their exchange as you copy
    it. Callsigns are matched with one character of fuzz, forgiven only where the
@@ -261,7 +261,7 @@ pill shows which one is live.
   thread scheduling, so a loaded machine can jitter individual edges by a few
   ms — casual and Field-Day grade rather than contest grade. Edges are scheduled
   against absolute deadlines, so jitter never accumulates into baud drift.
-  PTT must ride CAT or the other control line; Nexus refuses the send outright if
+  PTT must ride CAT or the other control line; SLOCTOP refuses the send outright if
   you point PTT at the same line as the data.
 
 Either way the bit stream is identical — the same framed Baudot, 1 start bit,
@@ -269,7 +269,7 @@ Either way the bit stream is identical — the same framed Baudot, 1 start bit,
 
 ### Land here from the Needed board
 
-Click an RTTY row on the [Needed board](needed-dx.md) and Nexus QSYs to the
+Click an RTTY row on the [Needed board](needed-dx.md) and SLOCTOP QSYs to the
 spot's exact frequency and opens this cockpit. Unlike CW and Phone it does not
 pre-fill a callsign — type it into **Their call…** yourself. If the RTTY section
 is switched off, the click still QSYs the rig to the spot so you can work it from

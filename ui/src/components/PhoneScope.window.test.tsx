@@ -25,7 +25,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { PhoneScope } from './PhoneScope'
 
-const WIN_KEY = 'nexus.phonescope.win'
+const WIN_KEY = 'sloctop.phonescope.win'
 
 beforeEach(() => {
   localStorage.clear()

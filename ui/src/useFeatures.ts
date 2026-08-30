@@ -13,7 +13,7 @@ import {
 import type { ProfileId } from './features/profiles'
 import { durableGet, durableSet } from './features/durableStore'
 
-const STORAGE_KEY = 'nexus.features.v1'
+const STORAGE_KEY = 'sloctop.features.v1'
 
 /** Load persisted state, or first-run default (Everything). Guarded — storage
  * access can throw in some private modes (matches the useTheme pattern). */

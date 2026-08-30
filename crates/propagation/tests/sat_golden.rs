@@ -49,7 +49,7 @@
 //! | azimuth    | 0.020°       | 1/50 of a rotator step                     |
 //!
 //! Residual disagreement is dominated by time scales: Skyfield models UT1−UTC
-//! (up to 0.9 s, ≈13 arcsec of Earth rotation) where Nexus uses UTC directly.
+//! (up to 0.9 s, ≈13 arcsec of Earth rotation) where SLOCTOP uses UTC directly.
 //! That is a deliberate simplification and the table is what it costs.
 //!
 //! ⚠️ These figures were BETTER than the truth until 2026-07-31. This fixture's
@@ -116,7 +116,7 @@ fn hz_at(rate_err_km_s: f64, mhz: f64) -> f64 {
 /// rather than at a round number that would let a real regression through. At
 /// this bound the worst-case Doppler error is 2.4 Hz on 2 m, 7.3 Hz on 70 cm
 /// and 175 Hz on the QO-100 downlink — the first two are inaudible on SSB and
-/// below the ~20 Hz step Nexus will even write to the radio.
+/// below the ~20 Hz step SLOCTOP will even write to the radio.
 ///
 /// A dropped `ω × r` term is hundreds of m/s and a sign error doubles the
 /// quantity, so both fail this by orders of magnitude.

@@ -18,7 +18,7 @@ export interface ShareCardData {
   headline: string
   /** Supporting line, e.g. "1,204 QSOs · 38 entities · 214 grids". */
   sub: string
-  /** Small footer context, e.g. "Journey · Nexus". */
+  /** Small footer context, e.g. "Journey · SLOCTOP". */
   footer: string
 }
 

@@ -24,7 +24,7 @@ import { T } from '../i18n/T'
 /** The bar's own plates: the product name, the two directions of the TX/RX indicator, the
  *  operator prefix, the recording badge and the UTC label. Tokens, named so the catalog guard
  *  reads them as the deliberate constants they are. */
-const APP_NAME = 'Ham Observer 2'
+const APP_NAME = 'SLOCTOP'
 const TX = 'TX'
 const RX = 'RX'
 const OP = 'OP'
@@ -130,7 +130,7 @@ function dtLabel(dtSec: number): string {
 function modeFamily(mode: string): string {
   const m = mode.trim().toUpperCase()
   // PKTFM / FM-D belongs to the FM family for exactly the reason PKTUSB belongs to USB: same
-  // emission, rear jack live. Nexus commands it while an SSTV image is on the air on an FM
+  // emission, rear jack live. SLOCTOP commands it while an SSTV image is on the air on an FM
   // channel, and a Hamlib backend reports an FTDX10 in DATA-FM as PKTFM — so without this the
   // top bar would flag a mismatch against the FM it believes, for the whole picture.
   if (/^(PKT|DATA[- ]?)?W?FM/.test(m) || m === 'FM-D') return 'FM'
@@ -141,7 +141,7 @@ function modeFamily(mode: string): string {
   return m
 }
 
-/** The rig's real mode when it disagrees with what Nexus believes, else null.
+/** The rig's real mode when it disagrees with what SLOCTOP believes, else null.
  * `rigMode` is Hamlib's `m`, which some backends answer from cache — good enough for a
  * display hint, never good enough to verify a set (see reference-section-follow).
  *
@@ -223,9 +223,9 @@ export function TopBar({
   useEffect(() => {
     appVersion().then(setVersion).catch(() => {})
   }, [])
-  // The readout above prints `radio.sideband` — what Nexus BELIEVES the rig is on. The rig can
+  // The readout above prints `radio.sideband` — what SLOCTOP BELIEVES the rig is on. The rig can
   // legitimately be somewhere else (it powered up in FM, or the operator turned the mode knob):
-  // launch is a read-only act, so Nexus never commands the rig into agreement. Surface the
+  // launch is a read-only act, so SLOCTOP never commands the rig into agreement. Surface the
   // disagreement instead of printing the belief as if it were fact. Display only.
   const rigModeMismatch = modeMismatch(radio.rigMode, radio.sideband, radio.rigConfirmed)
   // The engine refuses to arm TX on a receive-only tier; don't offer the control.

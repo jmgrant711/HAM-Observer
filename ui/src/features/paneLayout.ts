@@ -92,7 +92,7 @@ export function assignIn<S extends string, P extends string>(
 
 /**
  * Pane placement is PER-SURFACE: which pane sits in which slot is a description of one
- * window's board, exactly like `nexus.connect.config` (the one spec that exists today —
+ * window's board, exactly like `sloctop.connect.config` (the one spec that exists today —
  * Connect composes these helpers but persists through its own scoped key, so nothing
  * currently reaches this function).
  *

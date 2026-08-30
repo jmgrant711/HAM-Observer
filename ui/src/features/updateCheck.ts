@@ -8,7 +8,7 @@ import { t } from '../i18n'
 
 // The dismissal lives client-side so a check never routes through the heavyweight set_settings
 // path (which restarts feeds). The backend just fetches + compares.
-const LS_DISMISSED = 'nexus.update.dismissedVersion'
+const LS_DISMISSED = 'sloctop.update.dismissedVersion'
 
 /**
  * On app launch: check for a newer release and surface a single non-expiring "update available"

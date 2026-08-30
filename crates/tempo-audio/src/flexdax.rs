@@ -4,7 +4,7 @@
 //! FT8/APRS/RTTY decode straight off the network instead of through the WDM-KS "DAX Audio RX"
 //! soundcard device — which is invisible under Remote Desktop (the documented DAX-under-RDP
 //! problem). Mirrors [`crate::flexspectrum`], with three threads:
-//! - a **TCP control** thread ([`FlexCat`]) registers Nexus as a client, creates ONE `dax_rx`
+//! - a **TCP control** thread ([`FlexCat`]) registers SLOCTOP as a client, creates ONE `dax_rx`
 //!   stream on channel 1 + binds the operating slice's audio to it, learns the stream's VITA id
 //!   from its own create REPLY (never from another client's status — see [`dax_stream_is_ours`]),
 //!   creates the `dax_tx` stream and routes the rig's transmit audio to it, keeps the session
@@ -83,10 +83,10 @@ const TX_QUEUE_CAP: usize = DAX_SAMPLE_RATE as usize * 20;
 
 // ---- pure command helpers (unit-tested; exact SmartSDR syntax verified on a Flex) ----
 
-/// Register Nexus as a client and route the DAX UDP stream to our port.
+/// Register SLOCTOP as a client and route the DAX UDP stream to our port.
 pub fn register_dax_commands(udp_port: u16) -> Vec<String> {
     vec![
-        "client program Nexus".to_string(),
+        "client program SLOCTOP".to_string(),
         format!("client udpport {udp_port}"),
         "sub slice all".to_string(),
     ]
@@ -148,7 +148,7 @@ pub fn stream_from_create_reply(code: u32, body: &str) -> Option<u32> {
 /// any `stream … type=dax_rx dax_channel=1` status that arrived, unconditionally and
 /// last-writer-wins, on the reasoning that "we created exactly one stream on DAX_CHANNEL, so a
 /// status for that channel is ours". A Flex is multi-client: the DAX driver on the operator's PC,
-/// a second Nexus window, another program's DAX session can each hold channel 1, and the id we
+/// a second SLOCTOP window, another program's DAX session can each hold channel 1, and the id we
 /// then adopt is used to FILTER incoming audio (foreign audio into our decoders) and, on teardown,
 /// to `stream remove` — deleting somebody else's stream. `client_handle` is on the wire and was
 /// parsed and thrown away; its own doc comment in `flexcat` says what it is for.
@@ -176,9 +176,9 @@ pub fn dax_stream_is_ours(
 /// Remembers the slice DAX routing we FOUND, so teardown can put it back.
 ///
 /// ⚠️ WHY A TRACKER RATHER THAN A FIELD READ AT THE BIND. `slice set N dax=1` is a persistent
-/// radio-side property; Nexus overwrote it and never restored it, so an operator running slice A on
+/// radio-side property; SLOCTOP overwrote it and never restored it, so an operator running slice A on
 /// DAX channel 2 for WSJT-X found it moved to channel 1 permanently, with nothing anywhere saying
-/// Nexus did it (audit #1027 / #1054). The prior value IS on the wire — `SliceStatus.dax_channel` —
+/// SLOCTOP did it (audit #1027 / #1054). The prior value IS on the wire — `SliceStatus.dax_channel` —
 /// but SmartSDR status lines are PARTIAL updates, so the message that triggers a bind usually
 /// carries no `dax=` key at all; it has to come from what was seen earlier (the full dump the radio
 /// sends on `sub slice all`). And once a slice is ours the radio echoes OUR `dax=1` straight back,
@@ -233,7 +233,7 @@ fn slice_is_foreign(st: &SliceStatus, our_handle: Option<u32>) -> bool {
 /// slice") could not fire at all. State has to be remembered across updates for the test to mean
 /// anything.
 ///
-/// **#1014/#1026 — `active=1` is not "the slice Nexus is operating".** See
+/// **#1014/#1026 — `active=1` is not "the slice SLOCTOP is operating".** See
 /// [`crate::rigmodels::flex_slice_for_cat_addr`]: the CAT address names the slice the dial, the
 /// waterfall and the log all come from, so that is the slice the audio must follow. The active
 /// flag is the fallback for a CAT link whose port says nothing (a custom port, a virtual COM
@@ -536,8 +536,8 @@ impl FlexDax {
                     // does not exist. `transmit set dax=1` was sent unconditionally, so a create that
                     // timed out (600 ms is one round trip — a WAN link misses it) or was refused left
                     // the radio taking transmit audio from a DAX stream nothing would ever send on:
-                    // the mic disconnected, Nexus's audio not reaching the air either, and — because
-                    // teardown was gated on that same failed create — the mic still dead after Nexus
+                    // the mic disconnected, SLOCTOP's audio not reaching the air either, and — because
+                    // teardown was gated on that same failed create — the mic still dead after SLOCTOP
                     // exited (audit #1002 / #1044). Fail CLOSED: no stream, no re-route, sound card.
                     if tx_created.is_some() {
                         let _ = flex.send(&transmit_set_dax_command(true));
@@ -620,7 +620,7 @@ impl FlexDax {
                     // `if let Some(sid) = tx_created`, so the one failure that most needed it — a
                     // create whose reply missed its window, after `dax=1` had already gone out — was
                     // exactly the case that skipped it, and the operator's microphone stayed dead
-                    // after Nexus exited with nothing on screen or in SmartSDR explaining why
+                    // after SLOCTOP exited with nothing on screen or in SmartSDR explaining why
                     // (audit #1002). One line on the wire; `dax=0` is the state a radio with no DAX
                     // client belongs in, and it costs nothing when we never enabled it.
                     let _ = flex.send(&transmit_set_dax_command(false));
@@ -835,7 +835,7 @@ mod tests {
     #[test]
     fn register_routes_udp_to_us() {
         let cmds = register_dax_commands(52002);
-        assert_eq!(cmds[0], "client program Nexus");
+        assert_eq!(cmds[0], "client program SLOCTOP");
         assert_eq!(cmds[1], "client udpport 52002");
         assert_eq!(cmds[2], "sub slice all");
     }
@@ -1044,7 +1044,7 @@ mod tests {
     /// DAX AUDIO IS TAKEN FROM OUR OWN STREAM, NOT FROM WHOEVER HOLDS CHANNEL 1
     /// (audit #1013/#1024/#1046).
     ///
-    /// The only filter was `dax_channel == 1`, so the DAX driver's own stream — or a second Nexus
+    /// The only filter was `dax_channel == 1`, so the DAX driver's own stream — or a second SLOCTOP
     /// window's — was adopted last-writer-wins, and that borrowed id then decided which UDP audio
     /// reached our decoders and which stream `stream remove` deleted on teardown.
     #[test]
@@ -1160,7 +1160,7 @@ mod tests {
 
     /// ANOTHER CLIENT'S SLICE IS NEVER BOUND (audit #1014). `slice set N dax=1` is a write to the
     /// operator's radio; on a multi-client Flex the active slice can be a Maestro's or a second
-    /// Nexus window's.
+    /// SLOCTOP window's.
     #[test]
     fn a_slice_proven_to_belong_to_another_client_is_never_bound() {
         const OURS: u32 = 0x2ABC;

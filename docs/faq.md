@@ -1,7 +1,7 @@
-# Nexus FAQ
+# SLOCTOP FAQ
 
-Answers for new operators and for hams evaluating Nexus against the tools they
-already run. **Nexus left beta at 1.0.0**: the FT8/FT4 core is production-grade
+Answers for new operators and for hams evaluating SLOCTOP against the tools they
+already run. **SLOCTOP left beta at 1.0.0**: the FT8/FT4 core is production-grade
 and verified against WSJT-X behavior, and where a number still comes from the bench
 rather than the air these answers say so. Field reports are still what closes those
 gaps.
@@ -13,14 +13,14 @@ gaps.
 ### Is this a WSJT-X replacement?
 
 For **FT8 and FT4 operating**, that is the goal. The sequencer is built to WSJT-X's
-behavior and verified against a 207-row parity matrix, and Nexus adds things stock
+behavior and verified against a 207-row parity matrix, and SLOCTOP adds things stock
 WSJT-X doesn't have — country and worked-before flags on every decode, one-click
 "work it" that jumps band/mode/frequency together, and a Needed board that ranks the
 stations on the air by what they are worth to *your* log.
 
-Nexus now transmits and receives **Q65, FST4, FST4W, MSK144, JT65 and WSPR** as well, so
+SLOCTOP now transmits and receives **Q65, FST4, FST4W, MSK144, JT65 and WSPR** as well, so
 the mode gap has largely closed. And
-Nexus speaks WSJT-X's UDP protocol, so you don't have to choose all-or-nothing — your
+SLOCTOP speaks WSJT-X's UDP protocol, so you don't have to choose all-or-nothing — your
 GridTracker/JTAlert/logger workflow survives either way. See [interop.md](interop.md).
 
 ### What is TempoFast, in one sentence?
@@ -54,7 +54,7 @@ The modes work on the air: first TempoFast decode 2026-07-21, first two-station 
 on 6 m 2026-07-26. The **numbers** come from AWGN and Rayleigh-fading bench sweeps,
 re-checked in the test suite and the Windows cross-build, rather than from the air.
 Decode-rate-versus-SNR on real bands is the project's #1 remaining gate, and on-air
-reports are what close it. Every dB figure Nexus publishes is labeled "simulated" for
+reports are what close it. Every dB figure SLOCTOP publishes is labeled "simulated" for
 exactly this reason.
 
 ### How do I help close that gap?
@@ -76,7 +76,7 @@ Tempo.
 ### Do I need to install Hamlib, WebView2, or drivers first?
 
 On **Windows**, no. Hamlib (for CAT and rotator control) and the WebView2 runtime are
-**bundled** in the installer, so Nexus works on a bare PC with no separate installs.
+**bundled** in the installer, so SLOCTOP works on a bare PC with no separate installs.
 If Windows is missing a USB bridge-chip driver for your rig's interface, the
 first-run wizard detects that and gives you the right download link.
 
@@ -85,14 +85,14 @@ copy: the `.deb` pulls `libhamlib-utils` in automatically, and AppImage users ru
 `sudo apt install libhamlib-utils` once.
 
 On **macOS**, CAT needs Hamlib's tools from Homebrew: `brew install hamlib` in
-Terminal, then restart Nexus. (Homebrew itself is at [brew.sh](https://brew.sh).)
+Terminal, then restart SLOCTOP. (Homebrew itself is at [brew.sh](https://brew.sh).)
 WSJT-X or your logger working without it proves only the Hamlib *library* is
-present — Nexus drives the radio through the `rigctld` *program*, a separate
+present — SLOCTOP drives the radio through the `rigctld` *program*, a separate
 package those apps don't use.
 
-### Will Nexus transmit on its own?
+### Will SLOCTOP transmit on its own?
 
-**Never on launch.** Nexus starts passive — it listens. Every transmission is an
+**Never on launch.** SLOCTOP starts passive — it listens. Every transmission is an
 explicit operator action (you send a message, answer, or call CQ). On top of that
 there is a transmit watchdog and a **license-class lockout** (Technician / General /
 Extra per Part 97, including the 2026 60 m rules) that blocks every transmit path in
@@ -109,7 +109,7 @@ paired audio in one click.
 **Field-verified so far:** the Yaesu FTDX10 and FT-991A, and native-CI-V Icom, where the
 IC-9700's own spectrum scope streams into the cockpit as a real panadapter — all on real
 hardware. Other rigs use Hamlib's well-established support but have not each been
-bench-verified in Nexus specifically, so confirming your particular rig is useful feedback
+bench-verified in SLOCTOP specifically, so confirming your particular rig is useful feedback
 whatever the version number says.
 
 ### What's the story with FlexRadio and Xiegu?
@@ -125,7 +125,7 @@ status:
   **opt-in, off by default, and not yet confirmed on hardware here**; turn it back off
   if decodes stop.
 - **Xiegu:** supported via Hamlib CAT (e.g. the G90), but **not yet verified on
-  hardware** in Nexus. If you run one, a field report is welcome.
+  hardware** in SLOCTOP. If you run one, a field report is welcome.
 
 ### Why is the download about 210 MB?
 
@@ -135,7 +135,7 @@ separate installs and no admin rights — a per-user install that just runs.
 
 ### Why does the installer warn that it's unsigned?
 
-Nexus ships **unsigned** today, so Windows SmartScreen will show a warning when you
+SLOCTOP ships **unsigned** today, so Windows SmartScreen will show a warning when you
 run the installer. This is what an unsigned build from an individual developer looks
 like — code-signing certificates are a paid, identity-verified process, and 1.0 does not
 change that. To install safely,
@@ -153,15 +153,15 @@ the services you explicitly configure — LoTW, QRZ, ClubLog, eQSL, HRDLog.net �
 those credentials live in the **OS keychain** (Windows Credential Manager, the macOS
 Keychain, or the Secret Service keyring on Linux and the Pi), never in a plaintext
 config file.
-Journey/achievement progress never leaves your computer. Nexus has no telemetry or
+Journey/achievement progress never leaves your computer. SLOCTOP has no telemetry or
 analytics phone-home; the only outbound traffic is the connectors you turn on and, by
 default, PSK Reporter spot uploads (which you can disable).
 
-### Is Nexus really free? What's the license?
+### Is SLOCTOP really free? What's the license?
 
-Yes — Nexus is **free and open source under the GPL-3.0.** There is no paid tier, no
+Yes — SLOCTOP is **free and open source under the GPL-3.0.** There is no paid tier, no
 subscription, and no "pro" upsell. The GPL means you get the complete source, you can
-study and modify it, and any distributed derivative must also be GPL-3.0. Nexus builds
+study and modify it, and any distributed derivative must also be GPL-3.0. SLOCTOP builds
 on WSJT-X's GPL heritage (the 77-bit message packing, LDPC FEC, and FFTW
 infrastructure), which is why the shared message layer is compatible with the modes
 you already run.
@@ -177,15 +177,15 @@ are all useful.
 
 ### Mac or Linux?
 
-**Linux ships**, as `Nexus_<version>_pc_amd64.deb` and `Nexus_<version>_amd64.AppImage`,
+**Linux ships**, as `SLOCTOP_<version>_pc_amd64.deb` and `SLOCTOP_<version>_amd64.AppImage`,
 and 64-bit **Raspberry Pi OS** on a Pi 3, 4 or 5 gets its own `.deb` per base —
-`Nexus_<version>_pi_arm64_bookworm.deb` and `Nexus_<version>_pi_arm64_trixie.deb`. All
+`SLOCTOP_<version>_pi_arm64_bookworm.deb` and `SLOCTOP_<version>_pi_arm64_trixie.deb`. All
 platforms build from the same tree and ship together every release. CAT on Linux
 uses the system Hamlib rather than a bundled copy; the `.deb` pulls `libhamlib-utils` in
 for you and AppImage users run `sudo apt install libhamlib-utils` once. On a slower Pi,
 **Settings ▸ Digital ▸ Decode depth ▸ Fast** keeps FT8 and FT4 decoding in real time.
 
-**macOS ships too, since 1.5.0**, as `Nexus_<version>_aarch64.dmg` for Apple Silicon
+**macOS ships too, since 1.5.0**, as `SLOCTOP_<version>_aarch64.dmg` for Apple Silicon
 (M-series, macOS 12 or later) — signed and notarized, so Gatekeeper opens it without a
 warning, and it self-updates like the Windows build. CAT needs Hamlib from Homebrew
 (`brew install hamlib` — see "Do I need to install Hamlib…?" above). Intel Macs are

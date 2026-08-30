@@ -108,11 +108,11 @@ export function BandMap({
   // PER-SURFACE (matching BandStrip, which writes the same key): a wide second-monitor
   // board can afford the legend where the docked strip cannot.
   const [showLegend, setShowLegend] = useState(
-    () => (surfaceGet('nexus.spotlegend') ?? '1') === '1',
+    () => (surfaceGet('sloctop.spotlegend') ?? '1') === '1',
   )
   const toggleLegend = () => {
     setShowLegend((v) => {
-      surfaceSet('nexus.spotlegend', v ? '0' : '1')
+      surfaceSet('sloctop.spotlegend', v ? '0' : '1')
       return !v
     })
   }

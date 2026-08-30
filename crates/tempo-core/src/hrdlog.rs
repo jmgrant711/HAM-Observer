@@ -29,7 +29,7 @@ pub struct HrdLogQuery {
     pub callsign: String,
     /// The HRDLog account **upload code** (secret).
     pub code: String,
-    /// Client application name sent as `App` (e.g. "Ham Observer").
+    /// Client application name sent as `App` (e.g. "SLOCTOP").
     pub app: String,
     /// Exactly one ADIF record ending in `<eor>`.
     pub adif: String,
@@ -154,7 +154,7 @@ mod tests {
         HrdLogQuery {
             callsign: "KD9TAW".into(),
             code: "secret code&1".into(),
-            app: "Ham Observer".into(),
+            app: "SLOCTOP".into(),
             adif: "<call:4>W1AW<eor>".into(),
         }
     }

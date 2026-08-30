@@ -1,6 +1,6 @@
 # FlexRadio Setup
 
-> **Field status:** LAN discovery is verified on a real **FLEX-6400M** — Nexus
+> **Field status:** LAN discovery is verified on a real **FLEX-6400M** — SLOCTOP
 > finds the radio on the network and one-clicks the config. The full CAT
 > control chain is in **final verification**. Expect this path to be solid;
 > please send field reports if anything on your Flex behaves differently.
@@ -11,18 +11,18 @@
 > experiment you opt into, not part of the setup.
 
 FlexRadio is the one brand that connects over **Network**, not a serial port.
-Nexus drives a Flex the same way WSJT-X does — through the **SmartSDR CAT** app
+SLOCTOP drives a Flex the same way WSJT-X does — through the **SmartSDR CAT** app
 running on your PC — with audio over **DAX** virtual sound devices.
 
 ---
 
 ## What you need running first
 
-Because Nexus talks to SmartSDR (not the radio directly), on the PC that runs
+Because SLOCTOP talks to SmartSDR (not the radio directly), on the PC that runs
 your Flex you need:
 
 1. **SmartSDR** connected to the radio, with at least one slice active.
-2. The **SmartSDR CAT** app running — it creates the TCP CAT ports Nexus
+2. The **SmartSDR CAT** app running — it creates the TCP CAT ports SLOCTOP
    connects to.
 3. **DAX** running, if you want digital audio (FT8/FT4) — DAX presents the
    radio's audio as virtual sound devices.
@@ -34,7 +34,7 @@ your Flex you need:
 1. **Settings ▸ Radio ▸ Rig & CAT ▸ Detect my radio.** The same scan that reads USB rigs
    also **discovers FlexRadios on your LAN**. Your Flex appears as a row like
    *"FLEX-6400M — network · via SmartSDR CAT on this PC (slice A, TCP 5002)"*.
-2. Click **Use this**. Nexus sets everything for the proven path automatically:
+2. Click **Use this**. SLOCTOP sets everything for the proven path automatically:
    - **Connection:** Network
    - **Network Address:** `127.0.0.1:5002` (SmartSDR CAT's default port, aimed
      at **slice A**)
@@ -43,14 +43,14 @@ your Flex you need:
    - **Flex radio IP:** the address discovery found, kept for the native
      toggles below (CAT does not use it)
 3. Pair audio: when DAX is running, a **⚡ Pair DAX audio** button appears under
-   the Network Address. One click sets Nexus's audio in/out to the DAX RX and TX
-   endpoints (Nexus prefers the live **DAX TX** endpoint that actually keys, and
+   the Network Address. One click sets SLOCTOP's audio in/out to the DAX RX and TX
+   endpoints (SLOCTOP prefers the live **DAX TX** endpoint that actually keys, and
    **DAX Audio RX 1** for slice A). This is bit-clean digital audio with no sound
    card in the path.
 4. **Save**, then **Test CAT**.
 
 `127.0.0.1:5002` assumes SmartSDR CAT is running **on the same machine as
-Nexus**. If it runs on another PC — which is the normal arrangement if Nexus is
+SLOCTOP**. If it runs on another PC — which is the normal arrangement if SLOCTOP is
 on a Mac — put that PC's LAN address in Network Address instead
 (`192.168.1.20:5002`), and select its DAX devices there, not here.
 
@@ -62,14 +62,14 @@ on a Mac — put that PC's LAN address in Network Address instead
 
 ## Running more than one slice
 
-SmartSDR CAT gives **each slice its own TCP port**, and Nexus drives **one slice
-per radio**. Two slices means two *radios* in Nexus, not two copies of the app:
+SmartSDR CAT gives **each slice its own TCP port**, and SLOCTOP drives **one slice
+per radio**. Two slices means two *radios* in SLOCTOP, not two copies of the app:
 
 1. **Settings ▸ Radio** — add a second radio and give it Connection **Network**,
    Rig Model **FlexRadio FLEX-6xxx (SmartSDR CAT)**, and the second slice's CAT
    port as its Network Address.
 2. Tick **Run both radios at the same time**.
-3. Relaunch. Nexus asks which radio this window drives; open a second window for
+3. Relaunch. SLOCTOP asks which radio this window drives; open a second window for
    the other. Both windows share one logbook, and each keeps its own settings.
 
 | Slice | SmartSDR CAT port |
@@ -84,7 +84,7 @@ is what actually assigns them.
 
 **Audio for the second slice is a manual pick.** The ⚡ Pair DAX audio button
 always chooses **DAX Audio RX 1**, so on the slice-B window select *DAX Audio
-RX 2* by hand in **Settings ▸ Radio ▸ Audio**. Nexus keeps a hand-picked DAX
+RX 2* by hand in **Settings ▸ Radio ▸ Audio**. SLOCTOP keeps a hand-picked DAX
 device — the button only bootstraps, it never overrides you. The **native DAX
 audio** toggle cannot do this at all: it is hard-wired to DAX channel 1, so
 leave it off on every window but the slice-A one.
@@ -94,19 +94,19 @@ leave it off on every window but the slice-A one.
 ## CW on a Flex
 
 CW works on the proven path, and you do not have to set anything up for it.
-Nexus's default keyer is **CAT**, which means Nexus hands each word to SmartSDR
+SLOCTOP's default keyer is **CAT**, which means SLOCTOP hands each word to SmartSDR
 CAT and the radio makes the CW. Nothing is keyed through your sound card, and no
 keying cable is involved.
 
-- **The keyer speed follows the WPM control** in the CW screen — Nexus sends it
+- **The keyer speed follows the WPM control** in the CW screen — SLOCTOP sends it
   to the radio before each word.
-- **Below 10 MHz Nexus asks for CW-L**, which the SmartSDR CAT profile does not
-  offer under that name. Nexus notices the refusal and puts the radio in plain
+- **Below 10 MHz SLOCTOP asks for CW-L**, which the SmartSDR CAT profile does not
+  offer under that name. SLOCTOP notices the refusal and puts the radio in plain
   **CW** instead. It is the same signal on the same frequency — CW-reverse only
   changes which side of the carrier *you* listen on — so nothing about your
   transmission changes. (Before this was fixed, the radio was left in whatever
   mode it had been in while the keyer went on sending.)
-- **Stop TX** clears everything Nexus has not sent yet. Words are handed over one
+- **Stop TX** clears everything SLOCTOP has not sent yet. Words are handed over one
   at a time for exactly this reason, so the most that can still go out is the
   word already inside the radio.
 
@@ -115,7 +115,7 @@ The other keyer choices work on a Flex too, and are worth knowing about:
 | Keyer | On a Flex |
 |---|---|
 | **CAT** (default) | Nothing to set up. Best for macros and keyboard CW. |
-| **WinKeyer** | A K1EL keyer on a serial port. SmartSDR CAT can also present a Winkeyer port of its own — point Nexus at that port name. |
+| **WinKeyer** | A K1EL keyer on a serial port. SmartSDR CAT can also present a Winkeyer port of its own — point SLOCTOP at that port name. |
 | **Serial** | A DTR/RTS keyline. Needs a real serial port going to the radio, which a network Flex does not give you — use CAT or WinKeyer instead. |
 | **Soundcard** | Keys an audio tone through SSB. Works, but it is the roundabout way on a radio that has a real CW keyer. |
 
@@ -134,16 +134,16 @@ Flex works the way it always does.
 (the early-access toggle below) for FT8, your microphone is disconnected — on
 every slice, in every program, including SmartSDR's own MOX. That toggle tells
 the radio to take transmit audio from DAX, and that is a **radio-wide** setting,
-not a Nexus one. Pick up the mic and you will transmit silence with no error
+not a SLOCTOP one. Pick up the mic and you will transmit silence with no error
 anywhere.
 
-Nexus now says so: with native DAX audio running, the Phone screen shows a
+SLOCTOP now says so: with native DAX audio running, the Phone screen shows a
 **mic off (DAX)** marker beside the frequency. The fix is to turn **Flex native
 DAX audio** off in **Settings ▸ Radio ▸ Rig & CAT** — the mic comes straight
-back. Leaving Nexus normally does the same thing; a crash or a force-quit may
+back. Leaving SLOCTOP normally does the same thing; a crash or a force-quit may
 not, and then you set it back in SmartSDR yourself.
 
-Nexus does not touch the Flex's transmit filter, processor or TX profile, so the
+SLOCTOP does not touch the Flex's transmit filter, processor or TX profile, so the
 audio bandwidth an SSB over occupies is whatever your SmartSDR profile last set.
 
 ---
@@ -177,7 +177,7 @@ Three limits worth knowing before you switch one on:
 - **Native DAX changes transmit audio too.** Switching it on sends
   `transmit set dax=1`, which is a **radio-wide** setting: while it is on, the
   Flex's modulator takes its audio from DAX, not the microphone, for every
-  client. Nexus sends the restore on a clean shutdown — but if it is killed, or
+  client. SLOCTOP sends the restore on a clean shutdown — but if it is killed, or
   if the DAX transmit stream never came up, the radio is left taking transmit
   audio from DAX and your microphone stays dead until you put it back in
   SmartSDR.
@@ -192,15 +192,15 @@ Every Flex flow leaves your Mac and goes out to the LAN: discovery, CAT to a
 SmartSDR CAT host, and the native path's connections to the radio on `4992` /
 `4993`. macOS 15 gates that behind the **Local Network** privacy permission.
 
-**Nexus does not ship a local-network usage description**, so you may never see
+**SLOCTOP does not ship a local-network usage description**, so you may never see
 a permission prompt — and a denial does not produce an error. It produces
 silence: Detect finds no Flex ("No radios found"), Test CAT reports nothing
 answering at the address, the native scope stays blank with no message, and the
 DAX banner blames the IP or a firewall. None of those name the real cause.
 
 If a Flex works from another machine but not from your Mac, check
-**System Settings ▸ Privacy & Security ▸ Local Network** and make sure **Nexus**
-is enabled, then relaunch the app. If Nexus is not listed there at all, that is
+**System Settings ▸ Privacy & Security ▸ Local Network** and make sure **SLOCTOP**
+is enabled, then relaunch the app. If SLOCTOP is not listed there at all, that is
 consistent with the missing usage description — the permission was never
 requested. There is no workaround inside the app today. A CAT address on
 `127.0.0.1` is unaffected: loopback is not local-network traffic.

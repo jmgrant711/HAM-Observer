@@ -154,7 +154,7 @@ const mkSettings = (over: Record<string, unknown> = {}) => ({
 
 beforeEach(() => {
   localStorage.clear()
-  localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44']))
+  localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44']))
   api.getSatellites.mockReset()
   api.getSatellites.mockImplementation(() => Promise.resolve(satView(0.4)))
   api.getSatSchedule.mockReset()

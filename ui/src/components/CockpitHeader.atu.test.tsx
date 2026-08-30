@@ -2,7 +2,7 @@
 //
 // THE RIG'S OWN ATU (discussion #19, N8GB, FTdx10).
 //
-// Nexus's Tune emits OUR carrier through the sound card; what the operator asked for is the
+// SLOCTOP's Tune emits OUR carrier through the sound card; what the operator asked for is the
 // radio's built-in antenna tuner, which WSJT-X fires from a right-click on Tune. Two things about
 // that button are load-bearing enough to pin here:
 //

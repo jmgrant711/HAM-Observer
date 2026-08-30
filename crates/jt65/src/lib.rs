@@ -295,7 +295,7 @@ mod tests {
     #[test]
     fn decode_and_encode_interleave_without_corrupting_each_other() {
         // Operator report: JT65 Call CQ hard-crashes on Windows with 0xC0000005 (an
-        // ACCESS VIOLATION, not a Rust panic) inside Nexus.exe. A static probe that
+        // ACCESS VIOLATION, not a Rust panic) inside SLOCTOP.exe. A static probe that
         // calls the encoder ALONE passes on the same machine, so the encoder is fine in
         // isolation — what the app does differently is DECODE CONTINUOUSLY and then
         // encode, and gen65 shares the packjt module with the decoder while carrying a
@@ -467,7 +467,7 @@ mod tests {
 
     #[test]
     fn a_partially_filled_ring_decodes_to_nothing_and_does_not_fault() {
-        // REGRESSION — the 0.19.16 "Call CQ on JT65 hard-crashes Nexus" bug, which
+        // REGRESSION — the 0.19.16 "Call CQ on JT65 hard-crashes SLOCTOP" bug, which
         // was an ACCESS VIOLATION (0xC0000005) on Windows, not a panic.
         //
         // `RxRing::frame()` FRONT-ZERO-PADS while the ring is still filling, so the

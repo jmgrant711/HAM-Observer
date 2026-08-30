@@ -262,7 +262,7 @@ describe('the picker itself', () => {
     }
   })
 
-  it('⭐ no curated entry needs a port type Nexus cannot offer', () => {
+  it('⭐ no curated entry needs a port type SLOCTOP cannot offer', () => {
     // THE EA4TX BUG. "EA4TX ARS (az)" was model 1102 — Hamlib's PARALLEL-PORT backend — offered
     // with a serial-port box and a baud. It could not work as presented, and the brand name
     // steered ARS-USB owners (whose box speaks GS-232 over USB) away from the entry that does.

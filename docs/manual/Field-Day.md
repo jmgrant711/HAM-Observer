@@ -1,6 +1,6 @@
 # Field Day
 
-Nexus has a dedicated Field Day workspace that covers ARRL Field Day (June) and Winter Field Day (January) from a single settings switch, with dupe-checked all-mode logging, a live bonus checklist, real-time N3FJP TCP push and N1MM UDP broadcast, and Cabrillo 3.0 / ADIF export ready for ARRL submission.
+SLOCTOP has a dedicated Field Day workspace that covers ARRL Field Day (June) and Winter Field Day (January) from a single settings switch, with dupe-checked all-mode logging, a live bonus checklist, real-time N3FJP TCP push and N1MM UDP broadcast, and Cabrillo 3.0 / ADIF export ready for ARRL submission.
 
 ---
 
@@ -45,7 +45,7 @@ Run through this before the weekend. Most problems are discovered Saturday at 17
 
 ARRL FD exchange is **Class + ARRL Section** (e.g. `3A WI`).
 
-Nexus logs three mode classes, matching ARRL's mode-class dupe rule:
+SLOCTOP logs three mode classes, matching ARRL's mode-class dupe rule:
 
 | On-air mode | FD mode code | QSO points |
 |---|---|---|
@@ -79,7 +79,7 @@ Score updates every snapshot cycle (approximately every 300 ms).
 
 ### Winter Field Day Scoring
 
-WFD scoring in Nexus is partial. QSO points and the bonus checklist are tracked. WFD operator-count and objective multipliers are **not** computed in-app. The UI states *"WFD objective multipliers apply at submission (not tracked here)"* — use the raw point export and apply multipliers in the WACA WFD scoring tool at submission.
+WFD scoring in SLOCTOP is partial. QSO points and the bonus checklist are tracked. WFD operator-count and objective multipliers are **not** computed in-app. The UI states *"WFD objective multipliers apply at submission (not tracked here)"* — use the raw point export and apply multipliers in the WACA WFD scoring tool at submission.
 
 ---
 
@@ -140,7 +140,7 @@ All three mode classes write into the **same unified FD log**, so the live score
 
 The contest log survives restarts: every logged contact is journaled to `fieldday_backup.adi` (beside `settings.json`), and the journal is restored automatically whenever you re-enter Field Day mode — a mid-event quit, crash, or Run/Search-and-Pounce switch loses nothing. Entries from a previous event (older than 4 days) are not restored, so the journal self-expires between events.
 
-One consequence to know: contacts logged during a **pre-event gear test within 4 days of the event** are restored into the real event's log and dupe sheet. To start the event clean, delete `fieldday_backup.adi` after testing (with Nexus closed, or at least outside Field Day mode — the next contact logged in FD mode re-writes the whole journal from memory).
+One consequence to know: contacts logged during a **pre-event gear test within 4 days of the event** are restored into the real event's log and dupe sheet. To start the event clean, delete `fieldday_backup.adi` after testing (with SLOCTOP closed, or at least outside Field Day mode — the next contact logged in FD mode re-writes the whole journal from memory).
 
 ---
 
@@ -152,7 +152,7 @@ When you change frequency — whether via a software dial command or by turning 
 
 ## N3FJP Setup
 
-N3FJP Field Day Contest Log is widely used by clubs as the master log. Nexus pushes each new FD QSO to N3FJP immediately after logging over TCP, using the `ADDDIRECT` command followed by `CHECKLOG` to refresh the N3FJP screen.
+N3FJP Field Day Contest Log is widely used by clubs as the master log. SLOCTOP pushes each new FD QSO to N3FJP immediately after logging over TCP, using the `ADDDIRECT` command followed by `CHECKLOG` to refresh the N3FJP screen.
 
 **In N3FJP first:**
 
@@ -161,28 +161,28 @@ N3FJP Field Day Contest Log is widely used by clubs as the master log. Nexus pus
 3. Enable the API and confirm the port (default **1100**).
 4. Leave N3FJP running and reachable on the LAN.
 
-**In Nexus:**
+**In SLOCTOP:**
 
 1. Open **Settings → Logging & Connectors ▸ N3FJP Integration**.
 2. Enter the N3FJP host (e.g. `192.168.1.50` or `localhost` if co-located).
 3. Leave the port at **1100** unless you changed it in N3FJP.
 4. Press **Test**. A successful test returns the program name and version string (e.g. `N3FJP Field Day Contest Log v6.6`). The button is disabled when the host field is blank.
 
-The push runs in a spawned thread, so a slow or unresponsive N3FJP host never stalls the slot loop. Connection and read/write timeouts are each 4 seconds. Push errors are logged to stderr (visible in the Nexus developer console); they are not surfaced in the UI beyond the initial Test button. N3FJP push is disabled when `n3fjp_host` is empty.
+The push runs in a spawned thread, so a slow or unresponsive N3FJP host never stalls the slot loop. Connection and read/write timeouts are each 4 seconds. Push errors are logged to stderr (visible in the SLOCTOP developer console); they are not surfaced in the UI beyond the initial Test button. N3FJP push is disabled when `n3fjp_host` is empty.
 
 ---
 
 ## N1MM Broadcast
 
-Nexus emits a `<contactinfo>` XML UDP datagram for each new FD QSO, compatible with N1MM+ network dashboards. Each datagram includes: mycall, call, band, mode, UTC timestamp, section, QSO points, contest name, rxfreq/txfreq (in units of 10 Hz), sent exchange, and a 32-hex per-QSO dedup ID.
+SLOCTOP emits a `<contactinfo>` XML UDP datagram for each new FD QSO, compatible with N1MM+ network dashboards. Each datagram includes: mycall, call, band, mode, UTC timestamp, section, QSO points, contest name, rxfreq/txfreq (in units of 10 Hz), sent exchange, and a 32-hex per-QSO dedup ID.
 
 **Setup:**
 
 1. In **Settings → Logging & Connectors ▸ N1MM+ Integration**, enter the broadcast target, e.g. `192.168.1.255` or `192.168.1.50`.
-2. If you omit the port, Nexus defaults to **port 12060** (the N1MM+ contactinfo default).
+2. If you omit the port, SLOCTOP defaults to **port 12060** (the N1MM+ contactinfo default).
 3. Broadcast is disabled when the address field is empty.
 
-N1MM broadcast is **UDP emit-only**. Nexus does not receive or aggregate inbound `<contactinfo>` datagrams from other stations on your network.
+N1MM broadcast is **UDP emit-only**. SLOCTOP does not receive or aggregate inbound `<contactinfo>` datagrams from other stations on your network.
 
 ---
 
@@ -201,7 +201,7 @@ Both exports are available at any time during or after the event from the FieldD
 ### ADIF
 
 - Tags written per contact: `CALL`, `MODE` (CW / SSB / FT8), `BAND`, `CONTEST_ID` (ARRL-FIELD-DAY or WFD), `CLASS`, `ARRL_SECT`, `<EOR>`.
-- `PROGRAMID` is `Nexus`.
+- `PROGRAMID` is `SLOCTOP`.
 - All digital contacts (FT8, FT4, TempoFast) map to `FT8` in the ADIF MODE tag; CW maps to `CW`, Phone maps to `SSB`.
 
 Submit the Cabrillo file to the ARRL online submission system. ADIF can be imported into N3FJP or other loggers for cross-checking.
@@ -213,7 +213,7 @@ Submit the Cabrillo file to the ARRL online submission system. ADIF can be impor
 - **WFD scoring is partial**: QSO points and bonuses are tracked; WFD operator-count and objective multipliers are not computed in-app.
 - **Bonus checklist is ARRL FD only**: WFD has a different bonus structure that is not modeled.
 - **N3FJP errors are not surfaced in the UI** beyond the initial Test button; monitor N3FJP's own display to confirm pushes are landing.
-- **N1MM is emit-only**: Nexus does not receive inbound `<contactinfo>` from other network stations.
+- **N1MM is emit-only**: SLOCTOP does not receive inbound `<contactinfo>` from other network stations.
 - **CATEGORY-OPERATOR is hardcoded to MULTI-OP** in Cabrillo; single-op selection is not yet in the UI.
 - **ADIF MODE maps all digital modes to FT8** regardless of actual mode used (TempoFast, FT4, etc.).
 - **TempoFast auto-sequencer requires operator initiation**: fully unattended automated operation is not implemented, consistent with ARRL FD rules requiring operator presence.

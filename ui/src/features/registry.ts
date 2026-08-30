@@ -1,4 +1,4 @@
-// Feature registry — the single source of truth for Nexus's modular features.
+// Feature registry — the single source of truth for SLOCTOP's modular features.
 //
 // A "feature" is either a SECTION (a nav destination / View) or a CAPABILITY
 // (a cross-cutting behaviour like the Now-Bar or the gamification layer). Each

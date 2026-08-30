@@ -1,12 +1,12 @@
 name: Bug report
-description: Report something in Nexus that is broken or behaves incorrectly
+description: Report something in SLOCTOP that is broken or behaves incorrectly
 title: "[bug] "
 labels: ["bug", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve Nexus.
+        Thanks for helping improve SLOCTOP.
 
         The fields below are the ones that have actually decided real
         investigations. The version and the platform matter more than they look:
@@ -19,8 +19,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Nexus version
-      description: Shown under the Nexus wordmark, top left. If you built from source, the commit.
+      label: SLOCTOP version
+      description: Shown under the SLOCTOP wordmark, top left. If you built from source, the commit.
       placeholder: "0.21.5"
     validations:
       required: true
@@ -63,7 +63,7 @@ body:
   - type: dropdown
     id: radio_count
     attributes:
-      label: How many radios are configured in Nexus?
+      label: How many radios are configured in SLOCTOP?
       description: >-
         Worth asking because some faults only appear at two or three. A band
         claimed by more than one radio has to be resolved by something, and that
@@ -131,7 +131,7 @@ body:
     attributes:
       label: What did the app say?
       description: |
-        Quote it exactly, including the part that looked wrong. Nexus is built to
+        Quote it exactly, including the part that looked wrong. SLOCTOP is built to
         name the fault rather than go quiet, so its own wording is usually the
         fastest route to the cause. This includes the APRS decode readout, a CAT
         failure message, an upload result, or the text under a status chip.
@@ -179,7 +179,7 @@ body:
         Whichever of these applies. Any one of them can turn a multi-day hunt
         into a single look.
 
-        - **The app crashed or vanished:** attach `nexus-crash.txt`. On Windows
+        - **The app crashed or vanished:** attach `sloctop-crash.txt`. On Windows
           it is written beside the program, or in your `%TEMP%` folder. It holds
           addresses and module names only, with no callsign and no log data.
         - **Rig control or CAT:** Settings, Connections. For a native-CI-V Icom,

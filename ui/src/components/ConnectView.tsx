@@ -133,11 +133,11 @@ export function ConnectView({
   // need it include plain render functions that cannot hold a hook of their own.
   const entityCentroids = useEntityCentroids()
   const [intent, setIntent] = useState<MapIntent>(() =>
-    persisted('nexus.connect.intent', ['dx', 'pota', 'casual', 'vhf'] as const, 'dx'),
+    persisted('sloctop.connect.intent', ['dx', 'pota', 'casual', 'vhf'] as const, 'dx'),
   )
   const pickIntent = (id: MapIntent) => {
     setIntent(id)
-    surfaceSet('nexus.connect.intent', id)
+    surfaceSet('sloctop.connect.intent', id)
   }
   // 2-D (universal) vs the 3-D WebGL globe. The operator's explicit choice is persisted and
   // always wins; on FIRST run (no saved choice) we default to 3-D only if this machine's GPU
@@ -146,7 +146,7 @@ export function ConnectView({
   // PER-SURFACE: 2-D/3-D is per-window rendering AND per-window GPU cost — the good globe
   // on the showpiece screen, the cheap map on the working board.
   const [map3d, setMap3d] = useState<boolean>(() => {
-    const saved = surfaceGet('nexus.connect.map3d')
+    const saved = surfaceGet('sloctop.connect.map3d')
     if (saved === '1') return true
     if (saved === '0') return false
     return gpuCapableForGlobe()
@@ -154,7 +154,7 @@ export function ConnectView({
   const toggleMap3d = () =>
     setMap3d((v) => {
       const nv = !v
-      surfaceSet('nexus.connect.map3d', nv ? '1' : '0')
+      surfaceSet('sloctop.connect.map3d', nv ? '1' : '0')
       return nv
     })
   // Basic/Expert + the per-slot pane assignment (persisted; basic-default, remember-last).

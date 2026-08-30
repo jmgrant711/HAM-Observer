@@ -3,10 +3,10 @@
 //!
 //! # Why this exists
 //!
-//! Before this module Nexus logged **nothing about itself**. No `env_logger`, no `tracing`,
+//! Before this module SLOCTOP logged **nothing about itself**. No `env_logger`, no `tracing`,
 //! no `simplelog`; and the desktop binary is built `windows_subsystem = "windows"`, so every
 //! `eprintln!` in the tree goes to a stderr no window is attached to and nobody ever sees.
-//! The only files Nexus could write about its own health were `nexus-crash.txt` (access
+//! The only files SLOCTOP could write about its own health were `sloctop-crash.txt` (access
 //! violations only, from the vectored handler in `main.rs`) and the CAT diagnostic. When the
 //! Greek-Windows operator reported "it will not launch at all" in 2026-08, there was nothing
 //! for them to send — not even the name of the last startup step that ran. This is the
@@ -40,11 +40,11 @@
 //! # Shape on disk
 //!
 //! ```text
-//! nexus-diag.log     ← active
-//! nexus-diag.1.log   ← the previous generation, whole and untouched
+//! sloctop-diag.log     ← active
+//! sloctop-diag.1.log   ← the previous generation, whole and untouched
 //! ```
 //!
-//! Both live beside `nexus-crash.txt`, so there is ONE folder to tell an operator to look in.
+//! Both live beside `sloctop-crash.txt`, so there is ONE folder to tell an operator to look in.
 //!
 //! Until [`init`] is called this module is inert: every logging call is an atomic load and a
 //! return, and no file is created. That keeps it out of unit tests and off any target that
@@ -135,7 +135,7 @@ pub fn init(path: PathBuf) {
     };
     let (tx, rx) = sync_channel::<Msg>(QUEUE_DEPTH);
     if std::thread::Builder::new()
-        .name("nexus-diag".into())
+        .name("sloctop-diag".into())
         .spawn(move || pump(sink, rx))
         .is_err()
     {
@@ -409,7 +409,7 @@ impl Sink {
     }
 }
 
-/// `nexus-diag.log` → `nexus-diag.1.log`. The generation number goes BEFORE the extension so
+/// `sloctop-diag.log` → `sloctop-diag.1.log`. The generation number goes BEFORE the extension so
 /// the file still opens in a text editor by double-click.
 fn previous_generation(path: &Path) -> PathBuf {
     match (path.file_stem(), path.extension()) {
@@ -739,7 +739,7 @@ mod tests {
         use std::sync::atomic::AtomicU32;
         static N: AtomicU32 = AtomicU32::new(0);
         let n = N.fetch_add(1, Ordering::Relaxed);
-        let dir = std::env::temp_dir().join(format!("nexus_diag_{}_{n}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sloctop_diag_{}_{n}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -756,7 +756,7 @@ mod tests {
     #[test]
     fn no_credential_shape_survives_the_write_path() {
         let dir = scratch();
-        let path = dir.join("nexus-diag.log");
+        let path = dir.join("sloctop-diag.log");
         let mut sink = Sink::open(&path, SIZE_CAP).unwrap();
         let secrets = [
             ("lotw upload: password=hunter2 user=W1AW", "hunter2"),
@@ -819,8 +819,8 @@ mod tests {
     #[test]
     fn rotation_renames_the_whole_file_and_keeps_exactly_two_generations() {
         let dir = scratch();
-        let path = dir.join("nexus-diag.log");
-        let prev = dir.join("nexus-diag.1.log");
+        let path = dir.join("sloctop-diag.log");
+        let prev = dir.join("sloctop-diag.1.log");
         let mut sink = Sink::open(&path, 400).unwrap();
 
         for i in 0..4 {
@@ -873,7 +873,7 @@ mod tests {
     #[test]
     fn dropped_lines_are_counted_into_the_file_not_swallowed() {
         let dir = scratch();
-        let path = dir.join("nexus-diag.log");
+        let path = dir.join("sloctop-diag.log");
         let mut sink = Sink::open(&path, SIZE_CAP).unwrap();
         sink.note_drops(0);
         assert_eq!(read(&path), "", "no note when nothing was dropped");
@@ -936,7 +936,7 @@ mod tests {
     #[test]
     fn the_public_api_writes_a_timestamped_line() {
         let dir = scratch();
-        let path = dir.join("nexus-diag.log");
+        let path = dir.join("sloctop-diag.log");
         init(path.clone());
         info("startup", "settings loaded");
         error("cat", "rigctld refused the port");

@@ -1,10 +1,10 @@
-# Nexus 1.6.0 — FT2, and satellites that stay put
+# SLOCTOP 1.6.0 — FT2, and satellites that stay put
 
 *2026-08-16*
 
 Two headlines, both proven on the air before this release was cut.
 
-**Nexus speaks FT2.** The fast slotted mode from the Decodium community (IU8LMC's WSJT-X
+**SLOCTOP speaks FT2.** The fast slotted mode from the Decodium community (IU8LMC's WSJT-X
 fork) joins the FT dropdown: FT4 with a halved symbol time — 3.75-second periods, about
 167 Hz wide, decoding to −10.8 dB — for when band turnover matters more than the last few
 dB. It follows Decodium's own band plan from 160 m to 23 cm, runs the same auto-sequencer

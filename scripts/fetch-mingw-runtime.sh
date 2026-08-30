@@ -2,7 +2,7 @@
 # Stage the MinGW/UCRT64 runtime DLLs next to the Windows exe.
 #
 # Native MSYS2 builds dynamically link libgfortran / libfftw3f / libstdc++.
-# Official Nexus installers are Linux-cross and statically link those, so they
+# Official SLOCTOP installers are Linux-cross and statically link those, so they
 # need no extra DLLs. Our installer does. If they are missing, Windows picks
 # whatever libgfortran-5.dll is first on PATH (Elmer, WSJT-X, …) and the first
 # FT8 decode heap-corrupts the process (APPCRASH 0xc0000374).

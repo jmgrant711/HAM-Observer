@@ -27,7 +27,7 @@ export function bandFromKhz(khz: number): string {
 
 /**
  * Map a spot's raw mode string to the operating-mode class used throughout
- * Nexus (CW | Phone | Digital). Mirrors `modeClassOf` in features/needs.ts
+ * SLOCTOP (CW | Phone | Digital). Mirrors `modeClassOf` in features/needs.ts
  * but is kept local to avoid a cross-module dependency in tests.
  */
 export function spotModeClass(mode: string): 'CW' | 'Phone' | 'Digital' {

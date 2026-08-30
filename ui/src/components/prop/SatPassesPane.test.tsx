@@ -7,7 +7,7 @@
 //    (a fresh install must never render an empty sky).
 //  - With stars set, only chased birds' passes render; the chip flips to All
 //    and back, persisting the choice under the ONE key the map + globe layers
-//    also read (nexus.sats.favOnly — surface-scoped, satChase.ts).
+//    also read (sloctop.sats.favOnly — surface-scoped, satChase.ts).
 //  - Stars with no upcoming passes → an honest empty line, chip still
 //    reachable (the escape hatch to All must never disappear).
 //  - STATUS HONESTY: a ★ bird that went dead/re-entered is marked on its row,
@@ -79,7 +79,7 @@ describe('SatPassesPane ★/All filter', () => {
     await screen.findByText('RS-44')
     fireEvent.click(chip())
     expect(await screen.findByText('AO-7')).toBeTruthy()
-    expect(localStorage.getItem('nexus.sats.favOnly')).toBe('0')
+    expect(localStorage.getItem('sloctop.sats.favOnly')).toBe('0')
     // A remount (fresh window) reads the persisted choice back.
     cleanup()
     render(<SatPassesPane />)

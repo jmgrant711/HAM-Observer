@@ -1,9 +1,9 @@
-//! Nexus acceptance gate (WS3 — SSTV receiver core).
+//! SLOCTOP acceptance gate (WS3 — SSTV receiver core).
 //!
 //! Independent cross-check of the vendored decoder: a test-local SSTV
 //! modulator written directly from the published mode timings (NOT the
 //! crate's `__test_support` encoders — separate code, separate constants)
-//! synthesizes a full transmission at 12 kHz, the Nexus audio-tap rate.
+//! synthesizes a full transmission at 12 kHz, the SLOCTOP audio-tap rate.
 //! The audio is fed in small streaming chunks the way live capture will
 //! deliver it, and the decoded image must correlate > 0.9 with the source.
 //!
@@ -23,7 +23,7 @@
 
 use tempo_sstv::{SstvDecoder, SstvEvent, SstvMode};
 
-/// Nexus shared audio tap rate (Hz).
+/// SLOCTOP shared audio tap rate (Hz).
 const NEXUS_RATE: f64 = 12_000.0;
 /// Streaming chunk size — small enough that every image spans thousands of
 /// `process()` calls, proving the decoder needs no single-buffer feed.

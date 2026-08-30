@@ -14,7 +14,7 @@ import { surfaceGet, surfaceSet } from '../../features/windowScope'
 import { t, type MessageKey } from '../../i18n'
 
 /** PER-SURFACE: a rail collapsed to reclaim space in THIS window is pure layout. */
-const COLLAPSE_KEY = 'nexus.connect.insights.collapsed'
+const COLLAPSE_KEY = 'sloctop.connect.insights.collapsed'
 
 /** `MUF` is the acronym for Maximum Usable Frequency — a technical token, not prose. What
  * it MEANS is the tooltip beside it, and that is a catalog entry. */

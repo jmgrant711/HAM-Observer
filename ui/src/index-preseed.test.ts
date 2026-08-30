@@ -124,7 +124,7 @@ describe('index.html preseed: per-surface natural footprint', () => {
     // cockpit footprint that ceiling was 65, so a pinned operator's band map painted at
     // 65 and then jumped when React published the real scale.
     window.history.replaceState(null, '', '/?panel=bandmapCw')
-    localStorage.setItem('nexus-ui-scale-mode', '175') // main's pin, inherited (bare key)
+    localStorage.setItem('sloctop-ui-scale-mode', '175') // main's pin, inherited (bare key)
     setWin(420, 780)
     runPreseed()
     expect(document.documentElement.style.getPropertyValue('--ui-zoom')).toBe('1.1')
@@ -132,7 +132,7 @@ describe('index.html preseed: per-surface natural footprint', () => {
     localStorage.clear()
     document.documentElement.removeAttribute('style')
     window.history.replaceState(null, '', '/')
-    localStorage.setItem('nexus-ui-scale-mode', '175')
+    localStorage.setItem('sloctop-ui-scale-mode', '175')
     setWin(900, 600)
     runPreseed()
     expect(document.documentElement.style.getPropertyValue('--ui-zoom')).toBe('1.75')
@@ -173,7 +173,7 @@ describe('index.html preseed: field mode', () => {
     const cases: Array<[number, number]> = [[1024, 768], [1366, 768], [1536, 864], [1920, 1080]]
     for (const [w, h] of cases) {
       localStorage.clear()
-      localStorage.setItem('nexus-field-mode', '1')
+      localStorage.setItem('sloctop-field-mode', '1')
       document.documentElement.removeAttribute('style')
       document.documentElement.removeAttribute('data-contrast')
       window.history.replaceState(null, '', '/')

@@ -60,7 +60,7 @@ describe('roster filters: round trip', () => {
 
   it('writes the BARE key from the main window — nothing on disk to migrate', () => {
     saveRosterFilters({ neededOnly: true, hideWorked: false, hideBlocked: false })
-    expect(localStorage.getItem('nexus.roster.filters')).toBe('{"neededOnly":true,"hideWorked":false,"hideBlocked":false}')
+    expect(localStorage.getItem('sloctop.roster.filters')).toBe('{"neededOnly":true,"hideWorked":false,"hideBlocked":false}')
   })
 })
 
@@ -106,7 +106,7 @@ describe('decode filter: round trip and sanitizing', () => {
 
   it('stores the bare chip name, not JSON', () => {
     saveDecodeFilter('cq')
-    expect(localStorage.getItem('nexus.decodes.filter')).toBe('cq')
+    expect(localStorage.getItem('sloctop.decodes.filter')).toBe('cq')
   })
 
   it.each(['CQ', 'dxped', '"cq"', '', 'null', 'wat{{', '{"filter":"cq"}'])(
@@ -140,8 +140,8 @@ describe('per-surface: a torn-off Operate window keeps its own filters', () => {
     expect(asPopOut(loadDecodeFilter)).toBe('b4')
     expect(loadRosterFilters()).toEqual({ neededOnly: true, hideWorked: false, hideBlocked: false })
     expect(loadDecodeFilter()).toBe('cq')
-    expect(localStorage.getItem('nexus.roster.filters.operate')).toBe('{"neededOnly":false,"hideWorked":true,"hideBlocked":false}')
-    expect(localStorage.getItem('nexus.decodes.filter.operate')).toBe('b4')
+    expect(localStorage.getItem('sloctop.roster.filters.operate')).toBe('{"neededOnly":false,"hideWorked":true,"hideBlocked":false}')
+    expect(localStorage.getItem('sloctop.decodes.filter.operate')).toBe('b4')
   })
 })
 

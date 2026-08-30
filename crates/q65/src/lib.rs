@@ -208,7 +208,7 @@ pub struct Decode {
     /// not an independent recovery of the message: it is a match against a list of
     /// candidate messages pre-built from `mycall`/`hiscall`/`hisgrid`, so its
     /// "checksum" is the fact that the message was on the list. Upstream treats it
-    /// as valid, and so does Nexus, but anything ranking decode confidence should
+    /// as valid, and so does SLOCTOP, but anything ranking decode confidence should
     /// know the difference.
     pub idec: i32,
     /// T/R periods averaged. Always 1 here — see the module docs.

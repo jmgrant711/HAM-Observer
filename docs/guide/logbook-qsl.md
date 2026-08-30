@@ -1,6 +1,6 @@
 # Logbook & QSL
 
-The logbook is Nexus's system of record: a persistent ADIF 3.1.4 store with full
+The logbook is SLOCTOP's system of record: a persistent ADIF 3.1.4 store with full
 round-trip fidelity. It holds callsign, grid, entity, state, band, frequency,
 mode, the string RSTs each mode actually uses (FT8's "−12" and CW's "599" are
 both first-class), name/QTH, notes, POTA/SOTA references, and a per-QSO upload
@@ -50,12 +50,12 @@ nothing moves at any window size where the form already fits.
 
 1. Set your **LoTW Station Location** (and optionally the TQSL path) in
    [Settings ▸ Logging & Connectors](settings-reference.md#confirmations).
-   Nexus signs through *your installed TQSL* against that named Station Location
-   — no certificate or password is stored by Nexus.
+   SLOCTOP signs through *your installed TQSL* against that named Station Location
+   — no certificate or password is stored by SLOCTOP.
 2. Click **Upload to LoTW** in the logbook. The button shows the count of
    un-uploaded QSOs; it signs and uploads the unsent batch. If you would rather
    not remember, turn on **Upload to LoTW automatically** in the same Settings
-   group and Nexus runs that batch every few hours. It stops and waits for you if
+   group and SLOCTOP runs that batch every few hours. It stops and waits for you if
    a batch is ever refused, and it is unavailable while *Sign from ADIF location*
    is on — that mode signs everything from wherever you are now, so it needs you
    to pick the moment.
@@ -70,7 +70,7 @@ nothing moves at any window size where the form already fits.
    purge pulls your whole history again rather than only what LoTW has matched
    since you last synced.
 
-   You can also feed Nexus a report you downloaded from the LoTW website by hand —
+   You can also feed SLOCTOP a report you downloaded from the LoTW website by hand —
    either **Sync confirmations** (which only ever updates contacts you already
    have) or **Import ADIF** works. Import adds any contacts the file has that you
    lack *and* applies the confirmations and award credits to the ones you already
@@ -115,7 +115,7 @@ back presence ("credential stored"), never the secret itself.
   tier, enforced everywhere credit is computed.
 - **HRDLog.net is a logging/awards site, not an ARRL confirmation source** — an
   upload there never earns DXCC/WAS credit.
-- **Nexus doesn't store your TQSL certificate or LoTW signing password** — LoTW
+- **SLOCTOP doesn't store your TQSL certificate or LoTW signing password** — LoTW
   signing is delegated to your installed TQSL.
 
 ## Related guides

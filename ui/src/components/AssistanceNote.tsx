@@ -36,7 +36,7 @@
 // The two rulesets genuinely DIFFER on the CW decoder, which is why this text does not lump
 // them together: CQ WW names "a CW decoder" without qualification, while ARRL names
 // *multi-channel* decoders and defines that as software showing several decoded signals at
-// once. Nexus decodes one signal at a time. We state what each ruleset says and stop there —
+// once. SLOCTOP decodes one signal at a time. We state what each ruleset says and stop there —
 // we never tell the operator which category they are in.
 //
 // ⚠️ THIS FILE IS ON THE MIGRATED LIST (i18n/hardcoded-strings.test.ts). The wording now lives
@@ -65,7 +65,7 @@ interface Props {
 }
 
 /**
- * States the contest-category implication of the assistance sources Nexus is running, and
+ * States the contest-category implication of the assistance sources SLOCTOP is running, and
  * offers the one switch that turns them all off.
  *
  * The headline is always a plain statement of fact about THIS station; the rule citations sit

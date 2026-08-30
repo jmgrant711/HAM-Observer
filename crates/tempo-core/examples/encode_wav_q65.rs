@@ -1,4 +1,4 @@
-//! Nexus Q65 TRANSMIT CLI — the encode arm of the parity lab.
+//! SLOCTOP Q65 TRANSMIT CLI — the encode arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
 //! Writes a slot-length WAV containing one Q65 transmission, produced by exactly

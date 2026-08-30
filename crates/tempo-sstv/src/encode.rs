@@ -1,7 +1,7 @@
 //! SSTV transmitter core — turns an operator RGB image into on-air
 //! `f32` PCM.
 //!
-//! Original Nexus code (MIT, matching the rest of this crate). Produces
+//! Original SLOCTOP code (MIT, matching the rest of this crate). Produces
 //! the full over-the-air transmission: pre-silence, the standard
 //! calibration/VIS header, the per-mode scanlines (dispatched on
 //! [`ChannelLayout`]), and a trailing pad. Synthesis is direct at the

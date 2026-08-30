@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Nexus UI — hand-written CSS, themed via CSS variables.
+   SLOCTOP UI — hand-written CSS, themed via CSS variables.
    Themes: Light (sunlight), Dark (shack).
    Modern flat hierarchy, one accent, semantic state colors, system sans.
    =========================================================================== */
@@ -3262,7 +3262,7 @@ button.nb-chip:hover {
   --decode-signoff-ink: #f5d020;
 }
 
-/* ---- HAM OBSERVER (black / red) ---- */
+/* ---- SLOCTOP (black / red) ---- */
 [data-theme='ham'] {
   --bg: #000000;
   --bg-elev: #0c0c0c;
@@ -3304,6 +3304,50 @@ button.nb-chip:hover {
   --bg-elev: #0a0a0a;
   --bg-elev-2: #141414;
   --border: #6a1818;
+}
+
+/* ---- SLOCTOP (olive / orange — the crest) ----
+   Pulled from the logo: black field, olive-drab gear, signal-orange arcs,
+   cream wordmark. Accent is the orange (TX / focus); olive is RX and chrome. */
+[data-theme='olive'] {
+  --bg: #000000;
+  --bg-elev: #0c1008;
+  --bg-elev-2: #161c10;
+  --panel: #0a0d08;
+  --border: #3a4a22;
+  --border-soft: #2a3518;
+  --text: #f4f0e6;
+  --text-dim: #c4c8b0;
+  --text-faint: #8a8e78;
+  --accent: #f26a1a;
+  --accent-ink: #1a1008;
+  --bubble-mine: #7a3a0e;
+  --bubble-mine-text: #ffe8d6;
+  --bubble-theirs: #161a10;
+  --bubble-theirs-text: #f4f0e6;
+  --tx: #ff7a2a;
+  --rx: #8fb03a;
+  --focus-ring: #ff8a3a;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  --decode-me-bg: rgba(242, 106, 26, 0.28);
+  --decode-me-ink: #ffb07a;
+  --decode-cq-bg: rgba(143, 176, 58, 0.22);
+  --decode-cq-ink: #c4d86a;
+  --decode-signoff-bg: rgba(255, 255, 255, 0.12);
+  --decode-signoff-ink: #f4f0e6;
+  --snr-strong: #9fc24a;
+  --state-good: var(--snr-strong);
+  --band-open: #8fb03a;
+}
+[data-theme='olive'][data-contrast='high'] {
+  --text: #ffffff;
+  --text-dim: #f4f0e6;
+  --text-faint: #d8dcc8;
+  --bg: #000000;
+  --panel: #000000;
+  --bg-elev: #0a0d08;
+  --bg-elev-2: #141a0e;
+  --border: #6a7a38;
 }
 [data-theme='light'] {
   --decode-me-bg: #ffd0d7;
@@ -7177,7 +7221,7 @@ input.cw-pitch::-webkit-inner-spin-button {
   color: var(--text-faint);
 }
 /* "Log a contact from another radio" — opt-in override of band / freq / mode / UTC time for a
-   QSO made on a rig NOT connected to Nexus (e.g. a V/UHF radio). Collapsed by default; the
+   QSO made on a rig NOT connected to SLOCTOP (e.g. a V/UHF radio). Collapsed by default; the
    closed form logs the live rig + now, exactly as before. */
 .le-override {
   margin-top: var(--space-1);
@@ -12527,7 +12571,7 @@ select.settings-input {
   flex-wrap: wrap;
 }
 
-/* Receive-only tiers (Q65, MSK144, FST4, FST4W, JT65, WSPR). Nexus decodes these
+/* Receive-only tiers (Q65, MSK144, FST4, FST4W, JT65, WSPR). SLOCTOP decodes these
    and will not transmit them, so the tile reads visually as "listening" — a
    dashed edge and an RX slot label — rather than looking like a mode you can
    call CQ on. The guard itself is modes::tx_mode() in the engine; this is only
@@ -19258,6 +19302,10 @@ button.sat-chip:disabled {
   color: var(--state-good, #86f5a8);
   font-weight: 700;
 }
+.dv-link.connecting {
+  color: var(--state-warn, #e6c07b);
+  font-weight: 700;
+}
 .dv-body {
   display: grid;
   grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
@@ -19307,6 +19355,31 @@ button.sat-chip:disabled {
 }
 .dv-session {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.dv-levels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+.dv-level {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.dv-level .level-meter {
+  width: 100%;
+}
+.dv-udp {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-dim);
 }
 .dv-dock {
   display: flex;

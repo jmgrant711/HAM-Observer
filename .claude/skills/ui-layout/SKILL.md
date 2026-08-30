@@ -1,9 +1,9 @@
 ---
 name: ui-layout
-description: Use when building or modifying ANY Nexus UI — a new view, pane, dialog, pop-out, or responsive behavior — and when investigating a layout/sizing/clipping bug. Loads the pane-grid contract, the sizing decision tree, and the verification requirements from the 2026-07 layout overhaul.
+description: Use when building or modifying ANY SLOCTOP UI — a new view, pane, dialog, pop-out, or responsive behavior — and when investigating a layout/sizing/clipping bug. Loads the pane-grid contract, the sizing decision tree, and the verification requirements from the 2026-07 layout overhaul.
 ---
 
-# Nexus UI layout — the build procedure
+# SLOCTOP UI layout — the build procedure
 
 The 2026-07 overhaul killed a five-week class of sizing bugs (unreachable controls, blank-space
 hoarding, dead scrollbars). Those bugs came back repeatedly because each fix was a local patch
@@ -86,7 +86,7 @@ content wrapper inside `.pane-body` (the sanctioned place), never on the frame.
    of them.
    **THE SUPPORTED FLOOR IS 1024×768** (operator ruling, 2026-08-03: "i dont care about
    900x600, thats too low to care, people should buy something can can do at least
-   1024/768 or 1280"). Below that, do not contort a layout: Nexus is a station
+   1024/768 or 1280"). Below that, do not contort a layout: SLOCTOP is a station
    application sharing a screen with a radio, and designing for a window smaller than any
    shipping laptop costs density on every screen that matters. Smaller windows must still
    not TRAP the operator — nothing unreachable, no dead scrollbar — but a design is not

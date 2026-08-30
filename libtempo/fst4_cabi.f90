@@ -1,4 +1,4 @@
-! Nexus: C ABI wrapper for native FST4 decode, built on the vendored WSJT-X GPL
+! SLOCTOP: C ABI wrapper for native FST4 decode, built on the vendored WSJT-X GPL
 ! modem sources (lib/fst4 + fst4_decode.f90). Modelled on ft4_cabi.f90, not
 ! ft8_cabi.f90: like FT4, the WSJT-X FST4 decoder (fst4_decode::decode) is a clean
 ! self-contained OO decoder driven through a callback, with no nzhsym streaming
@@ -101,7 +101,7 @@ contains
   ! fmid/w50 (the Doppler-spread pair). fmid/w50 are dropped here — upstream only
   ! ever populates them from dopspread, which was a plotting aid gated on a
   ! `plotspec` marker file and is excised in the headless build, so both now carry
-  ! the -999.0 "not measured" sentinel. Nothing in Nexus consumes them.
+  ! the -999.0 "not measured" sentinel. Nothing in SLOCTOP consumes them.
   !-------------------------------------------------------------------------
   subroutine fst4_collect_cb(this, nutc, sync, nsnr, dt, freq, decoded, &
        nap, qual, ntrperiod, fmid, w50)

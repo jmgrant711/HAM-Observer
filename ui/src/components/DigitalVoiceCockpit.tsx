@@ -4,7 +4,8 @@
 // EchoLink) are invariant tokens.
 import { useEffect, useMemo, useState } from 'react'
 import { t } from '../i18n'
-import { dvCatalog, dvConnect, dvDisconnect, dvPtt, haltTx } from '../api'
+import { dvCatalog, dvConnect, dvDisconnect, dvLevels, dvPtt, haltTx } from '../api'
+import { LevelMeter } from './LevelMeter'
 import { withErrorToast } from '../toast'
 import type { AppSnapshot, DvDestination, DvKind, Settings } from '../types'
 
@@ -28,6 +29,8 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
   const [catalog, setCatalog] = useState<DvDestination[]>([])
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<string>('')
+  const [levels, setLevels] = useState({ tx: 0, rx: 0, udpRx: 0 })
+  const [busy, setBusy] = useState(false)
   const dv = snap.dv
   const linked = dv?.link === 'linked'
   const ptt = dv?.ptt === true
@@ -45,6 +48,29 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
       live = false
     }
   }, [kind])
+
+  useEffect(() => {
+    if (!linked) {
+      setLevels({ tx: 0, rx: 0, udpRx: 0 })
+      return
+    }
+    let live = true
+    const tick = () => {
+      void dvLevels()
+        .then((m) => {
+          if (live) setLevels({ tx: m.tx, rx: m.rx, udpRx: m.udpRx ?? 0 })
+        })
+        .catch(() => {
+          if (live) setLevels({ tx: 0, rx: 0, udpRx: 0 })
+        })
+    }
+    tick()
+    const id = window.setInterval(tick, 100)
+    return () => {
+      live = false
+      window.clearInterval(id)
+    }
+  }, [linked])
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -82,10 +108,17 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
     }
   }, [active, onSnap])
 
+  const startConnect = (id: string) => {
+    if (!id || busy) return
+    setBusy(true)
+    void withErrorToast(() => dvConnect(kind, id), t('dv.connect.failed'))
+      .then((s) => s && onSnap(s))
+      .finally(() => setBusy(false))
+  }
   const connect = () => {
     const id = picked || shown[0]?.id
     if (!id) return
-    void withErrorToast(() => dvConnect(kind, id), t('dv.connect.failed')).then((s) => s && onSnap(s))
+    startConnect(id)
   }
   const disconnect = () => {
     void dvDisconnect().then(onSnap).catch(() => {})
@@ -108,10 +141,12 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
     <main className="layout single dv-cockpit">
       <header className="dv-head">
         <h1>{KIND_LABEL[kind]}</h1>
-        <span className={`dv-link ${dv?.link ?? 'idle'}`}>
-          {dv?.link === 'linked'
+        <span className={`dv-link ${linked ? 'linked' : busy ? 'connecting' : (dv?.link ?? 'idle')}`}>
+          {linked
             ? t('dv.link.linked', { dest: dv.dest?.name ?? dv.dest?.id ?? '' })
-            : t('dv.link.idle')}
+            : busy
+              ? t('dv.link.connecting')
+              : t('dv.link.idle')}
         </span>
         {onOpenSettings && (
           <button type="button" className="dv-settings" onClick={() => onOpenSettings('voice-audio')}>
@@ -151,9 +186,7 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
                   onClick={() => setPicked(d.id)}
                   onDoubleClick={() => {
                     setPicked(d.id)
-                    void withErrorToast(() => dvConnect(kind, d.id), t('dv.connect.failed')).then(
-                      (s) => s && onSnap(s),
-                    )
+                    startConnect(d.id)
                   }}
                 >
                   <strong>{d.name}</strong>
@@ -166,7 +199,24 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
           </ul>
         </aside>
         <section className="dv-session">
-          <p className="dv-note">{dv?.note || t('dv.note.idle')}</p>
+          <p className="dv-note">
+            {busy ? t('dv.note.connecting') : dv?.note || t('dv.note.idle')}
+          </p>
+          <div className="dv-levels" role="group" aria-label={t('dv.meter.aria')}>
+            <div className="dv-level" title={t('dv.meter.rx.title')}>
+              <span>{t('dv.meter.rx')}</span>
+              <LevelMeter value={levels.rx} label={t('dv.meter.rx')} variant="compact" />
+            </div>
+            <div className="dv-level" title={t('dv.meter.tx.title')}>
+              <span>{t('dv.meter.tx')}</span>
+              <LevelMeter value={levels.tx} label={t('dv.meter.tx')} variant="compact" />
+            </div>
+          </div>
+          {linked && (
+            <p className="dv-udp" title={t('dv.meter.udp', { n: String(levels.udpRx ?? 0) })}>
+              {t('dv.meter.udp', { n: String(levels.udpRx ?? 0) })}
+            </p>
+          )}
           <div className="dv-heard">
             <h2>{t('dv.heard.title')}</h2>
             {(dv?.heard ?? []).length === 0 ? (
@@ -189,7 +239,7 @@ export function DigitalVoiceCockpit({ kind, snap, settings, onSnap, onOpenSettin
             {t('dv.disconnect')}
           </button>
         ) : (
-          <button type="button" className="od-chip" onClick={connect} disabled={!!missing || !picked}>
+          <button type="button" className="od-chip" onClick={connect} disabled={!!missing || !picked || busy}>
             {t('dv.connect')}
           </button>
         )}

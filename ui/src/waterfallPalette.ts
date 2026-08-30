@@ -25,8 +25,8 @@ import { useCallback, useEffect, useState } from 'react'
  * FT surfaces pass one. Everything else keeps reading and writing the bare master key, so
  * existing choices on those surfaces survive untouched and still move together.
  */
-export const WF_PALETTE_KEY = 'nexus.waterfall.palette'
-const WF_PALETTE_EVENT = 'nexus:wf-palette'
+export const WF_PALETTE_KEY = 'sloctop.waterfall.palette'
+const WF_PALETTE_EVENT = 'sloctop:wf-palette'
 
 /** The FT8/FT4 waterfall's palette scope. Its default is Turbo, independent of the master. */
 export const FT_PALETTE_SCOPE = 'ft'

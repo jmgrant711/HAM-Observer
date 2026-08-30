@@ -15,8 +15,8 @@
 //!
 //! # Honest context (recorded at the operator's direction to build this)
 //! TempoFast runs the same 3.75 s-class cadence ~3 dB deeper. FT2 is here for
-//! interop with the existing FT2 community — stations Nexus could not otherwise
-//! work because they are not running Nexus.
+//! interop with the existing FT2 community — stations SLOCTOP could not otherwise
+//! work because they are not running SLOCTOP.
 //!
 //! # Thread safety
 //! Not thread-safe; every entry serializes behind

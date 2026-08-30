@@ -1,13 +1,13 @@
-# Contributing to Nexus
+# Contributing to SLOCTOP
 
-Thanks for your interest in Nexus — an all-mode amateur radio operations center
+Thanks for your interest in SLOCTOP — an all-mode amateur radio operations center
 (FT8/FT4 digital with WSJT-X parity, CW, SSB phone, propagation intelligence,
 logging/awards, POTA/SOTA, Field Day) that also carries the experimental Tempo
 TempoFast/TempoDeep chat layer. Contributions of all kinds are welcome: code,
 documentation, bug reports, and especially **real on-air decode-rate data from
 the TempoFast/TempoDeep tiers** (more on that below).
 
-Nexus is maintained by KD9TAW
+SLOCTOP is maintained by KD9TAW
 &lt;kd9taw@protonmail.com&gt;. The canonical repo is
 <https://github.com/kd9taw/Nexus>; SourceForge mirrors it.
 
@@ -39,7 +39,7 @@ is how you check the file. Report what breaks.
 
 ## How the project is organized
 
-Nexus is a Cargo workspace (Rust 2021) plus a Vite/React/TypeScript UI and a
+SLOCTOP is a Cargo workspace (Rust 2021) plus a Vite/React/TypeScript UI and a
 Fortran/C/C++ modem. The workspace members (`Cargo.toml`) are:
 
 | Crate | Path | Responsibility |
@@ -175,7 +175,7 @@ Tauri bundle resource so the installer ships CAT control offline) and
 - **Run `cargo fmt`** — formatting is non-negotiable so diffs stay small.
 - **UI:** the build runs `tsc -b`, so it must typecheck. Match the existing
   style in `ui/src`.
-- **User-visible strings.** Nexus ships in English, and a small part of the UI now reads its
+- **User-visible strings.** SLOCTOP ships in English, and a small part of the UI now reads its
   text from a catalog so it can be translated later. If you touch one of the migrated files,
   put your string in `ui/src/i18n/en.ts` and call `t()` — a test will tell you if you forget.
   Everything else is still hardcoded English and that is fine; don't migrate a file you were
@@ -209,11 +209,11 @@ its own.
 
 ## License & Developer Certificate of Origin
 
-Nexus is licensed under **GPL-3.0-or-later** (full text in
+SLOCTOP is licensed under **GPL-3.0-or-later** (full text in
 [`COPYING`](COPYING)). By contributing, you agree that your contributions are
 licensed under **GPL-3.0-or-later**.
 
-Nexus derives from WSJT-X (Joe Taylor K1JT and the WSJT Development Group,
+SLOCTOP derives from WSJT-X (Joe Taylor K1JT and the WSJT Development Group,
 GPLv3) and bundles/links other free software — see [`NOTICE`](NOTICE) for the
 heritage and third-party licenses. Keep new dependencies license-compatible
 with GPLv3.
@@ -230,5 +230,5 @@ have the right to submit the contribution under the project's license.
 
 ---
 
-Welcome aboard, and 73. The fastest way to help Nexus cross the TempoFast/TempoDeep
+Welcome aboard, and 73. The fastest way to help SLOCTOP cross the TempoFast/TempoDeep
 remaining gate is to get it on the air and tell us what you hear.

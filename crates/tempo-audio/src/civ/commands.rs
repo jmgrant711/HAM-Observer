@@ -9,7 +9,7 @@
 
 use super::frame::{bcd_to_freq, freq_to_bcd, Frame};
 
-/// The Icom rigs Nexus knows how to drive natively over CI-V, with their factory-default
+/// The Icom rigs SLOCTOP knows how to drive natively over CI-V, with their factory-default
 /// CI-V bus address. (The address is user-changeable on the rig; the serial engine lets the
 /// operator override it, defaulting to these.)
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -96,7 +96,7 @@ impl Mode {
             _ => return None,
         })
     }
-    /// The canonical uppercase name Nexus/Hamlib use.
+    /// The canonical uppercase name SLOCTOP/Hamlib use.
     pub fn name(self) -> &'static str {
         match self {
             Mode::Lsb => "LSB",
@@ -512,7 +512,7 @@ pub fn parse_rf_power_raw(f: &Frame) -> Option<u16> {
 // Sub-commands: Po=0x11, SWR=0x12, ALC=0x13, COMP=0x14. Each reply is a 2-byte BCD raw
 // value 0–255 (same codec as the S-meter). The raw→engineering-unit conversions below are
 // the EXACT IC-9700 breakpoint tables Hamlib ships (rigs/icom/ic7300.c, the IC-9700 caps),
-// linearly interpolated and clamped at the ends — so Nexus matches the reference reading.
+// linearly interpolated and clamped at the ends — so SLOCTOP matches the reference reading.
 
 /// Po (RF power) meter sub-command.
 pub const METER_PO: u8 = 0x11;
@@ -633,7 +633,7 @@ mod tests {
     /// THE BYTE THAT SENT AN IC-7610 TO D1 FOREVER.
     ///
     /// `1A 06`'s first data byte is `00` for off and, on the multi-data-mode Icoms, WHICH data
-    /// mode for on. Nexus sent a hard `1`, so an operator with USB audio wired to D2 had the
+    /// mode for on. SLOCTOP sent a hard `1`, so an operator with USB audio wired to D2 had the
     /// radio moved back under them on every mode assert (report, 2026-08-19).
     #[test]
     fn data_mode_selects_the_operators_d_number() {

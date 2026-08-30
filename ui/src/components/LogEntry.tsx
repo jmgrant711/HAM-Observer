@@ -23,7 +23,7 @@ const FD_SECTION_CODES = new Set(
   ARRL_SECTIONS_BY_DIVISION.flatMap((d) => d.sections).map((s) => s.code),
 )
 
-// Manual-override band picker for logging a contact made on a radio NOT connected to Nexus
+// Manual-override band picker for logging a contact made on a radio NOT connected to SLOCTOP
 // (V/UHF especially). One ordered table drives BOTH directions so band and freq can never
 // disagree ("2m band / 14.2 MHz"): picking a band fills its representative in-band frequency,
 // typing a frequency snaps the band to the plan it lands in. Spans 160m through 23 cm; the
@@ -238,7 +238,7 @@ export function LogEntry({
   const [qrzBusy, setQrzBusy] = useState(false)
   const [allLog, setAllLog] = useState<LoggedQso[]>([])
   // Opt-in manual override (standard-log path only) for a contact made on a radio NOT
-  // connected to Nexus — e.g. a V/UHF rig. CLOSED = log the live rig + now, byte-identical
+  // connected to SLOCTOP — e.g. a V/UHF rig. CLOSED = log the live rig + now, byte-identical
   // to before this existed. OPEN = the operator sets band / freq / mode / UTC time by hand,
   // each field pre-filled from the current live/now value at the moment it's opened.
   const [overrideOpen, setOverrideOpen] = useState(false)
@@ -1193,7 +1193,7 @@ export function LogEntry({
         spellCheck
       />
 
-      {/* Opt-in override for a contact made on a radio not connected to Nexus (a V/UHF rig,
+      {/* Opt-in override for a contact made on a radio not connected to SLOCTOP (a V/UHF rig,
           say). Collapsed by default: the common "log the QSO I just made on the connected rig"
           flow is untouched. Open it to hand-enter band / freq / mode / UTC time. */}
       <div className="le-override">

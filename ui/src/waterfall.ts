@@ -209,7 +209,7 @@ export function traceHoldDecay(ms: number, tauMs: number): number {
  *     CW loud tone   +40dB   ceil=-55.0dBFS   PEAK->1.000
  *
  * That is the operator's report (2026-08-15): "on my FTDX10 I see big vertical spikes where the
- * voice is; on Nexus it seems like it's all smoothed out without the aggressive peaks." A
+ * voice is; on SLOCTOP it seems like it's all smoothed out without the aggressive peaks." A
  * hardware scope has a FIXED vertical scale, so loud draws tall. This restores that.
  *
  * 50 dB is chosen against real signal levels rather than taste: a +40 dB voice peak draws at
@@ -300,7 +300,7 @@ export function normalize(mag: number, floor: number, ceil: number): number {
  *
  * At the right-hand stop the old composition deleted a **-11 dB SNR** station — an ordinary,
  * comfortably decodable signal — rendering it bit-identical to the background on Operate,
- * RTTY, SSTV and every popped-out waterfall at once, because `nexus.waterfall.zero` is one
+ * RTTY, SSTV and every popped-out waterfall at once, because `sloctop.waterfall.zero` is one
  * app-wide key. The operator cannot see a station that stopped being drawn.
  *
  * And the old form was not merely large, it was DYNAMIC: the shift scaled with the parked
@@ -1132,7 +1132,7 @@ export function resolveColormap(palette: string, theme: string): ColormapName {
  * - A mac WSJT-X operator's muscle memory for "both" is ⌘-click (Qt swaps Ctrl/Cmd), so
  *   metaKey+left is 'both' too — accepted on every platform, harmless where ⌘ doesn't exist.
  *
- * ⚠️ Nexus once shipped left=TX / right=RX — its own invention, which moved the WRONG marker
+ * ⚠️ SLOCTOP once shipped left=TX / right=RX — its own invention, which moved the WRONG marker
  * for anyone arriving from either mainstream client. Do not "restore" it.
  *
  * Buttons other than left(0) and right(2) return null so middle-click and the mouse's

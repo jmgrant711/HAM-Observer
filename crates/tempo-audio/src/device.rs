@@ -75,7 +75,7 @@ pub(crate) type StreamErrSlot = std::sync::Arc<Mutex<Option<String>>>;
 /// the loop ever learned the stream was dead. `RadioLoop::step` only reopens the sound card when
 /// the SETTINGS change, so a stream killed by the OS — device unplugged, a CoreAudio topology
 /// change when a Bluetooth headset connects, or a codec that drops off the bus by itself (an
-/// USB codec was measured doing exactly this, 2.0–2.4 s after every open) — left Nexus
+/// USB codec was measured doing exactly this, 2.0–2.4 s after every open) — left SLOCTOP
 /// running with a blank waterfall, no decodes, no banner and no diagnosis. Recording the text
 /// here lets the loop raise the same banner a failed OPEN raises and arm the same retry, so the
 /// stream comes back by itself once the device does.
@@ -520,7 +520,7 @@ pub struct CpalBackend {
     /// chords between the modem's 12 kHz samples (~8 per cycle at 1.5 kHz); at a
     /// non-integer device ratio the chord's amplitude droop cycles, printing a
     /// periodic envelope RIPPLE onto what should be a flat constant-envelope FT8/FT4
-    /// signal (the beaded-waveform bug — Nexus vs WSJT-X, 2026-07-21). The polyphase
+    /// signal (the beaded-waveform bug — SLOCTOP vs WSJT-X, 2026-07-21). The polyphase
     /// windowed-sinc reconstructs the sinusoid faithfully, so the envelope stays flat
     /// like WSJT-X's. Stateful: carries filter history across `play` calls, so the
     /// continuous phone/monitor streams get no per-chunk seam either.
@@ -1021,7 +1021,7 @@ impl CpalBackend {
     /// installed, otherwise to the sound card. EXACTLY ONE of them, ever.
     ///
     /// ⚠️ THIS USED TO FEED BOTH, and that was a shipped transmit defect (2026-08-17 Flex audit,
-    /// finding #1051): the Flex configuration Nexus creates with its own one-click "Pair DAX audio"
+    /// finding #1051): the Flex configuration SLOCTOP creates with its own one-click "Pair DAX audio"
     /// button points `audio_out` at the "DAX TX" endpoint, so every native over arrived at the
     /// radio twice — two routes, two resampler states, two latencies — and if the operator's output
     /// device was the PC speakers instead, the modem tones played out loud in the room. The tee
@@ -1329,7 +1329,7 @@ mod tx_route_tests {
         }
     }
 
-    /// EXCLUSIVE, NOT PARALLEL (audit #1051). `play` fed BOTH routes, and Nexus's own one-click
+    /// EXCLUSIVE, NOT PARALLEL (audit #1051). `play` fed BOTH routes, and SLOCTOP's own one-click
     /// Flex pairing points the output device at the radio's "DAX TX" endpoint — so the same over
     /// arrived at the radio twice, by two paths with different rates and latencies. And with the
     /// output device left on speakers, every native over played out loud in the room.

@@ -310,7 +310,7 @@ function checkIssueCredits() {
   try {
     json = execFileSync(
       'gh',
-      ['issue', 'list', '--repo', 'kd9taw/Nexus', '--state', 'all', '--limit', '400', '--json', 'number,state,title'],
+      ['issue', 'list', '--repo', 'kd9taw/SLOCTOP', '--state', 'all', '--limit', '400', '--json', 'number,state,title'],
       { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
     )
   } catch (e) {
@@ -323,7 +323,7 @@ function checkIssueCredits() {
     .map((n) => byNumber.get(n))
     .filter((i) => i && i.state !== 'CLOSED')
     .map((i) => `#${i.number} "${i.title}" is ${i.state} — the CHANGELOG credits it as done in ${VERSION}`)
-  const missing = cited.filter((n) => !byNumber.has(n)).map((n) => `#${n} is not an issue in kd9taw/Nexus`)
+  const missing = cited.filter((n) => !byNumber.has(n)).map((n) => `#${n} is not an issue in kd9taw/SLOCTOP`)
 
   if (open.length || missing.length) {
     FAIL('CHANGELOG issue credits', [...open, ...missing],
@@ -339,7 +339,7 @@ function checkIssueCredits() {
 // 6. Prose that still names an older release
 // ---------------------------------------------------------------------------
 //
-// Narrow on purpose. Only strings that match a version Nexus HAS ACTUALLY TAGGED count, which is
+// Narrow on purpose. Only strings that match a version SLOCTOP HAS ACTUALLY TAGGED count, which is
 // what keeps `127.0.0.1` and "ADIF 3.1.4" out of the report. Release notes are excluded: they are
 // a point-in-time record, and so is a sentence like "fatal to Tempo before 0.19.6" — which is why
 // this is REVIEW and not FAIL. A human reads the line and decides.
@@ -397,7 +397,7 @@ function checkVersionProse() {
 // Is every manual chapter actually ON the live site?
 // ---------------------------------------------------------------------------
 //
-// The site's copy of the manual is synced by hand (`scripts/sync-manual.mjs` needs a Nexus
+// The site's copy of the manual is synced by hand (`scripts/sync-manual.mjs` needs a SLOCTOP
 // checkout, which no runner has), so it only moves when somebody remembers. It had drifted for
 // FOUR releases before anyone noticed, and what finally noticed was 1.7.6's release notes
 // advertising a Tempo chapter that 404'd on the live site — i.e. an operator following the

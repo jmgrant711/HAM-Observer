@@ -17,7 +17,7 @@
 //!   [`gate_check`] and the q-construct in [`gated_line`] — are the reason this module exists.
 //!   Every one of them is a documented APRS-IS obligation, not a preference.
 //!
-//! Nexus never gates internet→RF. That direction transmits unattended, which the alerts doctrine
+//! SLOCTOP never gates internet→RF. That direction transmits unattended, which the alerts doctrine
 //! forbids; nothing in this module can key a radio.
 //!
 //! References: <http://www.aprs-is.net/> — Connecting.aspx (login), javAPRSFilter.aspx (filters),
@@ -35,7 +35,7 @@ use super::packet::Tnc2;
 /// then callsign bytes are XORed into a 0x73E2 seed alternating high/low byte, masked to 15 bits.
 ///
 /// This is a *verification* code, not a secret: it is derivable from a public callsign by anyone,
-/// which is why it belongs in ordinary settings and not the keychain. Nexus computes it from the
+/// which is why it belongs in ordinary settings and not the keychain. SLOCTOP computes it from the
 /// operator's own configured callsign and never for anyone else's.
 pub fn passcode(call: &str) -> u16 {
     let base = call
@@ -73,7 +73,7 @@ pub fn login_line(call: &str, code: Option<u16>, app: &str, version: &str, filte
         Some(c) => c.to_string(),
         None => READ_ONLY_PASS.to_string(),
     };
-    let app = sanitize_token(app, "HamObserver");
+    let app = sanitize_token(app, "SLOCTOP");
     let version = sanitize_token(version, "0");
     let mut s = format!(
         "user {} pass {} vers {} {}",
@@ -183,11 +183,11 @@ impl FilterSpec {
 ///
 /// Not `qAR`. `qAR` advertises an iGate that can also deliver messages back to the station over
 /// RF; emitting it from a gate that never transmits asks the network to route traffic at us that
-/// we can never deliver. Nexus does not gate internet→RF at all, so `qAO` is the only correct
+/// we can never deliver. SLOCTOP does not gate internet→RF at all, so `qAO` is the only correct
 /// construct — see [`Q_GATED_BIDIRECTIONAL`] for the one it would use if that ever changed.
 pub const Q_GATED_RX_ONLY: &str = "qAO";
 
-/// The q-construct a **bidirectional** iGate appends. Unused: Nexus has no internet→RF path.
+/// The q-construct a **bidirectional** iGate appends. Unused: SLOCTOP has no internet→RF path.
 /// Present so the distinction is stated in the code rather than lost in a commit message.
 pub const Q_GATED_BIDIRECTIONAL: &str = "qAR";
 
@@ -351,7 +351,7 @@ pub const DUPE_WINDOW_SECS: i64 = 30;
 ///
 /// APRS-IS servers apply a 30-second window themselves, so this is belt-and-braces rather than a
 /// protocol obligation — Dire Wolf deliberately disabled its RF→IS duplicate check so the network
-/// could see every copy for coverage analysis. Nexus keeps one because a stuck digipeater or a
+/// could see every copy for coverage analysis. SLOCTOP keeps one because a stuck digipeater or a
 /// beacon looping through two paths otherwise spends the operator's callsign on traffic the server
 /// will discard anyway.
 #[derive(Debug, Clone)]
@@ -475,16 +475,16 @@ mod tests {
 
     #[test]
     fn login_line_read_only_needs_no_passcode() {
-        let s = login_line("kd9taw", None, "HamObserver", "0.21.1", "r/41.90/-87.60/150");
+        let s = login_line("kd9taw", None, "SLOCTOP", "0.21.1", "r/41.90/-87.60/150");
         assert_eq!(
             s,
-            "user KD9TAW pass -1 vers HamObserver 0.21.1 filter r/41.90/-87.60/150\r\n"
+            "user KD9TAW pass -1 vers SLOCTOP 0.21.1 filter r/41.90/-87.60/150\r\n"
         );
     }
 
     #[test]
     fn login_line_with_a_passcode_and_no_filter() {
-        let s = login_line("KD9TAW", Some(passcode("KD9TAW")), "HamObserver", "0.21.1", "  ");
+        let s = login_line("KD9TAW", Some(passcode("KD9TAW")), "SLOCTOP", "0.21.1", "  ");
         assert!(s.starts_with("user KD9TAW pass "));
         assert!(!s.contains("filter"), "no filter term when none is set");
         assert!(s.ends_with("\r\n"));
@@ -657,7 +657,7 @@ mod tests {
         assert!(s.contains(",qAO,KD9TAW:"), "{s}");
         assert!(
             !s.contains("qAR"),
-            "qAR advertises a message path back to RF that Nexus does not have: {s}"
+            "qAR advertises a message path back to RF that SLOCTOP does not have: {s}"
         );
     }
 

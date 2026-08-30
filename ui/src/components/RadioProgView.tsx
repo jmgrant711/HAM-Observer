@@ -85,9 +85,9 @@ const EXAMPLE_FREQ_MHZ = '146.940'
 const MODE_FM = 'FM'
 
 /** localStorage for the last 5 successful query origins (chips). */
-const RECENTS_KEY = 'nexus.program.recents.v1'
+const RECENTS_KEY = 'sloctop.program.recents.v1'
 /** localStorage flag: the operator dismissed the CHIRP how-to dialog. */
-const CHIRP_HOWTO_SEEN = 'nexus.program.chirpHowtoSeen.v1'
+const CHIRP_HOWTO_SEEN = 'sloctop.program.chirpHowtoSeen.v1'
 
 interface Recent {
   kind: 'grid' | 'city'
@@ -442,7 +442,7 @@ export function RadioProgView({ myGrid, catOk = false }: Props) {
     void exportChannels(channels, format, nameCap, attribution)
       .then((text) => {
         const stamp = new Date().toISOString().slice(0, 10)
-        const name = format === 'chirp' ? `nexus-chirp-${stamp}.csv` : `nexus-channels-${stamp}.csv`
+        const name = format === 'chirp' ? `sloctop-chirp-${stamp}.csv` : `sloctop-channels-${stamp}.csv`
         return saveTextToDownloads(name, text).then((path) => {
           pushToast(
             format === 'chirp'

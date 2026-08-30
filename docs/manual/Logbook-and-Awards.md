@@ -1,6 +1,6 @@
 # Logbook and Awards
 
-Nexus keeps a persistent ADIF logbook that drives offline award tracking, per-source confirmation accounting, five outbound upload connectors, two inbound confirmation syncs, and a shipped gamification layer called Journey — all from a single QSO record that survives restarts and round-trips cleanly through standard ADIF.
+SLOCTOP keeps a persistent ADIF logbook that drives offline award tracking, per-source confirmation accounting, five outbound upload connectors, two inbound confirmation syncs, and a shipped gamification layer called Journey — all from a single QSO record that survives restarts and round-trips cleanly through standard ADIF.
 
 ---
 
@@ -10,18 +10,18 @@ Every logged contact stores: callsign, Maidenhead grid, DXCC country, US state (
 
 The record also carries per-source upload state for each outbound connector (LoTW, eQSL, QRZ Logbook, ClubLog), two confirmation flags (`confirmed` and `award_confirmed` — see below), `credit_granted`, and `credit_submitted` vectors that mirror LoTW's CREDIT_GRANTED/CREDIT_SUBMITTED ADIF fields.
 
-**Every ADIF field survives an import.** Fields Nexus does not model (COUNTY, contest exchanges, QSL dates, and anything else another logger wrote) are preserved verbatim on the record and re-emitted on every export. Modelled fields are re-emitted in normalized form (trimmed, canonical case); a value too malformed to parse degrades to its field's empty state rather than aborting the import. IOTA is stored and displayed.
+**Every ADIF field survives an import.** Fields SLOCTOP does not model (COUNTY, contest exchanges, QSL dates, and anything else another logger wrote) are preserved verbatim on the record and re-emitted on every export. Modelled fields are re-emitted in normalized form (trimmed, canonical case); a value too malformed to parse degrades to its field's empty state rather than aborting the import. IOTA is stored and displayed.
 
 ---
 
 ## ADIF Import and Export
 
-Nexus implements ADIF v3.1.4 as a lossless round-trip. The fields Nexus models (including
+SLOCTOP implements ADIF v3.1.4 as a lossless round-trip. The fields SLOCTOP models (including
 the numeric DXCC entity, PROP_MODE/SAT_NAME for satellite credit, OPERATOR and
 STATION_CALLSIGN) serialize with correct ADIF tag names, length prefixes, and
 TIME_ON/TIME_OFF/QSO_DATE encoding — ADIF's 4-digit HHMM time form is accepted on import,
 and a record whose source carried no time of day is exported without a fabricated TIME_ON.
-Fields Nexus does not model are preserved verbatim per record and re-emitted on export, so
+Fields SLOCTOP does not model are preserved verbatim per record and re-emitted on export, so
 importing a master log from another logger loses nothing. App-specific upload state is
 carried in four `APP_TEMPO_UL_*` app-defined fields, so an exported ADIF file preserves the
 full sync state when re-imported.
@@ -56,7 +56,7 @@ POTA and SOTA references round-trip through standard ADIF field names (`MY_SIG`/
 
 Award bodies treat confirmation sources differently. The ARRL counts a DXCC contact only when confirmed via LoTW or a paper (bureau/direct) QSL card. eQSL is not an accepted DXCC confirmation source.
 
-Nexus enforces this distinction at the record level:
+SLOCTOP enforces this distinction at the record level:
 
 | Source | `confirmed` | `award_confirmed` |
 |---|---|---|
@@ -96,7 +96,7 @@ LoTW confirmation sync uses a two-pull flow that runs when you click Sync in the
 
 2. **Pull 2 — own-echo** (`qso_qsl=no`): fetches your own uploaded QSOs bounded by the oldest in-flight upload date, promoting Pending uploads to Accepted without scanning your entire logbook.
 
-This lets Nexus distinguish "never uploaded" from "uploaded, waiting on partner" — a distinction single-pull tools cannot make.
+This lets SLOCTOP distinguish "never uploaded" from "uploaded, waiting on partner" — a distinction single-pull tools cannot make.
 
 **LoTW upload** shells out to your installed TQSL binary with:
 ```
@@ -109,7 +109,7 @@ TQSL is auto-detected from OS default locations before falling back to `PATH`:
 - **macOS:** `/Applications/TrustedQSL/…`
 - **Linux:** `/usr/bin/tqsl`, `/usr/local/bin/tqsl`, `/opt/tqsl/bin/tqsl`
 
-You must install TQSL from the ARRL separately. Nexus does not bundle TQSL or manage Callsign Certificates. Upload is blocked until `lotw_station_location` is configured in Settings.
+You must install TQSL from the ARRL separately. SLOCTOP does not bundle TQSL or manage Callsign Certificates. Upload is blocked until `lotw_station_location` is configured in Settings.
 
 **Confirmation reconciliation** matches LoTW records to your logged QSOs by call (case-insensitive) + band (case-insensitive) + mode class (CW / Phone / Digital — so FT8, MFSK, and TempoFast all match the same Digital slot) + UTC day with ±1 day tolerance for midnight-boundary clock skew between the two operators. Reconcile only ever adds confirmation credit, never revokes it. Unmatched LoTW records are reported as OrphanConfirmation diagnostics.
 
@@ -119,7 +119,7 @@ You must install TQSL from the ARRL separately. Nexus does not bundle TQSL or ma
 
 **Callbook autofill:** on every log-entry form, blurring the callsign field silently triggers a QRZ lookup. If the lookup returns data, it fills name, QTH, grid, state, and country into blank fields only — it never overwrites something you have typed. An explicit **Lookup** button beside the callsign triggers a non-silent lookup with a toast on failure (it asks QRZ first, then falls through to HamQTH).
 
-QRZ lookup uses a session-key flow: Nexus logs in once and reuses the key for subsequent lookups without re-authenticating. Grid and state are subscriber-only on QRZ's free XML tier and will be `None` for non-subscribers; the UI toasts this limitation.
+QRZ lookup uses a session-key flow: SLOCTOP logs in once and reuses the key for subsequent lookups without re-authenticating. Grid and state are subscriber-only on QRZ's free XML tier and will be `None` for non-subscribers; the UI toasts this limitation.
 
 **QRZ Logbook push:** sends one ADIF record per QSO via HTTP POST to `https://logbook.qrz.com/api`. Push outcomes are classified: Ok/Replace → Accepted, Duplicate → Duplicate (benign), AUTH → AuthFail, FAIL + "duplicate" in the response body → Duplicate, other FAIL → Rejected. Every row in the Logbook table has a per-row push button (↥) for on-demand re-push.
 
@@ -135,7 +135,7 @@ ClubLog realtime push sends one ADIF record per QSO to `https://clublog.org/real
 
 HTTP response codes determine outcome: 200 + body → Ok/Modified/Duplicate, 400 → Rejected, 403 → AuthFail, 5xx → ServerError (no stamp, retryable).
 
-After a 403 (authentication suspended), Nexus sets a session-level flag that stops further auto-push attempts to avoid triggering ClubLog's IP-ban policy. Re-entering your credentials in Settings clears the flag.
+After a 403 (authentication suspended), SLOCTOP sets a session-level flag that stops further auto-push attempts to avoid triggering ClubLog's IP-ban policy. Re-entering your credentials in Settings clears the flag.
 
 Auto-push on log is controlled by `clublog_upload` (default: **off**). ClubLog integration requires a developer/app API key: official installer builds bundle one at build time, but it is never committed to the public GPLv3 repository — operators building from source must supply their own.
 
@@ -237,7 +237,7 @@ Journey is deliberately white-hat: there are no decaying streaks (the streak wid
 ## Limits / Not Yet
 
 - **Unmodelled ADIF fields ride along, but are not displayed.** COUNTY, contest exchanges and QSL dates survive import/export verbatim; they have no UI of their own yet.
-- **LoTW upload requires a separately installed TQSL** (from the ARRL). Nexus does not bundle TQSL or handle Callsign Certificate management.
+- **LoTW upload requires a separately installed TQSL** (from the ARRL). SLOCTOP does not bundle TQSL or handle Callsign Certificate management.
 - **QRZ grid and state** are subscriber-only on the free QRZ XML tier and will be absent for non-subscribers.
 - **ClubLog developer API key** is baked into official installer builds but never committed to the public GPLv3 source. Operators building from source must supply their own key via the build environment or Settings.
 - **eQSL InBox download** is a page-scrape that depends on the "Your ADIF log file has been built" HTML marker. A change in eQSL's page structure will break the extractor until an update ships.

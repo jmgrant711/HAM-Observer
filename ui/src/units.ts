@@ -34,7 +34,7 @@ export type UnitsSetting = 'auto' | 'metric' | 'imperial'
 export type Units = 'metric' | 'imperial'
 
 /** localStorage key the setting is mirrored to (App writes it on load/save). */
-export const UNITS_KEY = 'nexus.units'
+export const UNITS_KEY = 'sloctop.units'
 
 /**
  * A BCP-47 tag `Intl.Locale` will actually accept, from whatever the OS handed the webview.
@@ -91,7 +91,7 @@ export function setUnitsMirror(setting: string | null | undefined): void {
   const prev = readKey()
   writeKey(v)
   if (prev !== v && typeof window !== 'undefined') {
-    window.dispatchEvent(new Event('nexus-units-changed'))
+    window.dispatchEvent(new Event('sloctop-units-changed'))
   }
 }
 
@@ -102,10 +102,10 @@ export function useUnits(): Units {
   useEffect(() => {
     const on = () => setUnits(read())
     window.addEventListener('storage', on)
-    window.addEventListener('nexus-units-changed', on)
+    window.addEventListener('sloctop-units-changed', on)
     return () => {
       window.removeEventListener('storage', on)
-      window.removeEventListener('nexus-units-changed', on)
+      window.removeEventListener('sloctop-units-changed', on)
     }
   }, [])
   return units

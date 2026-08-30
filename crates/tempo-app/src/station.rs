@@ -39,7 +39,7 @@ fn log_file_stamp(path: &Path) -> Option<(std::time::SystemTime, u64)> {
 /// Canonical band key for the per-band worked indices.
 ///
 /// Lower-cased, because the band spellings that actually reach the log differ by
-/// source (Nexus writes "20m", a LoTW export "20M", and `parse_adif` passes BAND
+/// source (SLOCTOP writes "20m", a LoTW export "20M", and `parse_adif` passes BAND
 /// through verbatim), and with the band-plan's FM channel suffix stripped
 /// ("2m-fm" → "2m") since FM on 2 m is still 2 m for award purposes. The result is
 /// byte-identical to `propagation::Band::label()` for every band that crate models,
@@ -297,7 +297,7 @@ impl StationCore {
     /// WHY THIS EXISTS: one question — "what state is this call in?" — used to be answered by
     /// two different resolvers on the two sides of the same comparison. The heard side resolved
     /// it from the FCC index; the worked side could only read a logged ADIF STATE, and every
-    /// record Nexus generated hardcoded `state: None`. So a state could be worked and still
+    /// record SLOCTOP generated hardcoded `state: None`. So a state could be worked and still
     /// report as needed forever. Filling the record is what makes both sides read the same
     /// source. See [`Self::backfill_country`] — same shape, same reasons, same ordering.
     fn backfill_state(&mut self) {
@@ -361,7 +361,7 @@ impl StationCore {
     }
 
     /// Resolve a DXCC country for any logged record that lacks one (e.g. a log
-    /// loaded/imported from an ADIF without `COUNTRY`, or older Nexus records).
+    /// loaded/imported from an ADIF without `COUNTRY`, or older SLOCTOP records).
     /// No-op without a resolver; persists the log if anything changed. Run after
     /// load / import / resolver-set so the logbook + awards are country-complete.
     fn backfill_country(&mut self) {
@@ -650,7 +650,7 @@ impl StationCore {
     }
 
     /// Before any full-log rewrite ([`Logbook::save`]), pull back any records that
-    /// another writer — a second Nexus instance sharing this `log.adi`, since there
+    /// another writer — a second SLOCTOP instance sharing this `log.adi`, since there
     /// is no single-instance guard — appended to the file after we loaded it. Our
     /// in-memory copy is otherwise stale, and `save` would `rename()` a truncated
     /// log over the file, silently discarding those QSOs.

@@ -1,6 +1,6 @@
 //! N3FJP Field Day Contest Log — real-time QSO push over its TCP API.
 //!
-//! The club-network story: N3FJP runs the master Field Day log; Nexus is the
+//! The club-network story: N3FJP runs the master Field Day log; SLOCTOP is the
 //! digital (or any) station and pushes each contact in as it's logged, exactly
 //! like the classic WSJT-X→JTAlert→N3FJP bridge but native. Protocol per the
 //! official API docs (n3fjp.com/help/api.html): XML-ish `<CMD>…</CMD>` lines,
@@ -145,7 +145,7 @@ pub fn build_adddirect(q: &N3fjpQso) -> String {
     if !q.operator.is_empty() {
         s.push_str(&format!("<fldOperator>{}</fldOperator>", esc(&q.operator)));
     }
-    s.push_str("<fldComments>via Nexus</fldComments></CMD>");
+    s.push_str("<fldComments>via SLOCTOP</fldComments></CMD>");
     s
 }
 
@@ -386,7 +386,7 @@ mod tests {
     }
 
     /// #106 — the general (ACLog) push was sending only the contest fields, so every
-    /// report, name and power logged in Nexus vanished on the ACLog side.
+    /// report, name and power logged in SLOCTOP vanished on the ACLog side.
     #[test]
     fn adddirect_carries_the_general_fields_when_present() {
         let q = N3fjpQso {
@@ -441,7 +441,7 @@ mod tests {
              <fldMode>FT8</fldMode><fldFrequency>14.0740</fldFrequency>\
              <fldClass>2A</fldClass><fldSection>CT</fldSection>\
              <fldOperator>KD9TAW</fldOperator>\
-             <fldComments>via Nexus</fldComments></CMD>"
+             <fldComments>via SLOCTOP</fldComments></CMD>"
         );
         // An empty-string report is "absent", not an empty tag.
         let line = build_adddirect(&N3fjpQso {

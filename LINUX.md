@@ -1,4 +1,4 @@
-# Building & running Nexus on Linux
+# Building & running SLOCTOP on Linux
 
 The counterpart to [WINDOWS.md](WINDOWS.md). The apt line in
 [CONTRIBUTING.md](CONTRIBUTING.md) is enough to run `cargo test --workspace` — it installs the
@@ -8,7 +8,7 @@ too, and finding that out one missing package at a time is the reason this page 
 
 ## What you need
 
-Nexus's modem (`libtempo`) is **Fortran + C/C++ + FFTW**, built through CMake by
+SLOCTOP's modem (`libtempo`) is **Fortran + C/C++ + FFTW**, built through CMake by
 `tempo-fast-sys`'s build script. The shell is **Tauri v2**, so the app itself needs
 **WebKitGTK** and **GTK 3**. CAT and PTT go through Hamlib's `rigctld`.
 
@@ -90,7 +90,7 @@ system C library, so it needs the same minimum the `.deb` does.
 
 ## Cross-building the Windows installer from Linux
 
-`./scripts/build-windows-cross.sh` produces `Nexus.exe` and the NSIS installer using the MinGW-w64
+`./scripts/build-windows-cross.sh` produces `SLOCTOP.exe` and the NSIS installer using the MinGW-w64
 cross toolchain, with no MSYS2 and no Windows machine. It lists its own prerequisites
 (`gcc-mingw-w64-x86-64`, `g++-mingw-w64-x86-64`, `gfortran-mingw-w64-x86-64`, and the rest) and
 reports what is missing before it starts.

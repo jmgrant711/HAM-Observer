@@ -1,8 +1,8 @@
-# Nexus 1.7.5 — Nexus speaks German
+# SLOCTOP 1.7.5 — SLOCTOP speaks German
 
 *2026-08-20*
 
-**Deutsch.** Nexus can now run in German — the first language it has ever offered. Pick it in
+**Deutsch.** SLOCTOP can now run in German — the first language it has ever offered. Pick it in
 Settings ▸ Appearance ▸ Language, or just run it on a German Windows and it starts in German by
 itself. About 4,600 phrases: every settings page, the setup wizard, every dialog and every error
 message, and the whole of the operating chrome around them.
@@ -36,12 +36,12 @@ looks fine on your own waterfall while it does it. RTTY keys the carrier for the
 it wants running well under the rig's SSB rating. The ATU button appears only if your rig
 actually reports a tuner.
 
-**Two more things that were being asked for.** Nexus now keeps periodic logbook backups in a
+**Two more things that were being asked for.** SLOCTOP now keeps periodic logbook backups in a
 `backups/` folder beside your log — at most one a day, only when the log has actually changed,
 plus an immediate copy whenever a save is about to make the log *smaller*. And there is a
-diagnostic log you can attach to a bug report: `nexus-diag.log`, beside `ALL.TXT`, covering
+diagnostic log you can attach to a bug report: `sloctop-diag.log`, beside `ALL.TXT`, covering
 startup, the CAT and audio device open, updater checks and crashes, with passwords and API keys
-masked before anything is written. Until now Nexus wrote nothing at all about its own health, so
+masked before anything is written. Until now SLOCTOP wrote nothing at all about its own health, so
 "it won't start" reports arrived with nothing to look at.
 
 ## Fixes worth naming
@@ -52,12 +52,12 @@ masked before anything is written. Until now Nexus wrote nothing at all about it
 - **Saving in Settings no longer ends the contact you are working.**
 - **The CW speed slider now reaches a WinKeyer** while you are between overs.
 - **A logbook with accented or non-English text in it could load as empty** — and say nothing.
-- **Nexus could arrive in FT8 with the transmitter already armed** after leaving a manual mode.
-- **Nexus could fail to start with no window, no error and nothing to send.**
+- **SLOCTOP could arrive in FT8 with the transmitter already armed** after leaving a manual mode.
+- **SLOCTOP could fail to start with no window, no error and nothing to send.**
 - **Frequencies and coordinates typed with a comma decimal separator were read wrong.**
 - **The decode panes remember ten times as much**, so you can actually scroll back.
 - **OmniRig failing with "requires elevation"** now says what to do about it rather than showing
-  a bare `0x800702E4`: OmniRig is set to run as administrator and Nexus is not. Start OmniRig
+  a bare `0x800702E4`: OmniRig is set to run as administrator and SLOCTOP is not. Start OmniRig
   yourself and leave it running, or clear that flag on OmniRig.exe.
 
 The full list is in the [CHANGELOG](../CHANGELOG.md).

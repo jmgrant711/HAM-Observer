@@ -1,7 +1,7 @@
 # Release-endpoint drift — do the update feeds agree with the latest release?
 #
-# WHY THIS EXISTS (1.0.1, 2026-08-05). Nexus was released to GitHub and the
-# operator's own "Check for updates" button kept answering "Nexus 1.0.0 is
+# WHY THIS EXISTS (1.0.1, 2026-08-05). SLOCTOP was released to GitHub and the
+# operator's own "Check for updates" button kept answering "SLOCTOP 1.0.0 is
 # available". Nothing was broken in the build: the tag, the workflow, the
 # artifacts and the Tauri updater manifest were all correct and all said 1.0.1.
 # What was stale was the endpoint the IN-APP check actually reads --
@@ -92,7 +92,7 @@ jobs:
               raise RuntimeError(f"unreachable after {tries} tries: {url} ({last})")
 
           # --- the reference: what GitHub calls the latest release -----------------
-          rel = json.loads(get("https://api.github.com/repos/kd9taw/Nexus/releases/latest"))
+          rel = json.loads(get("https://api.github.com/repos/kd9taw/SLOCTOP/releases/latest"))
           tag = rel["tag_name"]                      # e.g. v1.0.1
           want = tag.lstrip("v")
           published = datetime.strptime(rel["published_at"], "%Y-%m-%dT%H:%M:%SZ") \
@@ -135,7 +135,7 @@ jobs:
           #
           #    PARSED THE SAME WAY THE APP PARSES IT -- crates/tempo-app/src/update.rs
           #    parse_latest_version(): platform_releases.windows.filename first, then
-          #    release.filename, and the version comes from the "Nexus_<ver>" token in
+          #    release.filename, and the version comes from the "SLOCTOP_<ver>" token in
           #    the FILENAME, not from the directory. Two traps live here, both hit while
           #    writing this check: `release` is often literally null (SF fills it per the
           #    requesting client's platform, so a Linux runner sees null while a browser
@@ -146,7 +146,7 @@ jobs:
               "https://sourceforge.net/projects/nexus-ham-radio/best_release.json"))
           fn = ((br.get("platform_releases") or {}).get("windows") or {}).get("filename") \
                or (br.get("release") or {}).get("filename") or ""
-          m = re.search(r"Nexus_(\d+\.\d+\.\d+)", fn)
+          m = re.search(r"SLOCTOP_(\d+\.\d+\.\d+)", fn)
           check("SourceForge best_release.json", m.group(1) if m else f"unparsed:{fn!r}",
                 "upload the installers to /home/frs/project/nexus-ham-radio/" + tag + "/,\n"
                 "     then set Default Download in the SF web UI (Files -> the .exe -> i ->\n"

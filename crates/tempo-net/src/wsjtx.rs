@@ -307,7 +307,7 @@ pub enum Inbound {
         send: bool,
     },
     /// **Decode (type 2)** — a decoded signal from an *upstream* decoder
-    /// (WSJT-X / JTDX / MSHV) that Tempo/Nexus consumes in companion mode. This
+    /// (WSJT-X / JTDX / MSHV) that Tempo/SLOCTOP consumes in companion mode. This
     /// is the same payload [`encode_decode`] writes, parsed back from the wire so
     /// a [`Decode`]-producing app can be used as a signal source.
     Decode {
@@ -323,13 +323,13 @@ pub enum Inbound {
         off_air: bool,
     },
     /// **QSOLogged (type 5)** — the operator logged a contact in the upstream
-    /// app (WSJT-X/JTDX/MSHV). In companion mode Nexus consumes this to log the
+    /// app (WSJT-X/JTDX/MSHV). In companion mode SLOCTOP consumes this to log the
     /// same QSO. Payload mirrors [`QsoLogged`] (the encode side); it is boxed to
     /// keep this enum small. `id` is the sender key; the contact is in the box.
     QsoLogged { id: String, qso: Box<LoggedQso> },
     /// **LoggedADIF (type 12)** — the upstream app emits the just-logged QSO as
     /// a raw ADIF record (the same text it appends to its `wsjtx_log.adi`).
-    /// Carried verbatim so Nexus can ingest it through its ADIF import path.
+    /// Carried verbatim so SLOCTOP can ingest it through its ADIF import path.
     LoggedAdif { id: String, adif: String },
     /// A datagram we recognized the header of but do not act on.
     Other { id: String, message_type: u32 },
@@ -736,7 +736,7 @@ mod tests {
 
     /// A QSOLogged (type 5) written by [`encode_qso_logged`] must parse back to
     /// an equivalent [`Inbound::QsoLogged`] — this is the companion-mode contract
-    /// that lets Nexus auto-log a contact the upstream app's operator confirmed.
+    /// that lets SLOCTOP auto-log a contact the upstream app's operator confirmed.
     /// The two `QDateTime`s must survive as the original Unix-second instants.
     #[test]
     fn parse_qso_logged_roundtrip() {
@@ -790,7 +790,7 @@ mod tests {
         }
     }
 
-    /// LoggedADIF (type 12) carries the raw ADIF record verbatim so Nexus can
+    /// LoggedADIF (type 12) carries the raw ADIF record verbatim so SLOCTOP can
     /// import it. Build one the way WSJT-X does (id + ADIF string) and parse it.
     #[test]
     fn parse_logged_adif() {

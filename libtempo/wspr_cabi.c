@@ -1,4 +1,4 @@
-/* Nexus: C ABI wrapper for native WSPR ENCODE.
+/* SLOCTOP: C ABI wrapper for native WSPR ENCODE.
  *
  * The decode half lives in the vendored wsprd.c (wspr_decode_core, converted from
  * upstream's main()). This file is the transmit half, and it is a thin shim: the
@@ -8,7 +8,7 @@
  * share one symbol generator and cannot drift apart — the same arrangement Q65 and
  * FST4 ended up with.
  *
- * Nexus-owned, kept OUT of the vendored tree so the WSJT-X sources stay pristine.
+ * SLOCTOP-owned, kept OUT of the vendored tree so the WSJT-X sources stay pristine.
  *
  * ⭐ WSPR IS NOT A QSO MODE. The 50-bit payload carries exactly "CALL GRID DBM"
  * and nothing else — no exchange, no free text, no addressing. Transmitting it is

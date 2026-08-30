@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build-manual-images.py — turn raw Nexus screen captures into manual images.
+"""build-manual-images.py — turn raw SLOCTOP screen captures into manual images.
 
 Deterministic and re-runnable: point it at a directory of captures and it writes
 docs/img/manual/*.webp. Re-run it after a recapture and only the changed files move.

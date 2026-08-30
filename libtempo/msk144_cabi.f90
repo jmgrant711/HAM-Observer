@@ -1,4 +1,4 @@
-! Nexus: C ABI wrapper for native MSK144 decode, built on the vendored WSJT-X GPL
+! SLOCTOP: C ABI wrapper for native MSK144 decode, built on the vendored WSJT-X GPL
 ! modem sources (mskrtd + the msk144/msk40 family).
 !
 ! MSK144 is the METEOR-SCATTER mode: 72 ms frames (NSPM=864 samples @ 12 kHz)

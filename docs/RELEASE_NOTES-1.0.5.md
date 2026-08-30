@@ -1,4 +1,4 @@
-# Nexus 1.0.5 — your contacts reach your logger, four characters of grid go on the air, and a transmit watchdog that actually runs
+# SLOCTOP 1.0.5 — your contacts reach your logger, four characters of grid go on the air, and a transmit watchdog that actually runs
 
 *2026-08-08*
 
@@ -14,7 +14,7 @@ other end. Neither showed you an error.
 
 ## Logging — your contacts were not reaching N1MM+, HRD or Log4OM
 
-**Only Field Day contacts were ever sent.** Nexus speaks the WSJT-X UDP protocol on 2237,
+**Only Field Day contacts were ever sent.** SLOCTOP speaks the WSJT-X UDP protocol on 2237,
 and this is exactly why it was so hard to spot: the connection looked alive. N1MM's WSJT
 window filled up with decodes, status arrived, everything read as working. But the one
 message a logger actually writes a contact from was only ever sent for Field Day. Every
@@ -39,13 +39,13 @@ grid at all, so it had nothing to auto-reply to and the contact stalled on their
 for a reason that looked like nothing whatsoever on yours. Your CQ was always fine, since
 that path already trimmed it, so this only bit once you answered somebody.
 
-Nexus sends four characters now, the same as WSJT-X. Your settings and your log keep all
+SLOCTOP sends four characters now, the same as WSJT-X. Your settings and your log keep all
 six: a six-character locator is correct in both, and it is only what leaves the antenna
 that is cut. Reported by kr4fqg.
 
 **A plain click on the waterfall was moving your transmit frequency too.** The hint under
 the waterfall says left-click sets RX, Shift or right sets TX, Ctrl sets both — and that
-is what WSJT-X does. A plain left click in Nexus moved both markers, so clicking to listen
+is what WSJT-X does. A plain left click in SLOCTOP moved both markers, so clicking to listen
 to someone also moved you on top of them. The only way to stop it was switching Hold Tx
 Freq on, which is a workaround for a bug rather than what that switch is for.
 
@@ -55,14 +55,14 @@ akhepcat.
 
 ---
 
-## Transmit safety — a station Nexus had given up on stayed armed
+## Transmit safety — a station SLOCTOP had given up on stayed armed
 
-When you call a station in FT8 or FT4 and it never answers, Nexus stops calling after
+When you call a station in FT8 or FT4 and it never answers, SLOCTOP stops calling after
 eight overs. It kept the QSO open while it waited, which is what you want. But the TX
 watchdog — the six-minute limit that exists to stop an unattended radio — was only checked
 at the moment an over was being built, and a held-back over is not built. The clock was
 never looked at. So the QSO sat there armed with Enable TX still lit, and if that station
-was decoded again later, minutes or hours, Nexus answered it without you touching
+was decoded again later, minutes or hours, SLOCTOP answered it without you touching
 anything.
 
 On the shipping defaults the give-up always came first — eight FT8 overs is four minutes
@@ -70,7 +70,7 @@ against a six-minute watchdog — so on a called station the watchdog could not 
 It now runs while a station is being held back, so the six minutes you set is the six
 minutes you get, and TX disarms when it expires.
 
-Nothing about the message sequence, slot timing or when Nexus decides to stop calling has
+Nothing about the message sequence, slot timing or when SLOCTOP decides to stop calling has
 changed. If you are simply monitoring with TX armed and waiting for a decode you are
 unaffected — the watchdog still does not start until there is something it is holding
 back.
@@ -89,7 +89,7 @@ to reach it.** Your stored setting is exactly what it was. Check it is where you
 before you work anyone.
 
 While that was being fixed, two other things went with it. Moving Pwr only affected audio
-Nexus had not generated yet, and it generates well ahead — an FT8 over is built and queued
+SLOCTOP had not generated yet, and it generates well ahead — an FT8 over is built and queued
 in one go, all thirteen seconds of it — so the level was already baked into everything
 waiting to go out. Hold Tune, move the slider, and the rig's ALC sat where it was for
 several seconds before catching up, which makes it very easy to overshoot into compression
@@ -105,8 +105,8 @@ Reported by g0fqb, who also found the cause.
 
 ## Your files — recordings and SSTV pictures moved
 
-Recordings now go to **Documents ▸ Nexus ▸ Recordings**, and received SSTV images to
-**Pictures ▸ Nexus SSTV**. Both used to sit in Nexus's own configuration folder, which is
+Recordings now go to **Documents ▸ SLOCTOP ▸ Recordings**, and received SSTV images to
+**Pictures ▸ SLOCTOP SSTV**. Both used to sit in SLOCTOP's own configuration folder, which is
 hidden, is not the same place for a second radio, and is not somewhere anyone thinks to
 look. Several people concluded recording was simply broken, and they were reasonable to.
 Pictures somebody sent you are worth being able to find, open and share without going
@@ -115,7 +115,7 @@ through the app.
 **Your existing SSTV gallery comes with you.** The first time you start this version the
 images and their index are moved across, so the gallery looks exactly as it did — nothing
 stranded, nothing to re-import. Recordings you already have are left where they are rather
-than moved out from under you; only new ones go to Documents. If Windows cannot tell Nexus
+than moved out from under you; only new ones go to Documents. If Windows cannot tell SLOCTOP
 where your Documents or Pictures folders are, it carries on using the old location rather
 than guessing.
 
@@ -143,7 +143,7 @@ did. Off a known watering hole it still says Digital rather than inventing a mod
 
 **USB and LSB no longer read as different modes** on the new-band and new-mode badges —
 ADIF says they are both SSB. FM and AM stay separate, and FT4 stays separate from FT8.
-Old imports carrying a band Nexus could not recognise no longer show a permanent "new
+Old imports carrying a band SLOCTOP could not recognise no longer show a permanent "new
 band" badge. Entities were already right: European Russia, Asiatic Russia, Kaliningrad and
 Franz Josef Land are four separate DXCC entities and always were.
 
@@ -157,7 +157,7 @@ mouse was overshooting got no change and no reason why.
 
 **macOS: CAT could fail even with Hamlib installed.** An app launched from Finder or the
 Dock gets a fixed `PATH` that does not include Homebrew or MacPorts, so `rigctld` was
-invisible to Nexus while working fine from Terminal. Those directories are checked now.
+invisible to SLOCTOP while working fine from Terminal. Those directories are checked now.
 
 **The Linux downloads say which Linux they need.** Both PC Linux files require Ubuntu
 24.04 or newer (`ldd --version` to check) and nothing said so — on anything older the

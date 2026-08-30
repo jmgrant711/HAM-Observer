@@ -247,7 +247,7 @@ export interface PanelLayout<P extends string> {
 
 /** A view's panel vocabulary: its storage namespace plus the coercion whitelist. */
 export interface PanelVocabulary<P extends string> {
-  /** View id — the `<view>` in `nexus.panels.<view>.<instance>`. */
+  /** View id — the `<view>` in `sloctop.panels.<view>.<instance>`. */
   readonly view: string
   /** Every panel this view can hide. The controls on this cockpit's stop-line census are
    *  deliberately absent — NOT "TX chrome", which is a wider and falsified claim: `voiceKeyer`
@@ -264,15 +264,15 @@ export function emptyPanelLayout<P extends string>(): PanelLayout<P> {
   return { v: 1, state: {}, share: {} }
 }
 
-/** `nexus.panels.<view>.<instance>` — one record per SURFACE (see windowScope).
+/** `sloctop.panels.<view>.<instance>` — one record per SURFACE (see windowScope).
  *
  *  Built here rather than via `surfaceKey`, and deliberately: this key shipped in 0.15.0
- *  ALREADY suffixed on the main window (`nexus.panels.operate.main`), so for it the
+ *  ALREADY suffixed on the main window (`sloctop.panels.operate.main`), so for it the
  *  byte-identical-across-upgrade string is the SUFFIXED one. Every other per-surface key
  *  predates instances and must stay bare on `main`, which is the rule `surfaceKey`
  *  encodes. Routing this key through it would rename it and lose saved layouts. */
 export function panelStorageKey(view: string, instance?: string): string {
-  return `nexus.panels.${view}.${instance ?? windowInstance()}`
+  return `sloctop.panels.${view}.${instance ?? windowInstance()}`
 }
 
 /**
@@ -324,9 +324,9 @@ export function savePanelLayout<P extends string>(key: string, layout: PanelLayo
 
 /** The app-global pop-out flag this record replaces. Still written by the torn-off
  *  waterfall window as its open/close signal until Step 4's real window event lands. */
-export const WATERFALL_DETACHED_KEY = 'nexus.waterfall.detached'
+export const WATERFALL_DETACHED_KEY = 'sloctop.waterfall.detached'
 /** Marker so the bridge below runs exactly once, ever (migrateChaseDefault idiom). */
-const WATERFALL_MIGRATED_KEY = 'nexus.panels.wfDetached.v1'
+const WATERFALL_MIGRATED_KEY = 'sloctop.panels.wfDetached.v1'
 
 /**
  * One-time bridge: an operator whose waterfall was popped out when this record landed

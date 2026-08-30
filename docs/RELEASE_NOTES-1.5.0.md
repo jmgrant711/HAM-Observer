@@ -1,4 +1,4 @@
-# Nexus 1.5.0 — Meteor scatter you can see
+# SLOCTOP 1.5.0 — Meteor scatter you can see
 
 *2026-08-16*
 
@@ -23,7 +23,7 @@ Graph, the way WSJT-X draws it: seconds across one T/R period, a green power tra
 ping is a spike you can watch land, the current period above the previous one so a ping that
 just ended stays readable, and a marker with the callsign at each decode.
 
-**Pings decode while the period is still running.** Nexus used to decode once at the boundary,
+**Pings decode while the period is still running.** SLOCTOP used to decode once at the boundary,
 so you watched a silent screen for fifteen seconds and then got history. A ping now reaches
 the decode list about two seconds after it lands, and the old DT column reads as **T** — the
 time of the ping within the period, which on meteor scatter is information, not clock error,
@@ -53,7 +53,7 @@ roster entry is just a roster entry; "Make active" stays the deliberate act.
 **The Mac side got a real pass.** Serial ports no longer show twice (the tty twin of each
 cu port could hang a CAT probe waiting for a modem line no radio asserts), a rigctld that
 cannot actually run is skipped for one that can instead of leaving CAT dead with no
-diagnosis, and Nexus builds from source on Apple Silicon out of the box — linker paths and
+diagnosis, and SLOCTOP builds from source on Apple Silicon out of the box — linker paths and
 test suite included.
 
 ## Satellites

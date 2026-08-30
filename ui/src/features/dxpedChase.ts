@@ -12,7 +12,7 @@ import type { DxpedWindow, WorkableCard } from '../types'
 import { durableGet, durableSet } from './durableStore'
 import { t } from '../i18n'
 
-const KEY = 'nexus.dxped.chasing'
+const KEY = 'sloctop.dxped.chasing'
 const CHASE_BEEP_HZ = 590
 /** A band counts as "modelled open" at this hourly score (propViz OPEN_THRESHOLD). */
 const OPEN_THRESHOLD = 0.3

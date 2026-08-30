@@ -34,7 +34,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Nexus version, both stations if you know it
+      label: SLOCTOP version, both stations if you know it
       placeholder: "0.21.5 here, 0.21.0 at the other end"
     validations:
       required: true
@@ -100,7 +100,7 @@ body:
     id: numbers
     attributes:
       label: Reported SNR and dT
-      description: As Nexus showed them. If decode rate varied, say roughly how many slots in how many.
+      description: As SLOCTOP showed them. If decode rate varied, say roughly how many slots in how many.
       placeholder: "-14 dB, dT +0.1. Around 8 of 10 slots."
     validations:
       required: false

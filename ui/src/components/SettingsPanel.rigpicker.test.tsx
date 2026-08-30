@@ -187,7 +187,7 @@ describe('the basis rule: a row exists only where the backend says there is ONE 
   it('⭐ every listed model declares serial_rate_min == serial_rate_max', () => {
     // The rule itself. A range — however narrow, however low its max — is not evidence: Hamlib
     // does not enforce it (model 3085 opens clean at 115,200 against a declared max of 19,200)
-    // and Nexus drives Icoms past it on purpose for the native CI-V scope.
+    // and SLOCTOP drives Icoms past it on purpose for the native CI-V scope.
     for (const [model] of entries) {
       const c = CAPS.get(model)
       expect({ model, declared: c ? `${c.min}..${c.max}` : 'not in the catalog caps' }).toEqual({
@@ -324,7 +324,7 @@ describe('a listed rig gets its one rate, whatever the box said before', () => {
 
 describe('an unlisted rig is never touched — the trade this round chose, and the ladder is its other half', () => {
   // ⭐ THE TRADE, written down. Every rig below had a row derived from its manual and lost it.
-  // A radio with a real baud MENU has no fact behind it that this code can read, so Nexus now
+  // A radio with a real baud MENU has no fact behind it that this code can read, so SLOCTOP now
   // keeps whatever is set and `baud_ladder.rs` finds a working rate empirically. The cost is
   // that a fresh install can sit on 38,400 against a radio that is not on it; the gain is that
   // no operator's working setting is ever overwritten by a transcription error.
@@ -382,7 +382,7 @@ describe('an unlisted rig is never touched — the trade this round chose, and t
   })
 
   it('the two Icoms whose caps are stale stay unlisted, as they always had to', () => {
-    // 3085 IC-705: caps 4800..19200, but 115,200 is its CI-V USB default AND what Nexus's own
+    // 3085 IC-705: caps 4800..19200, but 115,200 is its CI-V USB default AND what SLOCTOP's own
     // native scope requires. 3092 IC-7760: caps 300..19200, menu goes to 115,200/Auto. Neither
     // is `min == max`, so the basis rule excludes them without needing to know any of that.
     for (const model of [3085, 3092]) {

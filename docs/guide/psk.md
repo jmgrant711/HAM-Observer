@@ -107,7 +107,7 @@ The procedure is the reason Tune and Power sit in this header:
 2. Wind **Power** back until the rig's ALC meter barely moves.
 3. Press **Tune** again to stop.
 
-Nexus keys at a modest drive by default and the dock repeats the reminder, but the setting is
+SLOCTOP keys at a modest drive by default and the dock repeats the reminder, but the setting is
 yours — there is no automatic ALC compensation, on purpose. A guess would be a wrong guess on
 somebody's rig.
 
@@ -131,7 +131,7 @@ Normal is USB, the convention this section uses throughout.
 - **No dedicated PSK settings beyond the receive default.** There is one option
   ([Settings ▸ Digital ▸ PSK](settings-reference.md#psk)): whether the decoder arms itself when
   the screen opens. Everything else is on this screen.
-- **QPSK31's absolute rotation sense is not bench-confirmed.** Loopback proves Nexus agrees
+- **QPSK31's absolute rotation sense is not bench-confirmed.** Loopback proves SLOCTOP agrees
   with itself, which is not the same as agreeing with the rest of the world. If you work a
   QPSK31 station with another program and the polarity is backwards, the **Rev** toggle is the
   fix and a bug report is very welcome.

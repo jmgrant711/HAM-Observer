@@ -1,6 +1,6 @@
-# Nexus: the whole ham radio station in one modern app
+# SLOCTOP: the whole ham radio station in one modern app
 
-**Nexus** is a free, open-source amateur radio operations center. Digital, phone,
+**SLOCTOP** is a free, open-source amateur radio operations center. Digital, phone,
 CW, APRS, satellites, propagation, logging and awards in one modern app, built for
 everyone from a new Technician making a first FT8 contact to a DXCC Honor Roll
 chaser. Windows, macOS (Apple Silicon), Linux and Raspberry Pi. GPL-3.0, built in Rust.
@@ -9,7 +9,7 @@ chaser. Windows, macOS (Apple Silicon), Linux and Raspberry Pi. GPL-3.0, built i
 &nbsp;·&nbsp; [Source](https://github.com/kd9taw/Nexus)
 &nbsp;·&nbsp; [hamradiotools.io](https://hamradiotools.io)
 
-> **Nexus left beta at 1.0.0, and here is what that claims.** The FT8/FT4 core
+> **SLOCTOP left beta at 1.0.0, and here is what that claims.** The FT8/FT4 core
 > is the production tier: over a thousand automated tests, wire formats pinned by
 > test, field-verified end to end on a Yaesu FTDX10 and FT-991A and on native-CI-V
 > Icom. APRS is on the air with its internet feed and receive-only iGate confirmed
@@ -24,7 +24,7 @@ chaser. Windows, macOS (Apple Silicon), Linux and Raspberry Pi. GPL-3.0, built i
 
 ## Why it exists
 
-Four problems, stated as problems. Nexus ships an answer to each, and where an
+Four problems, stated as problems. SLOCTOP ships an answer to each, and where an
 answer is partial this says so.
 
 ### 1. Every failure looks like silence
@@ -33,7 +33,7 @@ A dead band, a deaf receiver, the wrong sound card, a two-second clock error, a
 missing tone, a radio parked on the wrong frequency: they all present identically,
 as nothing happening. That is where people give up.
 
-Nexus names the fault instead. The APRS readout says *"on 144.174 USB, APRS needs
+SLOCTOP names the fault instead. The APRS readout says *"on 144.174 USB, APRS needs
 144.390 FM"* and puts a Tune button beside it, judged against the channel **you**
 selected so 144.800 in Europe is correct rather than a warning. A closed squelch
 is reported separately from a dead capture device, because only one of them is a
@@ -46,7 +46,7 @@ its age, so a count from six minutes ago cannot assert something about now.
 Cluster and skimmer feeds are global. A superstation on a mountain hearing a rare
 one says little about what your antenna reaches from your yard.
 
-Nexus scores openings on receivers near **you**, and every Needed row shows who
+SLOCTOP scores openings on receivers near **you**, and every Needed row shows who
 nearby actually heard the station and when, so you know the path is real before
 you call. On 2 m and 4 m a single genuine path past 700 km opens a band, because a
 tropo or aurora opening is often one distant station rather than a crowd; 6 m asks
@@ -103,8 +103,8 @@ to WSJT-X's behaviour and checked against a 207-row parity matrix, plus **Q65,
 FST4, FST4W, MSK144, JT65 and WSPR**, each keeping its own operating rhythm rather
 than inheriting FT8's. Add RTTY, SSTV, APRS, CW, SSB and FM, and the two Tempo
 tiers. Every waveform that gained transmit was verified by generating a
-transmission in Nexus and having **stock WSJT-X decode it**, rather than by testing
-Nexus against its own decoder.
+transmission in SLOCTOP and having **stock WSJT-X decode it**, rather than by testing
+SLOCTOP against its own decoder.
 
 **A decoder you can check.** Built from WSJT-X's own DSP sources, tracking upstream
 3.0.2. On identical recorded audio its floor measures **−21.3 dB against stock
@@ -124,7 +124,7 @@ by what they are, with a ring saying whether your own antenna heard them or the
 internet did. Click one for what the symbol means in words, distance and bearing,
 the digipeater path and decoded weather readings. Connect to APRS-IS to see what
 the wider network reports near you, and run a **receive-only iGate** to contribute
-what you hear. Nexus never gates internet traffic back onto the air.
+what you hear. SLOCTOP never gates internet traffic back onto the air.
 
 **Up to three radios, routed by band and mode.** A band alone is not fine enough
 when two rigs cover 2 m. Send 2 m weak-signal digital to one and 2 m FM and APRS
@@ -181,5 +181,5 @@ Setup questions and general discussion belong in
 
 ---
 
-*Nexus is GPL-3.0-only. Not affiliated with ARRL, the WSJT project, or any rig
+*SLOCTOP is GPL-3.0-only. Not affiliated with ARRL, the WSJT project, or any rig
 manufacturer. Built by KD9TAW.*

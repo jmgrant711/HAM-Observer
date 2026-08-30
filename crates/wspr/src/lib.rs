@@ -8,7 +8,7 @@
 //!
 //! # ⭐ This decoder was a PROGRAM
 //! WSJT-X has no library-shaped WSPR decoder — it runs the `wsprd` **executable**
-//! as a subprocess. Nexus converted `main()` into `wspr_decode_core()`; every
+//! as a subprocess. SLOCTOP converted `main()` into `wspr_decode_core()`; every
 //! piece of the program shell that was removed carries a `MODIFIED FOR NEXUS`
 //! block in `wsprd.c`. That history matters when reading the state manifest: a
 //! static a run-once-and-exit program could leave in any state is one a

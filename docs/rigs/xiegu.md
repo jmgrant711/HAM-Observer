@@ -7,7 +7,7 @@
 
 Xiegu rigs connect over **Serial (USB / COM)** and speak Icom-style CI-V, so
 Hamlib drives them through its Icom-family backend. They are Icom-*style*, not
-Icoms, and Nexus stopped treating them as Icoms where it matters: a failed
+Icoms, and SLOCTOP stopped treating them as Icoms where it matters: a failed
 **Test CAT** no longer quotes an Icom rig menu at you, and no longer offers
 Icom's USB driver for a Silicon Labs or WCH bridge chip. It names the cure it
 can be sure of — the **Baud** field here in Settings — and leaves the rest to
@@ -71,7 +71,7 @@ interface your cable gives you.
 
 ## Baud
 
-The Xiegu CI-V family runs at **19200**. Nexus's default for a new radio is
+The Xiegu CI-V family runs at **19200**. SLOCTOP's default for a new radio is
 38400, and at 38400 the rig never answers — `rigctld` connects and the radio
 stays silent. Picking the **G90** sets 19200 for you; on the other models
 **check the Baud field after you pick the model** and set it to 19200 if it
@@ -83,7 +83,7 @@ answered on.
 
 ---
 
-## What Nexus does automatically per section
+## What SLOCTOP does automatically per section
 
 Xiegu uses the Icom CI-V command set, so mode handling matches Icom:
 
@@ -92,7 +92,7 @@ Xiegu uses the Icom CI-V command set, so mode handling matches Icom:
 - **Phone (SSB)** → **USB** above 10 MHz, **LSB** below.
 - **CW** → **CW** on the CAT keyer; **USB/LSB** on the soundcard keyer.
 
-If a particular Xiegu firmware rejects the data submode, Nexus falls back rather
+If a particular Xiegu firmware rejects the data submode, SLOCTOP falls back rather
 than looping — plain USB still passes FT8 audio, though the rig's own DSP (NR/NB)
 may interfere with decodes if left on.
 

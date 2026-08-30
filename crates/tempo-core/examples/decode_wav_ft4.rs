@@ -1,5 +1,5 @@
-//! Nexus-as-configured FT4 decoder CLI — the FT4 half of the parity lab, for
-//! measuring Nexus decoder changes on identical audio. DEV-ONLY: this is an
+//! SLOCTOP-as-configured FT4 decoder CLI — the FT4 half of the parity lab, for
+//! measuring SLOCTOP decoder changes on identical audio. DEV-ONLY: this is an
 //! `example`, never shipped.
 //!
 //! Mirrors `decode_wav_ft8.rs` so the two are comparable, with three FT4-specific

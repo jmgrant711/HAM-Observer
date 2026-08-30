@@ -17,7 +17,7 @@ import type { View } from './registry'
  * Resolve the view the main window boots on. Precedence (each step validated):
  *  1. a `#hash` deeplink — an explicit hash is a stronger intent than a restore;
  *  2. legacy deeplinks for merged sections (`propagation` / `map` → `connect`);
- *  3. the persisted `nexus.view` from last session;
+ *  3. the persisted `sloctop.view` from last session;
  *  4. the active profile's landing view.
  * A hash or persisted id is honored only if it is a section THIS build renders
  * (`sectionIds` — the live registry) and the feature is enabled; anything else —
@@ -36,7 +36,7 @@ export function resolveBootView(
   return landing
 }
 
-/** Clamp the persisted `nexus.workspace` operate mode. Unknown values — including
+/** Clamp the persisted `sloctop.workspace` operate mode. Unknown values — including
  * the retired 'connect' area (Connect is a global view now) — open on FT8/FT4. */
 export function coerceArea(v: string | null): 'dx' | 'msg' {
   return v === 'dx' || v === 'msg' ? v : 'dx'

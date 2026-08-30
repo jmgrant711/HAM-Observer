@@ -104,6 +104,7 @@ vi.mock('./api', () => ({
   dvDisconnect: vi.fn(() => Promise.resolve(null)),
   dvPtt: vi.fn(() => Promise.resolve(null)),
   dvCatalog: vi.fn(() => Promise.resolve([])),
+  dvLevels: vi.fn(() => Promise.resolve({ tx: 0, rx: 0 })),
 }))
 
 const mockedSelectPeer = vi.mocked(selectPeer)

@@ -34,9 +34,9 @@ describe('config profiles', () => {
 
   it('starts empty and tolerates corrupt storage', () => {
     expect(loadProfiles()).toEqual([])
-    localStorage.setItem('nexus.profiles', '{not json')
+    localStorage.setItem('sloctop.profiles', '{not json')
     expect(loadProfiles()).toEqual([])
-    localStorage.setItem('nexus.profiles', '{"not":"an array"}')
+    localStorage.setItem('sloctop.profiles', '{"not":"an array"}')
     expect(loadProfiles()).toEqual([])
   })
 
@@ -122,7 +122,7 @@ describe('mergeProfile — the profile-load contract', () => {
   it('the LoTW download cursor never imports either', () => {
     // Same class as `qrzLastSyncUnix` and `eqslLastSync`, and it was the one missing from the
     // list. A cursor says "I have already fetched everything up to here" — true of the machine
-    // that wrote the profile, not of this one. Importing a NEWER stamp makes Nexus skip the
+    // that wrote the profile, not of this one. Importing a NEWER stamp makes SLOCTOP skip the
     // confirmations between the two, and they never come back on their own: the next sync asks
     // only for records after the borrowed date. Silent, and it costs award credit the operator
     // has already earned.

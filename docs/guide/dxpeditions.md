@@ -32,7 +32,7 @@ picked in [Settings ▸ Logging & Connectors](settings-reference.md#integrations
 ### Plan your shot
 
 1. Find the expedition on the calendar and read its 7-day strip.
-2. Hover the best-colored day for the band and window Nexus models as your
+2. Hover the best-colored day for the band and window SLOCTOP models as your
    strongest opportunity.
 3. When the window comes, work them through the [Operate cockpit](operate-digital.md)
    — turn on **Hound** mode for the pileup

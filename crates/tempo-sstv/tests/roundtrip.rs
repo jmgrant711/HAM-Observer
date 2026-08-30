@@ -195,7 +195,7 @@ fn run_robot_roundtrip(mode: SstvMode) {
     assert!(mean < 5.0, "{mode:?}: max_diff={max_diff} mean={mean:.2}");
 }
 
-// PD50/90/160/290 are Nexus additions over the vendored slowrx.rs 0.5.3
+// PD50/90/160/290 are SLOCTOP additions over the vendored slowrx.rs 0.5.3
 // baseline; their roundtrips exercise the locally added ModeSpec rows
 // (including PD160's 512×400 and PD290's 800×616 geometry).
 #[test]

@@ -18,7 +18,7 @@ The section is laid out as a **pass console**: everything you need to work a pas
 is on one screen, and you scroll only for the things you use between passes. From
 a 1200×750 window upward that is literal — the dome, its rise/set readout, the
 globe, the pass timeline and the log strip down to its **Log** button are all
-visible at once. At 1024×768, the smallest window Nexus supports, the last inch
+visible at once. At 1024×768, the smallest window SLOCTOP supports, the last inch
 of the log strip sits just under the fold; see
 [what fits at which window size](#what-fits-at-which-window-size) below.
 
@@ -92,7 +92,7 @@ you turns up in the schedule.
 
 ### Set a pass alarm
 
-Arm an alarm on a pass and Nexus reminds you before AOS so you don't miss it.
+Arm an alarm on a pass and SLOCTOP reminds you before AOS so you don't miss it.
 (For the loud, repeating "they're on the air" style of alarm, see the
 [DXpedition wake-me alarm](dxpeditions.md#set-a-wake-me-alarm) — the same alarm
 machinery.)
@@ -100,12 +100,12 @@ machinery.)
 ### Tune around the passband — and get back on the bird
 
 Working a linear bird means chasing a station across the transponder, so turn
-the VFO and Nexus follows: it takes your new dial as your position in the
+the VFO and SLOCTOP follows: it takes your new dial as your position in the
 passband and moves your uplink to match (mirrored, if the transponder inverts).
 Doppler keeps correcting around wherever you put yourself.
 
 Tune *outside* the passband and that stops — you've left the transponder as far
-as Nexus can tell, which is the right call, because the alternative is dragging
+as SLOCTOP can tell, which is the right call, because the alternative is dragging
 somebody's uplink to a passband edge because they QSY'd to 20 m. **Lock on**,
 on the **Dial** line under the bird's name, puts you back: it re-runs the
 transponder pick you already made, so the radio, the band and the mode all come
@@ -129,7 +129,7 @@ on a contact once your hands are free.
 
 **Nothing you do in the section can take a half-typed contact away from you.**
 Closing the bird with ✕ or Escape, clicking a different bird, arming a pass, AOS
-arriving, or Nexus losing its connection to SatNOGS mid-pass all leave the form
+arriving, or SLOCTOP losing its connection to SatNOGS mid-pass all leave the form
 exactly as you left it. (Through 0.28.1 they did not: the strip lived inside the
 bird's detail card, so any of those wiped what you had typed.)
 
@@ -137,7 +137,7 @@ Type the call and press Enter **twice**. On a call the strip hasn't seen yet the
 first Enter runs the callbook lookup and fills the name and QTH; the second one
 logs. (Once the name is filled, one Enter logs.) The band, frequency, mode and
 time come from where you already are, and the report defaults to the one for
-that mode. Working a bird from a rig Nexus isn't connected to? Open **Log a
+that mode. Working a bird from a rig SLOCTOP isn't connected to? Open **Log a
 contact from another radio** in the strip and set the band, frequency, mode and
 UTC time by hand.
 
@@ -149,7 +149,7 @@ callbook says where he lives — so the box wins: a lookup fills it only while i
 blank and never overwrites what you typed. Clearing it and running the lookup again
 gets you the callbook's square back.
 
-Nexus takes a **4-, 6- or 8-character** locator: `EN52`, `EN52XA` or `EN52XA25` —
+SLOCTOP takes a **4-, 6- or 8-character** locator: `EN52`, `EN52XA` or `EN52XA25` —
 every length ADIF's grid field carries, so all three upload. Case doesn't matter,
 it uppercases as you type. Anything else — a half-typed `EN5`, two squares in one
 box — is **refused**: the **Log** button goes dead and the line above it says which
@@ -178,7 +178,7 @@ credit. LoTW recognises a satellite QSO by two ADIF fields:
 - `SAT_NAME` — the satellite, spelled the way LoTW spells it (`AO-7`, not
   `AO7`).
 
-**Nexus writes both, automatically, when the contact was really through the
+**SLOCTOP writes both, automatically, when the contact was really through the
 bird.** Log a QSO while a transponder is held **and your dial is inside that
 bird's downlink passband**, and the record gets `PROP_MODE=SAT` plus the
 LoTW-spelled designator (`SO-50`, parsed from the catalog name) — always as a
@@ -188,7 +188,7 @@ earlier pass, from being mistagged. Records that arrive already tagged — a
 foreign import, or one you repaired — are kept untouched.
 
 **The one bird that stays untagged: the ISS.** Its catalog name carries no
-designator Nexus can safely derive, and a `SAT_NAME` LoTW does not recognise
+designator SLOCTOP can safely derive, and a `SAT_NAME` LoTW does not recognise
 gets the whole record rejected — so ISS contacts are logged untagged, and if
 you want credit for one, add both fields yourself before you sign.
 
@@ -197,7 +197,7 @@ you want credit for one, add both fields yourself before you sign.
 Not a decision that satellite work should stay this way — it is the price of
 dropping the Phone/CW log strip in unchanged rather than building a
 satellite-aware one, and it is meant to be closed. (Two earlier entries here
-have since closed: satellite tagging, 2026-08-10 — Nexus stamps the pair
+have since closed: satellite tagging, 2026-08-10 — SLOCTOP stamps the pair
 automatically — and the mode fold on data tiers, same date: on a digital
 section the strip now records your tier's own mode, `FT4` on an FT4 pass,
 never `SSB`.)
@@ -224,17 +224,17 @@ contact logged while a transponder was held picked up `PROP_MODE=SAT` and a
 `SAT_NAME` taken from the *catalog* name of the bird — "SAUDISAT 1C (SO-50)",
 not "SO-50". LoTW does not recognise those, and the hold is only handed back
 when the pass ends (a transponder picked without arming a pass is never handed
-back at all), so ordinary contacts made afterwards were tagged too. Nexus no
+back at all), so ordinary contacts made afterwards were tagged too. SLOCTOP no
 longer writes any of it.
 
-Existing records are left exactly as they are. Nexus will not rewrite contacts
+Existing records are left exactly as they are. SLOCTOP will not rewrite contacts
 you already logged: some of them really were satellite QSOs that want the name
 corrected, and some were terrestrial contacts that want the tag gone, and
 nothing in the record tells the two apart — only you know which pass you were
 actually on. To find them, your general log is a plain ADIF file
 (`~/.config/tempo/log.adi`, or `%APPDATA%\tempo\log.adi` on Windows): search it
-for `SAT_NAME`. Fix them there, with Nexus closed — correct the name, or delete
-both fields from the record. There is no way to do it from inside Nexus: the
+for `SAT_NAME`. Fix them there, with SLOCTOP closed — correct the name, or delete
+both fields from the record. There is no way to do it from inside SLOCTOP: the
 logbook's edit form does not carry these two fields, and an edit that leaves
 them blank deliberately *preserves* what is stored, so that an ordinary
 busted-call fix cannot silently strip a satellite tag off a record that earned
@@ -255,17 +255,17 @@ decides where the *next* pick lands.
 
 1. Configure your rotator in
    [Settings ▸ Radio ▸ Rig & CAT](settings-reference.md#rig--cat) — pick
-   your model and its COM port and Nexus runs the control daemon for you. No
+   your model and its COM port and SLOCTOP runs the control daemon for you. No
    hardware? Pick the **Dummy (testing)** model, or run `rotctld -m 1` and point
-   Nexus at `127.0.0.1:4533` to watch it work.
-2. **Arm rotor track** on a pass. Nexus slews the rotator to follow the bird
+   SLOCTOP at `127.0.0.1:4533` to watch it work.
+2. **Arm rotor track** on a pass. SLOCTOP slews the rotator to follow the bird
    across the sky through the pass; the compass shows the track, with °T and °M
    side by side, and a STOP control halts it.
 
 The section is read-only until you arm a track — it won't touch your rotator on
 its own.
 
-**If the rotator stops answering mid-pass**, Nexus gives up on it rather than
+**If the rotator stops answering mid-pass**, SLOCTOP gives up on it rather than
 hammering it for the rest of the pass — and gives up on *only* it. The pass
 carries on: your transponder stays picked, Doppler keeps correcting the radio,
 and the sky dome keeps showing where the bird is so you can turn the antenna
@@ -327,14 +327,14 @@ and search reaches the whole catalog so you can always find it to unstar it.
 
 Every prediction runs on orbital elements (TLEs), and elements decay: a fresh
 set predicts a pass to the second, an old one drifts — and pointing and
-Doppler drift with it. Nexus keeps the elements current for you and tells you
+Doppler drift with it. SLOCTOP keeps the elements current for you and tells you
 plainly when it can't:
 
 - **Where they come from.** Elements refresh in the background a few times a
   day from the project's mirror described above (CelesTrak data courtesy of
   Dr. T.S. Kelso; population and status data from SatNOGS / Libre Space
   Foundation, CC BY-SA 4.0); the mirror exists so a fleet of installs never
-  hammers the sources. If the mirror itself is unreachable for a day, Nexus
+  hammers the sources. If the mirror itself is unreachable for a day, SLOCTOP
   falls back to fetching CelesTrak's amateur group directly — a shorter list
   of 97, with every other bird keeping its row marked "no elements" until the
   mirror is back. The Satellites section and Settings ▸ Orbital elements show
@@ -350,16 +350,16 @@ plainly when it can't:
   mid-pass swap would jump the antenna). The readiness rail shows the age of
   the frozen set.
 - **Renames don't orphan your stars.** CelesTrak occasionally renames a bird;
-  your ★s, alarms and schedule keep working because Nexus remembers the
+  your ★s, alarms and schedule keep working because SLOCTOP remembers the
   catalog number behind each name.
 - A bad or empty download never replaces a good cache, and nothing waits on
-  the network — Nexus serves the best elements it has and refreshes behind
+  the network — SLOCTOP serves the best elements it has and refreshes behind
   you.
 
 ## Related guides
 
 - [Connect — map + propagation](connect.md) (Satellite Passes pane, live map layer)
-- [SSTV](sstv.md) (ISS SSTV auto-arm: at AOS Nexus tunes 145.800 FM and arms the
+- [SSTV](sstv.md) (ISS SSTV auto-arm: at AOS SLOCTOP tunes 145.800 FM and arms the
   decoder for you)
 - [Settings reference](settings-reference.md) (rotator setup)
 - [DXpeditions](dxpeditions.md) (the same alarm machinery)

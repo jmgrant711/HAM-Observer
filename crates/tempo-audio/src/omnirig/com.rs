@@ -11,7 +11,7 @@
 //! file may be moved to another thread — the whole reason [`super::OmniWorker`] exists is to
 //! give the object one thread for its entire life.
 //!
-//! **Late binding, by name.** OmniRig's `IOmniRigX`/`IRigX` are dual interfaces, but Nexus
+//! **Late binding, by name.** OmniRig's `IOmniRigX`/`IRigX` are dual interfaces, but SLOCTOP
 //! drives them through `IDispatch` rather than declaring their vtables: the DISPIDs are
 //! resolved once at connect with `GetIDsOfNames` and cached, so the per-call cost is one
 //! `Invoke` and a mis-typed property name fails loudly at connect instead of corrupting a

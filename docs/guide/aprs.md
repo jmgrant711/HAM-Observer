@@ -186,11 +186,11 @@ That is why the Monitor button distinguishes "Monitoring (auto)" from
 quietly upgrading to ack-capable: a click that reads as "stop" never grants
 unattended-transmit capability.
 
-**Internet traffic never gates back out onto the air.** Nexus has no
+**Internet traffic never gates back out onto the air.** SLOCTOP has no
 internet→RF path at all. The iGate is receive-only and says so on the wire — it
 appends the `qAO` construct, not `qAR`, because `qAR` advertises a gate that can
 also deliver messages back over RF, and asking the network to route traffic at a
-station that can never deliver it is a lie with consequences. Nexus does not
+station that can never deliver it is a lie with consequences. SLOCTOP does not
 digipeat either: nothing it hears is ever repeated back onto the channel.
 
 ## Core workflows
@@ -266,7 +266,7 @@ digipeat either: nothing it hears is ever repeated back onto the channel.
    ack it.
 3. Incoming messages land in the Messages list. If you armed Monitor yourself and
    TX is on, a message addressed to your base callsign that carries a line number
-   is acked automatically — Nexus never acks itself, and never acks from an
+   is acked automatically — SLOCTOP never acks itself, and never acks from an
    auto-armed decoder.
 
 ### Run the receive-only iGate
@@ -298,7 +298,7 @@ digipeat either: nothing it hears is ever repeated back onto the channel.
   when it plays out. Practically, decide before you press Send; there is no
   taking it back mid-air from here.
 - **There is no periodic or smart beaconing, and no GPS input.** A beacon is a
-  one-shot you pressed. Nexus will not beacon your position on a timer, will not
+  one-shot you pressed. SLOCTOP will not beacon your position on a timer, will not
   beacon faster when you are moving, and reads no GPS receiver — the position in
   the form is whatever you typed, prefilled from your grid square's centre.
 - **You can beacon ten symbols.** Receiving resolves the full symbol space
@@ -308,7 +308,7 @@ digipeat either: nothing it hears is ever repeated back onto the channel.
 - **AFSK-1200 on 2 m FM only.** No 9600-baud packet, no HF 300-baud APRS, no
   other TNC formats. The seven channels in the picker are the modes this decoder
   handles.
-- **Nexus does not digipeat, and never gates internet traffic to RF.** Only three
+- **SLOCTOP does not digipeat, and never gates internet traffic to RF.** Only three
   things ever key from this section: your beacon, your message, and an ack under
   the two-act rule above.
 - **The iGate uploads only with a verified login.** The uplink derives your
@@ -321,7 +321,7 @@ digipeat either: nothing it hears is ever repeated back onto the channel.
   the other station can ack and so you can retry by hand. Messages arriving over
   APRS-IS are display-only: replying to an internet-only station is not wired up,
   and an RF reply would not reach a station your antenna cannot hear anyway.
-- **Nothing here reaches the logbook.** APRS traffic is not a QSO in the Nexus
+- **Nothing here reaches the logbook.** APRS traffic is not a QSO in the SLOCTOP
   logbook, and there is no Log control on the screen.
 - **Nothing here survives a restart.** The station roster, the packet log and the
   decode counters live in memory only. Arming the decoder resets the health

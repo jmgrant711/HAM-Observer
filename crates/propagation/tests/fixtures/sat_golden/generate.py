@@ -3,7 +3,7 @@
 
 WHY THIS EXISTS
 ---------------
-Nexus computes satellite Doppler from a range-rate it derives itself. The SGP4
+SLOCTOP computes satellite Doppler from a range-rate it derives itself. The SGP4
 propagator underneath is not the risk: the `sgp4` crate already runs the
 published AFSPC/Vallado verification vectors (33 cases, position asserted to
 1e-6 km and velocity to 1e-9 km/s), so orbital state is a solved, externally

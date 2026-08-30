@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nexus pre-push gate — enforces the publish rules in CLAUDE.md mechanically.
+# SLOCTOP pre-push gate — enforces the publish rules in CLAUDE.md mechanically.
 #
 # Enable once per clone — with an ABSOLUTE hooksPath, never the relative `.githooks`.
 # Git resolves a relative core.hooksPath inside the CHECKED-OUT WORKTREE, so any branch

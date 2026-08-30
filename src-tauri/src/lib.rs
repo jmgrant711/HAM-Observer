@@ -667,7 +667,7 @@ fn sync_aprs_is_feed(engine: &SharedEngine) {
         let login = tempo_core::aprs::is::login_line(
             &call,
             code,
-            "HamObserver",
+            "SLOCTOP",
             env!("CARGO_PKG_VERSION"),
             &filter,
         );
@@ -924,7 +924,7 @@ fn start_pskr_feed(live_paths: &SharedLivePaths, mycall: &str, health: &SharedHe
         let topic_refs: Vec<&str> = topics.iter().map(|s| s.as_str()).collect();
         tempo_net::mqtt::subscribe(
             PSKR_MQTT_ADDR,
-            &format!("nexus-{call}"),
+            &format!("sloctop-{call}"),
             &topic_refs,
             |topic, payload| {
                 if let Some(spot) = propagation::parse_pskr_mqtt_payload(topic, payload, now_unix())
@@ -1041,7 +1041,7 @@ fn start_pskr_region_feed(region_paths: &SharedRegionPaths, mycall: &str, mygrid
         let connected = std::sync::atomic::AtomicBool::new(false);
         tempo_net::mqtt::subscribe(
             PSKR_MQTT_ADDR,
-            &format!("nexus-rgn-{call}"),
+            &format!("sloctop-rgn-{call}"),
             &topic_refs,
             |topic, payload| {
                 let now = now_unix();
@@ -1232,7 +1232,7 @@ static LAST_SSN: Mutex<Option<f32>> = Mutex::new(None);
 static LAST_XRAY: Mutex<Option<(std::time::Instant, f32, i64)>> = Mutex::new(None);
 
 /// Windows product identity for the 2.0 line. 1.7 on `main` stays
-/// `com.kd9taw.tempo` / `%APPDATA%\tempo` / `HamObserver.exe` so both can
+/// `com.kd9taw.tempo` / `%APPDATA%\tempo` so both can
 /// install and run at once. Pinned by
 /// `the_bundle_identifier_is_pinned_because_renaming_it_wipes_operator_data`.
 const BUNDLE_IDENTIFIER: &str = "com.kd9taw.tempo.v2";
@@ -1564,7 +1564,7 @@ fn seed_file_if_absent(src_dir: &std::path::Path, dst_dir: &std::path::Path, nam
     let _ = std::fs::write(&dst, text);
 }
 
-/// First launch of Ham Observer 2: copy 1.7 station setup (`%APPDATA%\tempo`) so the two
+/// First launch of SLOCTOP: copy 1.7 station setup (`%APPDATA%\tempo`) so the two
 /// products can run side by side without a blank 2.0 config. Named radio profiles still
 /// inherit from this product's default (`tempo-v2`), same as 1.7 inherited from `tempo`.
 fn seed_config_if_needed() {
@@ -1854,7 +1854,7 @@ struct AssistanceEvent {
     unassisted: bool,
     /// Every assistance source and whether it was effectively running.
     sources: Vec<AssistanceSourceState>,
-    /// What happened ("UNASSISTED entry declared by the operator", "Nexus started", …).
+    /// What happened ("UNASSISTED entry declared by the operator", "SLOCTOP started", …).
     note: String,
 }
 
@@ -1983,15 +1983,15 @@ fn parks_cache_path() -> PathBuf {
         .join("parks.csv")
 }
 
-/// The app's LOCAL data dir — `%LOCALAPPDATA%\Nexus` on Windows, `$XDG_DATA_HOME`/
-/// `~/.local/share/Nexus` on Unix. Deliberately a findable, app-named folder rather than the
+/// The app's LOCAL data dir — `%LOCALAPPDATA%\SLOCTOP` on Windows, `$XDG_DATA_HOME`/
+/// `~/.local/share/SLOCTOP` on Unix. Deliberately a findable, app-named folder rather than the
 /// Roaming `tempo` config dir: everything here is something we may have to ask an operator to
 /// go and look at.
 ///
 /// **On Windows this IS the install dir**, and the earlier comment here claiming otherwise
 /// ("NOT the install dir — Program Files isn't writable") was simply false: the NSIS bundle is
-/// `installMode: "currentUser"` (`tauri.conf.json`), so Nexus installs to
-/// `%LOCALAPPDATA%\Nexus` and the executable — and `nexus-crash.txt`, which the native crash
+/// `installMode: "currentUser"` (`tauri.conf.json`), so SLOCTOP installs to
+/// `%LOCALAPPDATA%\SLOCTOP` and the executable — and `sloctop-crash.txt`, which the native crash
 /// handler writes beside it — live in this same folder. That coincidence is why the
 /// diagnostic log below can be "beside the crash log" and "in the app data dir" at once, and
 /// it is worth knowing before anyone moves either of them. (Splitting install from data is
@@ -2004,7 +2004,7 @@ fn local_data_dir() -> PathBuf {
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))
     };
-    base.unwrap_or_else(|| PathBuf::from(".")).join("Nexus")
+    base.unwrap_or_else(|| PathBuf::from(".")).join("SLOCTOP")
 }
 
 /// The WSJT-X-format decode log (`ALL.TXT`), in the app's LOCAL data dir — the same class of
@@ -2016,13 +2016,13 @@ fn all_txt_path() -> PathBuf {
 }
 
 /// The application diagnostic log ([`tempo_core::applog`]) — the file an operator attaches to
-/// a bug report. Beside `ALL.TXT` and, on Windows, beside `nexus-crash.txt` too, so there is
+/// a bug report. Beside `ALL.TXT` and, on Windows, beside `sloctop-crash.txt` too, so there is
 /// exactly ONE folder to send someone to. Rotates in place (two generations, ~8 MB worst
 /// case); see the module header for why that rotation is a rename and never a rewrite. No
 /// separate "reveal" command: it shares a folder with `ALL.TXT`, whose existing Settings
 /// Reveal button already opens exactly this directory.
 fn diag_log_path() -> PathBuf {
-    local_data_dir().join("nexus-diag.log")
+    local_data_dir().join("sloctop-diag.log")
 }
 
 /// Append the engine's buffered WSJT-X-format decode lines to `ALL.TXT` (best-effort:
@@ -2053,7 +2053,7 @@ fn all_txt_location() -> String {
     all_txt_path().to_string_lossy().into_owned()
 }
 
-/// The resolved absolute `nexus-diag.log` path — the file an operator is asked to send when
+/// The resolved absolute `sloctop-diag.log` path — the file an operator is asked to send when
 /// something goes wrong, and until now the only operator-facing artefact with nowhere in the
 /// interface that names it. It is written unconditionally from the first moments of startup
 /// (see the `applog::init` call in `run`), so unlike ALL.TXT there is no toggle beside it.
@@ -2062,7 +2062,7 @@ fn diag_log_location() -> String {
     diag_log_path().to_string_lossy().into_owned()
 }
 
-/// Reveal `nexus-diag.log` in the operator's file manager.
+/// Reveal `sloctop-diag.log` in the operator's file manager.
 ///
 /// Mirrors `reveal_all_txt`, including its fallback: if the file is somehow absent, open the
 /// folder rather than failing — an operator sent looking for a log should always land
@@ -2089,18 +2089,18 @@ fn reveal_diag_log(app: tauri::AppHandle) -> Result<(), String> {
 }
 
 /// Where received SSTV images are saved — the same operator-findable local data
-/// dir as ALL.TXT (`%LOCALAPPDATA%\Nexus\sstv-gallery` on Windows,
-/// `~/.local/share/Nexus/sstv-gallery` on Unix). Each finished image lands here
+/// dir as ALL.TXT (`%LOCALAPPDATA%\SLOCTOP\sstv-gallery` on Windows,
+/// `~/.local/share/SLOCTOP/sstv-gallery` on Unix). Each finished image lands here
 /// as `<UTC stamp>_<mode>.bmp` with a `gallery.json` metadata sidecar beside
 /// the images (written by the `sstvrx` decode thread).
 fn sstv_gallery_dir() -> PathBuf {
     match PICTURES_DIR.get() {
-        Some(p) => p.join("Nexus SSTV"),
+        Some(p) => p.join("SLOCTOP SSTV"),
         None => legacy_sstv_gallery_dir(),
     }
 }
 
-/// The pre-Pictures location, `<local data>/Nexus/sstv-gallery`. Still needed after the move: it is
+/// The pre-Pictures location, `<local data>/SLOCTOP/sstv-gallery`. Still needed after the move: it is
 /// the fallback when Pictures cannot be resolved, and it is what [`migrate_sstv_gallery`] reads.
 fn legacy_sstv_gallery_dir() -> PathBuf {
     all_txt_path()
@@ -2233,7 +2233,7 @@ fn iso_from_stamp(stamp: &str) -> Option<String> {
     ))
 }
 
-/// Bring an existing SSTV gallery to `Pictures/Nexus SSTV` on the first launch after the move.
+/// Bring an existing SSTV gallery to `Pictures/SLOCTOP SSTV` on the first launch after the move.
 ///
 /// ⚠️ WHY THIS IS NOT OPTIONAL. `gallery.json` lives INSIDE the gallery folder and every entry
 /// holds an ABSOLUTE path. Point the decoder at Pictures without doing anything else and the app
@@ -2246,6 +2246,45 @@ fn iso_from_stamp(stamp: &str) -> Option<String> {
 /// folder untouched and the app simply starts with an empty new gallery rather than a broken one.
 fn migrate_sstv_gallery() {
     migrate_sstv_gallery_between(&legacy_sstv_gallery_dir(), &sstv_gallery_dir());
+    if let Some(p) = PICTURES_DIR.get() {
+        migrate_sstv_gallery_between(&p.join("Nexus SSTV"), &sstv_gallery_dir());
+    }
+    migrate_legacy_local_data();
+    migrate_recordings();
+}
+
+/// Copy decode-log / diag files from `%LOCALAPPDATA%\Nexus` into the SLOCTOP
+/// data dir when the destination does not already have them.
+fn migrate_legacy_local_data() {
+    let dest = local_data_dir();
+    let Some(parent) = dest.parent() else {
+        return;
+    };
+    let src = parent.join("Nexus");
+    if src == dest {
+        return;
+    }
+    seed_file_if_absent(&src, &dest, "ALL.TXT");
+    seed_file_if_absent(&src, &dest, "nexus-diag.log");
+    seed_file_if_absent(&src, &dest, "sloctop-diag.log");
+    seed_file_if_absent(&src, &dest, "nexus-crash.txt");
+    seed_file_if_absent(&src, &dest, "sloctop-crash.txt");
+}
+
+/// Move `Documents/Nexus/Recordings` to `Documents/SLOCTOP/Recordings` once.
+fn migrate_recordings() {
+    let Some(docs) = DOCUMENTS_DIR.get() else {
+        return;
+    };
+    let dest = docs.join("SLOCTOP").join("Recordings");
+    let src = docs.join("Nexus").join("Recordings");
+    if src == dest || !src.is_dir() || dest.exists() {
+        return;
+    }
+    if let Some(parent) = dest.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::rename(&src, &dest);
 }
 
 /// [`migrate_sstv_gallery`] between two explicit folders — the testable core, since the real pair
@@ -2430,7 +2469,7 @@ fn voice_dir() -> PathBuf {
         .join("voice")
 }
 
-/// Where per-QSO recordings land: **`Documents/Nexus/Recordings`**.
+/// Where per-QSO recordings land: **`Documents/SLOCTOP/Recordings`**.
 ///
 /// These are the operator's own files — audio of their contacts, which they may want to keep, send
 /// to someone, or clip. They used to live under the per-profile config directory, which is both
@@ -2447,7 +2486,7 @@ fn voice_dir() -> PathBuf {
 /// tests, where [`DOCUMENTS_DIR`] is never set.
 fn recordings_dir() -> PathBuf {
     match DOCUMENTS_DIR.get() {
-        Some(d) => d.join("Nexus").join("Recordings"),
+        Some(d) => d.join("SLOCTOP").join("Recordings"),
         None => legacy_recordings_dir(),
     }
 }
@@ -7888,7 +7927,7 @@ fn export_settings_bundle(state: State<'_, SharedEngine>) -> Result<String, Stri
     let settings = redact_for_backup(settings);
     let ui_state = serde_json::to_value(ui_state_load()).map_err(|e| e.to_string())?;
     let bundle = serde_json::json!({
-        "kind": "nexus-settings-backup",
+        "kind": "sloctop-settings-backup",
         // Versioned from the start: a restore that cannot tell which shape it is holding is a
         // restore that will one day quietly write the wrong thing.
         "schema": 1,
@@ -7926,15 +7965,16 @@ fn import_settings_bundle(
     state: State<'_, SharedEngine>,
 ) -> Result<AppSnapshot, String> {
     let v: serde_json::Value =
-        serde_json::from_str(&text).map_err(|_| "That file is not a Nexus settings backup.")?;
-    if v.get("kind").and_then(|k| k.as_str()) != Some("nexus-settings-backup") {
-        return Err("That file is not a Nexus settings backup.".to_string());
+        serde_json::from_str(&text).map_err(|_| "That file is not a SLOCTOP settings backup.")?;
+    let kind = v.get("kind").and_then(|k| k.as_str());
+    if kind != Some("sloctop-settings-backup") && kind != Some("nexus-settings-backup") {
+        return Err("That file is not a SLOCTOP settings backup.".to_string());
     }
     match v.get("schema").and_then(|s| s.as_u64()) {
         Some(1) => {}
         Some(n) => {
             return Err(format!(
-                "That backup was written by a newer version of Nexus (format {n}). Update Nexus \
+                "That backup was written by a newer version of SLOCTOP (format {n}). Update SLOCTOP \
                  and try again."
             ))
         }
@@ -8062,7 +8102,7 @@ fn civ_diagnostic_log(app: tauri::AppHandle, enable: bool) -> Result<String, Str
         .or_else(|_| app.path().home_dir())
         .map_err(|e| format!("Could not locate your Downloads folder: {e}"))?;
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let path = dir.join("nexus-civ-diagnostic.log");
+    let path = dir.join("sloctop-civ-diagnostic.log");
     tempo_audio::civ::diag::start(&path).map_err(|e| format!("Could not start the log: {e}"))?;
     Ok(path.display().to_string())
 }
@@ -8376,7 +8416,7 @@ async fn probe_cat_ports(
                 model_name: String::new(),
                 freq_mhz: 0.0,
                 detail: "No rig answered on any USB port. Check the cable and that the rig is \
-                         on. Note that a radio Nexus is already driving holds its own port \
+                         on. Note that a radio SLOCTOP is already driving holds its own port \
                          open, so Auto-test cannot re-probe THAT port — its CAT is already \
                          working. Set the Rig Model for the radio you are configuring and \
                          retry."
@@ -8583,7 +8623,7 @@ async fn point_rotator(state: State<'_, SharedEngine>, az_deg: f64) -> Result<()
         };
         let Some(host) = host else {
             return Err(
-                "Set up your rotator in Settings (pick a model + port; Nexus runs rotctld for you)."
+                "Set up your rotator in Settings (pick a model + port; SLOCTOP runs rotctld for you)."
                     .to_string(),
             );
         };
@@ -8637,7 +8677,7 @@ async fn stop_rotator(state: State<'_, SharedEngine>) -> Result<(), String> {
         };
         let Some(host) = host else {
             return Err(
-                "Set up your rotator in Settings (pick a model + port; Nexus runs rotctld for you)."
+                "Set up your rotator in Settings (pick a model + port; SLOCTOP runs rotctld for you)."
                     .to_string(),
             );
         };
@@ -8671,7 +8711,7 @@ async fn point_rotator_at_call(
         };
         let Some(host) = host else {
             return Err(
-                "Set up your rotator in Settings (pick a model + port; Nexus runs rotctld for you)."
+                "Set up your rotator in Settings (pick a model + port; SLOCTOP runs rotctld for you)."
                     .to_string(),
             );
         };
@@ -10022,6 +10062,9 @@ fn atu_tune(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
 struct DvAudioRuntime {
     active: Arc<std::sync::atomic::AtomicBool>,
     stop: Arc<std::sync::atomic::AtomicBool>,
+    tx_level: Arc<std::sync::atomic::AtomicU32>,
+    rx_level: Arc<std::sync::atomic::AtomicU32>,
+    udp_rx: Arc<std::sync::atomic::AtomicU32>,
     join: Option<std::thread::JoinHandle<()>>,
 }
 
@@ -10029,47 +10072,75 @@ static DV_AUDIO: Mutex<Option<DvAudioRuntime>> = Mutex::new(None);
 
 /// Start the DV audio loop (a no-op if one is already up): open the headset on
 /// the given devices and stream mic → GSM codec → speaker while PTT is latched.
-/// `link` carries the live EchoLink session parameters (callsign/password/
-/// destination); `None` runs the offline loopback tap.
+/// `qso` is a live EchoLink UDP leg already established by the connect command
+/// (`None` = offline loopback tap).
 #[cfg(feature = "radio")]
 fn dv_audio_start(
     in_name: &str,
     out_name: &str,
-    link: Option<tempo_audio::dv_echolink::EchoParams>,
-) {
+    qso: Option<tempo_audio::dv_echolink::Qso>,
+) -> Result<(), String> {
+    let (ready_tx, ready_rx) = std::sync::mpsc::sync_channel(1);
     {
         let mut g = match DV_AUDIO.lock() {
             Ok(g) => g,
-            Err(_) => return,
+            Err(_) => return Err("headset audio lock failed".into()),
         };
         if g.is_some() {
-            return; // one DV loop already running
+            return Err("a digital-voice audio session is already running".into());
         }
         let active = Arc::new(std::sync::atomic::AtomicBool::new(false));
         let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let tx_level = Arc::new(std::sync::atomic::AtomicU32::new(0));
+        let rx_level = Arc::new(std::sync::atomic::AtomicU32::new(0));
+        let udp_rx = Arc::new(std::sync::atomic::AtomicU32::new(0));
         let a = active.clone();
         let s = stop.clone();
+        let txm = tx_level.clone();
+        let rxm = rx_level.clone();
+        let udpm = udp_rx.clone();
         let in_name = in_name.to_string();
         let out_name = out_name.to_string();
         let join = std::thread::Builder::new()
             .name("dv-audio".into())
             .spawn(move || {
-                // A headset open failure is non-fatal to the app (the DV client is a
-                // side-channel), so catch and log it rather than killing the thread.
-                if let Err(e) = tempo_audio::dv_audio::run(&in_name, &out_name, link.as_ref(), &a, &s)
-                {
+                if let Err(e) = tempo_audio::dv_audio::run(
+                    &in_name, &out_name, qso, &a, &s, &txm, &rxm, &udpm, Some(ready_tx),
+                ) {
                     tempo_core::applog::error("dv", &format!("DV audio loop failed: {e}"));
                 }
             });
-        if let Ok(join) = join {
-            *g = Some(DvAudioRuntime {
-                active,
-                stop,
-                join: Some(join),
-            });
+        let join = join.map_err(|e| format!("could not start headset audio: {e}"))?;
+        *g = Some(DvAudioRuntime {
+            active,
+            stop,
+            tx_level,
+            rx_level,
+            udp_rx,
+            join: Some(join),
+        });
+    }
+    // `run` only returns Err if the headset could not open — wait for that
+    // before the cockpit says Linked. A timeout with no error means the loop
+    // is up (it never returns Ok until disconnect).
+    match ready_rx.recv_timeout(std::time::Duration::from_secs(8)) {
+        Ok(Ok(())) => {}
+        Ok(Err(e)) => {
+            dv_audio_stop();
+            return Err(format!(
+                "{e}. Pick a headset mic and speakers on Settings ▸ Voice (not the radio USB codec)."
+            ));
+        }
+        Err(_) => {
+            dv_audio_stop();
+            return Err(
+                "headset audio did not start. Pick mic and speakers on Settings ▸ Voice (not the radio USB codec)."
+                    .into(),
+            );
         }
     }
     tempo_core::applog::info("dv", "DV audio loop started");
+    Ok(())
 }
 
 /// Tear the DV audio loop down (no-op if none running): signal stop, wait for the
@@ -10110,38 +10181,41 @@ fn dv_connect(
     kind: String,
     dest_id: String,
 ) -> Result<AppSnapshot, String> {
-    let (is_echolink, audio_in, audio_out) = {
-        let mut eng = engine_lock(&state);
-        eng.dv_connect(&kind, &dest_id)?;
-        (
-            tempo_app::dv::DvKind::parse(&kind) == Some(tempo_app::dv::DvKind::Echolink),
-            eng.settings().dv_audio_in.clone(),
-            eng.settings().dv_audio_out.clone(),
-        )
-    };
-    // EchoLink is the first network with a live vocoder: start the headset audio
-    // loop (one only) when it connects. The other networks keep their promise of
-    // "directory + PTT live, vocoder next" — no loop, engine state only.
+    // EchoLink: log in + resolve + bind UDP *before* the cockpit says Linked, so a
+    // bad password / missing node / blocked ports show as a toast, not a fake link.
     #[cfg(feature = "radio")]
-    if is_echolink {
-        // Build the live EchoLink leg: the operator's callsign + EchoLink password
-        // + the destination, so the DV thread can log into `servers.echolink.org`
-        // (TCP 5200) and open the P2P UDP voice channel. `dest_id` is the thing the
-        // operator dialed (a callsign like `*ECHOTEST*`, a `-R` repeater, or a
-        // decimal node id).
-        let link = {
+    if tempo_app::dv::DvKind::parse(&kind) == Some(tempo_app::dv::DvKind::Echolink) {
+        let (audio_in, audio_out, params) = {
             let eng = engine_lock(&state);
-            let s = eng.settings();
-            Some(tempo_audio::dv_echolink::EchoParams {
-                callsign: s.mycall.clone(),
-                password: s.dv_echolink_password.clone(),
-                destination: dest_id.clone(),
-                description: String::new(),
-            })
+            if eng.settings().mycall.trim().is_empty() {
+                return Err("Set your callsign in Settings ▸ Station first".into());
+            }
+            if eng.settings().dv_echolink_password.trim().is_empty() {
+                return Err("Set your EchoLink password in Settings ▸ Voice".into());
+            }
+            (
+                eng.settings().dv_audio_in.clone(),
+                eng.settings().dv_audio_out.clone(),
+                tempo_audio::dv_echolink::EchoParams {
+                    callsign: eng.settings().mycall.clone(),
+                    password: eng.settings().dv_echolink_password.clone(),
+                    destination: dest_id.clone(),
+                    description: "SLOCTOP".into(),
+                },
+            )
         };
-        dv_audio_start(&audio_in, &audio_out, link);
+        let qso = tempo_audio::dv_echolink::establish(&params)?;
+        dv_audio_start(&audio_in, &audio_out, Some(qso))?;
+        {
+            let mut eng = engine_lock(&state);
+            eng.dv_connect(&kind, &dest_id)?;
+        }
+        let eng = engine_lock(&state);
+        return Ok(eng.snapshot());
     }
-    let eng = engine_lock(&state);
+
+    let mut eng = engine_lock(&state);
+    eng.dv_connect(&kind, &dest_id)?;
     Ok(eng.snapshot())
 }
 
@@ -10158,6 +10232,34 @@ fn dv_disconnect(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> 
     Ok(eng.snapshot())
 }
 
+#[tauri::command]
+fn dv_levels() -> Result<DvLevels, String> {
+    #[cfg(feature = "radio")]
+    {
+        let g = DV_AUDIO.lock().map_err(|_| "headset audio lock failed")?;
+        if let Some(rt) = g.as_ref() {
+            return Ok(DvLevels {
+                tx: f32::from_bits(rt.tx_level.load(std::sync::atomic::Ordering::Relaxed)),
+                rx: f32::from_bits(rt.rx_level.load(std::sync::atomic::Ordering::Relaxed)),
+                udp_rx: rt.udp_rx.load(std::sync::atomic::Ordering::Relaxed),
+            });
+        }
+    }
+    Ok(DvLevels {
+        tx: 0.0,
+        rx: 0.0,
+        udp_rx: 0,
+    })
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DvLevels {
+    tx: f32,
+    rx: f32,
+    udp_rx: u32,
+}
+
 #[tauri::command(async)]
 fn dv_ptt(state: State<'_, SharedEngine>, on: bool) -> Result<AppSnapshot, String> {
     {
@@ -10172,8 +10274,55 @@ fn dv_ptt(state: State<'_, SharedEngine>, on: bool) -> Result<AppSnapshot, Strin
 }
 
 #[tauri::command]
-fn dv_catalog(kind: String) -> Result<Vec<tempo_app::dv::DvDestination>, String> {
+fn dv_catalog(
+    state: State<'_, SharedEngine>,
+    kind: String,
+) -> Result<Vec<tempo_app::dv::DvDestination>, String> {
     let kind = tempo_app::dv::DvKind::parse(&kind).ok_or_else(|| format!("unknown network {kind}"))?;
+    #[cfg(feature = "radio")]
+    if kind == tempo_app::dv::DvKind::Echolink {
+        let eng = engine_lock(&state);
+        let call = eng.settings().mycall.clone();
+        let password = eng.settings().dv_echolink_password.clone();
+        drop(eng);
+        if !call.trim().is_empty() && !password.trim().is_empty() {
+            let params = tempo_audio::dv_echolink::EchoParams {
+                callsign: call,
+                password,
+                destination: String::new(),
+                description: "SLOCTOP".into(),
+            };
+            if let Ok(list) = tempo_audio::dv_echolink::DirectoryClient::fetch_stations(&params) {
+                let mut dests: Vec<tempo_app::dv::DvDestination> = list
+                    .stations
+                    .into_iter()
+                    .filter(|s| s.online)
+                    .map(|s| {
+                        let name = if s.description.is_empty() {
+                            s.callsign.clone()
+                        } else {
+                            format!("{} · {}", s.callsign, s.description)
+                        };
+                        tempo_app::dv::DvDestination {
+                            id: s.callsign,
+                            name,
+                            network: "EchoLink".into(),
+                            kind,
+                        }
+                    })
+                    .collect();
+                dests.sort_by(|a, b| {
+                    let ac = a.id.starts_with('*');
+                    let bc = b.id.starts_with('*');
+                    bc.cmp(&ac).then_with(|| a.id.cmp(&b.id))
+                });
+                if !dests.is_empty() {
+                    return Ok(dests);
+                }
+            }
+        }
+    }
+    let _ = state;
     Ok(tempo_app::dv::catalog(kind))
 }
 
@@ -10182,6 +10331,9 @@ fn dv_catalog(kind: String) -> Result<Vec<tempo_app::dv::DvDestination>, String>
 fn halt_tx(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
     let mut eng = engine_lock(&state);
     eng.halt_tx();
+    let _ = eng.dv_ptt(false);
+    #[cfg(feature = "radio")]
+    dv_audio_ptt(false);
     Ok(eng.snapshot())
 }
 
@@ -10205,11 +10357,11 @@ fn cat_test_timeout(detail: String, audio_error: Option<String>) -> CatTestResul
     let detail = match (detail.is_empty(), audio_error) {
         (true, Some(err)) => format!(
             "The radio engine isn't running — it reported: {err} CAT is down with it; fix the \
-             audio device it names, then restart Nexus."
+             audio device it names, then restart SLOCTOP."
         ),
         (true, None) => "The radio engine didn't answer within 20 seconds and hasn't reported \
              any CAT status this session — it may be stuck opening the sound card or the rig's \
-             serial port. Restart Nexus; if this repeats, close other radio programs (they can \
+             serial port. Restart SLOCTOP; if this repeats, close other radio programs (they can \
              hold the audio device or the rigctld port) and try again."
             .to_string(),
         (false, _) => format!(
@@ -11467,33 +11619,33 @@ async fn open_panel_window(
     }
     // Friendly window title so multi-monitor users can tell torn-off windows apart.
     let title = match slug.as_str() {
-        "connect" => "Nexus — Connect".to_string(),
-        "dxped" => "Nexus — DXpeditions".to_string(),
-        "needed" => "Nexus — Needed".to_string(),
-        "operate" => "Nexus — Operate".to_string(),
-        "fieldday" => "Nexus — Field Day".to_string(),
-        "waterfall" => "Nexus — Waterfall".to_string(),
-        "bandmapPhone" => "Nexus — Band map (Phone)".to_string(),
-        "bandmapCw" => "Nexus — Band map (CW)".to_string(),
-        "spots" => "Nexus — Spots".to_string(),
-        "logbook" => "Nexus — Logbook".to_string(),
-        "awards" => "Nexus — Awards".to_string(),
-        "stats" => "Nexus — Stats".to_string(),
-        "pota" => "Nexus — POTA/SOTA".to_string(),
-        "program" => "Nexus — Program".to_string(),
-        "phone" => "Nexus — Phone".to_string(),
-        "cw" => "Nexus — CW".to_string(),
-        "rtty" => "Nexus — RTTY".to_string(),
-        "psk" => "Nexus — PSK".to_string(),
-        "sstv" => "Nexus — SSTV".to_string(),
-        "aprs" => "Nexus — APRS".to_string(),
-        "dmr" => "Nexus — DMR".to_string(),
-        "ysf" => "Nexus — YSF".to_string(),
-        "dstar" => "Nexus — D-Star".to_string(),
-        "echolink" => "Nexus — EchoLink".to_string(),
-        "memories" => "Nexus — Memories".to_string(),
-        "sats" => "Nexus — Satellites".to_string(),
-        other => format!("Nexus — {other}"),
+        "connect" => "SLOCTOP — Connect".to_string(),
+        "dxped" => "SLOCTOP — DXpeditions".to_string(),
+        "needed" => "SLOCTOP — Needed".to_string(),
+        "operate" => "SLOCTOP — Operate".to_string(),
+        "fieldday" => "SLOCTOP — Field Day".to_string(),
+        "waterfall" => "SLOCTOP — Waterfall".to_string(),
+        "bandmapPhone" => "SLOCTOP — Band map (Phone)".to_string(),
+        "bandmapCw" => "SLOCTOP — Band map (CW)".to_string(),
+        "spots" => "SLOCTOP — Spots".to_string(),
+        "logbook" => "SLOCTOP — Logbook".to_string(),
+        "awards" => "SLOCTOP — Awards".to_string(),
+        "stats" => "SLOCTOP — Stats".to_string(),
+        "pota" => "SLOCTOP — POTA/SOTA".to_string(),
+        "program" => "SLOCTOP — Program".to_string(),
+        "phone" => "SLOCTOP — Phone".to_string(),
+        "cw" => "SLOCTOP — CW".to_string(),
+        "rtty" => "SLOCTOP — RTTY".to_string(),
+        "psk" => "SLOCTOP — PSK".to_string(),
+        "sstv" => "SLOCTOP — SSTV".to_string(),
+        "aprs" => "SLOCTOP — APRS".to_string(),
+        "dmr" => "SLOCTOP — DMR".to_string(),
+        "ysf" => "SLOCTOP — YSF".to_string(),
+        "dstar" => "SLOCTOP — D-Star".to_string(),
+        "echolink" => "SLOCTOP — EchoLink".to_string(),
+        "memories" => "SLOCTOP — Memories".to_string(),
+        "sats" => "SLOCTOP — Satellites".to_string(),
+        other => format!("SLOCTOP — {other}"),
     };
     let is_bandmap = slug == "bandmapPhone" || slug == "bandmapCw";
     // The band map reopens where the operator left it (size + position), so a Windows-snapped
@@ -12738,9 +12890,9 @@ const CLUBLOG_KEYCHAIN_USER: &str = "clublog-password";
 const HRDLOG_KEYCHAIN_USER: &str = "hrdlog-code";
 const CLOUDLOG_KEYCHAIN_USER: &str = "cloudlog-key";
 
-/// Client name Nexus sends to HRDLog.net's `NewEntry.aspx` as `App` (aids their
+/// Client name SLOCTOP sends to HRDLog.net's `NewEntry.aspx` as `App` (aids their
 /// support / usage stats). Non-secret.
-const HRDLOG_APP_NAME: &str = "Ham Observer";
+const HRDLOG_APP_NAME: &str = "SLOCTOP";
 
 /// Session-level kill-switch for ClubLog auto-push: set on a 403 (bad creds) so we
 /// stop re-POSTing every QSO (ClubLog IP-blocks repeated auth failures); reset when
@@ -12895,7 +13047,7 @@ fn get_connection_log() -> Vec<ConnEvent> {
 }
 
 /// Per-connector STATUS: whether a credential is stored, and — the part that matters —
-/// what happened the last time Nexus actually talked to the service.
+/// what happened the last time SLOCTOP actually talked to the service.
 ///
 /// This used to carry `stored` alone, and the panel painted its dot from it. That answered
 /// the wrong question: a revoked ClubLog app-password, a rotated QRZ Logbook key or a
@@ -14075,7 +14227,7 @@ fn hamqth_lookup_attempt(
 ///
 /// QRZ's WEB page redirects `W1AW/1` to `W1AW`; its XML API does not — it answers NOT_FOUND for
 /// the stroked call. So the operator clicks the QRZ image, sees the record load, and reasonably
-/// reports that Nexus cannot find a call QRZ plainly has. Same for HamQTH.
+/// reports that SLOCTOP cannot find a call QRZ plainly has. Same for HamQTH.
 ///
 /// ⚠️ The base is a FALLBACK, never a pre-emptive strip. Some stroked calls are registered in
 /// their own right — a club or DXpedition call can hold its own record — and rewriting the query
@@ -14704,7 +14856,7 @@ fn n3fjp_band_meters(band: &str) -> String {
     }
 }
 
-/// Nexus mode → N3FJP mode: fold USB/LSB to SSB; pass the rest (FT8/FT4/CW/FM/RTTY…) through.
+/// SLOCTOP mode → N3FJP mode: fold USB/LSB to SSB; pass the rest (FT8/FT4/CW/FM/RTTY…) through.
 fn n3fjp_mode(mode: &str) -> String {
     match mode.to_ascii_uppercase().as_str() {
         "USB" | "LSB" => "SSB".to_string(),
@@ -14752,7 +14904,7 @@ fn n3fjp_push_qso_impl(dto: &LoggedQso, engine: &SharedEngine) -> Result<(), Str
 /// Fire-and-forget by design. DXKeeper never acknowledges a directive, so there is nothing
 /// to wait for — and the connect carries a 3 s timeout, which inline would stall EVERY log
 /// by three seconds whenever DXKeeper simply is not running. That is the common case (the
-/// operator has Nexus open and DXLab closed), so it must not be on the logging path.
+/// operator has SLOCTOP open and DXLab closed), so it must not be on the logging path.
 ///
 /// Failures land in the connector log rather than a toast: a logger that is not running is
 /// not an error worth interrupting an operator mid-QSO.
@@ -15517,7 +15669,7 @@ fn search_rows(records: Vec<propagation::repeaters::RepeaterRecord>) -> Vec<Repe
 }
 
 /// Search repeaters within `radius_km` of a point. Source resolution for a US origin: RepeaterBook
-/// state exports — through the operator's own token when one is stored, else through the Nexus
+/// state exports — through the operator's own token when one is stored, else through the SLOCTOP
 /// proxy (rb.hamradiotools.io, the centralized model: the app token lives server-side only).
 /// Cached TTL 7d, per-state throttle, stale cache on failure/429. When RepeaterBook is
 /// unreachable/dormant with no cache (or the origin is non-US) → hearham, same cache discipline.
@@ -15557,7 +15709,7 @@ async fn repeater_search(
                         .map(|c| (c.body.clone(), c.fetched_utc, false))
                 } else if rb_throttle_ok(st, now) {
                     // A stored personal token goes straight to RepeaterBook; otherwise the
-                    // Nexus proxy (which holds the app token server-side + an edge cache).
+                    // SLOCTOP proxy (which holds the app token server-side + an edge cache).
                     let fetched = if token.is_empty() {
                         propagation::live::repeaterbook::fetch_state_proxy(st)
                     } else {
@@ -15835,10 +15987,10 @@ fn qsy_stop(state: State<'_, SharedEngine>) -> Result<AppSnapshot, String> {
     Ok(eng.snapshot())
 }
 
-/// Bridges the CAT broker (rigctld server) to Nexus's live engine: other apps read
-/// the dial/mode/PTT and can retune Nexus. CAT-sharing (freq/mode) is always on;
+/// Bridges the CAT broker (rigctld server) to SLOCTOP's live engine: other apps read
+/// the dial/mode/PTT and can retune SLOCTOP. CAT-sharing (freq/mode) is always on;
 /// foreign PTT is ARBITRATED (Engine::broker_ptt): allowed only behind the
-/// cat_broker_ptt opt-in, with TX enabled/legal and Nexus idle — Nexus's own key
+/// cat_broker_ptt opt-in, with TX enabled/legal and SLOCTOP idle — SLOCTOP's own key
 /// always wins, and un-key is always honored.
 #[cfg(feature = "radio")]
 struct EngineRig(SharedEngine);
@@ -15849,7 +16001,7 @@ impl tempo_audio::rigctld_server::RigBackend for EngineRig {
         (engine_lock(&self.0).settings().dial_mhz * 1_000_000.0).round() as u64
     }
     fn mode(&self) -> (String, u32) {
-        // Report the CAT mode to a foreign app sharing the radio. When Nexus sets
+        // Report the CAT mode to a foreign app sharing the radio. When SLOCTOP sets
         // the mode, report that; when it's obeying the radio (rig_mode empty),
         // best-effort report the sideband.
         let m = {
@@ -15907,7 +16059,7 @@ impl tempo_audio::rigctld_server::RigBackend for EngineRig {
     }
     fn set_ptt(&self, on: bool) -> bool {
         // v2 arbitration: a foreign app may key ONLY when the operator opted in
-        // (Settings cat_broker_ptt), TX is enabled/legal, and Nexus is idle —
+        // (Settings cat_broker_ptt), TX is enabled/legal, and SLOCTOP is idle —
         // the engine owns the decision (Engine::broker_ptt). Un-key always lands,
         // and it must land on a POISONED engine too: this call is the broker's
         // client-disconnect fail-safe, and a raw .lock() here left the rig keyed
@@ -15939,7 +16091,7 @@ impl tempo_audio::rigctld_server::RigBackend for EngineRig {
 ///
 /// THE SAFETY GATE FOR SELF-UPDATE. Installing restarts the app, and this app keys a
 /// transmitter: a restart at the wrong instant can strand PTT, abandon a QSO mid-sequence, or
-/// drop a run. Operator decision (2026-07-25): Nexus NEVER installs on its own schedule and
+/// drop a run. Operator decision (2026-07-25): SLOCTOP NEVER installs on its own schedule and
 /// never on launch — it downloads quietly and waits for an explicit press, and that press is
 /// refused, with the reason, while the radio is busy. Same shape as every other transmit gate.
 ///
@@ -15992,11 +16144,11 @@ fn update_install_block(state: State<'_, SharedEngine>) -> Result<Option<String>
     ))
 }
 
-/// Finish a self-update: restart Nexus through the ORDINARY quit path.
+/// Finish a self-update: restart SLOCTOP through the ORDINARY quit path.
 ///
 /// Exists because tauri-plugin-updater's `install()` restarts nothing on macOS or the Linux
 /// AppImage — its unix arms swap the bundle/AppImage on disk and return `Ok` with the OLD
-/// build still running, so the "Nexus will restart…" banner hung forever while the operator
+/// build still running, so the "SLOCTOP will restart…" banner hung forever while the operator
 /// kept using the replaced binary (mac QA audit, 2026-08-17). Only Windows restarts by
 /// itself there: the NSIS branch execs the installer and exits the process mid-`install()`,
 /// which is why the frontend's call to this command is unreachable on Windows and harmless
@@ -16424,14 +16576,14 @@ struct BuildDeps {
 }
 
 /// Where Tauri puts the WebView2 user-data folder on Windows — and, when it is corrupt, the
-/// thing that stops Nexus opening a window at all.
+/// thing that stops SLOCTOP opening a window at all.
 ///
 /// **Verified against the tauri 2.11.2 source, not assumed** (`tauri/src/manager/webview.rs`,
 /// "in `windows`, we need to force a data_directory"): when a webview declares no
-/// `data_directory` of its own — Nexus declares none — Tauri sets it to
+/// `data_directory` of its own — SLOCTOP declares none — Tauri sets it to
 /// `BaseDirectory::LocalData` joined with the bundle **identifier**. So it is
 /// `%LOCALAPPDATA%\com.kd9taw.tempo.v2` (the identifier from `tauri.conf.json`), NOT
-/// `%LOCALAPPDATA%\Nexus`, which is the product-named folder the app's own data lives in. The
+/// `%LOCALAPPDATA%\SLOCTOP`, which is the product-named folder the app's own data lives in. The
 /// folder holds nothing but WebView2's cache and profile, so losing it costs nothing an
 /// operator would notice. 1.7 keeps `com.kd9taw.tempo` so the two WebView2 profiles
 /// do not collide when both apps are installed.
@@ -16532,16 +16684,16 @@ fn show_startup_failure(reason: &str) {
         return;
     }
     let body = format!(
-        "Nexus could not start.\n\n\
+        "SLOCTOP could not start.\n\n\
          {reason}\n\n\
-         This is almost always the Microsoft Edge WebView2 runtime, which Nexus uses to draw \
+         This is almost always the Microsoft Edge WebView2 runtime, which SLOCTOP uses to draw \
          its window.\n\n\
          To repair it:\n\
          1. Open Settings \u{25b8} Apps \u{25b8} Installed apps\n\
          2. Find \"Microsoft Edge WebView2 Runtime\"\n\
-         3. Choose Modify \u{25b8} Repair, then start Nexus again.\n\n\
+         3. Choose Modify \u{25b8} Repair, then start SLOCTOP again.\n\n\
          If that does not help, check your antivirus quarantine (Windows Security \u{25b8} \
-         Protection history) — Nexus is unsigned, and some scanners remove parts of it.\n\n\
+         Protection history) — SLOCTOP is unsigned, and some scanners remove parts of it.\n\n\
          A diagnostic log has been written to:\n{}",
         diag_log_path().display()
     );
@@ -16560,7 +16712,7 @@ fn show_startup_failure(reason: &str) {
         const MB_SETFOREGROUND: u32 = 0x0001_0000;
         let wide = |s: &str| -> Vec<u16> { s.encode_utf16().chain(std::iter::once(0)).collect() };
         let text = wide(&body);
-        let caption = wide("Nexus — startup failed");
+        let caption = wide("SLOCTOP — startup failed");
         unsafe {
             MessageBoxW(
                 std::ptr::null_mut(),
@@ -16629,7 +16781,7 @@ pub fn run() {
     tempo_core::applog::info(
         "startup",
         &format!(
-            "Nexus {} starting on {} ({})",
+            "SLOCTOP {} starting on {} ({})",
             env!("CARGO_PKG_VERSION"),
             std::env::consts::OS,
             std::env::consts::ARCH
@@ -16647,7 +16799,7 @@ pub fn run() {
         );
     }
 
-    // First launch of Ham Observer 2 copies 1.7 settings into `tempo-v2/` (callsign, CAT,
+    // First launch of SLOCTOP copies 1.7 settings into `tempo-v2/` (callsign, CAT,
     // audio). Named radio profiles still inherit from this product's default. One-time:
     // once the destination settings.json exists the two products diverge. The shared
     // LOGBOOK stays in `%APPDATA%\tempo` (see shared_data_dir).
@@ -17018,7 +17170,7 @@ pub fn run() {
                 *ASSISTANCE_JOURNAL.lock().unwrap_or_else(|e| e.into_inner()) = rows;
             }
         }
-        journal_assistance(eng.settings(), "Nexus started", true);
+        journal_assistance(eng.settings(), "SLOCTOP started", true);
         eng.set_grid_rarity_resolver(propagation::gridrarity::effective_tier_u8);
         // FCC callsign→state index: load the cached copy into the resolver, then auto-refresh in
         // the background when it's missing or > 7 days old (the FCC file refreshes weekly). The
@@ -17140,7 +17292,7 @@ pub fn run() {
     });
 
     // Pull QRZ confirmations on a timer — the "as people confirm on QRZ, they should
-    // flow to Nexus" half of the sync. Opt-in (`qrz_auto_sync`, default off), because
+    // flow to SLOCTOP" half of the sync. Opt-in (`qrz_auto_sync`, default off), because
     // it is repeated traffic to someone else's server.
     //
     // The tick is 5 minutes but the WORK is gated on `qrz_sync_hours` (default 1), so
@@ -17491,7 +17643,7 @@ pub fn run() {
     #[cfg(feature = "radio")]
     {
         // BEFORE the radio thread spawns its own daemons: sweep any rigctld/rotctld a
-        // previous, now-dead Nexus left running (crash, force-quit, wedged quit — the
+        // previous, now-dead SLOCTOP left running (crash, force-quit, wedged quit — the
         // deaths where no Drop runs; Windows is covered by the kill-on-close Job Object
         // instead and this is a no-op there). The ledger dir is under the BASE profile's
         // config dir, shared by every profile on purpose: any instance may sweep any dead
@@ -17511,12 +17663,12 @@ pub fn run() {
                 tempo_audio::service::run_radio(eng_for_loop, radio_cfg)
             }));
             let msg = match result {
-                Ok(Ok(())) => "Radio engine stopped unexpectedly — restart Nexus.".to_string(),
+                Ok(Ok(())) => "Radio engine stopped unexpectedly — restart SLOCTOP.".to_string(),
                 Ok(Err(e)) => {
-                    format!("RADIO ENGINE STOPPED — TX/RX is dead until you restart Nexus ({e})")
+                    format!("RADIO ENGINE STOPPED — TX/RX is dead until you restart SLOCTOP ({e})")
                 }
                 Err(_) => {
-                    "RADIO ENGINE CRASHED — TX/RX is dead until you restart Nexus.".to_string()
+                    "RADIO ENGINE CRASHED — TX/RX is dead until you restart SLOCTOP.".to_string()
                 }
             };
             eprintln!("tempo: {msg}");
@@ -17537,10 +17689,10 @@ pub fn run() {
     // resource, and resolving it by hand from the exe path only worked on Windows.
 
     // CAT broker: let other apps (WSJT-X / N1MM / loggers) share the radio THROUGH
-    // Nexus over the rigctld protocol. Localhost-only (never expose the rig to the
+    // SLOCTOP over the rigctld protocol. Localhost-only (never expose the rig to the
     // network). A manager thread HOT-APPLIES the setting — turning "Share my radio" on
     // starts the broker with no restart, turning it off (or changing the port) stops/
-    // rebinds it. Works whether Nexus owns rigctld or is coexisting onto an external one
+    // rebinds it. Works whether SLOCTOP owns rigctld or is coexisting onto an external one
     // (the broker reads the shared radio through the Engine, not the daemon).
     #[cfg(feature = "radio")]
     {
@@ -17899,6 +18051,7 @@ fn build_app(d: BuildDeps) -> tauri::Result<tauri::App> {
             dv_connect,
             dv_disconnect,
             dv_ptt,
+            dv_levels,
             dv_catalog,
             test_cat,
             set_tx_even,
@@ -18415,7 +18568,7 @@ mod tests {
         std::env::temp_dir().join(format!("nexus-test-{}-{name}", std::process::id()))
     }
 
-    /// The SSTV gallery move (`Pictures/Nexus SSTV`) must bring an existing gallery WITH it.
+    /// The SSTV gallery move (`Pictures/SLOCTOP SSTV`) must bring an existing gallery WITH it.
     ///
     /// `gallery.json` lives inside the folder and every entry holds an absolute path, so pointing
     /// the decoder somewhere new without migrating reads a fresh empty index — to the operator
@@ -19174,15 +19327,15 @@ mod tests {
     /// re-named the six the name-keyed version missed.
     /// ⭐ THE BUNDLE IDENTIFIER IS A LANDMINE, AND THIS IS THE TRIPWIRE.
     ///
-    /// Ham Observer 2 is a SEPARATE Windows product from 1.7 so they can install and run
-    /// at the same time. 1.7 on `main` keeps `com.kd9taw.tempo` / `Ham Observer` /
-    /// `HamObserver.exe` / `%APPDATA%\tempo`. This branch pins:
+    /// SLOCTOP is a SEPARATE Windows product from the 1.7 tester line so they can
+    /// install and run at the same time. 1.7 on `main` keeps `com.kd9taw.tempo` /
+    /// `%APPDATA%\tempo`. This branch pins:
     ///   identifier     com.kd9taw.tempo.v2
-    ///   productName    Ham Observer 2
-    ///   mainBinaryName HamObserver2
+    ///   productName    SLOCTOP
+    ///   mainBinaryName SLOCTOP
     ///   config dir     tempo-v2
-    /// Changing any of those back to the 1.7 values would make the 2.0 installer overwrite
-    /// 1.7 and would make the two apps fight over settings and WebView2 data.
+    /// Changing the identifier back to the 1.7 value would make the installer
+    /// fight over settings and WebView2 data.
     ///
     /// WHAT THE IDENTIFIER OWNS. WebView2 keys its data folder on it, and localStorage keys
     /// live in that folder — including operator data with no Rust side: memory channels,
@@ -19206,13 +19359,13 @@ mod tests {
         assert_eq!(v["identifier"].as_str(), Some(BUNDLE_IDENTIFIER));
         assert_eq!(
             v["productName"].as_str(),
-            Some("Ham Observer 2"),
-            "productName must stay 'Ham Observer 2' so NSIS does not overwrite 1.7"
+            Some("SLOCTOP"),
+            "productName must stay 'SLOCTOP'"
         );
         assert_eq!(
             v["mainBinaryName"].as_str(),
-            Some("HamObserver2"),
-            "exe must stay HamObserver2.exe so it does not replace HamObserver.exe"
+            Some("SLOCTOP"),
+            "exe must stay SLOCTOP.exe"
         );
     }
 
@@ -19365,7 +19518,7 @@ mod tests {
     /// A contact through the bird as the Satellites section's log strip builds
     /// it: band and dial straight off the radio snapshot (which on a satellite
     /// pass reads the DOWNLINK), a grid, and no satellite fields — nothing in
-    /// Nexus writes those.
+    /// SLOCTOP writes those.
     fn pass_qso(
         call: &str,
         grid: &str,
@@ -19770,7 +19923,7 @@ mod tests {
             let mut e = tempo_app::engine::Engine::new("KD9TAW", "EN52", 0);
             let mut s = e.settings().clone();
             s.rig_model = 3081; // IC-9700
-            s.icom_native_cat = true; // …with Nexus's own CI-V backend on
+            s.icom_native_cat = true; // …with SLOCTOP's own CI-V backend on
             s.sync_active_from_flat();
             e.apply_settings(s);
             e.confirm_sat_uplink(None, Some(map));
@@ -20219,7 +20372,7 @@ mod tests {
             ts_unix: 1000,
             unassisted: false,
             sources: assisted.clone(),
-            note: "Nexus started".into(),
+            note: "SLOCTOP started".into(),
         }];
         // A Save that changed nothing must not append.
         assert!(!assistance_posture_changed(&log, false, &assisted));
@@ -20233,7 +20386,7 @@ mod tests {
 
     /// THE SELF-UPDATE SAFETY GATE. Installing restarts the app, and this app keys a
     /// transmitter — a restart at the wrong instant can strand PTT, abandon a QSO mid-sequence
-    /// or drop a run. Operator decision: Nexus never installs on its own schedule; the explicit
+    /// or drop a run. Operator decision: SLOCTOP never installs on its own schedule; the explicit
     /// press is refused, WITH THE REASON, while the radio is busy.
     #[test]
     fn an_update_never_installs_while_the_radio_is_busy() {
@@ -21657,10 +21810,10 @@ mod tests {
     #[test]
     fn a_settings_backup_is_recognised_by_kind_and_schema() {
         let v: serde_json::Value = serde_json::json!({
-            "kind": "nexus-settings-backup", "schema": 1,
+            "kind": "sloctop-settings-backup", "schema": 1,
             "settings": {}, "uiState": {},
         });
-        assert_eq!(v["kind"], "nexus-settings-backup");
+        assert_eq!(v["kind"], "sloctop-settings-backup");
         assert_eq!(v["schema"], 1);
     }
 

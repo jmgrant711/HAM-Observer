@@ -7,7 +7,7 @@ import { Dialog } from './ui/Dialog'
 /**
  * Getting started — the four-step on-ramp, in-app.
  *
- * The four things that must happen, in order, before Nexus is useful:
+ * The four things that must happen, in order, before SLOCTOP is useful:
  * callsign & grid, the radio, license class, and the ADIF log. Step 4 carries
  * the weighted treatment because it is the payoff: without a log the app starts
  * blind and worked-before, the Needed board and the awards engine all have

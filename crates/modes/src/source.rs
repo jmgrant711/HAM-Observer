@@ -1,10 +1,10 @@
 //! The user-selectable [`SignalSource`] — the "native engine vs companion" switch.
 //!
 //! Per the product design, the operator chooses where decodes come from:
-//! - [`NativeSource`] runs a [`Mode`] over locally captured audio (Nexus *is*
+//! - [`NativeSource`] runs a [`Mode`] over locally captured audio (SLOCTOP *is*
 //!   the decoder), or
 //! - [`WsjtxUdpSource`] consumes the decode stream of an upstream
-//!   WSJT-X/JTDX/MSHV over UDP (Nexus is a companion).
+//!   WSJT-X/JTDX/MSHV over UDP (SLOCTOP is a companion).
 //!
 //! Both implement [`SignalSource`], so the engine drives whichever is active at
 //! each slot boundary through one uniform call and the rest of the app is blind

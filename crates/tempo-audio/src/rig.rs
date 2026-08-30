@@ -105,7 +105,7 @@ pub fn func_line(func: &str, value: u8) -> String {
 /// The `U TUNER <n>` value that asks a rig to RUN ITS ATU TUNE-UP, as opposed to merely
 /// switching the tuner in-line.
 ///
-/// ⚠️ THIS IS WHY THE ATU BUTTON DID NOTHING (operator, 2026-08-15, FTDX10). Nexus sent
+/// ⚠️ THIS IS WHY THE ATU BUTTON DID NOTHING (operator, 2026-08-15, FTDX10). SLOCTOP sent
 /// `U TUNER 1`, and on a Yaesu that is `AC001` — "ATU in line". If the tuner was already in
 /// line, which it usually is, the rig does exactly nothing: no relays, no carrier, no change
 /// the operator can see. Read out of Hamlib's own source rather than inferred from ours
@@ -128,7 +128,7 @@ pub fn func_line(func: &str, value: u8) -> String {
 /// So this is a real fix on Yaesu and a no-op everywhere else — never a new behaviour on a
 /// radio that was working.
 ///
-/// ⚠️ NEEDS BENCH (no rig on this machine). What is verified here is the BYTES: that Nexus
+/// ⚠️ NEEDS BENCH (no rig on this machine). What is verified here is the BYTES: that SLOCTOP
 /// sends `U TUNER 2` and that Hamlib carries the 2 to the backend unclamped. What is NOT
 /// verified is the FTDX10 actually starting a tune-up cycle in response to `AC002`, and
 /// whether it does so when the ATU is currently switched out.
@@ -150,9 +150,9 @@ pub fn level_line(name: &str, value: &str) -> String {
 ///
 /// ⚠️ A SINGLE-CHARACTER WORD IS PADDED TO TWO (issue #86, VE3FMQ, FT-991A: "CQ does not
 /// send the K after the call sign", "? is not sent at all"). Hamlib's Yaesu backend
-/// (`newcat_send_morse`, in the 4.7.1 DLL Nexus ships) interprets a ONE-character message as
+/// (`newcat_send_morse`, in the 4.7.1 DLL SLOCTOP ships) interprets a ONE-character message as
 /// a keyer-memory playback number — valid only '1'..'5', anything else returns -RIG_EINVAL
-/// and keys NOTHING. Nexus queues CW word-at-a-time (the Stop-TX contract), so every 1-char
+/// and keys NOTHING. SLOCTOP queues CW word-at-a-time (the Stop-TX contract), so every 1-char
 /// word — the closing K, a bare ?, R, E — was silently rejected, and a lone digit 1-5 would
 /// have PLAYED the rig's stored memory instead of keying the digit. A trailing space makes
 /// the message two characters, which routes down the working KM1/KY path; in Morse a
@@ -701,7 +701,7 @@ impl Rig {
     /// The radio's RECEIVE frequency ranges (Hz, inclusive), straight from Hamlib's backend
     /// capability table via rigctld's `\dump_state`.
     ///
-    /// This is how Nexus can know a radio cannot reach 2 m BEFORE commanding it there. RX (not TX)
+    /// This is how SLOCTOP can know a radio cannot reach 2 m BEFORE commanding it there. RX (not TX)
     /// ranges are the right list: monitoring APRS needs only receive, and RX coverage is a superset
     /// of TX coverage on every rig, so a frequency outside the RX list is unreachable either way.
     ///
@@ -719,7 +719,7 @@ impl Rig {
 
     /// Set the operating mode (e.g. "USB") + passband. A BLANK mode is a no-op —
     /// the caller is choosing to OBEY the radio's current mode (max compatibility),
-    /// so Nexus sends no `M` command. Also a no-op unless a CAT control channel is
+    /// so SLOCTOP sends no `M` command. Also a no-op unless a CAT control channel is
     /// configured (works even when PTT is keyed by VOX/serial — control is separate).
     /// Surfaces a rig REJECTION (`RPRT -1`, e.g. a rig with no DATA/PKT submode) as
     /// an `Err`, so the radio loop's bounded retry can give up instead of looping.
@@ -938,7 +938,7 @@ impl Rig {
     /// ⚠️ THIS EXISTS SO SPLIT CAN BE RESTORED RATHER THAN FORCED OFF. `Rig` had no split getter
     /// at all, so the loop's teardown wrote an absolute `S 0 VFOA` — which on a multi-client
     /// radio (a Flex with SmartSDR beside us, or any rig where the operator set split at the
-    /// front panel) silently cancelled a split Nexus never turned on. 2026-08-17 Flex audit,
+    /// front panel) silently cancelled a split SLOCTOP never turned on. 2026-08-17 Flex audit,
     /// wave-2 #22.
     ///
     /// CAT-only; `None` on VOX/serial, a link hiccup, or a reply we cannot parse — and a `None`

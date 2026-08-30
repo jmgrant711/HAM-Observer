@@ -1,7 +1,7 @@
 //! Antenna rotator control via Hamlib's `rotctld` daemon over TCP — the same
-//! daemon-over-TCP pattern as the `rigctld` CAT path, so Nexus needs no C dependency.
+//! daemon-over-TCP pattern as the `rigctld` CAT path, so SLOCTOP needs no C dependency.
 //! The operator runs `rotctld -m <model> -r <port> -t <tcp>` (or points a rig with a
-//! built-in rotor); Nexus connects and sends `P <az> <el>` to turn the antenna and `p`
+//! built-in rotor); SLOCTOP connects and sends `P <az> <el>` to turn the antenna and `p`
 //! to read where it is.
 //!
 //! ⭐ **A COMMAND THAT GOT NO ANSWER IS A FAILURE.** This module used to say the opposite,

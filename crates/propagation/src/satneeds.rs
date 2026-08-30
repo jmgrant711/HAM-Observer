@@ -1,7 +1,7 @@
 //! Needs-aware satellite pass ranking — what a pass would EARN the operator.
 //!
 //! The S.A.T. appliance sorts passes by max elevation because elevation is all it
-//! knows. Nexus knows the logbook, so it can answer the better question: *which
+//! knows. SLOCTOP knows the logbook, so it can answer the better question: *which
 //! grids and entities could this pass add?* (spec `sat-tracker.md` §3). This
 //! module is the pure half of that answer: given a TLE, a pass window over the
 //! operator, and the operator's needs, compute the earn summary.

@@ -170,7 +170,7 @@ describe('the wildcard call-hide (VP8* etc.)', () => {
   ]
 
   it('hides calls matching a stored prefix, keeps the rest', () => {
-    localStorage.setItem('nexus.decodes.hideCalls', 'VP8*')
+    localStorage.setItem('sloctop.decodes.hideCalls', 'VP8*')
     mount({ decodes: rows })
     expect(screen.queryByText(/W1AW/)).not.toBeNull()
     expect(screen.queryByText(/VP8PJ/)).toBeNull()
@@ -178,7 +178,7 @@ describe('the wildcard call-hide (VP8* etc.)', () => {
   })
 
   it('never hides the station being worked', () => {
-    localStorage.setItem('nexus.decodes.hideCalls', 'VP8*')
+    localStorage.setItem('sloctop.decodes.hideCalls', 'VP8*')
     mount({ decodes: rows, selectedCall: 'VP8PJ' })
     expect(screen.queryByText(/VP8PJ/)).not.toBeNull()
     localStorage.clear()

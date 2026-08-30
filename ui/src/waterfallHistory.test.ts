@@ -142,7 +142,7 @@ describe('WaterfallHistory', () => {
   })
 })
 
-// The operator's "Scrolls up" / "Scrolls down" toggle (nexus.waterfall.flow) resolves to this
+// The operator's "Scrolls up" / "Scrolls down" toggle (sloctop.waterfall.flow) resolves to this
 // one flag. The component's hot path (copyWithin + the new row's position in the retained RGBA
 // buffer) must flip WITH it: the cold path here re-renders on every palette switch, theme
 // change, zoom, resize, pause/scrollback and 2D↔3D, so a half-flip tears the picture the moment

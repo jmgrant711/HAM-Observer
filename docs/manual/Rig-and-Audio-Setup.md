@@ -1,6 +1,6 @@
 # Rig and Audio Setup
 
-The full reference for CAT control, PTT configuration, audio device selection, and the rig-mode policy Nexus enforces per operating section. If you just need to get on the air quickly, start with [Getting Started](Getting-Started.md) — it covers the minimum settings. Come back here when you need to understand why a control exists or how the system behaves at the edges.
+The full reference for CAT control, PTT configuration, audio device selection, and the rig-mode policy SLOCTOP enforces per operating section. If you just need to get on the air quickly, start with [Getting Started](Getting-Started.md) — it covers the minimum settings. Come back here when you need to understand why a control exists or how the system behaves at the edges.
 
 ---
 
@@ -10,7 +10,7 @@ The **Detect my radio** button in Settings → Radio ▸ Rig & CAT enumerates co
 
 **What auto-matches:**
 
-Nexus identifies four bridge-chip families by USB Vendor ID:
+SLOCTOP identifies four bridge-chip families by USB Vendor ID:
 
 | Chip | VID | Windows driver | Linux | macOS |
 |---|---|---|---|---|
@@ -20,17 +20,17 @@ Nexus identifies four bridge-chip families by USB Vendor ID:
 | Prolific PL2303 | 0x067B | Manual install required | In-kernel | In-kernel |
 | Native CDC (IC-705, IC-7300, etc.) | — | No driver needed | No driver needed | No driver needed |
 
-For **native-USB rigs** that report their model name in the USB product string (IC-705, IC-7300, and similar), Nexus fuzzy-token-matches the product string against a ~50-entry curated Hamlib model table verified against Hamlib 4.7.1. The longest matching token wins, so a K3S match takes priority over a bare K3. Manufacturers in the table: Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Ten-Tec, Xiegu, QRP Labs, Alinco, plus the three Hamlib built-in pseudo-rigs (Dummy model 1, NET rigctl model 2, FLRig model 4).
+For **native-USB rigs** that report their model name in the USB product string (IC-705, IC-7300, and similar), SLOCTOP fuzzy-token-matches the product string against a ~50-entry curated Hamlib model table verified against Hamlib 4.7.1. The longest matching token wins, so a K3S match takes priority over a bare K3. Manufacturers in the table: Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Ten-Tec, Xiegu, QRP Labs, Alinco, plus the three Hamlib built-in pseudo-rigs (Dummy model 1, NET rigctl model 2, FLRig model 4).
 
 **What still requires a manual model pick:**
 
-Generic-cable rigs — a Yaesu FT-991A connected via a CH340 USB-serial cable — report only the bridge chip name ("USB Serial"), not the radio model. Nexus fills the serial port and driver hint but leaves the model field empty with a note to select manually. This is the documented honest result, not an error.
+Generic-cable rigs — a Yaesu FT-991A connected via a CH340 USB-serial cable — report only the bridge chip name ("USB Serial"), not the radio model. SLOCTOP fills the serial port and driver hint but leaves the model field empty with a note to select manually. This is the documented honest result, not an error.
 
 If your rig is not in the curated table, find its Hamlib model number with `rigctl -l` and type it directly into the model field. The definitive list for your installed Hamlib version is always `rigctl -l`.
 
 **Audio pairing:**
 
-After matching the serial port, Nexus looks for a sound card whose name matches the USB product string. If that fails, it falls back to any device whose name contains "USB Audio" or "USB Codec" — the near-universal USB audio codec designation used by most soundcard interfaces for FT8-class rigs. Detect fills both the RX input and TX output fields with the same device, which is correct for a typical interface (one codec, two directions). Adjust individually if your setup uses separate devices.
+After matching the serial port, SLOCTOP looks for a sound card whose name matches the USB product string. If that fails, it falls back to any device whose name contains "USB Audio" or "USB Codec" — the near-universal USB audio codec designation used by most soundcard interfaces for FT8-class rigs. Detect fills both the RX input and TX output fields with the same device, which is correct for a typical interface (one codec, two directions). Adjust individually if your setup uses separate devices.
 
 ---
 
@@ -47,13 +47,13 @@ When Detect identifies a bridge chip that needs a driver, it shows the vendor UR
 
 ## Bundled rigctld and Windows Job Object Cleanup
 
-On Windows, Nexus ships `rigctld.exe` plus the required DLLs (`libhamlib-4.dll`, `libusb-1.0.dll`, `libwinpthread-1.dll`, `libgcc_s_seh-1.dll`) inside the installer's `resources/hamlib/` directory. The app prefers this bundled binary over any `rigctld` on PATH, so CAT works immediately after install with no separate Hamlib download.
+On Windows, SLOCTOP ships `rigctld.exe` plus the required DLLs (`libhamlib-4.dll`, `libusb-1.0.dll`, `libwinpthread-1.dll`, `libgcc_s_seh-1.dll`) inside the installer's `resources/hamlib/` directory. The app prefers this bundled binary over any `rigctld` on PATH, so CAT works immediately after install with no separate Hamlib download.
 
-Nexus launches rigctld internally, connects to it over a local TCP socket on the configured port (default **4532**), and uses 500 ms read/write timeouts. You do not run rigctld manually.
+SLOCTOP launches rigctld internally, connects to it over a local TCP socket on the configured port (default **4532**), and uses 500 ms read/write timeouts. You do not run rigctld manually.
 
-The spawned rigctld process is placed in a Windows **Job Object** with the `KILL_ON_JOB_CLOSE` flag. When Nexus exits — including abnormal exits and crashes — the OS kills rigctld automatically and releases the COM port. A stuck port or lingering rigctld after a crash is not expected; if it occurs, file a bug.
+The spawned rigctld process is placed in a Windows **Job Object** with the `KILL_ON_JOB_CLOSE` flag. When SLOCTOP exits — including abnormal exits and crashes — the OS kills rigctld automatically and releases the COM port. A stuck port or lingering rigctld after a crash is not expected; if it occurs, file a bug.
 
-On **Linux**, install the system Hamlib once (`libhamlib-utils`; the `.deb` pulls it in for you). On **macOS**, `brew install hamlib` once, then restart Nexus — Nexus probes the Homebrew/MacPorts prefixes (`/opt/homebrew/bin`, `/usr/local/bin`, `/opt/local/bin`) directly, because a Finder-launched app never sees your shell PATH. The bundled binary is not distributed for those platforms.
+On **Linux**, install the system Hamlib once (`libhamlib-utils`; the `.deb` pulls it in for you). On **macOS**, `brew install hamlib` once, then restart SLOCTOP — SLOCTOP probes the Homebrew/MacPorts prefixes (`/opt/homebrew/bin`, `/usr/local/bin`, `/opt/local/bin`) directly, because a Finder-launched app never sees your shell PATH. The bundled binary is not distributed for those platforms.
 
 ---
 
@@ -62,7 +62,7 @@ On **Linux**, install the system Hamlib once (`libhamlib-utils`; the `.deb` pull
 **Settings → Radio ▸ Rig & CAT → Test CAT** runs this sequence:
 
 1. Saves current settings to disk.
-2. Triggers a rigctld re-probe in the radio loop — Nexus spawns (or re-spawns) rigctld with the new model, port, and baud parameters.
+2. Triggers a rigctld re-probe in the radio loop — SLOCTOP spawns (or re-spawns) rigctld with the new model, port, and baud parameters.
 3. Waits 1300 ms for the daemon to spawn and the TCP socket to connect.
 4. Reads the current dial frequency from the rig with the `f` command and returns it, or returns a specific error string.
 
@@ -74,7 +74,7 @@ Run Test CAT any time you change rig model, port, or baud. The test mirrors the 
 
 ## PTT Methods and CAT/PTT Decoupling
 
-PTT and CAT frequency/mode control are **fully independent axes**. The PTT method you choose has no effect on whether Nexus commands frequency and mode over CAT. A VOX rig still receives `F` (frequency) and `M` (mode) commands over CAT if a CAT channel is configured. This is the same model WSJT-X uses.
+PTT and CAT frequency/mode control are **fully independent axes**. The PTT method you choose has no effect on whether SLOCTOP commands frequency and mode over CAT. A VOX rig still receives `F` (frequency) and `M` (mode) commands over CAT if a CAT channel is configured. This is the same model WSJT-X uses.
 
 | PTT method | How keying works | Requires rigctld? |
 |---|---|---|
@@ -93,7 +93,7 @@ PTT and CAT frequency/mode control are **fully independent axes**. The PTT metho
 
 ## Rig-Mode Policy per Section
 
-Nexus enforces rig mode via CAT on every section entry. The mode is re-asserted immediately when you enter a section, even without a frequency change — you do not set mode manually.
+SLOCTOP enforces rig mode via CAT on every section entry. The mode is re-asserted immediately when you enter a section, even without a frequency change — you do not set mode manually.
 
 | Section | Mode commanded over CAT |
 |---|---|
@@ -109,32 +109,32 @@ If your rig rejects `PKTUSB`/`PKTLSB` (returns `RPRT -1`), the radio loop perfor
 
 ## The CAT Broker
 
-The CAT broker (Settings → Radio ▸ Transmit limits & sharing ▸ Share this radio with other programs, **off by default**) makes Nexus act as a rigctld-compatible TCP server so WSJT-X, N1MM+, and other loggers can share the radio through Nexus without competing on the serial port.
+The CAT broker (Settings → Radio ▸ Transmit limits & sharing ▸ Share this radio with other programs, **off by default**) makes SLOCTOP act as a rigctld-compatible TCP server so WSJT-X, N1MM+, and other loggers can share the radio through SLOCTOP without competing on the serial port.
 
 - **Broker listen port:** default **4532** (configurable)
 - Commands handled: `f`/`F` (frequency), `m`/`M` (mode), `t`/`T` (PTT), `v`/`V` (VFO), `s` (split), `\dump_state`, `\chk_vfo`, `\get_powerstat`, `q`
 - The broker's `\dump_state` response uses protocol version 0 (classic format) and declares an RX/TX range of 135.7 kHz to 1300 MHz with all-mode bits, so WSJT-X accepts the rig without restriction.
 - All commands not in the handled set above return `RPRT -11` (not implemented), including `L RFPOWER` and `L KEYSPD`.
 
-To run WSJT-X alongside Nexus: enable the broker in Nexus, then point WSJT-X's Hamlib "Network rigctl" at `127.0.0.1:4532`. Both applications can then tune, read frequency, and key PTT through the same physical serial port.
+To run WSJT-X alongside SLOCTOP: enable the broker in SLOCTOP, then point WSJT-X's Hamlib "Network rigctl" at `127.0.0.1:4532`. Both applications can then tune, read frequency, and key PTT through the same physical serial port.
 
 ---
 
 ## Multiple Radios
 
-If you run more than one rig — an HF radio, a VHF/UHF weak-signal radio, an FM/APRS radio — Nexus keeps **all of them connected at once** and switches between them instantly.
+If you run more than one rig — an HF radio, a VHF/UHF weak-signal radio, an FM/APRS radio — SLOCTOP keeps **all of them connected at once** and switches between them instantly.
 
 - **Add a radio:** Settings → Radio ▸ Radios, click **+ Add radio**. A new radio card appears. Give it a name (e.g. "IC-9700"), then click **Edit** on it to configure its model, port, baud, and audio without changing the radio you are operating on. "Make active" switches your operating radio. Single-radio operators never see any of this beyond the "+ Add radio" button.
 - **Distinct daemon ports:** each radio runs its own bundled `rigctld` at the same time, so every rig must use a **different rigctld TCP port**. New radios are assigned a free port automatically, and any accidental collision is repaired on load — you don't normally have to think about it.
-- **Switching:** with two or more radios configured, a **switcher appears in the top bar** (one pill per radio, showing each rig's live frequency). Click a pill to switch. Every rig stays connected the whole time — the non-active ones are monitored (frequency and S-meter stay live in the switcher), and switching is an instant handoff with no CAT reconnect, so the dial never bounces. When you switch to a radio, Nexus adopts the frequency it's *actually* on (you may have hand-tuned it).
+- **Switching:** with two or more radios configured, a **switcher appears in the top bar** (one pill per radio, showing each rig's live frequency). Click a pill to switch. Every rig stays connected the whole time — the non-active ones are monitored (frequency and S-meter stay live in the switcher), and switching is an instant handoff with no CAT reconnect, so the dial never bounces. When you switch to a radio, SLOCTOP adopts the frequency it's *actually* on (you may have hand-tuned it).
 - **What's shared:** you operate (waterfall, decode, transmit, audio) the **active** radio; the others stay connected for monitoring. Watching two waterfalls at the same time is a planned later addition — run two windows (below) for that.
-- **Running two at the same time:** with two or more radios, Settings → Radio ▸ Radios offers **Run both radios at the same time**. Launching Nexus then asks which radio this window drives; open a second window for another. All windows share one logbook. Radios you add in one window are picked up by the others when they start.
+- **Running two at the same time:** with two or more radios, Settings → Radio ▸ Radios offers **Run both radios at the same time**. Launching SLOCTOP then asks which radio this window drives; open a second window for another. All windows share one logbook. Radios you add in one window are picked up by the others when they start.
 
 ### Automatic Routing (band, and band + mode)
 
-When you pick a band, type a frequency, click a spot, or press APRS Tune, Nexus hands off to the radio configured for that work.
+When you pick a band, type a frequency, click a spot, or press APRS Tune, SLOCTOP hands off to the radio configured for that work.
 
-- **Band coverage:** each radio card carries a set of bands it covers (none = covers everything). Pick 2 m and Nexus switches to the radio that lists 2 m. A radio that *explicitly* lists a band beats a "covers everything" radio; if two radios both list it, the first one you configured wins (so it is always the same rig).
+- **Band coverage:** each radio card carries a set of bands it covers (none = covers everything). Pick 2 m and SLOCTOP switches to the radio that lists 2 m. A radio that *explicitly* lists a band beats a "covers everything" radio; if two radios both list it, the first one you configured wins (so it is always the same rig).
 - **Band + mode rules:** band coverage cannot split one band between two rigs. If a 2 m/70 cm digital radio and an FM/APRS radio both cover 2 m, add rules to the **routing table** under your radios: a set of bands, a mode class, and the radio. Rules are checked top to bottom and the **first match wins**; the arrows reorder them.
 
   | Bands | Mode | Radio |
@@ -153,7 +153,7 @@ When you pick a band, type a frequency, click a spot, or press APRS Tune, Nexus 
 ## Native Icom CI-V (Early Access)
 
 For scope-capable Icoms (IC-7300, IC-7610, IC-9700, IC-705, IC-905) on a **serial** connection,
-Settings → Radio ▸ Rig & CAT ▸ Advanced offers a **Native Icom CI-V** toggle (per radio, off by default). When on, Nexus
+Settings → Radio ▸ Rig & CAT ▸ Advanced offers a **Native Icom CI-V** toggle (per radio, off by default). When on, SLOCTOP
 drives the rig's CI-V protocol directly instead of launching Hamlib's `rigctld`:
 
 - **Real spectrum scope** — the waterfall shows the radio's own panadapter (the "CI-V RF" badge
@@ -167,10 +167,10 @@ drives the rig's CI-V protocol directly instead of launching Hamlib's `rigctld`:
 Setup on the rig (Menu → Set → Connectors):
 
 1. **CI-V USB Port = "Unlink from [REMOTE]"** — required for scope data over USB.
-2. **CI-V USB Baud Rate = 115200** and set Nexus's Baud to match. The scope waveform stream
-   needs the fast rate; below 57,600 Nexus stays CAT-only (no native scope).
+2. **CI-V USB Baud Rate = 115200** and set SLOCTOP's Baud to match. The scope waveform stream
+   needs the fast rate; below 57,600 SLOCTOP stays CAT-only (no native scope).
 3. **CI-V Transceive = ON** for instant dial tracking (not required for the scope itself).
-4. Leave the CI-V address at the factory default (Nexus uses the model's default).
+4. Leave the CI-V address at the factory default (SLOCTOP uses the model's default).
 
 Turn the toggle off at any time to return to the classic Hamlib path — Save applies either way.
 Early access: validated per model as testers confirm; the IC-9700 is the first calibration target.
@@ -181,16 +181,16 @@ Early access: validated per model as testers confirm; the IC-9700 is the first c
 
 In Settings → Radio ▸ Audio, select:
 
-- **Input Device (RX)** — the sound card carrying your rig's received audio (the output side of your interface). This is what Nexus decodes.
-- **Output Device (TX)** — the sound card feeding audio into the rig's data/mic input (the input side of your interface). This is what Nexus transmits.
+- **Input Device (RX)** — the sound card carrying your rig's received audio (the output side of your interface). This is what SLOCTOP decodes.
+- **Output Device (TX)** — the sound card feeding audio into the rig's data/mic input (the input side of your interface). This is what SLOCTOP transmits.
 
 Leave either as **System default** to use the OS default device. For most USB interfaces (SignaLink, DigiRig, and similar), one device appears under two names — pick the same device for both, or use Detect to fill them from the USB product string.
 
 ### FlexRadio DAX audio missing from the device lists?
 
-If your Flex's **DAX** audio channels don't appear in the Input/Output lists (so the waterfall stays blank and there's no decode) even though CAT control works, and another program like Fldigi *can* see them, the cause is almost always **Windows not enumerating the DAX devices to the normal audio APIs** — not a Nexus bug. The usual culprit is a **Remote Desktop (RDP) session with "remote audio" enabled**, which hides local playback/recording devices from the standard device list. Nexus and WSJT-X use the standard Windows audio device list; Fldigi reads WDM-KS devices directly, which is why it still sees them.
+If your Flex's **DAX** audio channels don't appear in the Input/Output lists (so the waterfall stays blank and there's no decode) even though CAT control works, and another program like Fldigi *can* see them, the cause is almost always **Windows not enumerating the DAX devices to the normal audio APIs** — not a SLOCTOP bug. The usual culprit is a **Remote Desktop (RDP) session with "remote audio" enabled**, which hides local playback/recording devices from the standard device list. SLOCTOP and WSJT-X use the standard Windows audio device list; Fldigi reads WDM-KS devices directly, which is why it still sees them.
 
-Fix: in your RDP client, set audio to **Play on the remote computer** (or disable remote audio), reconnect, and confirm the DAX channels now appear under Settings → Radio ▸ Audio. This also affects any WASAPI/MME-based app, not just Nexus.
+Fix: in your RDP client, set audio to **Play on the remote computer** (or disable remote audio), reconnect, and confirm the DAX channels now appear under Settings → Radio ▸ Audio. This also affects any WASAPI/MME-based app, not just SLOCTOP.
 
 ### TX Level
 
@@ -212,7 +212,7 @@ The transmit watchdog halts TX automatically after **6 minutes** of continuous u
 
 ## CAT Verb Reference
 
-When a CAT channel is active, Nexus issues these Hamlib commands:
+When a CAT channel is active, SLOCTOP issues these Hamlib commands:
 
 | Command | Purpose |
 |---|---|
@@ -261,7 +261,7 @@ Frequency is polled continuously — a manual VFO knob turn is reflected in the 
 ## Limits / Not Yet
 
 - **Rig auto-detection requires the `radio` Cargo feature.** The headless/UI-dev build returns empty lists for ports, audio, and detected rigs.
-- **Bundled Hamlib is Windows-only.** Linux and the Raspberry Pi use the system Hamlib: the `.deb` pulls `libhamlib-utils` in for you, and AppImage users install it once (`sudo apt install libhamlib-utils`). macOS (shipped since 1.5.0) uses Homebrew's: `brew install hamlib` once — Nexus finds it in the Homebrew/MacPorts prefixes itself; putting it "on PATH" does nothing for a Finder-launched app.
+- **Bundled Hamlib is Windows-only.** Linux and the Raspberry Pi use the system Hamlib: the `.deb` pulls `libhamlib-utils` in for you, and AppImage users install it once (`sudo apt install libhamlib-utils`). macOS (shipped since 1.5.0) uses Homebrew's: `brew install hamlib` once — SLOCTOP finds it in the Homebrew/MacPorts prefixes itself; putting it "on PATH" does nothing for a Finder-launched app.
 - **Generic-cable rigs always need a manual model pick.** Only native-USB rigs that embed a model name in the USB product string auto-match a Hamlib model.
 - **The curated model table is ~50 entries.** Use `rigctl -l` for the full list. Out-of-table rigs can be entered by Hamlib model number but receive no friendly name in the dropdown.
 - **Serial PTT (RTS/DTR) requires the `serial` Cargo feature.** Without it, falls back silently to VOX — no hardware keying, no error shown.

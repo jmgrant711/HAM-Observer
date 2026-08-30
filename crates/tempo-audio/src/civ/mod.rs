@@ -2,9 +2,9 @@
 //!
 //! Icom radios (IC-7300/7610/9700/705/905) speak **CI-V**, a compact serial protocol
 //! that — unlike the generic Hamlib path — can stream a real **spectrum-scope waveform**
-//! and push instant frequency updates (transceive). Nexus's bundled `rigctld` owns the
+//! and push instant frequency updates (transceive). SLOCTOP's bundled `rigctld` owns the
 //! serial port exclusively and discards the async scope stream, so to get a native
-//! panadapter Nexus must own the CI-V port itself.
+//! panadapter SLOCTOP must own the CI-V port itself.
 //!
 //! PROVENANCE: this is an ORIGINAL implementation of the CI-V command set, written from Icom's
 //! PUBLISHED CI-V reference (the command tables in Icom's operating manuals, e.g. IC-7300 §19).

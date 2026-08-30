@@ -68,7 +68,7 @@ describe('ErrorBoundary', () => {
   it('never swallows silently — console.error carries the crash', () => {
     render(<Shell view="connect" />)
     const calls = errorSpy.mock.calls as unknown[][]
-    const ours = calls.filter((c) => String(c[0]).includes('[nexus] connect crashed'))
+    const ours = calls.filter((c) => String(c[0]).includes('[sloctop] connect crashed'))
     expect(ours.length).toBeGreaterThan(0)
     expect(String(ours[0][1])).toContain(BOOM)
   })

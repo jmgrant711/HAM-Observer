@@ -49,14 +49,14 @@ const DBR = 'dBr'
  * own noise floor, and re-calibrating per window is the surprise. Their true scope is the
  * RADIO — when `r<id>` surfaces exist they should move to `scopedKey(_, 'radio')`, which
  * leaves the key bare until then, NOT to per-surface. */
-const GAIN_KEY = 'nexus.waterfall.gain'
-const ZERO_KEY = 'nexus.waterfall.zero'
+const GAIN_KEY = 'sloctop.waterfall.gain'
+const ZERO_KEY = 'sloctop.waterfall.zero'
 /** PER-SURFACE: a wide overview docked plus a zoomed-in torn-off waterfall is the reason
  *  to pop the waterfall out at all. */
-const ZOOM_KEY = 'nexus.waterfall.zoom'
+const ZOOM_KEY = 'sloctop.waterfall.zoom'
 /** PER-SURFACE: 2D scroll vs 3D stacked-spectrum (3DSS) view. A torn-off 3D display next to a
  *  docked 2D one is a legitimate multi-monitor setup, so this is per-surface like the zoom. */
-const THREED_KEY = 'nexus.waterfall.dss'
+const THREED_KEY = 'sloctop.waterfall.dss'
 /** PER-SURFACE: which way the flat 2D waterfall scrolls — `down` = newest row at the TOP.
  *
  *  ⚠️ THE DEFAULT IS `down` (operator ruling, 2026-08-15). It was `up` — newest at the BOTTOM —
@@ -73,7 +73,7 @@ const THREED_KEY = 'nexus.waterfall.dss'
  *
  *  Per-surface for the same reason as the zoom and the 3D toggle: a torn-off waterfall on a
  *  second monitor may legitimately run the other way from the docked one. */
-const FLOW_KEY = 'nexus.waterfall.flow'
+const FLOW_KEY = 'sloctop.waterfall.flow'
 /** Load a persisted [-1,1] slider value (gain/zero); missing/blocked → 0 (= auto). */
 function loadKnob(key: string): number {
   try {
@@ -756,8 +756,22 @@ export function Waterfall({
       const AXIS_H = axisHFor(H)
       const wfH = H - AXIS_H
       const th = themeRef.current
-      const axisColor = th === 'light' ? 'rgba(40,50,70,0.7)' : 'rgba(190,205,230,0.7)'
-      const axisBg = th === 'light' ? 'rgba(245,247,250,0.95)' : 'rgba(10,14,22,0.92)'
+      const axisColor =
+        th === 'light'
+          ? 'rgba(40,50,70,0.7)'
+          : th === 'olive'
+            ? 'rgba(210,220,170,0.75)'
+            : th === 'ham'
+              ? 'rgba(230,200,200,0.75)'
+              : 'rgba(190,205,230,0.7)'
+      const axisBg =
+        th === 'light'
+          ? 'rgba(245,247,250,0.95)'
+          : th === 'olive'
+            ? 'rgba(8,12,4,0.92)'
+            : th === 'ham'
+              ? 'rgba(8,0,0,0.92)'
+              : 'rgba(10,14,22,0.92)'
 
       // --- bottom frequency axis ---
       octx.fillStyle = axisBg
@@ -785,15 +799,20 @@ export function Waterfall({
         octx.textBaseline = 'top'
         const hoverX = hoverXRef.current
         const ham = th === 'ham'
+        const olive = th === 'olive'
         for (const L of labs) {
           if (L.freqHz < vlo || L.freqHz > vhi) continue
           const x = freqToX(L.freqHz, W, vlo, vhi)
           if (mode === 'hover' && (hoverX == null || Math.abs(x - hoverX) > 18)) continue
           const tw = octx.measureText(L.call).width
           const bx = Math.min(W - tw - 8, Math.max(0, x + 3))
-          octx.fillStyle = ham ? 'rgba(80,0,0,0.82)' : 'rgba(0,0,0,0.65)'
+          octx.fillStyle = ham
+            ? 'rgba(80,0,0,0.82)'
+            : olive
+              ? 'rgba(20,28,8,0.88)'
+              : 'rgba(0,0,0,0.65)'
           octx.fillRect(bx, 4, tw + 6, 14)
-          octx.fillStyle = ham ? '#ffb3ae' : th === 'light' ? '#111' : '#fff'
+          octx.fillStyle = ham ? '#ffb3ae' : olive ? '#ffc090' : th === 'light' ? '#111' : '#fff'
           octx.fillText(L.call, bx + 3, 6)
         }
       }
@@ -928,7 +947,7 @@ export function Waterfall({
   //                             right-click) — tuneTarget owns both wrinkles.
   // Right-click is ADDITIVE: stock WSJT-X has no right-button action, so adopting JTDX's here
   // takes nothing away from a WSJT-X operator and both conventions work side by side.
-  // ⚠️ Nexus once mapped left=TX/right=RX, which moved the WRONG marker for anyone arriving
+  // ⚠️ SLOCTOP once mapped left=TX/right=RX, which moved the WRONG marker for anyone arriving
   // from WSJT-X. Do not "restore" that — left is RX in every mainstream client.
   const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = canvasRef.current?.getBoundingClientRect()

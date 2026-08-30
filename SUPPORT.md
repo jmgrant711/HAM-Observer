@@ -1,6 +1,6 @@
-# Getting help with Nexus
+# Getting help with SLOCTOP
 
-Thanks for using Nexus — an all-mode amateur radio operations center (FT8/FT4
+Thanks for using SLOCTOP — an all-mode amateur radio operations center (FT8/FT4
 digital with WSJT-X parity, CW, SSB phone, propagation intelligence,
 logging/awards, POTA/SOTA, Field Day) that also carries the experimental Tempo
 TempoFast/TempoDeep chat layer. Here's the fastest way to get unstuck or get involved.
@@ -33,7 +33,7 @@ Reports go to **[GitHub Issues](https://github.com/kd9taw/Nexus/issues/new/choos
 each kind, and each one asks for the details that actually decide an
 investigation, so you are not left guessing what to include:
 
-- **Bug** — the form asks for your Nexus version, platform, radio and
+- **Bug** — the form asks for your SLOCTOP version, platform, radio and
   interface, how many radios you have configured, and what the app said. The
   version and platform matter more than they look: several faults existed on
   one platform and not the other.

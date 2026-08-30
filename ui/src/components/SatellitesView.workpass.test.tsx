@@ -190,7 +190,7 @@ const mkView = (): SatView => ({
 
 beforeEach(() => {
   localStorage.clear()
-  localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44']))
+  localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44']))
   api.getSatellites.mockReset()
   api.getSatellites.mockImplementation(() => Promise.resolve(mkView()))
   api.getSatSchedule.mockReset()
@@ -340,7 +340,7 @@ describe('"Work this pass" runs the chain', () => {
     // The single-slot opt-out was erased by any later pick on a different
     // bird, breaking the stated invariant ("Work this pass must never
     // re-take a dial that was deliberately handed back").
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44', 'AO-91']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44', 'AO-91']))
     const ao = { ...linearDetail(), name: 'AO-91' }
     api.getSatDetail.mockImplementation((name: string) =>
       Promise.resolve(name === 'AO-91' ? ao : linearDetail()),

@@ -29,7 +29,7 @@ vi.mock('../api', () => ({
   getSpectrumRow: () => Promise.resolve({ row: [], loHz: 200, hiHz: 4000 }),
 }))
 
-const ZOOM_KEY = 'nexus.waterfall.zoom'
+const ZOOM_KEY = 'sloctop.waterfall.zoom'
 /** CSS width the click mapping is stubbed at — a click at 0 reads `lo`, at W reads `hi`. */
 const W = 400
 

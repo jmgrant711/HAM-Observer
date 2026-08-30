@@ -39,38 +39,38 @@ import { uiStateLoad, uiStateSave } from '../api'
  *  exactly what should NOT be durable. `storage-durability.test.ts` pins this list against the
  *  audit and fails if a key appears in both classifications. */
 export const DURABLE_KEYS: readonly string[] = [
-  'nexus.memory.bank.v2',
-  'nexus.memory.bank.v1', // the orphaned predecessor: carried so an old install is not stranded
-  'nexus.watchlist',
-  'nexus.sats.chasing',
-  'nexus.dxped.chasing',
-  'nexus.sats.alarms',
-  'nexus.sats.alarms.fired',
-  'nexus.dxped.alarms',
-  'nexus.dxped.alarms.fired',
-  'nexus.profiles',
-  'nexus.navOrder',
+  'sloctop.memory.bank.v2',
+  'sloctop.memory.bank.v1', // the orphaned predecessor: carried so an old install is not stranded
+  'sloctop.watchlist',
+  'sloctop.sats.chasing',
+  'sloctop.dxped.chasing',
+  'sloctop.sats.alarms',
+  'sloctop.sats.alarms.fired',
+  'sloctop.dxped.alarms',
+  'sloctop.dxped.alarms.fired',
+  'sloctop.profiles',
+  'sloctop.navOrder',
   // Accessibility, not decoration. An operator who needs a larger UI should not have to find
   // this setting again because a reinstall cleared a browser store they never knew existed.
   //
-  // ⚠️ The CAP only. `nexus-ui-scale-mode` is in `PER_SURFACE` — a detached panel deliberately
+  // ⚠️ The CAP only. `sloctop-ui-scale-mode` is in `PER_SURFACE` — a detached panel deliberately
   // carries its own scale mode — so a single durable global copy would fight the per-surface
   // scoping and its guard. The audit in #28 named both; the codebase has since split them, and
   // the split wins. The cap is the station-wide ceiling and is global.
-  'nexus-ui-scale-cap',
+  'sloctop-ui-scale-cap',
   // WHICH MODES THE OPERATOR RUNS. Turning CW, SSTV, RTTY and the rest off is a deliberate
   // setup of the station, not a preference — an operator who has pruned the rail to the four
   // things he actually uses should not find all fifteen back after an upgrade. Reported
   // 2026-08-21 against 1.7.5, alongside the panel layout below: settings.json survived and
   // these did not, which is exactly the split this file exists to correct.
-  'nexus.features.v1',
+  'sloctop.features.v1',
 ]
 
 /** The MAIN window's pane layout is durable; a detached panel's is not.
  *
- *  Panel keys are `nexus.panels.<view>.<instance>` ([`panelStorageKey`]), and the instance is
+ *  Panel keys are `sloctop.panels.<view>.<instance>` ([`panelStorageKey`]), and the instance is
  *  what decides. Which panes you have hidden in the main window is a deliberate arrangement
- *  that takes real time to rebuild — the same operator report that moved `nexus.features.v1`
+ *  that takes real time to rebuild — the same operator report that moved `sloctop.features.v1`
  *  above lost it on an upgrade. A POPPED-OUT panel's layout is genuinely per-surface chrome,
  *  which is what this file's header means by "the right home for a collapsed-panel flag", and
  *  it stays in localStorage where a second window's arrangement cannot fight the first's.
@@ -79,10 +79,28 @@ export const DURABLE_KEYS: readonly string[] = [
  *  edited every time a cockpit is added — and the cockpit that gets forgotten is the one whose
  *  operator loses their layout. */
 function isMainWindowPanelLayout(key: string): boolean {
-  return key.startsWith('nexus.panels.') && key.endsWith('.main')
+  return key.startsWith('sloctop.panels.') && key.endsWith('.main')
 }
 
 const durable = new Set(DURABLE_KEYS)
+
+/** Pre-rename localStorage / ui-state keys (`nexus.*` / `nexus-*`). */
+function legacyNexusKey(key: string): string {
+  if (key.startsWith('sloctop.')) return `nexus.${key.slice('sloctop.'.length)}`
+  if (key.startsWith('sloctop-')) return `nexus-${key.slice('sloctop-'.length)}`
+  return key
+}
+
+function remapNexusKeys(src: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(src)) {
+    let nk = k
+    if (nk.startsWith('nexus.')) nk = `sloctop.${nk.slice(6)}`
+    else if (nk.startsWith('nexus-')) nk = `sloctop-${nk.slice(6)}`
+    if (!(nk in out)) out[nk] = v
+  }
+  return out
+}
 
 /** In-memory mirror of `ui-state.json`. `null` until `loadDurable()` has run — distinct from an
  *  empty map, which is a real and normal first-run answer. */
@@ -105,7 +123,7 @@ export function isDurable(key: string): boolean {
 export async function loadDurable(): Promise<void> {
   let loaded: Record<string, string> = {}
   try {
-    loaded = (await uiStateLoad()) ?? {}
+    loaded = remapNexusKeys((await uiStateLoad()) ?? {})
   } catch {
     // No bridge, or the store could not be read. Fall back to localStorage entirely.
     cache = {}
@@ -117,7 +135,7 @@ export async function loadDurable(): Promise<void> {
   let migrated = false
   for (const key of DURABLE_KEYS) {
     if (key in loaded) continue
-    const local = safeLocalGet(key)
+    const local = safeLocalGet(key) ?? safeLocalGet(legacyNexusKey(key))
     if (local !== null) {
       loaded[key] = local
       migrated = true
@@ -129,10 +147,14 @@ export async function loadDurable(): Promise<void> {
   // sitting in localStorage right now, and a rule that only protects future writes protects
   // nobody who already has one.
   for (const key of safeLocalKeys()) {
-    if (!isMainWindowPanelLayout(key) || key in loaded) continue
+    const mapped =
+      key.startsWith('nexus.panels.') && key.endsWith('.main')
+        ? `sloctop.panels.${key.slice('nexus.panels.'.length)}`
+        : key
+    if (!isMainWindowPanelLayout(mapped) || mapped in loaded) continue
     const local = safeLocalGet(key)
     if (local !== null) {
-      loaded[key] = local
+      loaded[mapped] = local
       migrated = true
     }
   }

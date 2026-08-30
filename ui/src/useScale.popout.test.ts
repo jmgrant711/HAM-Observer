@@ -21,7 +21,7 @@ afterEach(() => window.history.replaceState(null, '', '/'))
 describe('useScale pinned-scale surface policy', () => {
   it('main window: an explicit pin applies verbatim even when it does not fit', () => {
     window.history.replaceState(null, '', '/')
-    localStorage.setItem('nexus-ui-scale-mode', '175')
+    localStorage.setItem('sloctop-ui-scale-mode', '175')
     setWin(900, 600)
     const { result } = renderHook(() => useScale())
     expect(result.current.scale).toBe(175)
@@ -30,7 +30,7 @@ describe('useScale pinned-scale surface policy', () => {
 
   it('pop-out: an inherited pin is capped at the window fit ceiling on load', () => {
     window.history.replaceState(null, '', '/?panel=waterfall')
-    localStorage.setItem('nexus-ui-scale-mode', '175') // main's pin, inherited (bare key)
+    localStorage.setItem('sloctop-ui-scale-mode', '175') // main's pin, inherited (bare key)
     // Torn-off waterfall strip at its 380×180 min_inner_size: the ceiling against the
     // waterfall's own natural (560×200) is the 65 floor, so the 175 pin is crushed.
     setWin(380, 180)
@@ -43,7 +43,7 @@ describe('useScale pinned-scale surface policy', () => {
 
   it('pop-out: a pin at or under the ceiling still applies as pinned', () => {
     window.history.replaceState(null, '', '/?panel=operate')
-    localStorage.setItem('nexus-ui-scale-mode', '70')
+    localStorage.setItem('sloctop-ui-scale-mode', '70')
     setWin(1140, 760) // default operate pop-out — ceiling 80, pin 70 fits
     const { result } = renderHook(() => useScale())
     expect(result.current.scale).toBe(70)
@@ -56,7 +56,7 @@ describe('useScale pinned-scale surface policy', () => {
     // stranding capPinnedScale exists to remove (review 2026-07-31). The pinned branch
     // must re-run the cap on resize like the auto branch re-runs its fit.
     window.history.replaceState(null, '', '/?panel=waterfall')
-    localStorage.setItem('nexus-ui-scale-mode', '175')
+    localStorage.setItem('sloctop-ui-scale-mode', '175')
     setWin(380, 180)
     const { result } = renderHook(() => useScale())
     expect(result.current.scale).toBe(65)
@@ -106,7 +106,7 @@ describe('useScale auto-fit picks the natural from the surface', () => {
 
   it('pop-out: an inherited pin still WINS over auto, now up to the panel’s own ceiling', () => {
     window.history.replaceState(null, '', '/?panel=bandmapCw')
-    localStorage.setItem('nexus-ui-scale-mode', '175') // main's pin, inherited
+    localStorage.setItem('sloctop-ui-scale-mode', '175') // main's pin, inherited
     setWin(420, 780)
     const { result } = renderHook(() => useScale())
     expect(result.current.scale).toBe(110) // capped at this window's ceiling, not 65

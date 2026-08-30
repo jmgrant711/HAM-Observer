@@ -7,7 +7,7 @@ always-current version, updated alongside the code it documents.
 **Full docs on GitHub:**
 <https://github.com/kd9taw/Nexus/tree/main/docs>
 
-> **Nexus left beta at 1.0.0, and the habit the beta was written with stays.** Where
+> **SLOCTOP left beta at 1.0.0, and the habit the beta was written with stays.** Where
 > a feature is opt-in, or a number comes from the bench rather than the air, these
 > pages say so, and each section guide ends with what that section does **not** do.
 > The FT8/FT4 core is the production tier and is built to WSJT-X's behaviour.
@@ -100,7 +100,7 @@ level on real paths is the open gate.
 
 ## This wiki
 
-- [Home](Home) — what Nexus is, at a glance.
+- [Home](Home) — what SLOCTOP is, at a glance.
 - [Quick Start](Quick-Start) — from install to your first FT8 contact.
 - [Install](Install) — download, SmartScreen, SHA-256, where data lives.
 - [Rig Setup](Rig-Setup) — Yaesu, Icom, FlexRadio, Xiegu, rotators.
@@ -111,4 +111,4 @@ Found something out of date, or have an on-air result to share? Open a ticket at
 
 ---
 
-*Nexus is GPL-3.0-only. Built by KD9TAW.*
+*SLOCTOP is GPL-3.0-only. Built by KD9TAW.*

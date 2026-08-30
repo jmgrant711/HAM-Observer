@@ -1,4 +1,4 @@
-//! Nexus JT65 TRANSMIT CLI — the encode arm of the parity lab.
+//! SLOCTOP JT65 TRANSMIT CLI — the encode arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
 //! > **Encode here → decode with stock WSJT-X `jt9 -6`.**

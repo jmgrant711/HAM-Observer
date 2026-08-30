@@ -1,12 +1,12 @@
-# Nexus User Guide
+# SLOCTOP User Guide
 
-Nexus is a free, open-source ham radio workstation for Windows, macOS, Linux and
+SLOCTOP is a free, open-source ham radio workstation for Windows, macOS, Linux and
 Raspberry Pi that puts the whole station — digital, phone, CW, satellites,
 propagation, DX chasing, logging, and awards — into one modern app. This guide
 is the per-section reference: pick the section you're working in and jump to its
 page.
 
-Nexus left beta at 1.0.0. The habit the beta was written with does not
+SLOCTOP left beta at 1.0.0. The habit the beta was written with does not
 close with it: where a feature is opt-in, or a number comes from simulation
 rather than the air, these pages say so, and each page ends with what its
 section does **not** do.
@@ -15,7 +15,7 @@ The supported window floor is **1024×768**. Everything is reachable there —
 some columns scroll to reach the bottom of themselves, and the pages that
 measure it say where the fold falls at which size.
 
-<!-- TODO: capture screenshot — the Nexus main window with the left nav rail labelled -->
+<!-- TODO: capture screenshot — the SLOCTOP main window with the left nav rail labelled -->
 
 ## How the app is laid out
 
@@ -42,7 +42,7 @@ multi-monitor shack.
 - **[CW](cw.md)** — a casual/ragchew keyboard CW station with F-key macros.
 - **[RTTY](rtty.md)** — a 45.45 baud Baudot teleprinter: per-character decode
   confidence, a click-to-net waterfall, macros, and AFSK or true FSK keying.
-- **[Chat (Tempo)](chat.md)** — Nexus's own weak-signal text mode: a roster, threaded
+- **[Chat (Tempo)](chat.md)** — SLOCTOP's own weak-signal text mode: a roster, threaded
   conversations, and messages that queue until the other station is actually heard.
 - **[PSK](psk.md)** — PSK31 and QPSK31 keyboard ragchewing at 31.25 baud: click a
   warble on the waterfall and it prints, type into a live transmission, four macros.

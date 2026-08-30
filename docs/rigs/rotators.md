@@ -6,15 +6,15 @@
 > testing. Set it up now with the dummy, and send a report when you point real
 > iron.
 
-Nexus drives rotators through Hamlib's `rotctld` — bundled in the Windows
+SLOCTOP drives rotators through Hamlib's `rotctld` — bundled in the Windows
 installer and launched for you, the same way CAT is. You never run `rotctld` by
 hand.
 
 > **macOS and Linux:** Hamlib is **not** bundled for you. Install it once —
 > `brew install hamlib` on a Mac, `sudo apt install libhamlib-utils` on
-> Debian/Ubuntu (the Nexus `.deb` pulls it in; the AppImage cannot, so it has to
+> Debian/Ubuntu (the SLOCTOP `.deb` pulls it in; the AppImage cannot, so it has to
 > be installed by hand). WSJT-X working proves only the Hamlib *library* is
-> there — Nexus needs the `rotctld` *program*.
+> there — SLOCTOP needs the `rotctld` *program*.
 
 ---
 
@@ -26,7 +26,7 @@ Everything lives in **Settings ▸ Radio ▸ Rotator**:
 2. Set its **serial port** (COM7 on Windows, `/dev/cu.usbserial-…` on macOS,
    `/dev/ttyUSB1` on Linux). **The baud fills itself in from the model** —
    see below.
-3. **Save.** Nexus launches the control daemon automatically.
+3. **Save.** SLOCTOP launches the control daemon automatically.
 
 That's it — no separate daemon, no hand-run commands.
 
@@ -39,7 +39,7 @@ wrong, so the controller never answers, and that looks exactly like broken
 hardware or a dead port.
 
 There is no universal rotator baud. Each Hamlib backend declares its own, and
-Nexus reads them out of the very Hamlib that ships in the installer:
+SLOCTOP reads them out of the very Hamlib that ships in the installer:
 
 | Rate | Models |
 |---|---|
@@ -60,7 +60,7 @@ You can wire up and exercise the whole rotator UI with no rotator attached, two
 ways:
 
 - **In-app:** choose **Dummy (testing — no hardware)** as the model and Save —
-  Nexus runs the dummy daemon for you.
+  SLOCTOP runs the dummy daemon for you.
 - **External:** run `rotctld -m 1` in a terminal, then put `127.0.0.1:4533` in
   the **External rotctld (advanced)** field (it overrides the model/port above).
 
@@ -99,13 +99,13 @@ Selectable in the dropdown; `rotctl -l` lists every model your Hamlib knows, and
 | Dummy (testing — no hardware) | 1 |
 
 > **EA4TX ARS owners:** there is no EA4TX entry, deliberately. Hamlib's ARS
-> backend (1101/1102) drives a **parallel port**, which Nexus does not offer —
+> backend (1101/1102) drives a **parallel port**, which SLOCTOP does not offer —
 > it could never have worked with the serial port and baud the picker asks for.
 > An **ARS-USB** speaks GS-232, so use **GS-232 (generic)** with the ARS's own
 > COM port.
 
 There's also an **External rotctld (advanced)** field: enter a `host:port` to
-point Nexus at a `rotctld` you run yourself (or one on another machine). It
+point SLOCTOP at a `rotctld` you run yourself (or one on another machine). It
 overrides the model/port picker above and stops the integrated daemon. The port
 is required — `192.168.1.50` on its own is not an address.
 
@@ -133,7 +133,7 @@ Once it's configured and answering, rotator control appears throughout the app:
 
 ## Satellite pass auto-track
 
-Pair a rotator with the **Satellites** section and Nexus tracks a pass for you:
+Pair a rotator with the **Satellites** section and SLOCTOP tracks a pass for you:
 it **arms** ahead of the pass, **prepositions** the antenna toward the
 acquisition point, then **tracks** the bird across the sky. On an **azimuth-only**
 rotator it falls back to azimuth tracking (no elevation), which is the right

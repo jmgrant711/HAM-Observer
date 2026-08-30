@@ -1,4 +1,4 @@
-# The Nexus wikis — what is generated and what is not
+# The SLOCTOP wikis — what is generated and what is not
 
 This directory is the master copy of the **GitHub wiki** and the **SourceForge
 wiki**. Neither wiki is a git remote we push to: the pages here are pasted in by
@@ -44,7 +44,7 @@ produce a page with a transform missing.
 
 | Page | Why it is written by hand |
 |---|---|
-| `Home.md` | The positioning document: what Nexus is, the four problems it answers, what it does not claim. Written for the wiki landing page; no `docs/` page says this. |
+| `Home.md` | The positioning document: what SLOCTOP is, the four problems it answers, what it does not claim. Written for the wiki landing page; no `docs/` page says this. |
 | `Rig-Setup.md` | Per-brand CAT/audio setup condensed from `docs/rigs/*.md` into one page. It is where an operator lands when the radio will not talk, so it is ordered by what breaks, not by what the rig docs cover. |
 | `_ProjectSummary.md` | The SourceForge project summary. Different length limit, different audience, and its links point at the SourceForge wiki rather than the GitHub one. |
 | `Documentation.md` | The link hub. It is a table of contents for pages that live elsewhere, so there is nothing to derive it from. It links `docs/guide/` (canonical) and deliberately never `docs/manual/`. |

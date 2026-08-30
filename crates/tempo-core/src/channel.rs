@@ -74,7 +74,7 @@ pub fn to_i16(samples: &[f32]) -> Vec<i16> {
 /// Convert REAL captured audio (normalized f32 in −1.0..1.0) to int16 PCM at the
 /// native soundcard level — full-scale ×32767, the inverse of the i16→f32 division
 /// done at capture. This gives the WSJT-X decoder exactly the level it would get from
-/// the same soundcard, so Nexus decodes at the same input level WSJT-X does.
+/// the same soundcard, so SLOCTOP decodes at the same input level WSJT-X does.
 ///
 /// Do NOT use [`to_i16`] for real audio: its ×100 gain is calibrated for the synthetic
 /// FT1 loopback harness (whose f32 waveforms are ~300× hotter than normalized capture).

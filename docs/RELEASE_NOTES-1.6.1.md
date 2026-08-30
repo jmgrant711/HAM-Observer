@@ -1,4 +1,4 @@
-# Nexus 1.6.1 — two field reports, two fixes
+# SLOCTOP 1.6.1 — two field reports, two fixes
 
 *2026-08-17*
 
@@ -8,7 +8,7 @@ A point release, two days after 1.6.0, for two problems you reported.
 interface failed with "the requested stream type is not supported" — a regression since
 1.3.0 — this is your fix. A change made for Linux sound cards taught the audio open to
 share one device handle when the input and output names match; on Windows those are two
-separate one-direction devices that happen to share a name, and Nexus was handing the
+separate one-direction devices that happen to share a name, and SLOCTOP was handing the
 output stream your capture device. Sharing is now platform-aware. (#99, #104 — and if you
 renamed your Playback device as a workaround, you can rename it back.)
 

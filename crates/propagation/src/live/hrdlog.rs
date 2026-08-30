@@ -68,7 +68,7 @@ mod tests {
         // URL must never appear in the redacted error.
         let err = post_form(
             "http://robot.hrdlog.example/NewEntry.aspx",
-            "Callsign=KD9TAW&Code=SECRETCODE&App=Nexus&ADIFData=%3Ceor%3E".to_string(),
+            "Callsign=KD9TAW&Code=SECRETCODE&App=SLOCTOP&ADIFData=%3Ceor%3E".to_string(),
         )
         .unwrap_err();
         assert!(!err.contains("SECRETCODE"), "code leaked: {err}");

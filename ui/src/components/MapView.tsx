@@ -215,7 +215,7 @@ const INTENT_PRESETS: Record<
 // PER-SURFACE: the projection suits the WINDOW's aspect (a tall pop-out and a wide main
 // map want different ones). A brand-new surface still inherits the main window's pick —
 // that carry-over is the reason this key exists, and `surfaceGet` preserves it.
-const PROJECTION_KEY = 'nexus.connect.projection'
+const PROJECTION_KEY = 'sloctop.connect.projection'
 function loadProjection(): Projection | null {
   const v = surfaceGet(PROJECTION_KEY)
   return v === 'globe' || v === 'aeqd' || v === 'world' ? v : null

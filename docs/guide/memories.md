@@ -1,9 +1,9 @@
 # Memories
 
-Memories is Nexus's saved-channel bank — the repeaters, HF nets, calling
+Memories is SLOCTOP's saved-channel bank — the repeaters, HF nets, calling
 frequencies, POTA watering holes and digital dial frequencies you tune back to.
 One click tunes the rig, applies the repeater shift and access tone, and opens
-the cockpit that mode belongs in. It is *Nexus's* bank, not the radio's: nothing
+the cockpit that mode belongs in. It is *SLOCTOP's* bank, not the radio's: nothing
 here writes channels into your rig's memory slots, and the trip to a real radio
 is a CHIRP CSV, which Memories reads and writes both ways.
 
@@ -25,7 +25,7 @@ split) with either an offset in MHz or an absolute TX frequency, a tone mode
 free-text notes, group membership, the ★ favorite flag, and for an HF net the
 days and UTC start time. A repeater sent over from the **Program** section also
 carries the site's latitude and longitude, so its distance and bearing are
-recomputed from wherever you are now rather than baked in at save time. Nexus
+recomputed from wherever you are now rather than baked in at save time. SLOCTOP
 stamps the last recall time. It does **not** store power, filter width or tuning
 step — a CHIRP export writes a fixed 5.00 kHz step.
 
@@ -122,7 +122,7 @@ only while the Memories section is enabled.
 1. Click the row (or its **Tune** button, or its MEM chip, or **Ctrl+1**…**9**
    for the first nine favorites — the hotkeys work from any section and are
    ignored while you are typing in a field).
-2. Nexus applies the Phone submode and, for an FM memory, the repeater shift and
+2. SLOCTOP applies the Phone submode and, for an FM memory, the repeater shift and
    access tone **before** the retune, so the rig keys the machine and not just its
    output. The band, mode and frequency then change in one atomic call, so the
    rig never lands in the new mode at the old dial.
@@ -178,18 +178,18 @@ mileage follows you.
    sidebar.
 2. Click the days it meets and set the **Start (UTC)** time. The schedule is UTC,
    so it does not drift when the clocks change.
-3. Tick **Remind me** and set the lead time. Nexus checks every 30 seconds and
+3. Tick **Remind me** and set the lead time. SLOCTOP checks every 30 seconds and
    raises one prominent toast per meeting, with a **Tune** button on it that
    recalls the memory. Reminders are opt-in per net — nothing fires for a net you
    did not tick.
 
-### Move channels between Nexus and a radio
+### Move channels between SLOCTOP and a radio
 
 1. **Export CSV** writes the rows the current view is showing — filtered, sorted,
    in the order on screen — as a CHIRP CSV in your Downloads folder, named for the
    view (`nexus-memories-favorites.csv`). The toast reports the full path.
 2. Open that file in CHIRP and upload it to the radio. CHIRP drives the
-   programming cable; Nexus builds the list.
+   programming cable; SLOCTOP builds the list.
 3. **Import CSV** reads a CHIRP CSV back — header-keyed, so extra or reordered
    columns are fine. Rows join the group you have selected, duplicates are
    skipped, and the toast says how many of each. A file with no Frequency and
@@ -202,12 +202,12 @@ mileage follows you.
   in [Settings ▸ Phone](settings-reference.md#phone-ssb--fm) do not come
   with it. Type them into the editor, or bring the machine over from Program,
   which does carry them.
-- **Nexus never writes to the radio's own memory channels.** There is no CAT path
+- **SLOCTOP never writes to the radio's own memory channels.** There is no CAT path
   that fills a rig memory slot; the CHIRP CSV is the whole delivery story. The
   Location numbers in an export are the row order of what you exported, not
   channel numbers in your radio.
 - **Memory scan is not built.** The CHIRP Skip flag survives a round-trip through
-  import and export, but nothing in Nexus scans a bank and no field sets that
+  import and export, but nothing in SLOCTOP scans a bank and no field sets that
   flag.
 - **Recall reaches three cockpits only** — Phone, CW and Operate. An RTTY or PSK31
   memory is treated as digital and opens the FT8/FT4 Operate cockpit, not the RTTY
@@ -220,7 +220,7 @@ mileage follows you.
   **Kind: Digital**, so they recall to Operate rather than Phone.
 - **Phone recall commands USB, LSB and FM only.** An AM, WFM or DV memory tunes
   the dial and then tells you to set the mode on the rig rather than claim a mode
-  Nexus did not command — a WWV or shortwave reference channel behaves this way.
+  SLOCTOP did not command — a WWV or shortwave reference channel behaves this way.
 - **Recall into a disabled cockpit does nothing but explain itself.** With the CW
   or Phone section switched off in Features, a memory for that cockpit is
   refused with "Enable the … section in Settings to recall this memory" — the rig
@@ -245,16 +245,16 @@ mileage follows you.
   search active.
 - **Net schedules are days-of-week plus a UTC time.** There is no "third Thursday"
   rule and no per-occurrence exception, pack schedules are approximate by their
-  own admission, and reminders only fire while Nexus is running. The live "is
+  own admission, and reminders only fire while SLOCTOP is running. The live "is
   this net on the air now" cross-check against NetLogger is not built — a memory
   can carry a NetLogger net name, but nothing reads it yet.
 - **The offset and tone fields appear for Repeater, Simplex and Calling kinds
   only.** A Satellite or Reference channel imported with a tone keeps it, shows it
   in the row summary and exports it, but has no editor field to change it — switch
   the kind to edit it.
-- **CHIRP cannot represent every mode Nexus saves.** FT8, FT4, JS8 and PSK31
+- **CHIRP cannot represent every mode SLOCTOP saves.** FT8, FT4, JS8 and PSK31
   export as USB with the real mode tagged into the Comment (`[FT8] …`), which a
-  Nexus re-import undoes; another program reading that file sees a USB channel.
+  SLOCTOP re-import undoes; another program reading that file sees a USB channel.
   The D-STAR columns (URCALL, RPT1CALL, RPT2CALL, DVCODE) are written empty and
   ignored on import.
 - **Starter packs are bundled conventions, North America first.** They ship inside

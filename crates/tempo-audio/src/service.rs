@@ -36,7 +36,7 @@ use crate::rig::{PttMode, Rig, SerialLine, ATU_START_TUNE};
 use crate::rigctld_proc::{spawn_rigctld, RigctldProc};
 
 /// The daemon serving the rigctld protocol on a radio's TCP port: Hamlib's spawned
-/// `rigctld` (classic), or Nexus's own native CI-V daemon (`icom_native_cat` — same
+/// `rigctld` (classic), or SLOCTOP's own native CI-V daemon (`icom_native_cat` — same
 /// protocol on the same port, plus the scope waveform + transceive the Hamlib path
 /// can't deliver). Everything downstream (Rig, probe, handoff, monitors) is agnostic.
 enum CatDaemon {
@@ -74,7 +74,7 @@ impl CatDaemon {
     }
 }
 
-/// A rigctld TCP port is never allowed to be 0. Nexus spawns rigctld on this port and connects to
+/// A rigctld TCP port is never allowed to be 0. SLOCTOP spawns rigctld on this port and connects to
 /// `127.0.0.1:<port>`; connecting to port 0 fails on Windows with WSAEADDRNOTAVAIL ("the requested
 /// address is not valid in its context", os error 10049). Settings repair (`ensure_distinct_radio_ports`)
 /// keeps a persisted 0 from surviving a load, but this is the runtime backstop for a just-detected,
@@ -93,7 +93,7 @@ fn safe_rigctld_port(port: u16) -> u16 {
 /// radio into `icom_native_cat` AND it's a scope-capable Icom on a serial connection.
 fn native_civ_addr(t: &Transport) -> Option<u8> {
     // OmniRig joins `is_network()` as a transport the CI-V daemon can never serve: OmniRig
-    // holds the COM port, so Nexus cannot open it to speak CI-V. Mirrored in tempo-app's
+    // holds the COM port, so SLOCTOP cannot open it to speak CI-V. Mirrored in tempo-app's
     // `native_civ_reachable`, which is what tells the operator the cure does not exist here.
     if !t.icom_native_cat || t.is_network() || t.is_omnirig() || t.rig_model == 0 {
         return None;
@@ -104,7 +104,7 @@ fn native_civ_addr(t: &Transport) -> Option<u8> {
 /// Does this transport key RTS/DTR on the SAME serial port rigctld uses for CAT?
 ///
 /// This is the single-cable interface (Digirig Mobile and friends): one USB port carries both
-/// the CI-V/CAT bytes and the RTS keying line. Nexus used to detect only the OPPOSITE case (a
+/// the CI-V/CAT bytes and the RTS keying line. SLOCTOP used to detect only the OPPOSITE case (a
 /// dedicated keying port, e.g. an SO2R controller) and fell back to "serial keying, no CAT" for
 /// everything else — so the commonest single-cable interface in the hobby silently ran with NO
 /// CAT AT ALL, while `probe_serial` reported success. The band never followed and nothing said why.
@@ -123,7 +123,7 @@ fn keys_on_the_cat_port(t: &Transport) -> bool {
         && !t.is_network()
         // OmniRig is excluded for the same reason a network rig is, and it is not a detail:
         // this whole case exists because HAMLIB shares one fd between CAT and the keying
-        // line. With OmniRig there is no rigctld and Nexus never opens the CAT port at all —
+        // line. With OmniRig there is no rigctld and SLOCTOP never opens the CAT port at all —
         // OmniRig does — so the keying line is always ours to assert directly, and routing it
         // through a daemon that does not exist would be a rig that tunes and never keys.
         // `open_serial_ptt` has the matching branch; the two must stay in step (see the ⚠️).
@@ -157,7 +157,7 @@ fn spawn_cat_daemon(
     // rigctld is the ONLY backend that can do both, so skip native entirely (the operator keeps
     // CAT and keying; they lose only the native panadapter, which is the correct trade and is
     // surfaced by the scope falling back rather than failing silently).
-    // OmniRig: no rigctld, no serial port of ours, no CI-V. Nexus starts its own shim on the
+    // OmniRig: no rigctld, no serial port of ours, no CI-V. SLOCTOP starts its own shim on the
     // radio's rigctld port and OmniRig drives the radio. Checked FIRST because it decides the
     // whole backend, and because a "network"/serial fallthrough here would launch a Hamlib
     // daemon at a port OmniRig has no idea about.
@@ -435,7 +435,7 @@ fn host_is_this_machine(host: &str) -> bool {
 /// `rigctld_port`/`rotctld_port` BETWEEN radios and against the broker, and never looks
 /// inside a radio's own `rig_addr` — so a single radio could be configured with both ends on
 /// one port, which is what the Thetis field report actually was. rigctld then cannot bind
-/// (the rig's own server holds the port), and whatever Nexus reaches is not rigctld.
+/// (the rig's own server holds the port), and whatever SLOCTOP reaches is not rigctld.
 fn cat_port_conflict(t: &Transport) -> Option<String> {
     if !t.is_network() {
         return None;
@@ -446,11 +446,11 @@ fn cat_port_conflict(t: &Transport) -> Option<String> {
     }
     Some(format!(
         "rigctld and the rig are both on port {port} — Network Address is {}, and rigctld TCP \
-         Port is {port} — and nothing answered there. Nexus connects to rigctld \
+         Port is {port} — and nothing answered there. SLOCTOP connects to rigctld \
          and rigctld connects to the rig, so one port cannot be both ends of that chain. If you \
          run your OWN rigctld on :{port} (the NET rigctl station in the manual), it just isn't \
-         running yet — start it and try again; Nexus shares a rigctld that is already there. If \
-         you meant Nexus to launch one, give rigctld TCP Port (Settings ▸ Radio ▸ Advanced) a \
+         running yet — start it and try again; SLOCTOP shares a rigctld that is already there. If \
+         you meant SLOCTOP to launch one, give rigctld TCP Port (Settings ▸ Radio ▸ Advanced) a \
          different, free number.",
         t.rig_addr
     ))
@@ -499,7 +499,7 @@ fn foreign_cat_port_message(addr: &str, reply: &str, rig_model: u32) -> String {
         ""
     };
     format!(
-        "{addr} answered, but not as a rigctld{framing} (got \"{reply}\"). Nexus will not \
+        "{addr} answered, but not as a rigctld{framing} (got \"{reply}\"). SLOCTOP will not \
          connect through it. If an SDR program is serving rig CAT on that port, Hamlib has to \
          be pointed AT it rather than connected to it: set Connection to Network, Network \
          Address to {addr}, Rig Model to the program you launched, and give rigctld TCP Port \
@@ -676,7 +676,7 @@ struct TxRfWatch {
 }
 
 impl TxRfWatch {
-    /// One radio-loop tick. `watchable` = *Nexus is running an over on this radio whose carrier
+    /// One radio-loop tick. `watchable` = *SLOCTOP is running an over on this radio whose carrier
     /// should be continuous for its whole length*. Anything else — receiving, tuning, a mic-keyed
     /// or CW over, another program holding the transmitter — ends the episode and clears it.
     fn tick(&mut self, now: f64, watchable: bool) {
@@ -713,8 +713,8 @@ impl TxRfWatch {
 /// which is a fact; why is not.
 const NO_RF_NOTE: &str = "the radio is keyed but reporting ZERO forward power — nothing is going \
                           out. Check TX inhibit, that the antenna port can transmit, and that the \
-                          radio's transmit audio source is the one Nexus is feeding";
-/// How often to ask the rig for its OWN PTT state (`t`) while Nexus is NOT keying (#57 —
+                          radio's transmit audio source is the one SLOCTOP is feeding";
+/// How often to ask the rig for its OWN PTT state (`t`) while SLOCTOP is NOT keying (#57 —
 /// radio-side keying was invisible: mic PTT / a straight key showed RX and no meters).
 /// One short read-only round-trip per second on an otherwise idle link; the answer gates
 /// the TX-meter poll too, so the operator gets SWR/Po for a mic-keyed over. NEEDS-BENCH:
@@ -808,7 +808,7 @@ const FUNC_RETRY_BACKOFF_MAX: u32 = 2560;
 /// per-poll level reads (RF power, mic gain, NR level, AGC). They mirror the rig's real knob
 /// positions into the UI every RX poll. A rig that's slow or silent on any of them (the Elecraft
 /// K4 via QK4 Remote is the report) makes each read eat the full per-command timeout and then
-/// drop+reconnect the CAT socket — the ~5 s "Nexus hangs up every few seconds" churn. Capability-
+/// drop+reconnect the CAT socket — the ~5 s "SLOCTOP hangs up every few seconds" churn. Capability-
 /// caching them (3 consecutive misses → stop issuing that read) ends it, the same way
 /// `smeter_supported` and `func_supported` already gate their own reads.
 const LVL_RFPOWER: usize = 0;
@@ -914,11 +914,11 @@ pub struct RadioConfig {
     pub omnirig_slot: u8,
     /// Local TCP port Tempo runs rigctld on (and connects to).
     pub rigctld_port: u16,
-    /// Native Icom CI-V opt-in (Nexus owns the CI-V serial port + serves the rigctld
+    /// Native Icom CI-V opt-in (SLOCTOP owns the CI-V serial port + serves the rigctld
     /// protocol itself — unlocks the rig's real scope waveform). Off = classic rigctld.
     pub icom_native_cat: bool,
     /// The port our OWN CAT broker serves on (if enabled), so auto-coexist never
-    /// connects Nexus to itself. `None` = broker off.
+    /// connects SLOCTOP to itself. `None` = broker off.
     pub broker_self_port: Option<u16>,
     /// Dial frequency to set on the rig (Hz).
     pub dial_hz: u64,
@@ -1009,7 +1009,7 @@ fn build_wsjtx_server(enabled: bool, addr: &str) -> Option<WsjtxServer> {
             };
             match WsjtxServer::new(bind.parse().unwrap(), target) {
                 Ok(s) => {
-                    let _ = s.send_heartbeat(3, env!("CARGO_PKG_VERSION"), "Ham Observer");
+                    let _ = s.send_heartbeat(3, env!("CARGO_PKG_VERSION"), "SLOCTOP");
                     Some(s)
                 }
                 Err(e) => {
@@ -1057,7 +1057,7 @@ pub fn run_radio(engine: Arc<Mutex<Engine>>, mut cfg: RadioConfig) -> Result<(),
             // ⚠️ Do NOT die here when a device was NAMED. `CpalBackend::open` became strict
             // about a configured-but-unresolvable device (device.rs `resolve_configured`),
             // and this `Err` is what src-tauri turns into "RADIO ENGINE STOPPED — TX/RX is
-            // dead until you restart Nexus": there is no supervisor and no restart. Strict
+            // dead until you restart SLOCTOP": there is no supervisor and no restart. Strict
             // + that = a BRICK for the commonest workflow of all, the rig switched on after
             // the app. So fall back to the system default ONCE, keep the loop alive, and
             // leave the banner up saying which device failed.
@@ -1066,7 +1066,7 @@ pub fn run_radio(engine: Arc<Mutex<Engine>>, mut cfg: RadioConfig) -> Result<(),
             }
             // The fallback used to be ONE shot (`CpalBackend::open(None, None)?`), which handed
             // back exactly the brick the paragraph above rejects. When the rig is switched on
-            // AFTER Nexus — the case named there as the commonest of all — the named codec and
+            // AFTER SLOCTOP — the case named there as the commonest of all — the named codec and
             // the system default can be missing in the SAME instant, because the USB device is
             // still enumerating and has not become anyone's default yet. That `?` then killed
             // the thread for the rest of the session, seconds before the device appeared, and
@@ -1175,7 +1175,7 @@ pub fn run_radio(engine: Arc<Mutex<Engine>>, mut cfg: RadioConfig) -> Result<(),
     // Optional network outputs (WSJT-X UDP API + PSK Reporter). Built here from the
     // startup config AND rebuilt live in the loop when the operator flips a toggle or
     // retargets the WSJT-X address — otherwise a GridTracker/PSK setup done AFTER launch
-    // never connects (the reported "needs a Nexus restart" bug). `*_applied` tracks what
+    // never connects (the reported "needs a SLOCTOP restart" bug). `*_applied` tracks what
     // the current emitters were built for so the loop rebuilds only on a real change.
     let mut wsjtx = build_wsjtx_server(cfg.wsjtx_udp, &cfg.wsjtx_addr);
     let mut wsjtx_applied = (cfg.wsjtx_udp, cfg.wsjtx_addr.clone());
@@ -1264,7 +1264,7 @@ pub fn run_radio(engine: Arc<Mutex<Engine>>, mut cfg: RadioConfig) -> Result<(),
             // and puts the slice's DAX channel back, and it runs from that value's Drop. Dropping
             // `state` happens after this function returns, i.e. after `quit_cleanup` has already
             // been released to exit the process, so the restore was racing process death: exactly
-            // the "mic still dead after Nexus exits" harm the unconditional restore exists to
+            // the "mic still dead after SLOCTOP exits" harm the unconditional restore exists to
             // prevent. Doing it HERE makes it part of the shutdown the exit path waits for, and it
             // is bounded (`flexspectrum::reap_workers`, ~600 ms worst case) well inside that 3 s
             // budget. No-op when native Flex audio was never on.
@@ -2509,12 +2509,12 @@ struct RadioLoop {
     /// An audio Rig-mode split engaged VFO B for an over — tear the rig split
     /// down once no over is pending (unless the cluster split owns VFO B).
     audio_rig_split: bool,
-    /// The rig's OWN split state, observed while Nexus was not holding split, as
+    /// The rig's OWN split state, observed while SLOCTOP was not holding split, as
     /// `(split_on, tx_vfo, tx_freq_hz)` — what the teardown RESTORES.
     ///
     /// ⚠️ THE TEARDOWN USED TO WRITE AN ABSOLUTE `S 0 VFOA` (2026-08-17 Flex audit, wave-2 #22).
     /// `apply_tx_dial_shift` engages split without ever reading what it found, so an over ended
-    /// by cancelling a split Nexus never turned on — the operator's own front-panel split, or on
+    /// by cancelling a split SLOCTOP never turned on — the operator's own front-panel split, or on
     /// a multi-client Flex the split a second client set. The audit's correction makes it worse
     /// than the title says: `set_split_freq` also overwrote VFO B's FREQUENCY with no snapshot,
     /// so even restoring the flag would leave the TX frequency clobbered. Blast radius is every
@@ -2541,7 +2541,7 @@ struct RadioLoop {
     /// Proof-of-transmission watch for the current over — see [`TxRfWatch`]. Notifies; never gates.
     tx_rf: TxRfWatch,
     /// The rig's own PTT as last read via `t` — TRUE means the transmitter is keyed by
-    /// something that is not Nexus (mic PTT, straight key). Polled only while Nexus is
+    /// something that is not SLOCTOP (mic PTT, straight key). Polled only while SLOCTOP is
     /// idle; gates the TX-meter poll and mirrors into the engine (`observe_rig_ptt`).
     rig_keyed: bool,
     /// The rig is transmitting, INFERRED from the frequency it reported rather
@@ -3088,7 +3088,7 @@ impl RadioLoop {
         since.is_some_and(|t| now - t >= SILENT_CAPTURE_CONFIRM_MS)
     }
 
-    /// Publish "Nexus is transmitting" to the native broker RIGHT NOW. Called at each keying
+    /// Publish "SLOCTOP is transmitting" to the native broker RIGHT NOW. Called at each keying
     /// site, because the per-tick publish (the scope-gate block) can lag a fresh key-up by a
     /// whole tick (~20 ms) — and a capture showed the broker's disconnect fail-safe racing
     /// that gap: it fired 5 ms after PTT-ON with tx_intent still false and unkeyed the tune.
@@ -3258,7 +3258,7 @@ impl RadioLoop {
     /// UNKEYING is never gated. Dropping a key is safe on either radio and must always run.
     ///
     /// ⚠️ WHAT THIS DELIBERATELY DOES **NOT** GATE ON: `rig_keyed` — the radio's own PTT read-back
-    /// (2026-08-17 Flex audit, wave-2 #18). The finding is real and correctly stated: Nexus will
+    /// (2026-08-17 Flex audit, wave-2 #18). The finding is real and correctly stated: SLOCTOP will
     /// key straight over a rig another client already has keyed, and the asymmetry is glaring —
     /// a foreign program on OUR broker is arbitrated (`broker_ptt` refuses while `tx_owner()` is
     /// Some), while the second client a Flex actually has (the SmartSDR GUI, Maestro, N1MM on
@@ -3272,14 +3272,14 @@ impl RadioLoop {
     ///   [`Self::operator_keyed`] exists to compensate for on the READ side, where being wrong
     ///   costs a deferred mirror rather than a lost over;
     /// - it demonstrably FLASHES FALSE POSITIVES: on a slow network chain the poll can report
-    ///   keyed for up to a second after each of Nexus's own overs (same audit, wave-1 #9). Gating
+    ///   keyed for up to a second after each of SLOCTOP's own overs (same audit, wave-1 #9). Gating
     ///   the FT slot boundary on that would silently drop the NEXT over — in FT8 a suppressed
     ///   over is a lost QSO, and it presents as flakiness with nothing on screen;
     /// - it was built for satellite PTT polling, not for arbitration, and there is no negative
     ///   evidence in it at all: "no answer" and "not keyed" are the same value.
     ///
     /// So the condition is SURFACED instead, once, on the rising edge, beside the poll that
-    /// produces it — the operator is told another program has the transmitter while Nexus is
+    /// produces it — the operator is told another program has the transmitter while SLOCTOP is
     /// armed, and decides. Closing this properly needs a signal that can be trusted to refuse a
     /// transmission: a real ownership fact off the SmartSDR API session (`client bind`, already
     /// parsed for the native lane) rather than a stale generic poll. That is a TX-sequencing
@@ -3294,7 +3294,7 @@ impl RadioLoop {
     ///
     /// ONE open path, called from two places (#135). It used to live inline inside the
     /// send-a-word branch, which is what made the bug: a keyer that is never opened is never
-    /// told the speed, and PADDLE keying does not pass through Nexus at all — so the paddle
+    /// told the speed, and PADDLE keying does not pass through SLOCTOP at all — so the paddle
     /// ran at the keyer's own pot while the cockpit showed a number nobody had sent it.
     ///
     /// The cache is cleared BEFORE the open, and that ordering is deliberate: `WinKeyer::open`
@@ -4001,7 +4001,7 @@ impl RadioLoop {
             // a Finder-launched `.app` throws away. Treat it as exactly what it is, the same
             // event as a failed open, so the operator gets the same banner and the same
             // self-healing retry: a rig switched off and on, a Bluetooth headset reshuffling
-            // CoreAudio, or a flaky codec now recovers without restarting Nexus.
+            // CoreAudio, or a flaky codec now recovers without restarting SLOCTOP.
             // A stream error puts the card ON PROBATION; it does not condemn it. See
             // AUDIO_DEATH_CONFIRM_MS for why an error is not proof of death, especially on ALSA.
             if let Some(err) = backend.take_stream_error() {
@@ -4243,7 +4243,7 @@ impl RadioLoop {
                         // A REAL device error owns the line — monitor/voice-mic
                         // notices may neither overwrite nor clear it.
                         self.err_owner = ErrOwner::Device;
-                        // Arm the retry. A rig powered on after Nexus, or a codec held for a
+                        // Arm the retry. A rig powered on after SLOCTOP, or a codec held for a
                         // moment by another app, now recovers on its own instead of stranding
                         // the operator on the fallback device — see `audio_retry_at`.
                         self.audio_retry_at = Some(now + AUDIO_RETRY_MS);
@@ -4365,7 +4365,7 @@ impl RadioLoop {
                 let data_mode = mode_is_data(&self.last_mode);
                 d.set_scope_enabled(self.applied.baud >= 115_200 && !keyed_now && !data_mode);
                 // Tell the broker we're on the air, so its disconnect fail-safe unkey stands down
-                // while WE'RE transmitting — a transient reconnect of Nexus's own Rig must never
+                // while WE'RE transmitting — a transient reconnect of SLOCTOP's own Rig must never
                 // steal the over (the native-CI-V PTT flicker). Cleared the moment TX ends.
                 d.set_tx_intent(keyed_now);
                 // Native-scope CONTROL one-shots from the UI (span/ref/mode). These are short 27
@@ -4409,7 +4409,7 @@ impl RadioLoop {
                 }
             }
             // The OmniRig shim's half of the same fail-safe publish. It has no scope stream to
-            // gate, so this is the whole of its per-tick work: tell the broker whether Nexus is
+            // gate, so this is the whole of its per-tick work: tell the broker whether SLOCTOP is
             // on the air, so a reconnect of our own Rig cannot unkey an over in flight.
             if let Some(d) = self.rigctld_proc.as_ref().and_then(CatDaemon::omni) {
                 d.set_tx_intent(
@@ -4744,7 +4744,7 @@ impl RadioLoop {
                 // uplink, its dial-keep wrote the downlink back — onto the transmit VFO —
                 // and half a second into a mic-down over the operator was transmitting on
                 // the bird's downlink. Everything in this block is RX-time work; a rig keyed
-                // by ANYONE means skip it, exactly as for Nexus's own keying.
+                // by ANYONE means skip it, exactly as for SLOCTOP's own keying.
                 //
                 // ⚠️ `rig_keyed` HERE AND DELIBERATELY NOT `operator_keyed` — do not
                 // "finish the job" by tightening this one. The inferred key is
@@ -5709,7 +5709,7 @@ impl RadioLoop {
             // deadline for CW already sitting in WK's buffer.
             //
             // ⚠️ NEEDS-BENCH — no WinKeyer/WKmini on this machine. What is proven here is
-            // that the two Set Speed bytes leave Nexus on the tick the slider moves and
+            // that the two Set Speed bytes leave SLOCTOP on the tick the slider moves and
             // land on the port (a pty stands in for the keyer in the test below). What is
             // NOT proven is a real WK's behaviour on receiving them mid-message, and
             // whether a unit with its speed POT enabled honours a host speed at all — on
@@ -5725,7 +5725,7 @@ impl RadioLoop {
             // Until you send, there is no keyer to push to.
             //
             // The paddle is the part that makes it matter: paddle keying never passes through
-            // Nexus at all, so the ONLY thing that can put the operator's speed under it is a
+            // SLOCTOP at all, so the ONLY thing that can put the operator's speed under it is a
             // Set Speed we sent to the keyer. A keyer we never opened never got one, and the
             // cockpit's number was a claim about hardware nobody had told.
             //
@@ -5855,7 +5855,7 @@ impl RadioLoop {
                                 let mut eng = engine_lock(engine);
                                 eng.set_cw_keyer_error(ptt_err.then(|| {
                                     "Soundcard keyer: the rig didn't accept PTT. Check your PTT \
-                                     method + that Nexus's audio output is routed to the rig \
+                                     method + that SLOCTOP's audio output is routed to the rig \
                                      (like FT8). If in doubt, use the WinKeyer or CAT keyer."
                                         .to_string()
                                 }));
@@ -5886,7 +5886,7 @@ impl RadioLoop {
                             eng.set_cw_keyer_error(cw_err.then(|| {
                                 "Your rig didn't accept CAT CW keying (Hamlib send_morse). \
                                  Use the WinKeyer keyer, or the Soundcard keyer (which needs \
-                                 Nexus's audio routed to the rig)."
+                                 SLOCTOP's audio routed to the rig)."
                                     .to_string()
                             }));
                         }
@@ -6234,7 +6234,7 @@ impl RadioLoop {
                                     let mut eng = engine_lock(engine);
                                     eng.set_rtty_keyer_error(Some(
                                         "AFSK keyer: the rig didn't accept PTT. Check your PTT \
-                                         method + that Nexus's audio output is routed to the rig \
+                                         method + that SLOCTOP's audio output is routed to the rig \
                                          (like FT8)."
                                             .to_string(),
                                     ));
@@ -6358,7 +6358,7 @@ impl RadioLoop {
                                 eng.set_rtty_sending(true);
                                 eng.set_rtty_keyer_error(ptt_err.then(|| {
                                     "AFSK keyer: the rig didn't accept PTT. Check your PTT \
-                                     method + that Nexus's audio output is routed to the rig \
+                                     method + that SLOCTOP's audio output is routed to the rig \
                                      (like FT8)."
                                         .to_string()
                                 }));
@@ -6523,7 +6523,7 @@ impl RadioLoop {
                             let mut eng = engine_lock(engine);
                             eng.set_psk_keyer_error(Some(
                                 "PSK keyer: the rig didn't accept PTT. Check your PTT method + \
-                                 that Nexus's audio output is routed to the rig (like FT8)."
+                                 that SLOCTOP's audio output is routed to the rig (like FT8)."
                                     .to_string(),
                             ));
                         }
@@ -6567,7 +6567,7 @@ impl RadioLoop {
                         eng.set_psk_sending(true);
                         eng.set_psk_keyer_error(ptt_err.then(|| {
                             "PSK keyer: the rig didn't accept PTT. Check your PTT method + \
-                             that Nexus's audio output is routed to the rig (like FT8)."
+                             that SLOCTOP's audio output is routed to the rig (like FT8)."
                                 .to_string()
                         }));
                     }
@@ -7092,17 +7092,17 @@ impl RadioLoop {
             // ⚠️ PROOF OF TRANSMISSION (2026-08-17 Flex audit, completeness-critic gap #14 —
             // "'keyed but no RF' is never detected"). The Po meter read below is already the
             // evidence; nothing ever asked it whether any RF actually came out. Arm the watch
-            // only for an over Nexus is running itself whose carrier should be CONTINUOUS for
+            // only for an over SLOCTOP is running itself whose carrier should be CONTINUOUS for
             // its whole length, because that is the only shape where a zero watt reading means
             // anything: a tune-up is excluded by contract, live mic PTT and a voice message
             // read zero between words, and a CW macro reads zero between elements — every one
             // of those would be a false alarm, and a false "no RF" is worse than no check
             // (see [`TxRfWatch`]). Phone and CW are therefore out by mode, not by luck.
             self.tx_rf.tick(now, self.rf_watchable());
-            // RADIO-SIDE keying (#57): while Nexus is idle, ask the rig for its own PTT —
+            // RADIO-SIDE keying (#57): while SLOCTOP is idle, ask the rig for its own PTT —
             // a mic key or straight key at the radio is otherwise invisible to every TX
             // indicator in the app. Read-only (`t`, never `T`), once a second, and only
-            // when Nexus holds nothing itself: while WE key, the rig would answer 1 and
+            // when SLOCTOP holds nothing itself: while WE key, the rig would answer 1 and
             // say nothing new. A lost poll keeps the last belief (no flapping); a CAT
             // trip clears it below with the meters.
             if !keyed_now && self.cat_ok != Some(false) {
@@ -7135,14 +7135,14 @@ impl RadioLoop {
                             // long note on `may_key` for why this signal is not fit to refuse a
                             // key on. A Flex is where this is likeliest (the SmartSDR GUI,
                             // Maestro or N1MM on SmartSDR CAT's own ports are a second client
-                            // Nexus's broker arbiter cannot see), but every CAT rig whose `t`
+                            // SLOCTOP's broker arbiter cannot see), but every CAT rig whose `t`
                             // answers can produce it. 2026-08-17 Flex audit, wave-2 #18.
                             if on && eng.tx_enabled() {
                                 let ok = self.cat_ok;
                                 eng.set_cat_status(
                                     ok,
                                     "the radio is keyed by something else (its mic, or another \
-                                     program) — Nexus transmit is still armed and will key on \
+                                     program) — SLOCTOP transmit is still armed and will key on \
                                      top of it"
                                         .to_string(),
                                 );
@@ -7152,7 +7152,7 @@ impl RadioLoop {
                     }
                 }
             } else if keyed_now && self.rig_keyed {
-                // Nexus took the transmitter — the radio-side claim is stale by definition.
+                // SLOCTOP took the transmitter — the radio-side claim is stale by definition.
                 self.rig_keyed = false;
                 engine_lock(engine).observe_rig_ptt(false);
             }
@@ -7255,7 +7255,7 @@ impl RadioLoop {
                 if !eng.cluster_split_active() {
                     // ⚠️ RESTORE WHAT WAS THERE, don't write an absolute OFF (2026-08-17 Flex
                     // audit, wave-2 #22). This wrote `S 0 VFOA` unconditionally, so an over
-                    // ended by cancelling a split Nexus never engaged — the operator's own
+                    // ended by cancelling a split SLOCTOP never engaged — the operator's own
                     // front-panel split, or on a multi-client Flex the split a second client
                     // set. And `apply_tx_dial_shift` had already overwritten the TX VFO's
                     // FREQUENCY with no snapshot, so the flag was only half of it. Restoring
@@ -8549,7 +8549,7 @@ impl RadioLoop {
                     let port = eng.settings().n3fjp_port;
                     let freq_mhz = snap.radio.dial_mhz;
                     std::thread::spawn(move || {
-                        // Nexus owns the rig, so N3FJP's own rig interface is
+                        // SLOCTOP owns the rig, so N3FJP's own rig interface is
                         // off → CHANGEBM (rig_iface_on = false), the no-CAT
                         // local-bridge default.
                         if let Err(e) = tempo_net::n3fjp::report_band(
@@ -8850,14 +8850,14 @@ struct Transport {
     omnirig_slot: u8,
     rigctld_port: u16,
     /// Native Icom CI-V opt-in for this radio (see `RadioProfile::icom_native_cat`) —
-    /// selects Nexus's own CI-V daemon instead of rigctld at the spawn sites.
+    /// selects SLOCTOP's own CI-V daemon instead of rigctld at the spawn sites.
     icom_native_cat: bool,
     /// The operator's D1/D2/D3 choice (`RadioProfile::icom_data_mode`), handed to the CI-V
     /// daemon at construction. Part of transport IDENTITY on purpose: changing it must
     /// relaunch the daemon, because the value is applied when the backend is built.
     icom_data_mode: u8,
     /// The port our OWN CAT broker is serving on (if enabled), so auto-coexist never
-    /// connects Nexus to itself. `None` = broker off.
+    /// connects SLOCTOP to itself. `None` = broker off.
     broker_self_port: Option<u16>,
     audio_in: String,
     audio_out: String,
@@ -9012,7 +9012,7 @@ impl Transport {
     }
 
     /// Is CAT for this radio served by **OmniRig** — VE3NEA's Windows COM server — instead
-    /// of by a rigctld Nexus launches? The rule lives in tempo-app
+    /// of by a rigctld SLOCTOP launches? The rule lives in tempo-app
     /// ([`tempo_app::settings::rig_conn_is_omnirig`]) for the same reason [`Self::is_network`]
     /// does: Settings has to answer the same question (the satellite refusal's
     /// `native_civ_reachable`), and two copies of a transport rule is how the CI-V daemon's
@@ -9030,7 +9030,7 @@ impl Transport {
     ///
     /// A Hamlib rig needs a MODEL NUMBER — without one there is nothing to launch rigctld
     /// with. An OmniRig radio does not: the rig type lives inside OmniRig, along with its COM
-    /// port and baud, so Nexus's own model field is meaningless there. Demanding one would
+    /// port and baud, so SLOCTOP's own model field is meaningless there. Demanding one would
     /// make the operator configure the same radio twice and get it wrong once — and the
     /// symptom would be a rig with no CAT and nothing saying why.
     fn cat_available(&self) -> bool {
@@ -9081,7 +9081,7 @@ fn mode_is_data(md: &str) -> bool {
     m.starts_with("PKT") || m.starts_with("DATA")
 }
 
-/// Is the mode Nexus commanded one whose over is a CONTINUOUS carrier for its whole length?
+/// Is the mode SLOCTOP commanded one whose over is a CONTINUOUS carrier for its whole length?
 ///
 /// The discriminator for [`TxRfWatch`], and it is asked of the COMMANDED mode rather than of the
 /// operating section because the mode is what the section already resolved: every continuous over
@@ -9274,7 +9274,7 @@ fn fallback_sideband(md: &str) -> Option<&'static str> {
     match md.trim().to_ascii_uppercase().as_str() {
         "PKTUSB" | "DATA-U" | "PKT-U" => Some("USB"),
         "PKTLSB" | "DATA-L" | "PKT-L" => Some("LSB"),
-        // CW-REVERSE → PLAIN CW (2026-08-17 Flex audit, critic gap #5). Nexus commands CWR
+        // CW-REVERSE → PLAIN CW (2026-08-17 Flex audit, critic gap #5). SLOCTOP commands CWR
         // below 10 MHz for every rig-shaped CW keyer, and four catalog models have no CWR in
         // their Hamlib mode list at all — 2036 SmartSDR CAT, 23005 SmartSDR native, 2048
         // PowerSDR, 2054 Thetis (measured: `rigctl --dump-caps` → `AM CW USB LSB FM PKTLSB
@@ -9520,7 +9520,7 @@ fn open_rig(t: &Transport, allow_coexist: bool) -> RigOpen {
 /// keying with no CAT — the prior behavior.
 fn open_serial_ptt(t: &Transport, line: SerialLine, allow_coexist: bool) -> RigOpen {
     let ptt_port = t.ptt_port().to_string();
-    // OmniRig owns the CAT link and its COM port; Nexus opens neither. So RTS/DTR keying is
+    // OmniRig owns the CAT link and its COM port; SLOCTOP opens neither. So RTS/DTR keying is
     // ALWAYS on a line of its own here — there is no shared-fd case to detect, and no rig
     // model to require. This is the operator ruling made mechanical: keying on a serial line
     // stays independent of COM while OmniRig drives CAT.
@@ -9772,13 +9772,13 @@ fn omnirig_backend_label(slot: crate::omnirig::RigSlot) -> &'static str {
 fn omnirig_start_failed(t: &Transport, e: &std::io::Error) -> String {
     if e.kind() == std::io::ErrorKind::AddrInUse {
         return format!(
-            "Nexus could not start its OmniRig link: something is already using TCP port {} \
+            "SLOCTOP could not start its OmniRig link: something is already using TCP port {} \
              on this PC. Give this radio a different rigctld TCP Port (Settings ▸ Radio ▸ \
              Advanced), or close whatever holds that one.",
             t.rigctld_port
         );
     }
-    format!("Nexus could not start its OmniRig link: {e}")
+    format!("SLOCTOP could not start its OmniRig link: {e}")
 }
 
 /// Explain a `rigctld` that would not START — as opposed to one that started and could not
@@ -9848,7 +9848,7 @@ fn probe_cat(rig: &mut Rig, t: &Transport) -> CatProbe {
         // ⚠️ THE ADVICE MUST MATCH THE TRANSPORT (#144, vsboost, v1.7.5). `read_freq`'s
         // message ends "check the serial port, baud rate, and that CAT/CI-V is enabled on the
         // rig" — which is right for a serial rig and actively misleading on OmniRig, where
-        // Nexus opens no serial port and uses no baud AT ALL. His own Settings page says so
+        // SLOCTOP opens no serial port and uses no baud AT ALL. His own Settings page says so
         // two inches above the error: "the Rig Model, Serial Port and Baud above are not
         // used." He was sent to check three things that do not exist in his setup, while the
         // thing that does — which OmniRig slot, and whether OmniRig itself has that rig
@@ -9860,7 +9860,7 @@ fn probe_cat(rig: &mut Rig, t: &Transport) -> CatProbe {
                  window and check that {} is the radio you mean and that it shows ONLINE — a \
                  slot that is configured but not talking to the rig reads exactly like this. \
                  If your radio is on OmniRig's other slot, change OmniRig Radio in Settings ▸ \
-                 Radio. Nexus opens no serial port of its own on this connection, so the Serial \
+                 Radio. SLOCTOP opens no serial port of its own on this connection, so the Serial \
                  Port and Baud settings are not the cause. ({e})",
                 omnirig_slot_label(t),
                 omnirig_slot_label(t),
@@ -10399,7 +10399,7 @@ mod tests {
     /// the operator's own diagnostic log caught it:
     ///
     ///   panic: index out of bounds: the len is 5 but the index is 5
-    ///   RADIO ENGINE CRASHED — TX/RX is dead until you restart Nexus.
+    ///   RADIO ENGINE CRASHED — TX/RX is dead until you restart SLOCTOP.
     ///
     /// Every length is now DERIVED from its table (`N_FUNCS` / `N_LEVELS`), which makes the
     /// drift unrepresentable rather than merely fixed. This walks every slot the loop can
@@ -10591,7 +10591,7 @@ mod tests {
         s.rig_keyed = true;
         assert!(
             !s.rf_watchable(),
-            "armed on a transmitter Nexus did not key"
+            "armed on a transmitter SLOCTOP did not key"
         );
     }
 
@@ -10871,7 +10871,7 @@ mod tests {
 
     /// ⭐ **THE DELIVERABLE: the sentence an operator actually reads, for each of the four ways
     /// CAT fails**, computed from stderr captured verbatim from the REAL bundled
-    /// `rigctld.exe` (Hamlib 4.7.1, `src-tauri/resources/hamlib`) at the `-vvv` Nexus launches
+    /// `rigctld.exe` (Hamlib 4.7.1, `src-tauri/resources/hamlib`) at the `-vvv` SLOCTOP launches
     /// it with. Not a hand-written approximation of what Hamlib might say: the logs in
     /// `tests/fixtures/rigctld/` are what it did say, byte for byte, and they run through the
     /// same [`crate::rigctld_proc::said_ring`] the drain thread fills.
@@ -11197,7 +11197,7 @@ mod tests {
     ///
     /// ⚠️ LINUX ONLY, and the reason is the STAND-IN rather than the behaviour (#148,
     /// on8st, measured on macOS 15 / Apple Silicon). This scene opens a PTY and lets
-    /// Nexus treat it as a serial port. On Linux that works; on macOS `serialport` 4.9
+    /// SLOCTOP treat it as a serial port. On Linux that works; on macOS `serialport` 4.9
     /// issues a tcgetattr-family ioctl that a pts rejects with ENOTTY, so the keyer open
     /// fails before the scene begins and the assertion fires on its own precondition —
     /// "the stand-in keyer must open cleanly" — rather than on the thing being pinned.
@@ -11216,7 +11216,7 @@ mod tests {
         use serialport::SerialPort;
         use std::io::{Read, Write};
 
-        // `slave` is the port Nexus opens by name; `keyer` is the wire we listen on. The
+        // `slave` is the port SLOCTOP opens by name; `keyer` is the wire we listen on. The
         // slave handle is held for the whole test on purpose: when the last slave fd
         // closes, reads on the master fail with EIO, and the failure would then look like
         // "the speed never arrived" for entirely the wrong reason.
@@ -11335,7 +11335,7 @@ mod tests {
     }
 
     /// ISSUE #135, THE HALF THE FIRST FIX MISSED — swinn on 1.7.5, and his words are the
-    /// spec: "After starting Nexus the slider is set at 20 wpm. If I use the paddle it really
+    /// spec: "After starting SLOCTOP the slider is set at 20 wpm. If I use the paddle it really
     /// is at something probably over 30 wpm. Adjusting the slider then does not change the
     /// speed. If I send a single character from the keyboard it goes out at 20 wpm and after
     /// that the paddle is 20 wpm."
@@ -11351,7 +11351,7 @@ mod tests {
     ///
     /// ⚠️ LINUX ONLY, and the reason is the STAND-IN rather than the behaviour (#148,
     /// on8st, measured on macOS 15 / Apple Silicon). This scene opens a PTY and lets
-    /// Nexus treat it as a serial port. On Linux that works; on macOS `serialport` 4.9
+    /// SLOCTOP treat it as a serial port. On Linux that works; on macOS `serialport` 4.9
     /// issues a tcgetattr-family ioctl that a pts rejects with ENOTTY, so the keyer open
     /// fails before the scene begins and the assertion fires on its own precondition —
     /// "the stand-in keyer must open cleanly" — rather than on the thing being pinned.
@@ -11453,7 +11453,7 @@ mod tests {
     /// `rig did not return a frequency (reply "0\n") — check the serial port, baud rate, and
     /// that CAT/CI-V is enabled on the rig`.
     ///
-    /// Every one of those three is meaningless on an OmniRig connection: Nexus opens no
+    /// Every one of those three is meaningless on an OmniRig connection: SLOCTOP opens no
     /// serial port and uses no baud, and his own Settings page says so two inches above the
     /// error. The advice must match the transport, and it must name the thing that IS the
     /// likely cause — which OmniRig slot, and whether OmniRig has that rig online.
@@ -11595,7 +11595,7 @@ mod tests {
         assert!(!mode_is_fm_family("USB"));
         assert!(
             !mode_is_fm_family("FMN"),
-            "narrow FM is not a word Nexus commands"
+            "narrow FM is not a word SLOCTOP commands"
         );
         assert!(!mode_is_fm_family(""));
     }
@@ -11855,7 +11855,7 @@ mod tests {
 
     /// A rigctld that reports SPLIT ON to VFO B at 14.075, answers the dial, and takes
     /// everything else — the multi-client shape: the operator (or a second SmartSDR client) had
-    /// split set before Nexus ever transmitted. Logs every line.
+    /// split set before SLOCTOP ever transmitted. Logs every line.
     fn mock_split_on_rigctld() -> (String, Arc<Mutex<Vec<String>>>) {
         use std::io::{BufRead, BufReader, Write};
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
@@ -11972,8 +11972,8 @@ mod tests {
 
     /// SPLIT TEARDOWN RESTORES WHAT IT FOUND (2026-08-17 Flex audit, wave-2 #22).
     ///
-    /// The single drain point wrote an absolute `S 0 VFOA`, so ending one Nexus over cancelled a
-    /// split Nexus never engaged — the operator's own front-panel split, or on a multi-client
+    /// The single drain point wrote an absolute `S 0 VFOA`, so ending one SLOCTOP over cancelled a
+    /// split SLOCTOP never engaged — the operator's own front-panel split, or on a multi-client
     /// Flex the split a second client set. The audit's own correction makes it worse than the
     /// title: `apply_tx_dial_shift` also overwrites VFO B's FREQUENCY with no snapshot, so
     /// restoring the flag alone would still leave the operator's TX frequency clobbered. Blast
@@ -13108,7 +13108,7 @@ mod tests {
         t.rig_model = 0; // the rig type lives in OmniRig, not here
         assert!(t.is_omnirig());
         assert!(!t.is_network(), "OmniRig is not the network transport");
-        assert!(t.cat_available(), "CAT exists without a Nexus rig model");
+        assert!(t.cat_available(), "CAT exists without a SLOCTOP rig model");
 
         t.ptt_method = "cat".into();
         assert_eq!(
@@ -13162,7 +13162,7 @@ mod tests {
     }
 
     /// OmniRig closes the native-CI-V door, and the transport agrees with the app about it.
-    /// Without this an operator could tick "Native CI-V" on an OmniRig IC-9700 and Nexus would
+    /// Without this an operator could tick "Native CI-V" on an OmniRig IC-9700 and SLOCTOP would
     /// try to open a COM port OmniRig is holding.
     #[test]
     fn an_omnirig_radio_never_reaches_the_native_civ_daemon() {
@@ -13240,7 +13240,7 @@ mod tests {
     }
 
     /// Digirig Mobile and every other single-cable interface: ONE port carries CAT and the RTS
-    /// keying line. Nexus only ever detected the OPPOSITE case (a dedicated keying port, e.g. an
+    /// keying line. SLOCTOP only ever detected the OPPOSITE case (a dedicated keying port, e.g. an
     /// SO2R controller) and fell through to "serial keying, no CAT" — so the commonest interface
     /// in the hobby ran with NO CAT AT ALL while reporting success. rigctld now owns the port and
     /// does both, which means keying goes through the DAEMON, not our own serial line.
@@ -14069,7 +14069,7 @@ mod tests {
     /// opened this window: on a cross-band pick the mode command lands while the rig is on
     /// the OLD band, then the dial write crosses the band and the rig's own BAND-STACKING
     /// register recalls that band's last-used mode — and nothing re-asserts, because
-    /// Nexus's dedupe compares against its own belief (`last_mode`, already correct) and
+    /// SLOCTOP's dedupe compares against its own belief (`last_mode`, already correct) and
     /// the periodic mode read-back is display-only by design. The fix: after a dial push
     /// that crossed a band, read the rig's REAL mode back and re-assert once if the stack
     /// overrode us (then re-push the dial — the corrective mode-set can pitch-shift it).
@@ -14117,7 +14117,7 @@ mod tests {
         assert_eq!(
             live_mode.lock().unwrap().as_str(),
             "CW",
-            "the rig's band-stack recalled DATA on the 12 m crossing and Nexus must win: \
+            "the rig's band-stack recalled DATA on the 12 m crossing and SLOCTOP must win: \
              the operator clicked CW, the radio must END in CW"
         );
 
@@ -17573,7 +17573,7 @@ mod tests {
         port
     }
 
-    /// THE FIELD REPORT, end to end. An SDR console's raw CAT server sat on the port Nexus
+    /// THE FIELD REPORT, end to end. An SDR console's raw CAT server sat on the port SLOCTOP
     /// probes for a rigctld. The old probe accepted its greeting as proof of a rigctld, so
     /// `open_cat` took the COEXIST branch and spoke rigctld protocol at a Kenwood-dialect
     /// port — and then reported "no reply from …, check the radio is powered on" while
@@ -17675,7 +17675,7 @@ mod tests {
         // NET-rigctl station (Getting-Started: an external `rigctld`, model 2, Network
         // Address 127.0.0.1:4532) leaves rigctld TCP Port at the shipped default 4532 —
         // so both numbers are 4532 by following our instructions, and the check fires the
-        // moment Nexus starts BEFORE the external rigctld does. Observed live, the advice
+        // moment SLOCTOP starts BEFORE the external rigctld does. Observed live, the advice
         // was "change rigctld TCP Port … to 4532": a hard-coded 4532 that, in exactly this
         // configuration, tells the operator to change a number to itself. The cure he needs
         // is not a port at all — his rigctld isn't up yet — and the message never said so.
@@ -17694,7 +17694,7 @@ mod tests {
         );
         assert!(
             m.contains("rigctld TCP Port"),
-            "…and still names the field for the operator who meant Nexus to launch one: {m}"
+            "…and still names the field for the operator who meant SLOCTOP to launch one: {m}"
         );
 
         // A serial rig has no rig_addr in play at all.
@@ -17912,8 +17912,8 @@ mod tests {
     /// The case this was written for: a USB codec that dropped off the bus 2.0-2.4 s after every
     /// open. `device.rs`'s error callback only `eprintln!`ed, which a Finder-launched `.app`
     /// discards, and `audio_differs` cannot see a device vanishing because nothing in the
-    /// transport changed — so Nexus ran on with a blank waterfall, no decodes and no banner, and
-    /// the fault read as "Nexus is broken" rather than "this dongle is". Both halves are asserted
+    /// transport changed — so SLOCTOP ran on with a blank waterfall, no decodes and no banner, and
+    /// the fault read as "SLOCTOP is broken" rather than "this dongle is". Both halves are asserted
     /// here: the operator is TOLD, and the card is reopened so it heals itself when the device
     /// returns.
     #[test]
@@ -20570,7 +20570,7 @@ mod tests {
         // downlink."
         //
         // The chain, all four links of which are real:
-        //  1. the operator keys the MIC — the rig transmits, Nexus did not ask;
+        //  1. the operator keys the MIC — the rig transmits, SLOCTOP did not ask;
         //  2. keyed and in split, an Icom reports its TRANSMIT VFO, so the
         //     loop's dial read comes back with the UPLINK;
         //  3. `observe_rig_freq` is handed a frequency that is not the dial it
@@ -21022,7 +21022,7 @@ mod tests {
     // ---- An HF-only rig commanded to a frequency it cannot reach (FTdx10 + APRS, 0.21.x) ----
     //
     // Field report: CAT works in Phone/CW; opening the APRS cockpit auto-tunes 144.390, the
-    // FTdx10 (HF/50 MHz only) refuses it, and CAT is dead until Nexus restarts — with the dial
+    // FTdx10 (HF/50 MHz only) refuses it, and CAT is dead until SLOCTOP restarts — with the dial
     // still reading 144.390 because no read-back ever corrects it. Drive the REAL loop against a
     // rigctld that refuses out-of-range frequencies and watch what the loop does.
 
@@ -21173,7 +21173,7 @@ mod tests {
         //
         // Measured before the fix: 40 loop ticks against a perfectly healthy rigctld produced ZERO
         // commands on the wire. Not a read, not a set. That is the "CAT is dead until I restart
-        // Nexus" the FTdx10 tester reported, and it is a bug about the breaker, not about APRS.
+        // SLOCTOP" the FTdx10 tester reported, and it is a bug about the breaker, not about APRS.
         let engine = Arc::new(Mutex::new(Engine::new("W9XYZ", "EN37", 0)));
         let mut backend = MockBackend::new();
         let (addr, log) = range_limited_rigctld(1_800_000, 54_000_000, 14_250_000);
@@ -21231,7 +21231,7 @@ mod tests {
         assert!(
             !after.is_empty(),
             "a tripped breaker spoke to the radio ZERO times in 40 ticks — the link is healthy \
-             and Nexus never tried again (this is the session-long wedge)"
+             and SLOCTOP never tried again (this is the session-long wedge)"
         );
         assert_eq!(
             state.cat_ok,

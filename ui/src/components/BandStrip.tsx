@@ -98,11 +98,11 @@ export function BandStrip({
   // Legend is opt-in but remembered — it answers "what do the colours mean?" once, then
   // stays out of the way. Default ON the first time so the key is discoverable.
   const [showLegend, setShowLegend] = useState(
-    () => (surfaceGet('nexus.spotlegend') ?? '1') === '1',
+    () => (surfaceGet('sloctop.spotlegend') ?? '1') === '1',
   )
   const toggleLegend = () => {
     setShowLegend((v) => {
-      surfaceSet('nexus.spotlegend', v ? '0' : '1')
+      surfaceSet('sloctop.spotlegend', v ? '0' : '1')
       return !v
     })
   }

@@ -20,7 +20,7 @@ use std::sync::{Arc, Mutex};
 /// because the serial port driver sets RTS/DTR on open — only need to address the PTT line as we
 /// offer config parameters to control the other"); the `RIG_PTT_NONE` / `_RIG` / `_RIG_MICDATA`
 /// arms `break` without touching a pin. Its own force-low pair in `serial.c` is commented out
-/// ("This fails on Linux and MacOS with hardware flow control"). Nexus's PTT default is `vox`, so
+/// ("This fails on Linux and MacOS with hardware flow control"). SLOCTOP's PTT default is `vox`, so
 /// we pass no `-P` and land on exactly that do-nothing arm — and an interface that keys on RTS is
 /// then **keyed by the act of connecting, for the whole session**. Hamlib's own answer to this is
 /// these two config parameters (`rts_state` / `dtr_state`, values `Unset`/`ON`/`OFF`,
@@ -28,18 +28,18 @@ use std::sync::{Arc, Mutex};
 /// `port_open` AFTER `serial_setup` has finished — which is why using them is not the upstream
 /// bug re-created: that one forced the pins low BEFORE termios was configured.
 ///
-/// **[`Low`](LineState::Low) is Nexus's default** and is the fix. [`High`](LineState::High) is
+/// **[`Low`](LineState::Low) is SLOCTOP's default** and is the fix. [`High`](LineState::High) is
 /// for an accessory that draws its supply from the line (Hamlib's own wording for these
 /// parameters is "for external powering"): an RS-232-era homebrew CI-V level converter, a
 /// K1EL-style serial keyer. [`Untouched`](LineState::Untouched) says nothing at all and is
 /// exactly 1.0.1 behaviour — the recovery hatch, and the value every failure path falls back to.
 /// WSJT-X ("Force Control Lines: DTR/RTS = High|Low|blank") and fldigi both expose the same
-/// three-way per line; they default to leave-alone, Nexus defaults to Low.
+/// three-way per line; they default to leave-alone, SLOCTOP defaults to Low.
 ///
 /// **PLATFORMS — this is deliberately NOT `cfg(unix)`.** Hamlib implements these parameters on
 /// every platform (`ser_set_rts`/`ser_set_dtr` are `TIOCMBIC` on POSIX and, through Hamlib's own
 /// `win32_serial_ioctl`, `EscapeCommFunction(CLRRTS/CLRDTR)` on Windows — `lib/termios.c`), so
-/// the flags do real work on Windows, which is where nearly every Nexus operator is.
+/// the flags do real work on Windows, which is where nearly every SLOCTOP operator is.
 ///
 /// What differs is only how much was already true there, and it is NOT the same for the two
 /// lines. Hamlib's Windows `tcsetattr` sets `fDtrControl = DTR_CONTROL_DISABLE` itself
@@ -55,7 +55,7 @@ use std::sync::{Arc, Mutex};
 /// here has watched a pin move. There is no serial rig on this machine.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum LineState {
-    /// Emit nothing for this line. Exactly what Nexus did before 1.0.2, and the fallback for
+    /// Emit nothing for this line. Exactly what SLOCTOP did before 1.0.2, and the fallback for
     /// every case we cannot positively prove safe — see [`SettableLines`].
     #[default]
     Untouched,
@@ -100,7 +100,7 @@ pub struct ControlLines {
     /// Set only by [`resolve_lines`], and only when the hardware-handshake declaration is the
     /// ONE thing standing between us and holding RTS low — see [`SettableLines`] refusal #2.
     /// On ~50 backends (TS-2000, TS-590, FTDX10, FT-991, FT-891…) Hamlib refuses `rts_state`
-    /// outright, so before this Nexus fell back to `Untouched` and the port came up with RTS
+    /// outright, so before this SLOCTOP fell back to `Untouched` and the port came up with RTS
     /// asserted by flow control: on a Digirig-style cable, where RTS IS the PTT, that is the
     /// rig keyed from the moment you connect and for the whole session. Reported by vk6mo
     /// (#44, TS-2000 + Digirig Mobile) — and note his symptom, that it happened whatever the
@@ -195,7 +195,7 @@ pub struct SettableLines {
 /// Is RTS at this port a DELIBERATE keying line, rather than a line we are merely holding low
 /// out of caution?
 ///
-/// The distinction decides whether Nexus may drop the rig's declared hardware handshake to make
+/// The distinction decides whether SLOCTOP may drop the rig's declared hardware handshake to make
 /// RTS holdable — see [`resolve_lines`]. Getting it wrong in the permissive direction killed CAT
 /// on FTDX10/FT-991 (bench, 2026-08-09); getting it wrong in the restrictive direction leaves a
 /// rig keyed from launch, which is issue #44.
@@ -368,7 +368,7 @@ pub fn rigctld_args(
     // Bind LOOPBACK ONLY (#53). rigctld's default listen address is the wildcard, so every
     // install was exposing raw rig control to the LAN while the share UI promised "on this
     // computer". The test harness always passed `-T 127.0.0.1`; production now matches it.
-    // Everything that talks to this daemon — Nexus itself, a shared local logger — is local
+    // Everything that talks to this daemon — SLOCTOP itself, a shared local logger — is local
     // by design, and the CAT broker is the advertised share endpoint.
     args.push("-T".to_string());
     args.push("127.0.0.1".to_string());
@@ -519,7 +519,7 @@ pub(crate) fn explains(line: &str) -> Explains {
 /// quotes the rig's own bytes back. Observed against the bundled rigctld 4.7.1 with mis-framed
 /// replies — `newcat_get_cmd: Command is not correctly terminated '…'` followed by ~200 bytes
 /// of the rig's garbage, which is arbitrary and very rarely valid UTF-8 (the capture is
-/// `tests/fixtures/rigctld/wrong_baud.log`, and it is not a UTF-8 file). So the fault Nexus
+/// `tests/fixtures/rigctld/wrong_baud.log`, and it is not a UTF-8 file). So the fault SLOCTOP
 /// most needed explaining was the fault that silenced the whole mechanism. `from_utf8_lossy`
 /// keeps the sentence and marks the garbage; the marks are themselves the diagnosis — bytes
 /// came back and they were rubbish, which is what a baud mismatch looks like from here.
@@ -699,7 +699,7 @@ fn assign_kill_on_close_job(child: &Child) -> isize {
 }
 
 /// Startup half of the Unix orphan guarantee: remember where the PID ledger lives and kill
-/// any rigctld/rotctld a PREVIOUS, now-dead Nexus left running (see [`orphan_ledger`]).
+/// any rigctld/rotctld a PREVIOUS, now-dead SLOCTOP left running (see [`orphan_ledger`]).
 /// Call once, before the first daemon spawn, so a stale daemon's serial/TCP ports are free
 /// again by the time this instance wants them. On Windows this is a no-op — the Job Object
 /// above already guarantees no daemon outlives the process, however it dies.
@@ -734,7 +734,7 @@ pub fn kill_leftover_daemons() {
 /// Two bounded mechanisms, deliberately NOT a supervisor:
 /// * **The PID ledger.** Every spawn writes `<ledger>/<daemon-pid>.pid` containing
 ///   `"<our-pid> <binary-name>"`; `Drop` removes it. [`init`] sweeps the ledger at the next
-///   launch and kills any recorded daemon whose spawning Nexus is gone — covering the three
+///   launch and kills any recorded daemon whose spawning SLOCTOP is gone — covering the three
 ///   no-`Drop` deaths above at the exact moment the collision would otherwise happen.
 /// * **The in-process registry.** [`kill_leftovers`] (the quit path, after the radio loop
 ///   has been told to stop) TERMs anything not yet dropped — the wedged quit, handled
@@ -786,7 +786,7 @@ mod orphan_ledger {
     /// What the sweep does with one record. Pure — the whole kill decision in one place.
     #[derive(Debug, PartialEq, Eq)]
     enum Verdict {
-        /// The spawning Nexus is still running (a live sibling instance, or a recycled
+        /// The spawning SLOCTOP is still running (a live sibling instance, or a recycled
         /// parent pid): not ours to touch.
         Keep,
         /// The daemon is gone too (or its pid now belongs to some unrelated process):
@@ -1052,10 +1052,10 @@ mod orphan_ledger {
 /// launchd, which on every macOS version hands it the fixed environment
 /// `PATH=/usr/bin:/bin:/usr/sbin:/sbin` — never the interactive shell's `PATH`, and so never
 /// Homebrew's install prefix, no matter what the operator's own `.zshrc` says or how their
-/// terminal resolves `rigctld`. `Command::new("rigctld")` from inside Nexus therefore fails even
-/// on a station where `which rigctld` works fine in Terminal — confirmed on 2026-08-07 (Nexus's
+/// terminal resolves `rigctld`. `Command::new("rigctld")` from inside SLOCTOP therefore fails even
+/// on a station where `which rigctld` works fine in Terminal — confirmed on 2026-08-07 (SLOCTOP's
 /// own `PATH` inside a Finder-launched process was verified as exactly those four directories,
-/// while `rigctld` sat in `/opt/homebrew/bin`, on `PATH` for every shell but invisible to Nexus).
+/// while `rigctld` sat in `/opt/homebrew/bin`, on `PATH` for every shell but invisible to SLOCTOP).
 /// Linux desktop launchers can hit the same gap for a Hamlib built from source into
 /// `/usr/local/bin`, so this list is not Homebrew-only.
 #[cfg(unix)]
@@ -1100,17 +1100,17 @@ fn path_has(path_var: &std::ffi::OsStr, bin_name: &str) -> bool {
 ///
 /// **A NON-ZERO EXIT IS A PASS — only a SIGNAL is a failure.** This is the whole subtlety, and
 /// getting it wrong silently breaks the [`resolve_rigctld`] contract that an operator's or a
-/// test's own binary outranks Nexus's guesses. A wrapper script, a version pin, or the stand-in
+/// test's own binary outranks SLOCTOP's guesses. A wrapper script, a version pin, or the stand-in
 /// in `service`'s `an_ordinary_connect_failure_carries_what_the_daemon_said` need not implement
 /// `--version` at all — that fixture answers only `-vvv` and exits 9 for anything else — and
-/// rejecting them for it would hand Nexus's own guess a veto over a deliberate choice. A binary
+/// rejecting them for it would hand SLOCTOP's own guess a veto over a deliberate choice. A binary
 /// whose libraries cannot be loaded fails differently: `dyld` calls `abort()` before `main`, so
 /// the process is KILLED BY SIGABRT rather than returning an exit code (observed: 134, i.e.
 /// 128+6, from the `~/.local` Hamlib above). Signal death, failure to exec at all, and a hang are
 /// the three "this cannot run" verdicts; every ordinary exit status means it ran.
 ///
 /// The wait is BOUNDED because this sits on the CAT-connect path: a candidate that hangs must not
-/// hang Nexus, so it is killed and treated as unusable rather than waited on.
+/// hang SLOCTOP, so it is killed and treated as unusable rather than waited on.
 #[cfg(unix)]
 fn runs_ok(bin: &std::ffi::OsStr) -> bool {
     use std::os::unix::process::ExitStatusExt;
@@ -1145,7 +1145,7 @@ fn runs_ok(bin: &std::ffi::OsStr) -> bool {
 /// requiring at each step that the candidate actually runs ([`runs_ok`]).
 ///
 /// The PATH-first order is deliberate and unchanged — an operator who puts a specific build
-/// earliest on `PATH` (a version pin, a wrapper, a fixture) still outranks Nexus's guesses. What
+/// earliest on `PATH` (a version pin, a wrapper, a fixture) still outranks SLOCTOP's guesses. What
 /// changed is that a candidate which cannot execute no longer counts as a resolution and no
 /// longer suppresses the fallback. Falling all the way through returns the bare name so
 /// `Command` produces its own normal "not found" error, exactly as before.
@@ -1174,7 +1174,7 @@ fn resolve_hamlib_bin_in(
 ) -> std::ffi::OsString {
     // PATH FIRST, and that ordering is deliberate. An operator (or a test) may put a specific
     // rigctld earliest on PATH — a version pin, a wrapper script, a fixture stand-in — and that
-    // intent must outrank Nexus's own guess at common install directories. HAMLIB_SEARCH_DIRS
+    // intent must outrank SLOCTOP's own guess at common install directories. HAMLIB_SEARCH_DIRS
     // exists for the case PATH has NOTHING, not to second-guess a PATH that already has something.
     // (What is new here is only that the PATH copy must also RUN before it is committed to.)
     if path_has(path_var, bin_name) {
@@ -1241,14 +1241,14 @@ fn resolve_rigctld() -> std::ffi::OsString {
 }
 
 /// Explain a Hamlib tool that could not be SPAWNED — the per-platform install cure, for
-/// whichever of the three binaries Nexus launches: `rigctld` (the CAT daemon), `rigctl`
+/// whichever of the three binaries SLOCTOP launches: `rigctld` (the CAT daemon), `rigctl`
 /// (the baud ladder's one-shot prober) or `rotctld` (the rotator daemon).
 ///
 /// ONE composer on purpose. The first sweep of this defect fixed only `rigctld`
 /// (`service::rigctld_launch_failed`, whose doc carries the whole story), and the two
 /// sibling binaries kept shipping the pre-fix shape — a raw `No such file or directory
 /// (os error 2)` naming no cause and no cure (mac QA audit, 2026-08-17). All three install
-/// as ONE package on every platform Nexus targets, so the cure is identical and only the
+/// as ONE package on every platform SLOCTOP targets, so the cure is identical and only the
 /// name differs; a per-binary copy is how the next sibling misses the next sweep.
 ///
 /// `NotFound` is the one diagnosable kind and gets the install sentence; every other error
@@ -1261,15 +1261,15 @@ pub fn hamlib_missing_for(mac: bool, tool: &str, e: &std::io::Error) -> String {
         if mac {
             return format!(
                 "Hamlib's {tool} isn't installed. In Terminal: brew install hamlib, then \
-                 restart Nexus (Homebrew itself is at brew.sh). WSJT-X or a logger working \
-                 proves only the Hamlib LIBRARY is there — Nexus needs the {tool} program. ({e})"
+                 restart SLOCTOP (Homebrew itself is at brew.sh). WSJT-X or a logger working \
+                 proves only the Hamlib LIBRARY is there — SLOCTOP needs the {tool} program. ({e})"
             );
         }
         return format!(
             "Hamlib's {tool} isn't installed. On Debian/Ubuntu: sudo apt install \
-             libhamlib-utils (the Nexus .deb pulls it in; the AppImage can't, so it has to be \
+             libhamlib-utils (the SLOCTOP .deb pulls it in; the AppImage can't, so it has to be \
              installed once by hand). WSJT-X working proves only the Hamlib LIBRARY is there — \
-             Nexus needs the {tool} program. ({e})"
+             SLOCTOP needs the {tool} program. ({e})"
         );
     }
     format!("Could not launch {tool} (Hamlib): {e}")
@@ -1360,7 +1360,7 @@ pub fn spawn_rotctld(
     // ⭐ CAPTURE THE ROTATOR DAEMON'S STDERR, which used to be thrown away. rotctld EXITS when
     // it cannot open the port (measured on the bundled 4.7.1: `-r COM99` → "serial_open: serial
     // port COM99 does not exist / IO error", then gone — unlike rigctld, which stays up because
-    // "the rig may be powered off"). Nexus logged "rotctld launched" for that, and the operator
+    // "the rig may be powered off"). SLOCTOP logged "rotctld launched" for that, and the operator
     // was left with a rotator that never answered and nothing anywhere naming a cause. Hamlib
     // knew: wrong model, bad port, port busy, refused baud — all of it goes here.
     cmd.stderr(Stdio::piped());
@@ -1500,7 +1500,7 @@ fn settable_lines_for(model: u32, ptt_line: Option<crate::rig::SerialLine>) -> S
 /// Run the daemon binary as a ONE-SHOT dump (`-L` show-conf, `-u` dump-caps) and hand back its
 /// stdout. Opens no port and keys nothing: both flags print and exit (`rigctld.c:668-674`).
 ///
-/// **This is the shape every "ask, do not tabulate" answer in Nexus takes.** A fact read out of
+/// **This is the shape every "ask, do not tabulate" answer in SLOCTOP takes.** A fact read out of
 /// the operator's OWN Hamlib cannot go stale the way a table transcribed from a manual does —
 /// which is the whole lesson of the baud-entry rounds. `None` on a missing binary, a non-zero
 /// exit, or output we cannot read; every caller turns that into "claim nothing".
@@ -1509,7 +1509,7 @@ pub(crate) fn daemon_dump(args: &[&str]) -> Option<String> {
     let mut cmd = Command::new(resolve_rigctld());
     cmd.args(args);
     cmd.stdin(Stdio::null());
-    // Same no-console-window treatment as the daemon itself (Nexus is a GUI app).
+    // Same no-console-window treatment as the daemon itself (SLOCTOP is a GUI app).
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
@@ -1527,7 +1527,7 @@ pub(crate) fn daemon_dump(args: &[&str]) -> Option<String> {
 ///
 /// Used by the baud ladder, which needs ONE read from a rig at ONE rate and then to be gone —
 /// a one-shot CLI, not a daemon holding a TCP port. Both binaries ship in the same Hamlib
-/// package on every platform Nexus targets, so if `rigctld` is present `rigctl` is too.
+/// package on every platform SLOCTOP targets, so if `rigctld` is present `rigctl` is too.
 ///
 /// Gated on `serial` because its one caller is (`baud_ladder::rigctl_read`); without the gate the
 /// headless `cargo clippy --workspace --all-targets -- -D warnings` CI job fails it as dead code.
@@ -1671,7 +1671,7 @@ pub fn spawn_rigctld(
     let args = rigctld_args(model, addr, baud, tcp_port, network, ptt_line, lines);
     let bin = resolve_rigctld();
     // EVERY CHILD PROCESS SAYS SO. Operator report 2026-08-19: "moving to cw, I saw an ultra
-    // quick flash of what looked like a terminal screen". Every spawn Nexus makes on Windows
+    // quick flash of what looked like a terminal screen". Every spawn SLOCTOP makes on Windows
     // already carries CREATE_NO_WINDOW — verified site by site — so reading the code cannot
     // name the flash, and it does not reproduce on the build machine. A line per spawn turns
     // the next flash into a timestamp with a binary beside it; a flash with NO line beside it
@@ -1748,7 +1748,7 @@ mod tests {
     /// `status.success()`, the probe rejected every binary that exits non-zero for an unknown
     /// flag — which is most wrapper scripts and, concretely, the `rigctld` stand-in in
     /// `service`'s `an_ordinary_connect_failure_carries_what_the_daemon_said` (it answers `-vvv`
-    /// and exits 9 otherwise). Nexus then silently overrode a deliberately-chosen binary with its
+    /// and exits 9 otherwise). SLOCTOP then silently overrode a deliberately-chosen binary with its
     /// own `HAMLIB_SEARCH_DIRS` guess, exactly what [`resolve_rigctld`]'s contract forbids. Only
     /// death by SIGNAL — how `dyld` reports unloadable libraries, via `abort()` before `main` —
     /// means unusable. Anyone tempted to "simplify" this back to `.success()` fails here.
@@ -1759,7 +1759,7 @@ mod tests {
         let picky = stub_script("picky", "#!/bin/sh\n[ \"$1\" = \"-vvv\" ] || exit 9\n");
         assert!(
             runs_ok(picky.as_os_str()),
-            "a stand-in that exits non-zero for --version still RUNS; rejecting it lets Nexus \
+            "a stand-in that exits non-zero for --version still RUNS; rejecting it lets SLOCTOP \
              override an operator's or a test's deliberate choice of binary"
         );
 
@@ -1784,7 +1784,7 @@ mod tests {
     }
 
     /// Repro for the 2026-08-07 macOS report: `rigctld` installed via Homebrew, `which rigctld`
-    /// works in every terminal, and Nexus still can't spawn it — because a Finder-launched app's
+    /// works in every terminal, and SLOCTOP still can't spawn it — because a Finder-launched app's
     /// `PATH` is launchd's fixed `/usr/bin:/bin:/usr/sbin:/sbin`, which never includes
     /// `/opt/homebrew/bin`. [`find_in_dirs`] is the fix: an explicit directory search that does
     /// not depend on the process's inherited `PATH` at all.
@@ -2346,7 +2346,7 @@ mod tests {
     /// ⚠️ THE REGRESSION THIS ROUND FIXES — verbatim `rigctld.exe 4.7.1 -m 1007 -L`, trimmed to
     /// the four parameters the parser reads. The Yaesu FT-757GXII declares
     /// `.ptt_type = RIG_PTT_SERIAL_DTR` (`rigs/yaesu/ft757gx.c:237`), so with **no `-P` passed —
-    /// Nexus's `vox` default — Hamlib is already keying by DTR** and `rig_open` refuses
+    /// SLOCTOP's `vox` default — Hamlib is already keying by DTR** and `rig_open` refuses
     /// `dtr_state`, serving a rig it never opened. The `--dump-caps` oracle cannot see this: it
     /// prints `PTT type: None` for all 309 models.
     const SHOW_CONF_FT757GXII: &str = "ptt_type: \"Push-To-Talk interface type override\"\n\
@@ -2377,7 +2377,7 @@ mod tests {
         \tDefault: Unset, Value: Unset\n\
         \tCombo: Unset, ON, OFF\n";
 
-    /// ⚠️ THE DEFECT, 1.0.1 and earlier. Nexus's PTT Method default is `vox`, so no `-P` is
+    /// ⚠️ THE DEFECT, 1.0.1 and earlier. SLOCTOP's PTT Method default is `vox`, so no `-P` is
     /// passed and Hamlib's `rig_open` takes the `RIG_PTT_NONE` arm, which `break`s without
     /// touching a pin — while the port's driver has just raised both. On an interface that keys
     /// on RTS that is the radio put into transmit BY CONNECTING, and held there for the session.
@@ -2470,7 +2470,7 @@ mod tests {
     #[test]
     /// ⚠️ REVERSED 2026-08-08 (#44). This used to assert RTS was left alone on a
     /// hardware-handshake backend, and leaving it alone is what keyed vk6mo's TS-2000 the
-    /// moment Nexus connected: RTS asserted as flow control, and a Digirig keys on RTS. We now
+    /// moment SLOCTOP connected: RTS asserted as flow control, and a Digirig keys on RTS. We now
     /// drop the declared handshake so the line can be held low. The rest of the old assertion
     /// stands — DTR was never the problem.
     fn a_hardware_handshake_backend_gives_up_its_handshake_so_rts_can_be_held() {
@@ -2670,7 +2670,7 @@ mod tests {
     }
 
     /// ⚠️ THE P1 REGRESSION, by name. Both dumps are real `rigctld 4.7.1 -m <model> -L` output
-    /// with NO `-P` — i.e. exactly what Nexus asks on its `vox` default. Round two of this fix
+    /// with NO `-P` — i.e. exactly what SLOCTOP asks on its `vox` default. Round two of this fix
     /// exists because the first read `--dump-caps`, which prints `PTT type: None` for every one
     /// of the 309 models, and so suppressed the flag only when NEXUS had named the keying line.
     /// These two backends name it themselves.
@@ -2833,7 +2833,7 @@ mod tests {
         );
     }
 
-    /// The operator override (P2). Nexus's default is Low; `Untouched` is the recovery hatch
+    /// The operator override (P2). SLOCTOP's default is Low; `Untouched` is the recovery hatch
     /// that restores exactly 1.0.1, and `High` is for an accessory drawing its supply from the
     /// line. What the operator asks for is only ever NARROWED by what Hamlib accepts — a wish
     /// can never talk us into a flag the daemon would refuse.
@@ -3037,7 +3037,7 @@ mod tests {
     }
 
     /// THE ENUMERATION, against the operator's own Hamlib rather than a fixture: for EVERY
-    /// model `rigctld -l` lists, the flags Nexus would emit must not name the line that model's
+    /// model `rigctld -l` lists, the flags SLOCTOP would emit must not name the line that model's
     /// backend keys with. This is the guard a Hamlib bump cannot walk past — 4.7.1 has exactly
     /// two such backends (1007 FT-757GXII / DTR and 1031 FT-980 / RTS, both found by reading
     /// `.ptt_type` out of `rigs/**` for that exact version), and a future release adding a third
@@ -3113,7 +3113,7 @@ mod rts_declaration_tests {
 
     /// ISSUE #44 — the operator must be able to SAY the cable keys RTS.
     ///
-    /// vk6mo's rig (TS-2000 + Digirig Mobile) keys from the moment Nexus starts. His PTT is not
+    /// vk6mo's rig (TS-2000 + Digirig Mobile) keys from the moment SLOCTOP starts. His PTT is not
     /// set to a serial line, and his cable enumerates as a plain `CP2102 USB to UART Bridge` —
     /// the same USB identity an FTDX10 presents — so nothing could mark RTS deliberate, no
     /// `-C rts_state` was emitted, and the line sat asserted on a hardware-handshake rig.

@@ -99,7 +99,7 @@ export const resolveAprsChannel = (pinned: number | null | undefined, grid: stri
 
 /** `[table, code, label]` — the beaconable symbols. The first eight are the primary table `/`
  *  the cockpit has always offered; the last two are the alternate table `\`, which is where
- *  the two identities a fixed Nexus station is most likely to want actually live. */
+ *  the two identities a fixed SLOCTOP station is most likely to want actually live. */
 export const BEACON_SYMBOLS: [string, string, string][] = [
   ['/', '>', 'Car'],
   ['/', '-', 'House'],

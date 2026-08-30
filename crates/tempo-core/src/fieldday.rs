@@ -232,7 +232,7 @@ impl FieldDayLog {
 
     /// Export the log as ADIF records (one `<EOR>` per QSO).
     pub fn adif(&self) -> String {
-        let mut s = String::from("ADIF Export from Nexus\n<PROGRAMID:5>Nexus\n<EOH>\n");
+        let mut s = String::from("ADIF Export from SLOCTOP\n<PROGRAMID:5>SLOCTOP\n<EOH>\n");
         for q in &self.qsos {
             s.push_str(&adif_field("CALL", &q.call));
             s.push_str(&adif_field(
@@ -376,7 +376,7 @@ impl FieldDayLog {
         s.push_str(&format!("CONTEST: {}\n", self.event.contest_id()));
         s.push_str(&format!("CALLSIGN: {}\n", self.mycall));
         s.push_str(&format!(
-            "CATEGORY-OPERATOR: MULTI-OP\nLOCATION: {}\nCREATED-BY: Nexus\n",
+            "CATEGORY-OPERATOR: MULTI-OP\nLOCATION: {}\nCREATED-BY: SLOCTOP\n",
             self.myexch.section
         ));
         for q in &self.qsos {

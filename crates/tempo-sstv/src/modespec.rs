@@ -16,19 +16,19 @@
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum SstvMode {
-    /// PD-50. VIS `0x5D`. Nexus addition (slowrx `modespec.c` PD50 entry).
+    /// PD-50. VIS `0x5D`. SLOCTOP addition (slowrx `modespec.c` PD50 entry).
     Pd50,
-    /// PD-90. VIS `0x63`. Nexus addition.
+    /// PD-90. VIS `0x63`. SLOCTOP addition.
     Pd90,
     /// PD-120. VIS `0x5F`. See [`for_mode`] for full timing.
     Pd120,
-    /// PD-160. VIS `0x62`. Nexus addition.
+    /// PD-160. VIS `0x62`. SLOCTOP addition.
     Pd160,
     /// PD-180. VIS `0x60`.
     Pd180,
     /// PD-240. VIS `0x61`.
     Pd240,
-    /// PD-290. VIS `0x5E`. Nexus addition.
+    /// PD-290. VIS `0x5E`. SLOCTOP addition.
     Pd290,
     /// Robot 24 (conventional name — decode buffer is ~36 s). VIS `0x04`.
     Robot24,
@@ -202,7 +202,7 @@ pub fn for_mode(mode: SstvMode) -> ModeSpec {
 // modespec.c (PD120 lines 260-271, PD180 lines 286-297, PD240 lines 299-310,
 // R72 lines 130-141, R36 lines 143-154, R24 lines 156-167).
 
-// PD50/PD90/PD160/PD290 are Nexus additions over the vendored slowrx.rs
+// PD50/PD90/PD160/PD290 are SLOCTOP additions over the vendored slowrx.rs
 // v0.5.3 baseline — timings row-for-row from slowrx C modespec.c (N7CXI,
 // 2000): PD50 lines 234-245, PD90 lines 247-258, PD160 lines 273-284,
 // PD290 lines 312-323; VIS codes from the same file's VISmap (0x5D=PD50,
@@ -571,7 +571,7 @@ mod tests {
         }
     }
 
-    // Nexus-added PD variants (not in vendored slowrx.rs 0.5.3). Timings
+    // SLOCTOP-added PD variants (not in vendored slowrx.rs 0.5.3). Timings
     // asserted against slowrx C modespec.c (N7CXI, 2000).
 
     #[test]

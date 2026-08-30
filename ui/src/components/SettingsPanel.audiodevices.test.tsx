@@ -3,7 +3,7 @@
 // The audio-device pickers show a device's DESCRIPTION and store its NAME.
 //
 // A Kubuntu 26.04 operator reported "none of my audio devices are detected": his `aplay -l`
-// listed 8 cards including `card 7: CODEC [USB AUDIO CODEC]` — his FTDX10 — and Nexus offered
+// listed 8 cards including `card 7: CODEC [USB AUDIO CODEC]` — his FTDX10 — and SLOCTOP offered
 // one card, under raw ALSA PCM names (`hw:CARD=Device,DEV=0`, `dsnoop:…`, `iec958:…`). Nothing
 // in the list matched anything he saw in his own system, KDE, pavucontrol or WSJT-X.
 //

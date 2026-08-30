@@ -6,10 +6,10 @@ from step 2, and [Install & Verify](install.md) covers them all. It assumes a ra
 a USB (or network) connection and a working antenna. Everything here is also covered
 in more depth in the [user guide](guide/) — this page is the fast lane.
 
-By the end you will have Nexus installed, your station and rig set up, a cockpit
+By the end you will have SLOCTOP installed, your station and rig set up, a cockpit
 full of live decodes, and one FT8 QSO in your log.
 
-> **Nexus left beta at 1.0.0.** The FT8/FT4 core is built to WSJT-X's behavior
+> **SLOCTOP left beta at 1.0.0.** The FT8/FT4 core is built to WSJT-X's behavior
 > and exercised on the air daily; it is the production part of the app. Where a
 > number still comes from the bench rather than the air, these pages say so, and
 > field reports are what close that gap.
@@ -18,23 +18,23 @@ full of live decodes, and one FT8 QSO in your log.
 
 ## 1. Install and get past SmartScreen (about 3 minutes)
 
-Download the file for your platform — `Nexus_<version>_x64-setup.exe` on Windows,
-`Nexus_<version>_aarch64.dmg` on a Mac with Apple Silicon,
-`Nexus_<version>_amd64.AppImage` or `Nexus_<version>_pc_amd64.deb` on Linux,
-`Nexus_<version>_pi_arm64_bookworm.deb` / `..._trixie.deb` on a 64-bit Raspberry Pi —
+Download the file for your platform — `SLOCTOP_<version>_x64-setup.exe` on Windows,
+`SLOCTOP_<version>_aarch64.dmg` on a Mac with Apple Silicon,
+`SLOCTOP_<version>_amd64.AppImage` or `SLOCTOP_<version>_pc_amd64.deb` on Linux,
+`SLOCTOP_<version>_pi_arm64_bookworm.deb` / `..._trixie.deb` on a 64-bit Raspberry Pi —
 from the
 [SourceForge download page](https://sourceforge.net/projects/nexus-ham-radio/files/)
 (the source lives there too).
 It is a per-user install and needs no administrator rights. On Windows, WebView2 and
 Hamlib are bundled, so there is nothing else to install; on macOS, CAT additionally
-needs Hamlib from Homebrew — `brew install hamlib` in Terminal, then restart Nexus.
+needs Hamlib from Homebrew — `brew install hamlib` in Terminal, then restart SLOCTOP.
 Full detail, including SHA-256
 verification and where your data lives, is in [Install & Verify](install.md).
 
 Run the installer. Because the Windows and Linux binaries are cross-compiled and
 **unsigned**, Windows SmartScreen shows a blue *"Windows protected your PC"* dialog.
 This is expected. Click **More info**, then **Run anyway**. The macOS DMG is signed
-and notarized, so there is no Gatekeeper hoop — open it and drag **Nexus** to
+and notarized, so there is no Gatekeeper hoop — open it and drag **SLOCTOP** to
 **Applications** (run it from Applications, not from the disk image).
 
 <!-- TODO: capture screenshot — Windows SmartScreen "Windows protected your PC" dialog with More info expanded, showing the Run anyway button -->
@@ -46,7 +46,7 @@ If you would rather verify the download first, the release page publishes a
 
 ## 2. The first-run wizard (about 4 minutes)
 
-On first launch Nexus opens a three-step wizard: **Station → Rig → Goals**. Every
+On first launch SLOCTOP opens a three-step wizard: **Station → Rig → Goals**. Every
 step is skippable, and everything it sets can be changed later in Settings — you
 can reopen the wizard from Settings at any time.
 
@@ -69,16 +69,16 @@ network. What you see depends on the radio:
   their model in the USB descriptor) shows up as a row like *"IC-7300 on COM4"* —
   one click fills the Hamlib model, serial port, and paired audio device together.
 - **A bridge-chip cable** (CH340, FTDI, CP210x, or Prolific reporting only "USB
-  Serial") can't tell Nexus what radio is on the far end. The row fills the port
+  Serial") can't tell SLOCTOP what radio is on the far end. The row fills the port
   and audio and names the chip, but leaves the **model blank** — pick your rig
-  from the dropdown. If Windows is missing the chip's driver, Nexus shows the
+  from the dropdown. If Windows is missing the chip's driver, SLOCTOP shows the
   download link.
 - **A FlexRadio on the LAN** shows up as *"FLEX-6400 on the network"*. One click
   configures the WSJT-X-proven path — CAT through the SmartSDR CAT app on this PC
   (`127.0.0.1:5002`, slice A) — and offers a **⚡ Pair DAX audio** button for the
   virtual audio devices.
 
-Then click **Test CAT**. Nexus saves what you've entered, starts its bundled
+Then click **Test CAT**. SLOCTOP saves what you've entered, starts its bundled
 `rigctld`, and reads back the dial frequency. A number like `14.074 MHz` means CAT
 is working. If it fails, [Troubleshooting → CAT](troubleshooting.md#cat--rig-control)
 walks through the usual causes.
@@ -88,7 +88,7 @@ walks through the usual causes.
 ### Step 3 — Your goals
 
 Pick one or more goal cards — *Just getting started*, *DX chasing and awards*,
-*Contesting*, *POTA / SOTA*, *6m / VHF* — and Nexus turns on the matching
+*Contesting*, *POTA / SOTA*, *6m / VHF* — and SLOCTOP turns on the matching
 features (you can toggle any of them later). Digital (FT8/FT4) is always on; check
 **Phone** or **CW** if you operate those modes.
 
@@ -99,7 +99,7 @@ It's a safety net, not a substitute for knowing your license.
 
 <!-- TODO: capture screenshot — wizard step 3 "What do you mostly want to do?" with goal cards, mode toggles, and license class -->
 
-Click through, and Nexus drops you into the digital cockpit.
+Click through, and SLOCTOP drops you into the digital cockpit.
 
 ---
 
@@ -126,7 +126,7 @@ The three things to know:
   Use whichever you like.
 
 The TX controls — **TX On/Off · Tune · Stop TX · Hold Tx** — sit in the QSO strip
-next to **Call CQ** and **S&P**. Nexus never transmits on its own; TX is always
+next to **Call CQ** and **S&P**. SLOCTOP never transmits on its own; TX is always
 something you switch on.
 
 ---
@@ -134,7 +134,7 @@ something you switch on.
 ## 4. Answer a CQ (about 1 minute of watching)
 
 1. Find a station calling **CQ** in Band Activity.
-2. **Double-click** the row. Nexus arms the sequencer, sets your slot parity, and
+2. **Double-click** the row. SLOCTOP arms the sequencer, sets your slot parity, and
    fires the first transmission at the next period. From there it runs the whole
    exchange for you — grid → report → R-report → RR73 → 73 — advancing on what the
    other station actually sends back. It locks onto that station, so a report from

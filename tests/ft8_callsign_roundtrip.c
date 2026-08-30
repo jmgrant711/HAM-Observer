@@ -1,5 +1,5 @@
 /*
- * Nexus: FT8 standard-callsign round-trip test — no legitimate call may be
+ * SLOCTOP: FT8 standard-callsign round-trip test — no legitimate call may be
  * rejected by the 28-bit field's structural validation.
  *
  * Why
@@ -68,7 +68,7 @@ int main(void) {
          * ordinary type-1 message. WSJT-X 3.0.2 discards any decode containing
          * '/R' when ncontest.eq.0, and ft8_cabi.f90 hard-codes ncontest = 0, so
          * adopting that filter would silently drop every rover — after LDPC and
-         * CRC-14 had already passed it. Nexus deliberately does not take it
+         * CRC-14 had already passed it. SLOCTOP deliberately does not take it
          * (operator decision 2026-07-27; see the divergence note in ft8b.f90).
          * These cases exist so that decision cannot be undone by accident: if a
          * future vendor refresh reintroduces the filter, this test fails instead

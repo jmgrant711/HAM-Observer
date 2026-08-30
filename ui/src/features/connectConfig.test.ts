@@ -55,7 +55,7 @@ describe('connectConfig', () => {
   // full. A stored `mode` from an older install must be IGNORED, not choke normalize — there is
   // no setting left for it to migrate into.
   it('ignores a stored mode from before the toggle was removed', () => {
-    localStorage.setItem('nexus.connect.mode', 'expert')
+    localStorage.setItem('sloctop.connect.mode', 'expert')
     const c = normalizeConfig({ mode: 'basic', slots: { left1: 'spacewx' } })
     expect('mode' in c).toBe(false)
     expect(c.slots.left1).toBe('spacewx') // the rest of the stored config still applies

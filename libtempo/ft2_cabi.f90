@@ -1,4 +1,4 @@
-! Nexus: C ABI wrapper for native FT2 decode + encode, built on the vendored
+! SLOCTOP: C ABI wrapper for native FT2 decode + encode, built on the vendored
 ! Decodium GPL modem sources (lib/ft2 family).
 !
 ! ⭐ WHICH FT2 THIS IS — there are two, and they are incompatible. This is

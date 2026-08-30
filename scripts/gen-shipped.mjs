@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Emit docs/shipped.json — the machine-readable list of what Nexus SHIPS, for consumers
+// Emit docs/shipped.json — the machine-readable list of what SLOCTOP SHIPS, for consumers
 // outside this repo that make claims about it.
 //
 // WHY THIS EXISTS. The website's features page is hand-written copy in a different repo, and
-// it is where "what does Nexus do" is actually answered for anyone who has not installed it.
+// it is where "what does SLOCTOP do" is actually answered for anyone who has not installed it.
 // It went four releases without PSK31 and two without FT2 — two shipped modes absent from the
 // one page whose whole job is listing them — and nothing anywhere could notice, because the
 // guard that checks documentation coverage lives here and cannot see that repo, while that

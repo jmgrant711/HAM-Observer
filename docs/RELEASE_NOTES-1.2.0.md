@@ -1,4 +1,4 @@
-# Nexus 1.2.0 — FT8, FT4 and CW through satellites, and the rig's own key finally shows
+# SLOCTOP 1.2.0 — FT8, FT4 and CW through satellites, and the rig's own key finally shows
 
 *2026-08-10*
 
@@ -40,7 +40,7 @@ next satellite batch.
 
 Phone and CW watched a flag only the FT8 transmitter set, so a voice or CW over showed RX
 and no meters — even though the SWR/ALC/power readings were being polled the whole time.
-Both now follow the real transmit state. And Nexus now asks the rig for its own PTT once
+Both now follow the real transmit state. And SLOCTOP now asks the rig for its own PTT once
 a second while idle, so keying the radio from the radio — mic PTT, a straight key —
 shows as TX with live meters within a second. Reported by Tomsk666 (#57); both halves
 bench-verified on an FTdx10 and an FT-991.

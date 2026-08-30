@@ -41,7 +41,7 @@ export interface ConnectConfig {
 }
 
 // PER-SURFACE: which pane sits in which slot is literally this window's board layout.
-const STORAGE_KEY = 'nexus.connect.config'
+const STORAGE_KEY = 'sloctop.connect.config'
 export function defaultConnectConfig(): ConnectConfig {
   return { slots: { ...DEFAULT_SLOTS }, overlays: {} }
 }
@@ -83,7 +83,7 @@ export function normalizeConfig(raw: unknown): ConnectConfig {
 }
 
 /** Flag so the one-time Chase promotion runs exactly once (persisted, survives edits). */
-const CHASE_DEFAULT_KEY = 'nexus.connect.chaseDefault.v1'
+const CHASE_DEFAULT_KEY = 'sloctop.connect.chaseDefault.v1'
 
 /** One-time: give the flagship Chase pane a home for operators whose layout predates it.
  * A persisted config fully overrides DEFAULT_SLOTS, so a newly-defaulted pane never appears

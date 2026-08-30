@@ -1,6 +1,6 @@
-# Nexus: the whole ham radio station in one modern app
+# SLOCTOP: the whole ham radio station in one modern app
 
-**Nexus is a free, open-source amateur radio operations center.** It brings the
+**SLOCTOP is a free, open-source amateur radio operations center.** It brings the
 whole station into one modern app: digital, phone, CW, APRS, satellites,
 propagation, logging and awards. A brand-new Technician can set it up in an
 afternoon and a seasoned DXer will not outgrow it. Windows, Linux and Raspberry
@@ -11,7 +11,7 @@ Pi. GPL-3.0, built in Rust.
 &nbsp;·&nbsp; [Source](https://github.com/kd9taw/Nexus)
 &nbsp;·&nbsp; [hamradiotools.io](https://hamradiotools.io)
 
-> **Nexus left beta at 1.0.0, and here is what that claims.** The FT8/FT4 core
+> **SLOCTOP left beta at 1.0.0, and here is what that claims.** The FT8/FT4 core
 > is the production tier: over a thousand automated tests, wire formats pinned by
 > test, field-verified end to end on Yaesu FTDX10 and FT-991A and on native-CI-V
 > Icom. APRS is on the air with its internet feed and receive-only iGate confirmed
@@ -26,7 +26,7 @@ Pi. GPL-3.0, built in Rust.
 
 **Every failure looks like silence.** A dead band, a deaf receiver, the wrong
 sound card, a two-second clock error, a radio on the wrong frequency: they all
-present identically as nothing happening. Nexus names the fault instead. The APRS
+present identically as nothing happening. SLOCTOP names the fault instead. The APRS
 readout says "on 144.174 USB, APRS needs 144.390 FM" and puts a Tune button beside
 it, judged against the channel you selected so 144.800 in Europe is correct rather
 than a warning. A closed squelch is reported separately from a dead sound card,
@@ -35,7 +35,7 @@ rig it is listening to. Every claim carries its age.
 
 **Nobody can tell whether a band is open for them.** Cluster and skimmer feeds are
 global, and a superstation on a mountain hearing a rare one says little about what
-your antenna reaches. Nexus scores openings on receivers near you, and every
+your antenna reaches. SLOCTOP scores openings on receivers near you, and every
 Needed row shows who nearby actually heard the station and when. On 2 m and 4 m a
 single genuine path past 700 km opens a band; 6 m asks for two, because one station
 at that distance is meteor scatter. Predictions come from a native in-app port
@@ -68,8 +68,8 @@ decodes and earcons let you operate by ear. Nothing changes for sighted operator
 - **Fifteen modes, all of them transmitting.** FT8 and FT4 plus **Q65, FST4,
   FST4W, MSK144, JT65 and WSPR**, each keeping its own operating rhythm. Add RTTY,
   SSTV, APRS, CW, SSB and FM, and the two Tempo tiers. Every waveform was verified
-  by having *stock WSJT-X* decode a transmission Nexus generated, rather than by
-  testing Nexus against its own decoder.
+  by having *stock WSJT-X* decode a transmission SLOCTOP generated, rather than by
+  testing SLOCTOP against its own decoder.
 - **A decoder you can check.** Built from WSJT-X's own DSP sources, tracking
   upstream 3.0.2. On identical recorded audio the decode floor measures **−21.3 dB
   against stock WSJT-X's −20.7**, with no false decodes, and it is tested against
@@ -85,7 +85,7 @@ decodes and earcons let you operate by ear. Nothing changes for sighted operator
   them or the internet did. Click one for its meaning in words, distance and
   bearing, digipeater path, and decoded weather readings. Connect to APRS-IS to
   see what the wider network reports near you, and run a **receive-only iGate** to
-  contribute what you hear. Nexus never gates internet traffic back onto the air.
+  contribute what you hear. SLOCTOP never gates internet traffic back onto the air.
 - **Up to three radios, routed by band and mode.** A band alone is not a fine
   enough rule when two rigs cover 2 m. Route 2 m weak-signal digital to one rig
   and 2 m FM and APRS to another. All rigs stay permanently connected with an
@@ -111,7 +111,7 @@ decodes and earcons let you operate by ear. Nothing changes for sighted operator
   JTAlert and your logger keep working. ADIF logging with LoTW, QRZ, ClubLog,
   eQSL, HRDLog, Cloudlog and DXKeeper, credentials in the OS keychain. N1MM+ and
   N3FJP, PSK Reporter, DX cluster and RBN, CHIRP round-trip, and a CAT broker so
-  other software shares the radio through Nexus.
+  other software shares the radio through SLOCTOP.
 - **It updates itself**, signed and verified, standing down while you are
   transmitting or in a contact.
 
@@ -135,5 +135,5 @@ Setup questions and general discussion belong in
 
 ---
 
-*Nexus is GPL-3.0-only. Not affiliated with ARRL, the WSJT project, or any rig
+*SLOCTOP is GPL-3.0-only. Not affiliated with ARRL, the WSJT project, or any rig
 manufacturer. Built by KD9TAW.*

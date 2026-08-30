@@ -481,9 +481,9 @@ mod tests {
         // char-boundary arithmetic over the fixed 19-byte position layout panics.
         // One placement per fixed field: latitude, symbol table, longitude.
         for info in [
-            b"!4903.5\xB0N/07201.75W-Nexus test".as_slice(),
-            b"!4903.50\xB0/07201.75W-Nexus test",
-            b"!4903.50N/07201.7\xB0W-Nexus test",
+            b"!4903.5\xB0N/07201.75W-SLOCTOP test".as_slice(),
+            b"!4903.50\xB0/07201.75W-SLOCTOP test",
+            b"!4903.50N/07201.7\xB0W-SLOCTOP test",
         ] {
             // A malformed position degrades to Other; it must never take the thread.
             assert!(matches!(parse(info), AprsInfo::Other { dti: '!', .. }));

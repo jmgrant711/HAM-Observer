@@ -1,7 +1,7 @@
-//! Nexus-as-configured JT65 decoder CLI — the JT65 arm of the parity lab.
+//! SLOCTOP-as-configured JT65 decoder CLI — the JT65 arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
-//! Nexus ships JT65 RECEIVE-ONLY, so there is no encode path in libtempo and no
+//! SLOCTOP ships JT65 RECEIVE-ONLY, so there is no encode path in libtempo and no
 //! way to synthesise a JT65 signal in-tree. Measuring anything needs stock
 //! `jt65sim` for signals and stock `jt9 -6` as the reference decoder.
 //!

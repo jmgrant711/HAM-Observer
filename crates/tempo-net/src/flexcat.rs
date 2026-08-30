@@ -349,7 +349,7 @@ pub struct FlexCat {
     /// tells our objects from another client's.
     ///
     /// ⚠️ WHY IT LIVES ON THE READER THREAD AND NOT IN THE CALLER'S LOOP. A Flex is a MULTI-CLIENT
-    /// radio: the SmartSDR GUI, a Maestro, N1MM and a second Nexus window can all be attached, and
+    /// radio: the SmartSDR GUI, a Maestro, N1MM and a second SLOCTOP window can all be attached, and
     /// every `sub … all` subscription this crate issues delivers OTHER clients' objects too. The
     /// handle was parsed into [`FlexMsg::Handle`] and then dropped on the floor by both worker
     /// loops (their only arm is `Status`), so nothing downstream could answer "is this pan / this
@@ -361,7 +361,7 @@ pub struct FlexCat {
     /// `client bind client_id=<gui client id>` associates this TCP session with a GUI client so
     /// slice/pan writes land in the right place on a multiFLEX radio. Whether an UNBOUND client's
     /// writes are accepted, refused, or land on a foreign client's objects is the radio's call and
-    /// cannot be settled from source. RECIPE: with SmartSDR GUI running, attach Nexus, run
+    /// cannot be settled from source. RECIPE: with SmartSDR GUI running, attach SLOCTOP, run
     /// `sub client all`, note the `client 0x… client_id=…` line, then compare `slice set` /
     /// `display pan create` behaviour with and without a preceding `client bind`.
     handle: Arc<Mutex<Option<u32>>>,

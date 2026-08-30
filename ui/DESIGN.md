@@ -1,4 +1,4 @@
-# Nexus Design System
+# SLOCTOP Design System
 
 > Living design-system doc. **Stage A (color language + token architecture) is verified & locked** (2026-06-05).
 > Authoritative token values: `ui/design/tokens.generated.json`

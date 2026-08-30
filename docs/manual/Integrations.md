@@ -1,6 +1,6 @@
 # Integrations
 
-Shack-interop reference for every external protocol and online service Nexus speaks — ports, defaults, and what to expect from each connector.
+Shack-interop reference for every external protocol and online service SLOCTOP speaks — ports, defaults, and what to expect from each connector.
 
 ---
 
@@ -21,9 +21,9 @@ Shack-interop reference for every external protocol and online service Nexus spe
 
 ## WSJT-X UDP Protocol
 
-Nexus implements the full WSJT-X UDP datagram protocol on port `2237`. It is both a producer and a consumer on the same socket — connect any downstream tool that expects a live WSJT-X source.
+SLOCTOP implements the full WSJT-X UDP datagram protocol on port `2237`. It is both a producer and a consumer on the same socket — connect any downstream tool that expects a live WSJT-X source.
 
-### Outbound datagrams (Nexus → logger / overlay)
+### Outbound datagrams (SLOCTOP → logger / overlay)
 
 | Type | Number | Sent when |
 |---|---|---|
@@ -36,9 +36,9 @@ Type numbers are pinned to the canonical WSJT-X 0–15 range. A prior +1 offset 
 
 When Field Day mode is active, the Status datagram sets `special_op = 3` so JTAlert and GridTracker automatically activate their Field Day operating behavior without any extra configuration.
 
-### Inbound datagrams (logger / overlay → Nexus)
+### Inbound datagrams (logger / overlay → SLOCTOP)
 
-Nexus accepts and acts on:
+SLOCTOP accepts and acts on:
 
 | Message | Effect |
 |---|---|
@@ -52,38 +52,38 @@ Nexus accepts and acts on:
 
 ### JTAlert and GridTracker
 
-JTAlert connects to port `2237` exactly as it would to WSJT-X. Highlight colors sent via `HighlightCallsign` appear on decode rows as inline background/foreground style overrides with no additional configuration. GridTracker receives Decode and Status datagrams and can drive Nexus via Reply.
+JTAlert connects to port `2237` exactly as it would to WSJT-X. Highlight colors sent via `HighlightCallsign` appear on decode rows as inline background/foreground style overrides with no additional configuration. GridTracker receives Decode and Status datagrams and can drive SLOCTOP via Reply.
 
-To reach a logger on a different machine, change `wsjtx_udp` in Settings from `127.0.0.1:2237` to the logger's IP. Nexus sends to that address and binds its inbound receive on an OS-assigned ephemeral port (`0.0.0.0:0`), not on a fixed port 2237. Inbound control datagrams from JTAlert/GridTracker are received on that ephemeral port (the source port of Nexus's outgoing packets).
+To reach a logger on a different machine, change `wsjtx_udp` in Settings from `127.0.0.1:2237` to the logger's IP. SLOCTOP sends to that address and binds its inbound receive on an OS-assigned ephemeral port (`0.0.0.0:0`), not on a fixed port 2237. Inbound control datagrams from JTAlert/GridTracker are received on that ephemeral port (the source port of SLOCTOP's outgoing packets).
 
 ---
 
 ## Companion Mode
 
-Companion mode lets Nexus ride a running WSJT-X, JTDX, or MSHV decode stream over UDP port `2237` instead of driving its own soundcard decoder. The upstream source still runs the radio; Nexus ingests its Decode datagrams, applies its own DXCC/award annotations, drives the sequencer, and logs QSOs.
+Companion mode lets SLOCTOP ride a running WSJT-X, JTDX, or MSHV decode stream over UDP port `2237` instead of driving its own soundcard decoder. The upstream source still runs the radio; SLOCTOP ingests its Decode datagrams, applies its own DXCC/award annotations, drives the sequencer, and logs QSOs.
 
 Enable it with the **Source** toggle in the Operate cockpit header (Native / Companion).
 
 Companion-mode limitations to know:
 - `F6` / Redecode is a silent no-op in Companion mode. The function is guarded to avoid draining live UDP datagrams from the upstream source.
 - The early decode pass (t≈11.8 s into an FT8 period in native mode) does not apply; decodes arrive at whatever cadence the upstream source sends them.
-- Split Operation and PTT are still commanded through Nexus's own CAT path; the upstream source and Nexus must not both hold the rig simultaneously unless the CAT broker is enabled.
+- Split Operation and PTT are still commanded through SLOCTOP's own CAT path; the upstream source and SLOCTOP must not both hold the rig simultaneously unless the CAT broker is enabled.
 
 ---
 
 ## CAT Broker (Share the Rig)
 
-The CAT broker exposes Nexus's internal rigctld connection as a secondary TCP server so another application — WSJT-X, N1MM, HRD — can share the same rig without a hardware splitter or a second CAT cable.
+The CAT broker exposes SLOCTOP's internal rigctld connection as a secondary TCP server so another application — WSJT-X, N1MM, HRD — can share the same rig without a hardware splitter or a second CAT cable.
 
-The broker is **off by default**. Turn it on with **Share this radio with other programs**, under **Settings › Radio › Transmit limits & sharing**. The port it listens on is a separate control — **Sharing port**, under **Settings › Radio › Rig & CAT** — and it defaults to `4532`, matching the Hamlib NET rigctl default; change it only if something else on the machine already owns that port. Both Nexus and the attached client see consistent VFO, mode, and PTT state through the same serialized Hamlib session.
+The broker is **off by default**. Turn it on with **Share this radio with other programs**, under **Settings › Radio › Transmit limits & sharing**. The port it listens on is a separate control — **Sharing port**, under **Settings › Radio › Rig & CAT** — and it defaults to `4532`, matching the Hamlib NET rigctl default; change it only if something else on the machine already owns that port. Both SLOCTOP and the attached client see consistent VFO, mode, and PTT state through the same serialized Hamlib session.
 
-Commands served: frequency read/set (`f`/`F`), mode read/set (`m`/`M`), PTT read/set (`t`/`T`), VFO read/set (`v`/`V`), split query (`s`), plus `\dump_state`, `\chk_vfo`, `\get_powerstat`, and `q`. An `L RFPOWER` command returns `RPRT -11` (not implemented). The broker does not multiplex PTT — if WSJT-X and Nexus both attempt TX simultaneously, the last-write wins. Coordinate TX scheduling at the application level (e.g. use Companion mode so only one app is transmitting).
+Commands served: frequency read/set (`f`/`F`), mode read/set (`m`/`M`), PTT read/set (`t`/`T`), VFO read/set (`v`/`V`), split query (`s`), plus `\dump_state`, `\chk_vfo`, `\get_powerstat`, and `q`. An `L RFPOWER` command returns `RPRT -11` (not implemented). The broker does not multiplex PTT — if WSJT-X and SLOCTOP both attempt TX simultaneously, the last-write wins. Coordinate TX scheduling at the application level (e.g. use Companion mode so only one app is transmitting).
 
 ---
 
 ## N3FJP Field Day Push
 
-During a Field Day session, Nexus pushes each newly logged QSO to N3FJP over TCP using the documented N3FJP API (ADDDIRECT + CHECKLOG). The push is fire-and-forget from a spawned thread so a slow or parked N3FJP host never stalls the decode loop.
+During a Field Day session, SLOCTOP pushes each newly logged QSO to N3FJP over TCP using the documented N3FJP API (ADDDIRECT + CHECKLOG). The push is fire-and-forget from a spawned thread so a slow or parked N3FJP host never stalls the decode loop.
 
 **Default port: 1100** (N3FJP's documented API default). Configure host and port in **Settings › Logging & Connectors › N3FJP Integration**.
 
@@ -100,28 +100,28 @@ This path replaces the WSJT-X → JTAlert → N3FJP bridge entirely. No JTAlert 
 
 ## N1MM+ contactinfo Broadcast
 
-Each new Field Day QSO emits an N1MM-format `<contactinfo>` XML datagram. N1MM dashboards and GridTracker see Nexus as a first-class network station.
+Each new Field Day QSO emits an N1MM-format `<contactinfo>` XML datagram. N1MM dashboards and GridTracker see SLOCTOP as a first-class network station.
 
-**Default port: 12060.** Set the destination address in **Settings › Logging & Connectors › N1MM+ Integration**. If you specify a host with no port (e.g. `192.168.1.50`), Nexus appends `:12060` automatically.
+**Default port: 12060.** Set the destination address in **Settings › Logging & Connectors › N1MM+ Integration**. If you specify a host with no port (e.g. `192.168.1.50`), SLOCTOP appends `:12060` automatically.
 
-The datagram carries: `mycall`, `call`, `band`, `mode`, `timestamp`, `section`, `points`, `contestname`, `rxfreq`/`txfreq` (in 10 Hz units), the sent exchange, and a 32-hex per-QSO dedup ID. Nexus sends only; it does not receive or aggregate inbound N1MM contactinfo from other stations.
+The datagram carries: `mycall`, `call`, `band`, `mode`, `timestamp`, `section`, `points`, `contestname`, `rxfreq`/`txfreq` (in 10 Hz units), the sent exchange, and a 32-hex per-QSO dedup ID. SLOCTOP sends only; it does not receive or aggregate inbound N1MM contactinfo from other stations.
 
 ---
 
 ## DX Cluster / RBN
 
-Nexus connects to a human DX-cluster node via a standard telnet session; the RBN CW and digital skimmer feeds are wired in automatically alongside it.
+SLOCTOP connects to a human DX-cluster node via a standard telnet session; the RBN CW and digital skimmer feeds are wired in automatically alongside it.
 
 **Default host: `ve7cc.net:23`** (the CC-Cluster community node, which carries human-posted spots including SSB/phone), with `dxc.wa9pie.net:8000` as a fallback. Change it in **Settings › Logging & Connectors › Integrations & Feeds** to reach a private cluster or a regional node. The RBN CW/digital skimmer feeds (`reversebeacon.net:7000` / `:7001`) are auto-wired separately and should **not** be entered as the Cluster Host — the RBN skimmer network carries no human SSB/phone spots, so pointing the Cluster Host at it empties the Phone rows of the Needed board.
 
 Spots admitted to the Needed board must be within 900 seconds old (15 minutes). The spot buffer holds 200 spots by default; high-activity periods can push older spots out faster than the admission window.
 
-On VHF bands (6 m / 4 m / 2 m), Nexus applies a locality gate: a cluster spot is only admitted if the skimmer is within 250 km of your grid square. A Florida RBN skimmer hearing a 6 m Es opening does not populate the band ladder for a Wisconsin operator. (The 800 km figure is `REGION_RADIUS_KM`, which governs the PSK Reporter near-region MQTT feed — a separate concept.)
+On VHF bands (6 m / 4 m / 2 m), SLOCTOP applies a locality gate: a cluster spot is only admitted if the skimmer is within 250 km of your grid square. A Florida RBN skimmer hearing a 6 m Es opening does not populate the band ladder for a Wisconsin operator. (The 800 km figure is `REGION_RADIUS_KM`, which governs the PSK Reporter near-region MQTT feed — a separate concept.)
 
 The cluster feed is used by:
 - The **Needed board** (CW and Phone rows; digital rows come from PSK Reporter decodes)
 - The **Connect map** live spot dots
-- **Click-to-work** split detection — if the spot comment contains `UP N`, `DN N`, `UP N.N`, or `QSX <freq>`, Nexus parses the pile-up offset and applies it atomically at click-to-work time so your TX lands where the DX is listening
+- **Click-to-work** split detection — if the spot comment contains `UP N`, `DN N`, `UP N.N`, or `QSX <freq>`, SLOCTOP parses the pile-up offset and applies it atomically at click-to-work time so your TX lands where the DX is listening
 
 Cluster feed status appears in the **Now-Bar** liveness pill (Live / Connected / Connecting / Reconnecting / Idle), distinguishing a normal quiet-band lull from an actual connection problem.
 
@@ -129,7 +129,7 @@ Cluster feed status appears in the **Now-Bar** liveness pill (Live / Connected /
 
 ## PSK Reporter
 
-Nexus sends spots to PSK Reporter and consumes reception data from it through two parallel paths.
+SLOCTOP sends spots to PSK Reporter and consumes reception data from it through two parallel paths.
 
 ### Outbound spotting
 
@@ -175,11 +175,11 @@ An important confirmation-source distinction: eQSL confirmations set `confirmed 
 ## Limits / Not Yet
 
 - The CAT broker does not multiplex PTT; simultaneous TX from two applications is not guarded — coordinate at the application level.
-- N1MM integration is broadcast-only; Nexus does not receive inbound contactinfo from other network stations.
+- N1MM integration is broadcast-only; SLOCTOP does not receive inbound contactinfo from other network stations.
 - N3FJP push errors are not surfaced in the UI beyond the Test button; check N3FJP's API log for delivery failures.
 - The PSK Reporter HTTP query path is rate-limited to ≥5 minutes between fetches to respect PSK Reporter's published query policy; the MQTT firehose is the real-time path.
 - ClubLog integration requires a developer API key (`CLUBLOG_API_KEY`): official installers bundle one at build time, but it is never committed to the public GPLv3 repository — operators building from source must supply their own key.
-- LoTW upload requires the operator's own installed TQSL binary from ARRL; Nexus does not bundle TQSL or handle Callsign Certificate management.
+- LoTW upload requires the operator's own installed TQSL binary from ARRL; SLOCTOP does not bundle TQSL or handle Callsign Certificate management.
 - eQSL InBox download uses an HTML scrape of the DownloadInBox page; a page-structure change at eQSL would break the extractor.
 - There is no background periodic sync for any online service; the operator must trigger downloads manually or enable per-QSO auto-push.
 - Desktop-only (Tauri v2); no mobile or web client.

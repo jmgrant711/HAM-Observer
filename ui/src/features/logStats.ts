@@ -55,7 +55,7 @@ function tallyBy(log: LoggedQso[], key: (q: LoggedQso) => string | null | undefi
 
 /**
  * Case-insensitive tally: groups by the uppercased key (so an imported "UNITED STATES" and a
- * Nexus-resolved "United States" count as one entity, matching the `dxccEntities` headline), but
+ * SLOCTOP-resolved "United States" count as one entity, matching the `dxccEntities` headline), but
  * labels each bucket with the first-seen casing so the display stays readable.
  */
 function tallyByCI(

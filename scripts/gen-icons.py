@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Ham Observer app icons and splash from src-tauri/icons/logo-source.jpg.
+"""Generate SLOCTOP app icons and splash from src-tauri/icons/logo-source.jpg.
 
 The operator-supplied crest is portrait. Icons are that mark padded to a square
 on black. The splash keeps the original aspect.

@@ -305,13 +305,13 @@ export function CwCockpit({
   const smeterDb = useSmeterDb()
   const catOk = snap.radio.catOk === true
   // Wheel-to-tune over the CW scope, sharing the tuning strip's step selector.
-  // Tuning step, persisted per cockpit ('nexus.cw.tuneStep'): the cockpit unmounts on every
+  // Tuning step, persisted per cockpit ('sloctop.cw.tuneStep'): the cockpit unmounts on every
   // mode switch, so plain state reset the step to 100 Hz on each round-trip (FTDX10
   // report 2026-07-21 — the third remount-state-loss bug today). localStorage so a
-  // CW operator's 10 Hz survives restarts too, like nexus.cw.sensitivity.
+  // CW operator's 10 Hz survives restarts too, like sloctop.cw.sensitivity.
   const [tuneStep, setTuneStep] = useState(() => {
     try {
-      const v = Number(localStorage.getItem('nexus.cw.tuneStep'))
+      const v = Number(localStorage.getItem('sloctop.cw.tuneStep'))
       return Number.isFinite(v) && v > 0 ? v : 100
     } catch {
       return 100
@@ -338,7 +338,7 @@ export function CwCockpit({
   }
   useEffect(() => {
     try {
-      localStorage.setItem('nexus.cw.tuneStep', String(tuneStep))
+      localStorage.setItem('sloctop.cw.tuneStep', String(tuneStep))
     } catch {
       /* ignore */
     }
@@ -460,7 +460,7 @@ export function CwCockpit({
   // fallback only — the slider left with the classic pane; the stored value still applies).
   const sensitivityRef = useRef<number>(
     (() => {
-      const v = parseFloat(localStorage.getItem('nexus.cw.sensitivity') ?? '')
+      const v = parseFloat(localStorage.getItem('sloctop.cw.sensitivity') ?? '')
       return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.5
     })(),
   )
@@ -1481,7 +1481,7 @@ export function CwCockpit({
         axis="y"
         varName="--cw-scope-h"
         target={cockpitRef}
-        storageKey="nexus.split.cw.scope"
+        storageKey="sloctop.split.cw.scope"
         min={SCOPE_SPLIT_MIN}
         max={SCOPE_SPLIT_MAX}
         defaultPct={13}

@@ -11,7 +11,7 @@
 //
 // ⚠️ WHY NOT `imageSmoothingQuality = 'high'`. It is advisory. Chromium/Skia honours it
 // with a mipmap chain; WebKitGTK maps it onto Cairo's filter enum, whose downscale
-// behaviour has varied across versions. Nexus ships against both engines and can pin
+// behaviour has varied across versions. SLOCTOP ships against both engines and can pin
 // neither, and betting the picture on an unspecified hint is exactly the shape of
 // "worked in testing, broken for a real operator".
 //

@@ -3,7 +3,7 @@
 //! stderr sanitization). The actual `std::process::Command` spawn lives in the
 //! Tauri command layer (it can't run headless).
 //!
-//! Nexus never handles the LoTW certificate or any secret — TQSL owns all of that;
+//! SLOCTOP never handles the LoTW certificate or any secret — TQSL owns all of that;
 //! we pass only a non-secret Station Location name.
 
 use std::path::PathBuf;

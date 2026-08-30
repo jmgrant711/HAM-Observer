@@ -1,5 +1,5 @@
-//! Nexus-as-configured FT8 decoder CLI — the "parity lab" reference for
-//! measuring Nexus decoder changes against stock WSJT-X (`jt9 -8 -d 3`) on
+//! SLOCTOP-as-configured FT8 decoder CLI — the "parity lab" reference for
+//! measuring SLOCTOP decoder changes against stock WSJT-X (`jt9 -8 -d 3`) on
 //! identical audio. DEV-ONLY: this is an `example`, never shipped.
 //!
 //! It runs the EXACT decode path `tempo-app/src/engine.rs` uses for the "Deep"
@@ -48,7 +48,7 @@ const MODEM_RATE: u32 = 12_000;
 /// live sound-card capture path runs (see `tempo-audio/src/device.rs`, which
 /// calls `resample_linear(&dev, in_rate, MODEM_RATE)`). Vendored here so this
 /// dev-only example needs no dependency on `tempo-audio` (which pulls the whole
-/// app in). Bit-identical, so the 48k->12k path matches Nexus exactly.
+/// app in). Bit-identical, so the 48k->12k path matches SLOCTOP exactly.
 fn resample_linear(input: &[f32], in_rate: u32, out_rate: u32) -> Vec<f32> {
     if input.is_empty() || in_rate == 0 || out_rate == 0 {
         return Vec::new();
@@ -75,7 +75,7 @@ fn resample_linear(input: &[f32], in_rate: u32, out_rate: u32) -> Vec<f32> {
 /// capture path runs TODAY. Vendored here (like `resample_linear` above) because
 /// tempo-audio depends on tempo-core, so tempo-core cannot depend back on it. The
 /// DSP is pure (no `device` feature) and copied byte-for-byte, so `new` matches
-/// Nexus's live 48k->12k front-end exactly. Source of truth:
+/// SLOCTOP's live 48k->12k front-end exactly. Source of truth:
 /// `crates/tempo-audio/src/capture_resample.rs`.
 mod capture_resample {
     const FIR_TAPS: usize = 64;

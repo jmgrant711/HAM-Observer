@@ -9,11 +9,11 @@ import { useCallback, useEffect, useState } from 'react'
 //
 // GLOBAL, not per-surface: being outdoors is a fact about the station, the same class of fact
 // as the theme — a pop-out follows it (DetachedPanel wires this hook like it wires useTheme).
-// NOT in the durable store: cosmetic, same classification as nexus-density — losing it on a
+// NOT in the durable store: cosmetic, same classification as sloctop-density — losing it on a
 // reinstall costs one tap, and a backup restoring "outdoors" onto an indoor session would be
 // wrong more often than right.
 
-const STORAGE_KEY = 'nexus-field-mode'
+const STORAGE_KEY = 'sloctop-field-mode'
 
 function readInitial(): boolean {
   try {

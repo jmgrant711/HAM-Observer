@@ -41,7 +41,7 @@ const normalise = (s: string) => s.trim().toUpperCase()
  * Inputs where the TS predicate does not answer what upstream answers, for a reason that is NOT
  * normalisation. Identical to the Rust list, and that is the finding: Qt folds case through
  * Unicode (PCRE2 in UTF mode), while JS `/i` WITHOUT `/u` deliberately excludes non-ASCII →
- * ASCII folds and `to_ascii_uppercase` cannot do them either. Both halves of Nexus land on the
+ * ASCII folds and `to_ascii_uppercase` cannot do them either. Both halves of SLOCTOP land on the
  * same answer for different reasons, and both route such a call down the hashed forms, which is
  * the safe direction. Unreachable from a decoded frame — the 77-bit alphabet is ASCII.
  */

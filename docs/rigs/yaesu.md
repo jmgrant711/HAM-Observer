@@ -1,6 +1,6 @@
 # Yaesu Setup
 
-> **Field status:** The Yaesu path is the most-tested in Nexus. Both the
+> **Field status:** The Yaesu path is the most-tested in SLOCTOP. Both the
 > **FTDX10** and the **FT-991A** are field-verified — running daily on the
 > author's bench across digital, phone, and CW. If you own one of these, you're
 > on the well-trodden path.
@@ -14,14 +14,14 @@ bridge and a USB Audio Codec over a single cable.
 ## Quick setup
 
 1. Plug the rig into USB and power it on.
-2. **Settings ▸ Radio ▸ Rig & CAT ▸ Detect my radio.** Nexus fills the serial port, the
+2. **Settings ▸ Radio ▸ Rig & CAT ▸ Detect my radio.** SLOCTOP fills the serial port, the
    paired USB Audio Codec, and — on Windows, if the Silicon Labs CP210x driver
    is missing — a one-click driver link.
 3. If Detect couldn't read the model from USB (common on Yaesu — the bridge
    reports only its chip name, not "FTDX10"), pick your rig in the **Rig Model**
    dropdown yourself.
 4. Set **Baud** to match your rig's CAT menu. 38400 is a good choice on the rigs
-   that support it; set the rig's menu and Nexus to the same value.
+   that support it; set the rig's menu and SLOCTOP to the same value.
 5. **Save**, then **Test CAT**. A green frequency read-back confirms CAT.
 
 <!-- TODO: capture screenshot — Yaesu FTDX10 detected in the Radio tab’s Rig & CAT fieldset -->
@@ -39,13 +39,13 @@ the single most common Yaesu setup mistake. Two ways to get it right:
 
 ---
 
-## What Nexus does automatically per section
+## What SLOCTOP does automatically per section
 
-Nexus enforces the right rig state when you enter each cockpit — you don't set
+SLOCTOP enforces the right rig state when you enter each cockpit — you don't set
 mode by hand:
 
 - **Digital (FT8/FT4/TempoFast/TempoDeep)** → the rig goes to **DATA-U** (Yaesu's
-  data/packet USB submode, Hamlib `PKTUSB`). Nexus also opens the rig to a wide
+  data/packet USB submode, Hamlib `PKTUSB`). SLOCTOP also opens the rig to a wide
   data passband so FT8 decodes across the full waterfall aren't clipped by a
   narrow filter.
 - **Phone (SSB)** → **USB** above 10 MHz, **LSB** below.
@@ -53,13 +53,13 @@ mode by hand:
 
 ### CW keyer: CAT, Soundcard, or WinKeyer
 
-The CW cockpit offers three keyers, and the choice changes what mode Nexus commands:
+The CW cockpit offers three keyers, and the choice changes what mode SLOCTOP commands:
 
-- **CAT keyer** — the FTDX10/FT-991A generates the Morse itself; Nexus puts the
+- **CAT keyer** — the FTDX10/FT-991A generates the Morse itself; SLOCTOP puts the
   rig in **CW** and pushes your speed over CAT. This is the cleaner keying.
-- **Soundcard keyer** — Nexus synthesizes click-free sidetone through the TX
+- **Soundcard keyer** — SLOCTOP synthesizes click-free sidetone through the TX
   audio path for rigs without a CW command; here the rig stays in **USB/LSB**,
-  not CW. Nexus sets this automatically — don't manually flip the rig to CW when
+  not CW. SLOCTOP sets this automatically — don't manually flip the rig to CW when
   you're on the soundcard keyer, or the tone won't pass.
 - **WinKeyer** — a K1EL WinKeyer hardware keyer over its own serial port (set
   the port in **Settings ▸ CW ▸ WinKeyer port**); the rig goes to **CW**, same
@@ -102,7 +102,7 @@ model empty — pick it from the table above.
 
 Yaesu rigs support CAT PTT out of the box. In **PTT method** you can choose:
 
-- **CAT (via rigctld)** — the usual choice; Nexus keys with the Hamlib `T`
+- **CAT (via rigctld)** — the usual choice; SLOCTOP keys with the Hamlib `T`
   command.
 - **VOX (no keying)** — the rig keys on TX audio; CAT still controls frequency
   and mode independently.

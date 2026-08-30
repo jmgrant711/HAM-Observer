@@ -191,7 +191,7 @@ mod tests {
             Address::new("APRS", 0),
             Address::new("N0CALL", 9),
             vec![Address::new("WIDE1", 1), Address::new("WIDE2", 1)],
-            b"!4903.50N/07201.75W-Nexus APRS test",
+            b"!4903.50N/07201.75W-SLOCTOP APRS test",
         )
     }
 

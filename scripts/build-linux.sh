@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nexus — native Linux build (Ubuntu/Debian), producing a .deb + AppImage for SourceForge.
+# SLOCTOP — native Linux build (Ubuntu/Debian), producing a .deb + AppImage for SourceForge.
 #
 #   ./scripts/build-linux.sh            # UI + native modem + Tauri .deb/AppImage
 #   ./scripts/build-linux.sh --no-gui   # native modem test exes only (fast)
@@ -91,7 +91,7 @@ bold "3/4  Web UI dependencies"
 ok "ui/node_modules"
 
 # 4 — the GUI app + offline .deb + AppImage ---------------------------------------------------
-bold "4/4  Nexus GUI app + .deb + AppImage"
+bold "4/4  SLOCTOP GUI app + .deb + AppImage"
 cargo tauri --version >/dev/null 2>&1 || { warn "installing tauri-cli…"; cargo install tauri-cli --version "^2" --locked; }
 [ -f "$REPO/src-tauri/icons/128x128.png" ] || python3 "$REPO/scripts/gen-icons.py"
 # Linux uses the SYSTEM Hamlib (rigctld on PATH / the .deb's libhamlib-utils dependency), so DON'T
@@ -122,7 +122,7 @@ fi
 # Signing moved to after the repack; see `sign_appimage` at the end of this section.
 ( cd "$REPO/src-tauri" && env -u TAURI_SIGNING_PRIVATE_KEY -u TAURI_SIGNING_PRIVATE_KEY_PASSWORD \
     cargo tauri build --features radio,custom-protocol --bundles deb,appimage )
-ok "Nexus .deb + AppImage"
+ok "SLOCTOP .deb + AppImage"
 
 # --- The Wayland client library has to come from the HOST (#138) --------------------------------
 #
@@ -131,10 +131,10 @@ ok "Nexus .deb + AppImage"
 # finds at runtime, so it must be the HOST's copy — which is why it is on AppImage's own
 # excludelist (`AppImage/pkg2appimage/excludelist`), and the plugin's bulk copy bypasses that list.
 #
-# Shipping ours meant Nexus opened to a blank white window on Fedora 44 (#138, M0LHJ): the bundled
+# Shipping ours meant SLOCTOP opened to a blank white window on Fedora 44 (#138, M0LHJ): the bundled
 # Ubuntu-built copy loses to the host's newer compositor, graphics init fails, nothing is drawn.
 # His own workaround is the proof of the mechanism —
-# `LD_PRELOAD=/usr/lib64/libwayland-client.so.0` forces the system copy back in front and Nexus
+# `LD_PRELOAD=/usr/lib64/libwayland-client.so.0` forces the system copy back in front and SLOCTOP
 # starts. Confusingly the app is not even a Wayland client: the AppRun forces `GDK_BACKEND=x11`,
 # so this runs under XWayland and the library is still loaded further down the stack.
 #

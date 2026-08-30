@@ -34,14 +34,14 @@ beforeEach(() => {
 })
 
 describe('panel storage key', () => {
-  it('is surface-scoped: nexus.panels.<view>.<instance>', () => {
+  it('is surface-scoped: sloctop.panels.<view>.<instance>', () => {
     // jsdom has no ?panel= in the URL, so this window is the main surface.
     expect(windowInstance()).toBe('main')
-    expect(KEY).toBe('nexus.panels.operate.main')
+    expect(KEY).toBe('sloctop.panels.operate.main')
     // A torn-off surface gets its OWN record — the docked/popped collision the
-    // app-global nexus.waterfall.detached flag used to have.
-    expect(panelStorageKey('operate', 'w1')).toBe('nexus.panels.operate.w1')
-    expect(scopedKey('nexus.panels.operate', 'global', 'w1')).toBe('nexus.panels.operate')
+    // app-global sloctop.waterfall.detached flag used to have.
+    expect(panelStorageKey('operate', 'w1')).toBe('sloctop.panels.operate.w1')
+    expect(scopedKey('sloctop.panels.operate', 'global', 'w1')).toBe('sloctop.panels.operate')
   })
 })
 
@@ -103,7 +103,7 @@ describe('persistence', () => {
   })
 })
 
-describe('nexus.waterfall.detached migration', () => {
+describe('sloctop.waterfall.detached migration', () => {
   it('carries a popped-out waterfall into the record', () => {
     localStorage.setItem(WATERFALL_DETACHED_KEY, '1')
     expect(loadPanelLayout(OPERATE_PANELS).state.waterfall).toBe('popped')

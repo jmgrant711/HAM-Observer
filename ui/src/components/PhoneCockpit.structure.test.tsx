@@ -234,7 +234,7 @@ describe('PhoneCockpit pane-grid shell', () => {
     // button's own title already said, twice on one row.
     //
     // ITS SECOND CLAUSE IS NOT CHROME. "you talk on the rig's mic" is the sentence that stops
-    // an operator keying up believing Nexus carries his audio — an on-air failure mode, not
+    // an operator keying up believing SLOCTOP carries his audio — an on-air failure mode, not
     // 19px. So the row may go only if the sentence lands on the control, and that is what is
     // asserted here rather than the deletion alone.
     renderCockpit()

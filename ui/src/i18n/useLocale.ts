@@ -15,7 +15,7 @@ import { availableLocales, getLocale, LOCALE_EVENT } from './index'
  * NOT subscribe keeps the old language until something unrelated re-renders it — which is worse
  * than not switching at all, because half the screen changes and half does not.
  *
- * Both events: `storage` reaches Nexus's POP-OUT windows (a band map, a detached panel), and the
+ * Both events: `storage` reaches SLOCTOP's POP-OUT windows (a band map, a detached panel), and the
  * same-window event reaches the window that made the change, which `storage` never does.
  */
 export function useLocale(): string {

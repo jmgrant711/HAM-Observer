@@ -1,9 +1,9 @@
-# Nexus 1.1.0 — the radio lands in the right mode every time, radio sharing that holds, and the awards page earns your trust
+# SLOCTOP 1.1.0 — the radio lands in the right mode every time, radio sharing that holds, and the awards page earns your trust
 
 *2026-08-10*
 
 A band change can no longer leave the rig in the wrong mode, sharing your radio with
-VarAC or WSJT-X now survives everything Nexus does, satellite contacts tag themselves
+VarAC or WSJT-X now survives everything SLOCTOP does, satellite contacts tag themselves
 for LoTW, the awards page computes what ARRL actually grants, and a new-user's first
 ten minutes — installer, wizard, first radio — got a full pass.
 
@@ -15,9 +15,9 @@ every release since 1.0.1, and it is the kind you blame on your radio.
 ## The rig follows your click — every band, every section
 
 Modern rigs keep their own per-band memory of the last mode used there, and on a
-band-crossing retune that memory could silently override the mode Nexus had just
+band-crossing retune that memory could silently override the mode SLOCTOP had just
 commanded: pick 12 m in the CW section and the rig lands in DATA-U because FT8 was the
-last thing you ran on 12 m. Nexus believed its command stood and never checked. Every
+last thing you ran on 12 m. SLOCTOP believed its command stood and never checked. Every
 band-crossing retune now reads the rig's real mode back and re-asserts your choice once
 if the rig overrode it — your click wins, deterministically, and the FTdx10 CW pitch-walk
 fix from 1.0.1 stays intact.
@@ -31,12 +31,12 @@ actually going out.
 
 ## Radio sharing that stays up — and is on by default
 
-The "Share this radio" address is now answered by Nexus itself from live radio state,
+The "Share this radio" address is now answered by SLOCTOP itself from live radio state,
 instantly, instead of forwarding to the underlying rigctld on your busy serial link.
 VarAC's "Input string was not in a correct format", the disconnects on every Test CAT
 and settings save, the long-verb spellings — all gone against the new address. Shared
 programs can key the rig (turn that off in the same block for read-only), and every
-Nexus transmit safeguard still applies to them. Also: the helper servers now bind
+SLOCTOP transmit safeguard still applies to them. Also: the helper servers now bind
 localhost only, matching what the UI always promised.
 
 ## Satellites and awards
@@ -78,7 +78,7 @@ for shared POTA/Field Day stations, the band map tunes by click and scroll, stro
 callsigns resolve in the callbook, KG4 calls stop being filed as Guantanamo, memory
 channels and watchlists moved to real config storage that survives reinstalls, the
 Linux .deb declares its full dependencies, and rigs keyed by a Digirig-class interface
-no longer transmit the moment Nexus connects — while rigs on plain USB CAT cables keep
+no longer transmit the moment SLOCTOP connects — while rigs on plain USB CAT cables keep
 their hardware handshake exactly as before.
 
 ---

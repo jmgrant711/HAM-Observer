@@ -22,7 +22,7 @@ import { panelStorageKey } from './panelState'
 
 describe('what a reinstall must not take away', () => {
   it('keeps which modes the operator turned off', () => {
-    expect(isDurable('nexus.features.v1')).toBe(true)
+    expect(isDurable('sloctop.features.v1')).toBe(true)
   })
 
   it('keeps the MAIN window pane layout, for every cockpit', () => {
@@ -42,14 +42,14 @@ describe('what a reinstall must not take away', () => {
   it('control: an ordinary cosmetic key is still not durable', () => {
     // Without this the prefix rule could be matching everything and all four tests above
     // would pass on a function that returns true unconditionally.
-    expect(isDurable('nexus.theme')).toBe(false)
-    expect(isDurable('nexus.panels.operate')).toBe(false) // no instance — not a layout key
+    expect(isDurable('sloctop.theme')).toBe(false)
+    expect(isDurable('sloctop.panels.operate')).toBe(false) // no instance — not a layout key
     expect(isDurable('')).toBe(false)
   })
 
   it('control: the pre-existing durable keys are untouched', () => {
     // The promotion must not have disturbed what the #28 audit already protected.
-    for (const k of ['nexus.watchlist', 'nexus.profiles', 'nexus-ui-scale-cap']) {
+    for (const k of ['sloctop.watchlist', 'sloctop.profiles', 'sloctop-ui-scale-cap']) {
       expect(DURABLE_KEYS).toContain(k)
       expect(isDurable(k)).toBe(true)
     }

@@ -1,14 +1,14 @@
-# Nexus 0.14.0 — your rig is yours at launch, a 3-D logbook globe, and Tempo that can't lose a message
+# SLOCTOP 0.14.0 — your rig is yours at launch, a 3-D logbook globe, and Tempo that can't lose a message
 
 *2026-07-21 · every item below operator-verified on the air before release*
 
-The biggest release yet: a fundamental change to how Nexus treats your radio at startup, a new 3-D view of your contact history, on-time FT8 transmit, clean TX audio, and a long list of operator-requested fixes and workflow features.
+The biggest release yet: a fundamental change to how SLOCTOP treats your radio at startup, a new 3-D view of your contact history, on-time FT8 transmit, clean TX audio, and a long list of operator-requested fixes and workflow features.
 
 ---
 
-## 📻 Launching Nexus no longer touches your rig — at all
+## 📻 Launching SLOCTOP no longer touches your rig — at all
 
-Nexus now opens your radio **read-only**: it reads the rig's actual frequency and mode and displays them, and commands nothing. Park on 40 m LSB for a net, open Nexus to check the bands, and your rig stays exactly where you left it. The first command happens when *you* act — entering a cockpit, clicking a spot, or arming transmit.
+SLOCTOP now opens your radio **read-only**: it reads the rig's actual frequency and mode and displays them, and commands nothing. Park on 40 m LSB for a net, open SLOCTOP to check the bands, and your rig stays exactly where you left it. The first command happens when *you* act — entering a cockpit, clicking a spot, or arming transmit.
 
 Underneath is a new safety latch: every one of the app's transmit paths now asserts the correct mode on the rig immediately before keying, so a transmit can never silently key into the wrong mode. What it means for you: no more launch-time QSYs, no more mode surprises, and the rig's dial you see at startup is the rig's truth, not the app's memory.
 
@@ -21,7 +21,7 @@ Your contacts on a slowly rotating 3-D earth — every worked grid square a glow
 
 ## ⏱️ FT8 transmits on time
 
-Your transmission now starts **at the slot boundary**, exactly like WSJT-X. Previously Nexus finished decoding the prior slot before keying — the ~1 second of other stations you could hear at the start of your own over. Decoding now runs in parallel with your transmit.
+Your transmission now starts **at the slot boundary**, exactly like WSJT-X. Previously SLOCTOP finished decoding the prior slot before keying — the ~1 second of other stations you could hear at the start of your own over. Decoding now runs in parallel with your transmit.
 
 ## 🔊 TX audio is a clean, flat signal
 
@@ -31,7 +31,7 @@ The transmit audio path gained a proper anti-aliased resampler: the FT8/FT4 enve
 
 - A reply to a station you just decoded now **transmits on the next cycle** — presence tracking follows the same signals you see in the chat.
 - **Work keeps Tempo contacts in Tempo** — no more bouncing to FT8 for an FT1 station.
-- **Held messages survive restarts**: close Nexus with a message "waiting to send" and it's still queued on relaunch — it goes out when the station is next heard.
+- **Held messages survive restarts**: close SLOCTOP with a message "waiting to send" and it's still queued on relaunch — it goes out when the station is next heard.
 
 ## 🗺️ The 3-D Connect globe caught up to the 2-D map
 

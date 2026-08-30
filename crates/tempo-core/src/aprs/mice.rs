@@ -221,9 +221,9 @@ mod tests {
     #[test]
     fn preserves_a_trailing_comment() {
         let mut info = vec![0x60, b'(', b'#', b'H', 0x1e, 0x1e, b'O', b'>', b'/'];
-        info.extend_from_slice(b"Nexus RF");
+        info.extend_from_slice(b"SLOCTOP RF");
         let m = decode("SSRUVT", &info).unwrap();
-        assert_eq!(m.comment, "Nexus RF");
+        assert_eq!(m.comment, "SLOCTOP RF");
     }
 
     #[test]

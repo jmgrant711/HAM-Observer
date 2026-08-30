@@ -10,7 +10,7 @@ import { pushToast } from './toast'
 import { readSeen, writeSeen } from './seenSet'
 import type { JourneyTier } from './types'
 
-const STORAGE_KEY = 'nexus-journey-seen'
+const STORAGE_KEY = 'sloctop-journey-seen'
 /** How often to re-check the Journey for newly-unlocked items (ms). */
 const POLL_MS = 60_000
 /** Never toast-storm: if many unlock at once (e.g. a confirmation sync flips lots

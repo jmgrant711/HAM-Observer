@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stage the DeepCW AI CW model into src-tauri/resources/deepcw/ so a Windows
 # installer ships a working decoder. The weights are AGPL-3.0 © e04 and are
-# NOT committed (see src-tauri/.gitignore). Official Nexus publishes the
+# NOT committed (see src-tauri/.gitignore). Official SLOCTOP publishes the
 # already-folded pair as a build-asset release; we download that instead of
 # re-running onnx-simplifier.
 #

@@ -186,7 +186,7 @@ mod tests {
 
     #[test]
     fn audio_becomes_a_station_with_a_position_on_the_map() {
-        let (heard, seen, peak) = run_chain(&audio_for(b"!4903.50N/07201.75W-Nexus", "APZNEX"));
+        let (heard, seen, peak) = run_chain(&audio_for(b"!4903.50N/07201.75W-SLOCTOP", "APZNEX"));
         assert_eq!(seen, 1, "one HDLC frame recovered");
         assert_eq!(heard.len(), 1, "one station heard");
         let h = &heard[0];
@@ -202,7 +202,7 @@ mod tests {
         assert_eq!(h.source_kind, AprsSource::Rf);
         assert_eq!(
             h.raw,
-            "KD9TAW-9>APZNEX,WIDE1-1,WIDE2-1:!4903.50N/07201.75W-Nexus"
+            "KD9TAW-9>APZNEX,WIDE1-1,WIDE2-1:!4903.50N/07201.75W-SLOCTOP"
         );
     }
 
@@ -238,7 +238,7 @@ mod tests {
             Address::new("APZNEX", 0),
             Address::new("KD9TAW", 9),
             vec![],
-            b"!4903.50N/07201.75W-Nexus",
+            b"!4903.50N/07201.75W-SLOCTOP",
         );
         let mut bytes = f.encode();
         let mid = bytes.len() / 2;

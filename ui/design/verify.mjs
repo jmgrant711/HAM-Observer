@@ -1,6 +1,6 @@
 // Stage-A token verifier (self-contained, no deps).
 //
-// Defines the Nexus semantic palette in OKLCH per theme and PROVES it:
+// Defines the SLOCTOP semantic palette in OKLCH per theme and PROVES it:
 //  - WCAG 2.1 contrast (text >=4.5:1, status/non-text >=3:1) on each surface
 //  - CVD distinctness: pairwise OKLab distance within the must-distinguish
 //    "need set" after Machado-2009 deutan/protan/tritan simulation

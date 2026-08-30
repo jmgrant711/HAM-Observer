@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 // Sharing the rig with another program (#48, rogerloxton): "I can't get VarAC or FreeDV to use
-// RigCTL when Nexus is running."
+// RigCTL when SLOCTOP is running."
 //
-// A serial port is exclusive-open, so while Nexus holds it nothing else can reach the radio.
-// But Nexus does not own the rig directly — it drives it through Hamlib's rigctld, which is a
+// A serial port is exclusive-open, so while SLOCTOP holds it nothing else can reach the radio.
+// But SLOCTOP does not own the rig directly — it drives it through Hamlib's rigctld, which is a
 // SERVER, and VarAC/FreeDV/WSJT-X/JS8Call/fldigi all speak that protocol. The endpoint existed
 // all along (`rigctld_port`, per-radio and validated unique); it was simply never shown to
-// anyone, so the apparent answer was "quit Nexus".
+// anyone, so the apparent answer was "quit SLOCTOP".
 //
 // What is worth pinning is that the address shown is the REAL one for the radio being edited.
 // A hardcoded 4532 would look right on a single-radio station and silently send a second-radio
@@ -179,7 +179,7 @@ describe('sharing the rig over Hamlib NET rigctl', () => {
   }
 
   it('advertises the CAT broker, and it arrives switched on', async () => {
-    // #53: the advertised share address is the BROKER — Nexus itself answering from live
+    // #53: the advertised share address is the BROKER — SLOCTOP itself answering from live
     // state — never the Hamlib daemon's port, which Test CAT and every CAT-config save tear
     // down under a connected client (rogerloxton's VarAC log: empty reads and doubled
     // replies from exactly those windows). Default port 4532 is deliberate: it is Hamlib's

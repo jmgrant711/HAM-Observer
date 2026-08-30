@@ -48,7 +48,7 @@ the wrong band, both in the Cabrillo and on the N1MM / N3FJP wire.
 The scoreboard shows its work: QSO points (phone 1, CW/digital 2) × the legal
 power multiplier + a 15-item ARRL bonus checklist = total. **Winter Field Day
 deliberately shows raw counts only** — its objectives math isn't ARRL's, and
-Nexus won't display a fake total.
+SLOCTOP won't display a fake total.
 
 Opening **Bonuses** does not cost you the sections board. The board is the only
 part of the Field Day column that can give height, so it used to give it for
@@ -68,7 +68,7 @@ The club story is native:
 - Every FD contact pushes in real time to **N3FJP** over its official TCP API
   (default port 1100). Configure the master log's host/port and use the **Test
   N3FJP** button at the site before the event.
-- Nexus also broadcasts the native **N1MM+** `<contactinfo>` UDP datagram for
+- SLOCTOP also broadcasts the native **N1MM+** `<contactinfo>` UDP datagram for
   N1MM-networked dashboards.
 
 Both are fire-and-forget on background threads, so a hung logging PC can never
@@ -99,7 +99,7 @@ chips, park names, and two ranking badges:
 
 ### Hunt an activator
 
-1. Click **HUNT** on a spot. Nexus atomically registers the park as a pending
+1. Click **HUNT** on a spot. SLOCTOP atomically registers the park as a pending
    hunt target, QSYs to the spot's frequency and mode, and opens the right
    cockpit.
 2. Work the activator. The **next QSO you log with that call** — matched by base
@@ -114,7 +114,7 @@ they're heard on the air.
 
 ## Honest limits
 
-- **The POTA/SOTA section is hunter-only** — Nexus helps you *chase* activators;
+- **The POTA/SOTA section is hunter-only** — SLOCTOP helps you *chase* activators;
   it isn't an activation logger for running your own park/summit.
 - **Winter Field Day shows raw counts, not a computed total** — by design.
 - Field Day **won't start until class and section are set** — that's a guard, not

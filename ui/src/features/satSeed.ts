@@ -60,10 +60,10 @@ import {
 
 /** Presence = seeded, forever. Holds what was starred and when, so the notice
  * can name a number and a support question has an answer. */
-const SEED_KEY = 'nexus.sats.seeded'
+const SEED_KEY = 'sloctop.sats.seeded'
 /** The notice was read and dismissed. Separate key: acknowledging the notice
  * must never look like un-seeding. */
-const ACK_KEY = 'nexus.sats.seedAck'
+const ACK_KEY = 'sloctop.sats.seedAck'
 
 /** How many birds the one-time seed stars. Ten fills a day's schedule
  * (~40–60 passes) without burying the operator, and every one is removable

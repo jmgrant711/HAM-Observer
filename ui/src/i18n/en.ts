@@ -38,7 +38,7 @@
 // INTERPOLATION — `{{name}}`, double braces, and the reason is in this very file.
 // ---------------------------------------------------------------------------------------
 //
-// Ham Observer prose is full of `{NAME}`, `{MYSTATE}`, `{CALL}` — the CW/macro tokens the expander
+// SLOCTOP prose is full of `{NAME}`, `{MYSTATE}`, `{CALL}` — the CW/macro tokens the expander
 // matches LITERALLY, printed inside operator-facing hints (see `station.opName.hint` below).
 // A single-brace interpolation syntax would eat them. Double braces cannot collide: no macro
 // token is doubled. `{{count}}` additionally selects the plural form.
@@ -183,7 +183,7 @@ export const EN = {
   'gettingStarted.rail.head': 'The order matters',
   // Both numbers are invariant (`invariantNumber`), so no locale can group or re-point them.
   'gettingStarted.progress': 'Step {{step}} of {{total}}',
-  'gettingStarted.shot.label': 'In Ham Observer',
+  'gettingStarted.shot.label': 'In SLOCTOP',
   'gettingStarted.back': '← Back',
   'gettingStarted.close': 'That’s all four — close',
 
@@ -212,11 +212,11 @@ export const EN = {
   'gettingStarted.station.eyebrow': 'Step 1 of 4 · Your station',
   'gettingStarted.station.heading': 'Who’s on the air?',
   'gettingStarted.station.lede':
-    'Your callsign and your grid square. Everything location-shaped in Ham Observer — the propagation map, satellite passes, distances, bearings, DXpedition windows, VHF opening locality — is computed from these two fields.',
+    'Your callsign and your grid square. Everything location-shaped in SLOCTOP — the propagation map, satellite passes, distances, bearings, DXpedition windows, VHF opening locality — is computed from these two fields.',
   'gettingStarted.station.where':
     'Open the first-run wizard (it appears on first launch) or <b>Settings ▸ Station</b> at any time.',
   'gettingStarted.station.callsign':
-    '<b>Callsign</b> — stored uppercase. Ham Observer will not start PSK Reporter or the RBN/cluster feed until a valid one is set: 3–10 characters, at least one letter and one digit.',
+    '<b>Callsign</b> — stored uppercase. SLOCTOP will not start PSK Reporter or the RBN/cluster feed until a valid one is set: 3–10 characters, at least one letter and one digit.',
   'gettingStarted.station.grid': '<b>Grid square</b> — your Maidenhead locator. QRZ shows yours.',
   // ⚠️ `{NAME}` is a CW macro token the expander matches literally. Safe only because
   // interpolation is `{{double}}`.
@@ -243,7 +243,7 @@ export const EN = {
   'gettingStarted.radio.eyebrow': 'Step 2 of 4 · Your rig',
   'gettingStarted.radio.heading': 'How does the radio connect?',
   'gettingStarted.radio.lede':
-    'One button does the archaeology. Ham Observer reads the USB descriptors, matches the rig model, pairs the audio CODEC, and looks for FlexRadios on your network — in a single scan.',
+    'One button does the archaeology. SLOCTOP reads the USB descriptors, matches the rig model, pairs the audio CODEC, and looks for FlexRadios on your network — in a single scan.',
   'gettingStarted.radio.where':
     'In the wizard, or in <b>Settings ▸ Radio ▸ Rig & CAT</b>, click <b>Detect my radio</b>.',
   'gettingStarted.radio.pickRow':
@@ -253,7 +253,7 @@ export const EN = {
   'gettingStarted.radio.flex':
     '<b>FlexRadio</b> is found on the network and configured the WSJT-X-proven way: CAT through the SmartSDR CAT app at <code>127.0.0.1:5002</code>, audio through DAX.',
   'gettingStarted.radio.testCat':
-    '<b>Then press Test CAT.</b> Ham Observer saves what you entered, starts <code>rigctld</code> for the radio, and reports the dial frequency it read back — or the specific error. Other programs share the radio through the address in Settings ▸ Radio ▸ <em>Transmit limits & sharing</em>.',
+    '<b>Then press Test CAT.</b> SLOCTOP saves what you entered, starts <code>rigctld</code> for the radio, and reports the dial frequency it read back — or the specific error. Other programs share the radio through the address in Settings ▸ Radio ▸ <em>Transmit limits & sharing</em>.',
   'gettingStarted.radio.callout.label': 'Nothing found?',
   'gettingStarted.radio.callout.body':
     'USB: plug it in and power it on. Flex: it has to be on this network. Either way you can skip and set it up later — the wizard never blocks on hardware. Set <b>Tx\u00a0Level</b> (default 0.9) down until your rig’s ALC reads zero before you transmit.',
@@ -286,7 +286,7 @@ export const EN = {
   'gettingStarted.license.eyebrow': 'Step 3 of 4 · Your license',
   'gettingStarted.license.heading': 'Declare your class, get a real lockout',
   'gettingStarted.license.lede':
-    'This one field becomes a software guard in <em>every</em> transmit path in the app. Ham Observer parks the dial in your licensed segments and refuses to key up outside them, with a toast that says why.',
+    'This one field becomes a software guard in <em>every</em> transmit path in the app. SLOCTOP parks the dial in your licensed segments and refuses to key up outside them, with a toast that says why.',
   'gettingStarted.license.where':
     'On the wizard’s last step, under <b>What’s your license?</b>. It is persisted the moment you click it.',
   'gettingStarted.license.technician':
@@ -354,7 +354,7 @@ export const EN = {
     'Setup wizard ▸ step 3 · or Logbook ▸ Import ADIF, any time',
   'gettingStarted.log.shot.title': 'Bring in your existing log',
   'gettingStarted.log.shot.sub':
-    'Ham Observer works best when it knows your history. Importing your ADIF log is what powers <b>worked-before</b> flags, the <b>Needed</b> board, and your <b>awards</b> progress — without it, the app starts blind and treats every station as new.',
+    'SLOCTOP works best when it knows your history. Importing your ADIF log is what powers <b>worked-before</b> flags, the <b>Needed</b> board, and your <b>awards</b> progress — without it, the app starts blind and treats every station as new.',
   'gettingStarted.log.shot.import': 'Import my ADIF log…',
   // ⚠️ `{{count}}` / `{{present}}` are example QSO COUNTS, already formatted by the call site.
   'gettingStarted.log.shot.result':
@@ -372,7 +372,7 @@ export const EN = {
 
   'gettingStarted.wsjtx.label': 'Coming from WSJT-X? The short path',
   'gettingStarted.wsjtx.body':
-    'Your muscle memory transfers — double-click semantics, <code>Esc</code> / <code>F4</code> / <code>F6</code> / <code>Alt+1–6</code>, Band Activity bottom-pinned, early decodes at 11.8\u00a0s, Fake-It split, Hound auto-move. So do your settings: point step 2 at the same rig and audio devices WSJT-X uses, and hand step 4 your <code>wsjtx_log.adi</code>. JTAlert and GridTracker keep working — Ham Observer speaks the full WSJT-X UDP protocol and they see it as a WSJT-X.',
+    'Your muscle memory transfers — double-click semantics, <code>Esc</code> / <code>F4</code> / <code>F6</code> / <code>Alt+1–6</code>, Band Activity bottom-pinned, early decodes at 11.8\u00a0s, Fake-It split, Hound auto-move. So do your settings: point step 2 at the same rig and audio devices WSJT-X uses, and hand step 4 your <code>wsjtx_log.adi</code>. JTAlert and GridTracker keep working — SLOCTOP speaks the full WSJT-X UDP protocol and they see it as a WSJT-X.',
   // A whole extra sentence, not a tail glued onto the one above — a translator may place it
   // wherever their language wants it.
   'gettingStarted.wsjtx.mac':
@@ -402,7 +402,7 @@ export const EN = {
   'assist.why.cqww':
     '<b>CQ WW</b> rule VIII.2 counts “a CW decoder, DX cluster, DX spotting Web sites … local or remote call sign and frequency decoding technology (e.g., CW Skimmer or Reverse Beacon Network)” as QSO-finding assistance. Using any of them places the entry in <b>Single Operator Assisted</b> (V.A.2) instead of Single Operator (V.A.1).',
   'assist.why.arrl':
-    '<b>ARRL</b> contests call it spotting assistance and name “PSKReporter, Telnet, DX spotting websites or bulletin board systems, automated multi-channel decoders”. Single Operator may not use it (HCAT.1.1: “Use of spotting assistance is not permitted.”). <b>Single Operator Unlimited</b> may (HCAT.2.1). ARRL’s glossary defines a multi-channel decoder as software that “displays multiple decoded signals at the same time”. Ham Observer decodes one signal at a time, so that definition does not describe its CW decoder. It does describe the cluster, RBN and PSK Reporter feeds.',
+    '<b>ARRL</b> contests call it spotting assistance and name “PSKReporter, Telnet, DX spotting websites or bulletin board systems, automated multi-channel decoders”. Single Operator may not use it (HCAT.1.1: “Use of spotting assistance is not permitted.”). <b>Single Operator Unlimited</b> may (HCAT.2.1). ARRL’s glossary defines a multi-channel decoder as software that “displays multiple decoded signals at the same time”. SLOCTOP decodes one signal at a time, so that definition does not describe its CW decoder. It does describe the cluster, RBN and PSK Reporter feeds.',
   'assist.why.ownDecodes':
     'Your <b>own radio’s decodes</b> are not assistance under either ruleset, so they keep feeding the Needed board in unassisted mode. Your outbound PSK Reporter uploads also keep running, because ARRL says “Generating spotting information for use by other stations is not considered to be spotting assistance.”',
   'assist.why.notCovered':
@@ -417,28 +417,28 @@ export const EN = {
   // `{{percent}}` is a whole-number percentage — all invariant, none ever locale-formatted.
   'update.failed': 'Update failed',
   'update.unknownError': 'Unknown error',
-  'update.installing': 'Installing {{version}} — Ham Observer will restart…',
+  'update.installing': 'Installing {{version}} — SLOCTOP will restart…',
   // Two complete sentences rather than one plus an appended "(85% downloaded)" fragment.
-  'update.ready': 'Ham Observer {{version}} is ready to install',
-  'update.readyDownloaded': 'Ham Observer {{version}} is ready to install ({{percent}}% downloaded)',
+  'update.ready': 'SLOCTOP {{version}} is ready to install',
+  'update.readyDownloaded': 'SLOCTOP {{version}} is ready to install ({{percent}}% downloaded)',
   'update.install.label': 'Install and restart',
-  'update.install.title': 'Install the update and restart Ham Observer',
+  'update.install.title': 'Install the update and restart SLOCTOP',
   'update.notNow.label': 'Not now',
   'update.notNow.title': 'Not now — the update stays downloaded',
-  'update.available': "Ham Observer {{latest}} is available — you're on {{current}}",
+  'update.available': "SLOCTOP {{latest}} is available — you're on {{current}}",
   'update.download': 'Download',
   'update.downloadFailed': 'Could not open the download page',
   'update.checkFailed': 'Could not reach the update server to check for updates',
-  'update.upToDate': "You're on the latest Ham Observer ({{current}})",
+  'update.upToDate': "You're on the latest SLOCTOP ({{current}})",
   'update.unreadable': "Couldn't read the latest release info",
 
   // ── Crash fallback & external links ─────────────────────────────────────────────────
-  // `{{label}}` names the surface that crashed ("Connect", "Ham Observer", "The needed window");
+  // `{{label}}` names the surface that crashed ("Connect", "SLOCTOP", "The needed window");
   // `{{panel}}` is a panel id and `{{detail}}` is a raw error message — all pass through
   // verbatim, never translated.
   'crash.title': '{{label}} hit an error',
   'crash.hint':
-    'The rest of Ham Observer is still running — the radio was not touched. Pick another section from the rail, or copy the details below into a bug report.',
+    'The rest of SLOCTOP is still running — the radio was not touched. Pick another section from the rail, or copy the details below into a bug report.',
   'crash.reload': 'Reload window',
   'crash.panelWindow': 'The {{panel}} window',
   'externalLink.failed': 'Could not open the link: {{detail}}',
@@ -588,16 +588,16 @@ export const EN = {
   // about. `{{count}}` (the raw number) rides alongside it purely to select the plural form.
   'logbook.markLotw.label': 'Mark on LoTW',
   'logbook.markLotw.title':
-    'Already have these on LoTW (uploaded via another tool)? Mark them so Ham Observer stops counting them as needing upload.',
+    'Already have these on LoTW (uploaded via another tool)? Mark them so SLOCTOP stops counting them as needing upload.',
   'logbook.markLotw.aria': 'Mark as already on LoTW',
   'logbook.markLotw.heading': {
     one: 'Mark {{formatted}} QSO as already on LoTW?',
     other: 'Mark {{formatted}} QSOs as already on LoTW?',
   },
   'logbook.markLotw.body': {
-    one: "Use this if you imported a log you'd already uploaded to LoTW another way (Ham2K Polo, TQSL…). It marks the {{formatted}} un-uploaded QSO as already on LoTW, so the <b>Upload to LoTW</b> count stops offering to re-send them. It only updates Ham Observer's own record — nothing is sent, and your LoTW account and log are untouched. New QSOs you make later still upload normally.",
+    one: "Use this if you imported a log you'd already uploaded to LoTW another way (Ham2K Polo, TQSL…). It marks the {{formatted}} un-uploaded QSO as already on LoTW, so the <b>Upload to LoTW</b> count stops offering to re-send them. It only updates SLOCTOP's own record — nothing is sent, and your LoTW account and log are untouched. New QSOs you make later still upload normally.",
     other:
-      "Use this if you imported a log you'd already uploaded to LoTW another way (Ham2K Polo, TQSL…). It marks the {{formatted}} un-uploaded QSOs as already on LoTW, so the <b>Upload to LoTW</b> count stops offering to re-send them. It only updates Ham Observer's own record — nothing is sent, and your LoTW account and log are untouched. New QSOs you make later still upload normally.",
+      "Use this if you imported a log you'd already uploaded to LoTW another way (Ham2K Polo, TQSL…). It marks the {{formatted}} un-uploaded QSOs as already on LoTW, so the <b>Upload to LoTW</b> count stops offering to re-send them. It only updates SLOCTOP's own record — nothing is sent, and your LoTW account and log are untouched. New QSOs you make later still upload normally.",
   },
   'logbook.markLotw.cancel': 'Cancel',
   'logbook.markLotw.confirm': 'Mark {{formatted}} as on LoTW',
@@ -799,7 +799,7 @@ export const EN = {
   'logEntry.grid.title':
     'Their Maidenhead locator — the satellite exchange. 4, 6 or 8 characters (EN52, EN52XA or EN52XA25); auto-filled by the callbook lookup only while it is blank',
   'logEntry.grid.blocked':
-    '“{{grid}}” isn’t a grid square — Ham Observer logs 4, 6 or 8 characters (EN52, EN52XA or EN52XA25). Fix it or clear it to log.',
+    '“{{grid}}” isn’t a grid square — SLOCTOP logs 4, 6 or 8 characters (EN52, EN52XA or EN52XA25). Fix it or clear it to log.',
   'logEntry.grid.blockedToast':
     '“{{grid}}” isn’t a grid square — enter EN52, EN52XA or EN52XA25, or clear it',
   'logEntry.grid.blockedTitle':
@@ -824,7 +824,7 @@ export const EN = {
   'logEntry.override.toggle': 'Log a contact from another radio',
   'logEntry.override.toggleSub': '· adjust band · freq · mode · time (UTC)',
   'logEntry.override.title':
-    "Log a contact you made on another radio that isn't connected to Ham Observer — set the band, frequency, mode, and UTC time by hand",
+    "Log a contact you made on another radio that isn't connected to SLOCTOP — set the band, frequency, mode, and UTC time by hand",
   'logEntry.override.date.label': 'Date (UTC)',
   'logEntry.override.time.label': 'Time (UTC)',
   'logEntry.override.band.label': 'Band',
@@ -1302,8 +1302,8 @@ export const EN = {
   // Stands in for the operator's callsign when none is set — prose, not a call.
   'journey.share.anonCall': 'MY STATION',
   'journey.share.sub': '{{qsos}} QSOs logged · {{xp}} XP',
-  'journey.share.footer': 'Journey · Ham Observer',
-  'journey.share.featFooter': '{{tier}} feat · Journey · Ham Observer',
+  'journey.share.footer': 'Journey · SLOCTOP',
+  'journey.share.featFooter': '{{tier}} feat · Journey · SLOCTOP',
 
   'journey.marathon.head': 'DX Marathon {{year}}',
   'journey.marathon.note':
@@ -2253,7 +2253,7 @@ export const EN = {
   // the code; only these labels are read.
   'settings.pounce.legend': 'Pounce — new-one alert',
   'settings.pounce.note':
-    'Interrupts you the INSTANT a needed station appears on the cluster or RBN, rather than waiting for the spot board to refresh. A loud tone plays whether or not Ham Observer is the window you are looking at, and a banner offers one-click Work. Off until you switch it on. How rare "rare" is depends on your own totals: if you are chasing your first hundred entities then almost every DX spot is a new one and this would never stop talking. Start with <em>New DXCC entity only</em> once your log is far enough along that a new one is genuinely an event. Each station alerts once per band and mode.',
+    'Interrupts you the INSTANT a needed station appears on the cluster or RBN, rather than waiting for the spot board to refresh. A loud tone plays whether or not SLOCTOP is the window you are looking at, and a banner offers one-click Work. Off until you switch it on. How rare "rare" is depends on your own totals: if you are chasing your first hundred entities then almost every DX spot is a new one and this would never stop talking. Start with <em>New DXCC entity only</em> once your log is far enough along that a new one is genuinely an event. Each station alerts once per band and mode.',
   'settings.pounce.threshold.label': 'Alert me for',
   'settings.pounce.threshold.off': 'Off (default)',
   'settings.pounce.threshold.atno': 'New DXCC entity only',
@@ -2955,9 +2955,9 @@ export const EN = {
   'sat.rail.uplink.switch.label': 'switch mapping',
   'sat.rail.uplink.confirm.label': 'confirm uplink',
   'sat.rail.uplink.switch.title':
-    'Switch {{rig}} to {{pair}}. Your mapping cannot carry this pass on this radio — nothing was written to it — and this is the layout Ham Observer drives here. Nothing changes until you click, and a wrong mapping transmits on your own downlink.',
+    'Switch {{rig}} to {{pair}}. Your mapping cannot carry this pass on this radio — nothing was written to it — and this is the layout SLOCTOP drives here. Nothing changes until you click, and a wrong mapping transmits on your own downlink.',
   'sat.rail.uplink.confirm.title':
-    'Confirm {{pair}} for {{rig}}. Ham Observer read this from your radio model; nothing reaches your transmit VFO until you confirm it, and a wrong mapping transmits on your own downlink.',
+    'Confirm {{pair}} for {{rig}}. SLOCTOP read this from your radio model; nothing reaches your transmit VFO until you confirm it, and a wrong mapping transmits on your own downlink.',
   'sat.rail.uplink.confirmMapping.title':
     'Confirm {{mapping}} — your chosen mapping — for {{rig}}. Nothing reaches its transmit VFO until you confirm it for this radio, and a wrong mapping transmits on your own downlink.',
   'sat.rail.vfoMap.aria': 'Satellite VFO mapping',
@@ -3136,9 +3136,9 @@ export const EN = {
   // The log strip's note. ⚠️ PROP_MODE and SAT_NAME are ADIF field names — wire identifiers
   // an operator types into their own log — and LoTW and VUCC are the programmes' own names.
   'sat.log.note':
-    'Logs an ordinary contact from your dial, exactly as the Phone and CW log panels do. It is <b>not</b> tagged as a satellite QSO: Ham Observer does not write the ADIF PROP_MODE and SAT_NAME fields yet, so the contact counts toward neither LoTW satellite credit <b>nor Ham Observer’s own satellite totals</b>. Add <b>both</b> fields yourself if you want that credit — one without the other is refused at signing, and on 2 m the grid otherwise counts toward your terrestrial VUCC, which a satellite contact does not earn.',
+    'Logs an ordinary contact from your dial, exactly as the Phone and CW log panels do. It is <b>not</b> tagged as a satellite QSO: SLOCTOP does not write the ADIF PROP_MODE and SAT_NAME fields yet, so the contact counts toward neither LoTW satellite credit <b>nor SLOCTOP’s own satellite totals</b>. Add <b>both</b> fields yourself if you want that credit — one without the other is refused at signing, and on 2 m the grid otherwise counts toward your terrestrial VUCC, which a satellite contact does not earn.',
   'sat.log.note.title':
-    'Logs an ordinary contact from your dial, exactly as the Phone and CW log panels do. It is NOT tagged as a satellite QSO: Ham Observer does not write the ADIF PROP_MODE and SAT_NAME fields yet, so the contact counts toward neither LoTW satellite credit nor Ham Observer\'s own satellite totals. Add BOTH fields yourself if you want that credit — one without the other is refused at signing, and on 2 m the grid otherwise counts toward your terrestrial VUCC, which a satellite contact does not earn.',
+    'Logs an ordinary contact from your dial, exactly as the Phone and CW log panels do. It is NOT tagged as a satellite QSO: SLOCTOP does not write the ADIF PROP_MODE and SAT_NAME fields yet, so the contact counts toward neither LoTW satellite credit nor SLOCTOP\'s own satellite totals. Add BOTH fields yourself if you want that credit — one without the other is refused at signing, and on 2 m the grid otherwise counts toward your terrestrial VUCC, which a satellite contact does not earn.',
 
   // The Birds catalog.
   'sat.birds.head': 'Birds ({{count}})',
@@ -3473,7 +3473,7 @@ export const EN = {
   'program.chan.moveDown.aria': 'Move down',
   'program.chan.remove.aria': 'Remove',
 
-  // Getting the list out — by hand, by CSV, or into Ham Observer's own memory bank.
+  // Getting the list out — by hand, by CSV, or into SLOCTOP's own memory bank.
   'program.deliver.byHand.label': 'Add by hand…',
   'program.deliver.byHand.title':
     "Type in a repeater or simplex channel the directory doesn't have (or has wrong)",
@@ -3487,7 +3487,7 @@ export const EN = {
   'program.deliver.exportCsv.title': 'Plain CSV — spreadsheets, Anytone CPS, RT Systems',
   'program.deliver.saveBank.label': 'Save to Memory Bank',
   'program.deliver.saveBank.title':
-    "Save these channels into Ham Observer's own memory bank (the Phone cockpit's MEMORY recall list) — recall retunes the rig with shift + tone",
+    "Save these channels into SLOCTOP's own memory bank (the Phone cockpit's MEMORY recall list) — recall retunes the rig with shift + tone",
   'program.deliver.clear.label': 'Clear',
   'program.clear.confirm.title': 'Clear the whole channel list?',
   'program.clear.confirm.ok': 'Clear list',
@@ -3528,8 +3528,8 @@ export const EN = {
   // The how-to before the first CHIRP export. The menu paths are CHIRP's own.
   'program.chirp.title': 'Flash with CHIRP',
   'program.chirp.description':
-    'Ham Observer builds the list; CHIRP drives the cable. One list, every radio you own.',
-  'program.chirp.step.save': 'Ham Observer saves a CHIRP-ready CSV to your Downloads.',
+    'SLOCTOP builds the list; CHIRP drives the cable. One list, every radio you own.',
+  'program.chirp.step.save': 'SLOCTOP saves a CHIRP-ready CSV to your Downloads.',
   'program.chirp.step.import':
     'Open CHIRP (free, ~1,000 radios) → <b>File ▸ Import</b> and pick the file.',
   'program.chirp.step.upload':
@@ -3676,7 +3676,7 @@ export const EN = {
 
   // ── Settings ▸ the panel shell (chrome, tab rail, Save) ─────────────────────────────
   // The frame every Settings tab renders inside. `{{id}}` is the build stamp — an identifier,
-  // never a formatted number — and "Ham Observer", "Test CAT" and "Save" name things the operator
+  // never a formatted number — and "SLOCTOP", "Test CAT" and "Save" name things the operator
   // reads on screen, so they stay exactly as they are inside these sentences.
   'settings.panel.title': 'Settings',
   'settings.panel.subtitle': 'operator, rig & network',
@@ -3685,7 +3685,7 @@ export const EN = {
   'settings.panel.build.title':
     "This install's build stamp — confirm a fresh install actually took",
   'settings.panel.update.label': 'Check for updates',
-  'settings.panel.update.title': 'Check for a newer Ham Observer release',
+  'settings.panel.update.title': 'Check for a newer SLOCTOP release',
   'settings.panel.tabs.aria': 'Settings sections',
   'settings.panel.save': 'Save',
   'settings.panel.saving': 'Saving…',
@@ -3908,7 +3908,7 @@ export const EN = {
   // sentence and a control's name is a name, and the two are free to differ in a language.
   'settings.radios.simultaneous.aria': 'Run both radios at the same time',
   'settings.radios.simultaneous.hint':
-    '<b>Run both radios at the same time</b> — launch Ham Observer and it asks which radio this window drives; open a second window for the other. Both share one logbook. Leave off if you only ever use one radio at a time (you can still switch between them from the top bar).',
+    '<b>Run both radios at the same time</b> — launch SLOCTOP and it asks which radio this window drives; open a second window for the other. Both share one logbook. Leave off if you only ever use one radio at a time (you can still switch between them from the top bar).',
 
   // Band + mode routing. `{{n}}` is a rule's position in the table, counted from 1.
   'settings.routing.intro':
@@ -3989,7 +3989,7 @@ export const EN = {
     'COM port your RTS/DTR keying line is on — e.g. an SO2R controller (u2R/MK2R) that routes PTT on its own port, separate from CAT. Leave blank if keying shares the CAT port, which is how a single-cable interface like a Digirig Mobile is wired; CAT keeps working either way. <b>Per radio</b>: each rig on an SO2R box has its own keying port, and this one follows the radio you switch to.',
   'settings.rigControl.catRts.label': 'Interface keys RTS on the CAT port',
   'settings.rigControl.catRts.hint':
-    'Tick this if your interface keys the radio from the CAT port’s RTS line — a Digirig Mobile and most other one-cable interfaces are wired this way. Ham Observer then holds RTS down, instead of leaving it up where it puts some rigs into transmit the moment the port opens. <b>If your radio transmits as soon as Ham Observer starts, this is the setting.</b> Leave it off if a plain serial cable goes straight to the radio: the radio may be using that line for flow control, and taking it away can cost you CAT.',
+    'Tick this if your interface keys the radio from the CAT port’s RTS line — a Digirig Mobile and most other one-cable interfaces are wired this way. SLOCTOP then holds RTS down, instead of leaving it up where it puts some rigs into transmit the moment the port opens. <b>If your radio transmits as soon as SLOCTOP starts, this is the setting.</b> Leave it off if a plain serial cable goes straight to the radio: the radio may be using that line for flow control, and taking it away can cost you CAT.',
 
   // Detection. `{{radio}}`, `{{ip}}`, `{{port}}`, `{{chip}}` and `{{device}}` are all names the
   // OS or the radio reported; `{{note}}` is the backend's own sentence about a driver, passed
@@ -4044,29 +4044,29 @@ export const EN = {
   'settings.rigControl.conn.omnirig': 'OmniRig (the radio is set up in OmniRig)',
   'settings.rigControl.conn.omnirig.unavailable': 'OmniRig — Windows only',
   'settings.rigControl.conn.hint':
-    'Serial for a rig on a USB/COM port (most rigs, including Xiegu). Network for anything serving CAT over TCP: an SDR program on this PC (Thetis, PowerSDR, SmartSDR CAT, piHPSDR), or a remote rigctld. The <b>Rig Model</b> still picks which CAT dialect is spoken — for an SDR, choose the program you launched, not the board inside the radio. An Icom on its <b>LAN port</b> comes in this way too: Icom\'s network protocol is its own, so run wfview (or RS-BA1) against the radio and point Ham Observer at wfview\'s rigctld server with Rig Model <b>NET rigctl</b>.',
+    'Serial for a rig on a USB/COM port (most rigs, including Xiegu). Network for anything serving CAT over TCP: an SDR program on this PC (Thetis, PowerSDR, SmartSDR CAT, piHPSDR), or a remote rigctld. The <b>Rig Model</b> still picks which CAT dialect is spoken — for an SDR, choose the program you launched, not the board inside the radio. An Icom on its <b>LAN port</b> comes in this way too: Icom\'s network protocol is its own, so run wfview (or RS-BA1) against the radio and point SLOCTOP at wfview\'s rigctld server with Rig Model <b>NET rigctl</b>.',
   'settings.rigControl.conn.omnirig.hint':
-    "<b>OmniRig</b> hands rig control to VE3NEA's OmniRig server, the one most Windows logging and contest programs already use. Set the radio up <em>in OmniRig</em> — rig type, COM port, baud — and Ham Observer talks to it there, so the Rig Model, Serial Port and Baud above are not used. {{availability}}",
+    "<b>OmniRig</b> hands rig control to VE3NEA's OmniRig server, the one most Windows logging and contest programs already use. Set the radio up <em>in OmniRig</em> — rig type, COM port, baud — and SLOCTOP talks to it there, so the Rig Model, Serial Port and Baud above are not used. {{availability}}",
   'settings.rigControl.conn.omnirig.unavailable.why':
     'It is greyed out here because OmniRig is a Windows program and this is not Windows.',
   'settings.rigControl.conn.omnirig.install':
-    'Install and run OmniRig first; Ham Observer will not start without it.',
+    'Install and run OmniRig first; SLOCTOP will not start without it.',
   // ⚠️ RIG 1 / RIG 2 are the labels OmniRig's OWN window uses. They are how the operator
   // matches this picker to that window, so they stay in the panel, untranslated.
   'settings.rigControl.omnirig.label': 'OmniRig radio',
   'settings.rigControl.omnirig.aria': 'OmniRig rig slot',
   'settings.rigControl.omnirig.hint':
-    "Which of OmniRig's two radios this Ham Observer radio drives. OmniRig's own window labels them RIG 1 and RIG 2 — pick the one whose rig type matches this radio. A two-radio station can put one on each.",
+    "Which of OmniRig's two radios this SLOCTOP radio drives. OmniRig's own window labels them RIG 1 and RIG 2 — pick the one whose rig type matches this radio. A two-radio station can put one on each.",
 
   // Network address. Every port number in these sentences is a number the operator types into
   // another program's field — a dial setting, not prose — and stays exactly as written.
   'settings.rigControl.netAddr.label': 'Network Address',
   'settings.rigControl.dax.action': '⚡ Pair DAX audio ({{device}})',
   'settings.rigControl.dax.title':
-    "SmartSDR's DAX virtual audio devices were detected — one click sets them as Ham Observer's audio in/out (bit-clean digital audio, no sound card)",
+    "SmartSDR's DAX virtual audio devices were detected — one click sets them as SLOCTOP's audio in/out (bit-clean digital audio, no sound card)",
   'settings.rigControl.dax.paired': 'DAX paired: {{input}} → in, {{output}} → out',
   'settings.rigControl.netAddr.hint':
-    "host:port. For a Flex: the WSJT-X-proven path is the SmartSDR CAT app on THIS PC — its DEFAULT TCP port 5002 is directed at slice A, so 127.0.0.1:5002 with the FLEX-6xxx / 8xxx model works out of the box; audio rides DAX. Multi-slice: SmartSDR CAT's per-slice ports are B=60001, C=60002, D=60003 — Ham Observer drives ONE slice, so enter the port of the slice you run digital on. (Direct-to-radio :4992 needs Hamlib's experimental native model and failed on real hardware.) Other rigs: a remote rigctld's host:port with their normal model.",
+    "host:port. For a Flex: the WSJT-X-proven path is the SmartSDR CAT app on THIS PC — its DEFAULT TCP port 5002 is directed at slice A, so 127.0.0.1:5002 with the FLEX-6xxx / 8xxx model works out of the box; audio rides DAX. Multi-slice: SmartSDR CAT's per-slice ports are B=60001, C=60002, D=60003 — SLOCTOP drives ONE slice, so enter the port of the slice you run digital on. (Direct-to-radio :4992 needs Hamlib's experimental native model and failed on real hardware.) Other rigs: a remote rigctld's host:port with their normal model.",
   'settings.rigControl.netAddr.sdrPorts':
     'Running an SDR program? Read the port out of the program, don\'t guess it: <b>Thetis</b> → Setup ▸ Serial/Network/Midi CAT ▸ <em>TCP/IP CAT Server</em> (its own box, factory 13013 — not the <em>TCI Server</em> box beside it, factory 50001; TCI is a different protocol and the Hamlib we ship has no backend for it, so pick a CAT profile such as "Thetis" and use the CAT server port); <b>SmartSDR CAT</b> → 5002; <b>piHPSDR</b> → 19090. Whatever it shows, type that.',
 
@@ -4117,19 +4117,19 @@ export const EN = {
   // ── Settings ▸ Radio ▸ Rig & CAT ▸ Advanced ─────────────────────────────────────────
   'settings.rigControl.advanced.title': 'Advanced',
   'settings.rigControl.rigctldPort.label': 'rigctld TCP Port',
-  'settings.rigControl.rigctldPort.hint': 'Port Ham Observer launches rigctld on.',
+  'settings.rigControl.rigctldPort.hint': 'Port SLOCTOP launches rigctld on.',
   'settings.rigControl.plainSsb.label': 'Data modes use plain SSB',
   'settings.rigControl.plainSsb.hint':
-    "<b>Leave this off unless you know you need it.</b> Ham Observer normally puts the radio in its DATA submode (DATA-U / USB-D / PKTUSB) for FT8, FT4, RTTY-AFSK and SSTV, because on most rigs that is the only mode where the USB codec reaches the transmitter. Turn this on and Ham Observer commands plain <b>USB/LSB</b> for those modes instead, and stays there — through band changes and when you call a station. Correct if your transmit audio goes in the <b>microphone</b> path, as with an interface wired to the mic jack (some RIGblaster models) — or if you simply prefer plain USB to the DATA submode (for its wider receive passband, say) and your rig is set to send its USB-codec audio in SSB, which on many modern rigs (FT-991A, IC-7300 and the like) is a single menu item. Either way the rig has to put the audio you're feeding onto the air in plain SSB: where it does not — the codec feeds only the data port and nothing carries in SSB — plain SSB takes audio from the mic and the radio transmits <b>no RF at all</b>, a red TX light and nothing on the air. <b>Per radio</b>, since it depends on how that rig is cabled and set. True FSK RTTY is unaffected — it keeps the rig's own RTTY mode.",
+    "<b>Leave this off unless you know you need it.</b> SLOCTOP normally puts the radio in its DATA submode (DATA-U / USB-D / PKTUSB) for FT8, FT4, RTTY-AFSK and SSTV, because on most rigs that is the only mode where the USB codec reaches the transmitter. Turn this on and SLOCTOP commands plain <b>USB/LSB</b> for those modes instead, and stays there — through band changes and when you call a station. Correct if your transmit audio goes in the <b>microphone</b> path, as with an interface wired to the mic jack (some RIGblaster models) — or if you simply prefer plain USB to the DATA submode (for its wider receive passband, say) and your rig is set to send its USB-codec audio in SSB, which on many modern rigs (FT-991A, IC-7300 and the like) is a single menu item. Either way the rig has to put the audio you're feeding onto the air in plain SSB: where it does not — the codec feeds only the data port and nothing carries in SSB — plain SSB takes audio from the mic and the radio transmits <b>no RF at all</b>, a red TX light and nothing on the air. <b>Per radio</b>, since it depends on how that rig is cabled and set. True FSK RTTY is unaffected — it keeps the rig's own RTTY mode.",
   'settings.rigControl.icomNative.label': 'Native Icom CI-V (early access)',
   'settings.rigControl.icomNative.hint':
-    'Ham Observer drives this Icom\'s CI-V directly instead of launching rigctld — unlocking the rig\'s real spectrum scope in the waterfall ("CI-V RF") and instant dial tracking. The scope needs <b>115200 baud, set the same on BOTH the radio and Ham Observer</b>: (1) on the rig, Menu ▸ SET ▸ Connectors ▸ CI-V ▸ "CI-V USB Baud Rate" = <b>115200</b>; (2) on the rig, same menu, "CI-V USB Port" = "Unlink from [REMOTE]"; (3) the <b>Baud</b> field above = <b>115200</b> to match. Below that the rig refuses to stream the scope (CAT still works; the panadapter just stays off). Save to apply; turn off any time to return to the classic Hamlib path.',
+    'SLOCTOP drives this Icom\'s CI-V directly instead of launching rigctld — unlocking the rig\'s real spectrum scope in the waterfall ("CI-V RF") and instant dial tracking. The scope needs <b>115200 baud, set the same on BOTH the radio and SLOCTOP</b>: (1) on the rig, Menu ▸ SET ▸ Connectors ▸ CI-V ▸ "CI-V USB Baud Rate" = <b>115200</b>; (2) on the rig, same menu, "CI-V USB Port" = "Unlink from [REMOTE]"; (3) the <b>Baud</b> field above = <b>115200</b> to match. Below that the rig refuses to stream the scope (CAT still works; the panadapter just stays off). Save to apply; turn off any time to return to the classic Hamlib path.',
   'settings.rigControl.flexPan.label': 'Flex native panadapter (early access)',
   'settings.rigControl.flexPan.hint':
     "Stream this FlexRadio's real SmartSDR panadapter (VITA-49 FFT) into the cockpit scope — the RF spectrum around your dial, with the Flex-pan span/ref controls. <b>Unverified on hardware</b>, so it's opt-in: needs the Flex IP set (from Find Radios) and SmartSDR reachable on this network. If the scope stays blank or the app hitches, turn it back off. Save to apply.",
   'settings.rigControl.flexAudio.label': 'Flex native DAX audio (early access)',
   'settings.rigControl.flexAudio.hint':
-    'Carry this FlexRadio\'s audio straight over the network (VITA-49 DAX) instead of the "DAX Audio RX" / "DAX TX" sound devices — which are <b>invisible under Remote Desktop</b>. <b>Both directions:</b> the decoders read the rig\'s receive audio directly, and transmit audio goes out over DAX too, which disconnects the rig\'s microphone while this is on. Turning it off, switching radio or quitting Ham Observer puts the mic back. <b>Unverified on hardware</b>, opt-in: needs the Flex IP set and SmartSDR reachable. If decodes or transmit stop, turn it back off. Save to apply.',
+    'Carry this FlexRadio\'s audio straight over the network (VITA-49 DAX) instead of the "DAX Audio RX" / "DAX TX" sound devices — which are <b>invisible under Remote Desktop</b>. <b>Both directions:</b> the decoders read the rig\'s receive audio directly, and transmit audio goes out over DAX too, which disconnects the rig\'s microphone while this is on. Turning it off, switching radio or quitting SLOCTOP puts the mic back. <b>Unverified on hardware</b>, opt-in: needs the Flex IP set and SmartSDR reachable. If decodes or transmit stop, turn it back off. Save to apply.',
   // ⚠️ `{{path}}` is a file path the backend chose. Markers are parsed BEFORE values are
   // substituted, so a path that happens to contain `<b>` is text, never markup.
   'settings.rigControl.civLog.label': 'CI-V bus diagnostic log',
@@ -4217,7 +4217,7 @@ export const EN = {
   // themselves; VFO, AOS, LOS, SSB and CAT are the hobby's own vocabulary and stay verbatim.
   'settings.satelliteDoppler.legend': 'Satellite Doppler',
   'settings.satelliteDoppler.note':
-    'Corrects both legs of a pass: the downlink you listen on and the uplink you transmit on. Ham Observer tunes only while auto-track is following a pass and you have picked a transponder in the Satellites section. The downlink needs no setup here; the uplink is confirmed once per radio, on the pass itself.',
+    'Corrects both legs of a pass: the downlink you listen on and the uplink you transmit on. SLOCTOP tunes only while auto-track is following a pass and you have picked a transponder in the Satellites section. The downlink needs no setup here; the uplink is confirmed once per radio, on the pass itself.',
   'settings.satelliteDoppler.enable.label': 'Doppler correction',
   'settings.satelliteDoppler.enable.aria': 'Enable satellite Doppler correction',
   'settings.satelliteDoppler.enable.hint':
@@ -4290,7 +4290,7 @@ export const EN = {
   'settings.rotator.model.number.placeholder': 'Hamlib rotator model number (rotctl -l lists them)',
   'settings.rotator.model.number.aria': 'Hamlib rotator model number',
   'settings.rotator.model.hint':
-    'Ham Observer runs the control daemon (rotctld) for you, the same way it does CAT. Then use the Rotor pane in Connect, ↗ on Needed rows, or the compass anywhere.',
+    'SLOCTOP runs the control daemon (rotctld) for you, the same way it does CAT. Then use the Rotor pane in Connect, ↗ on Needed rows, or the compass anywhere.',
   'settings.rotator.port.label': 'Rotator port & baud',
   'settings.rotator.port.aria': 'Rotator serial port',
   'settings.rotator.baud.aria': 'Rotator baud rate',
@@ -4312,7 +4312,7 @@ export const EN = {
   'settings.rotator.external.placeholder': 'host:port — e.g. {{example}}',
   'settings.rotator.external.aria': 'External rotctld address (advanced)',
   'settings.rotator.external.hint':
-    'Point Ham Observer at a rotctld you run yourself (or one on another machine). It OVERRIDES the model and port above and stops the integrated daemon. Needs the port — a bare host name is not an address.',
+    'Point SLOCTOP at a rotctld you run yourself (or one on another machine). It OVERRIDES the model and port above and stops the integrated daemon. Needs the port — a bare host name is not an address.',
   'settings.rotator.park.label': 'Park position (° az / el)',
   'settings.rotator.park.az.aria': 'Park azimuth (degrees)',
   'settings.rotator.park.el.aria': 'Park elevation (degrees)',
@@ -4387,7 +4387,7 @@ export const EN = {
   // ⚠️ A twin of the license block below lives at `gettingStarted.license.shot.*`: the guide
   // shows a PICTURE of this step. They are separate keys on purpose (one is a depiction, one
   // is the live control) — reword them together.
-  'setup.title': 'Set up Ham Observer',
+  'setup.title': 'Set up SLOCTOP',
   'setup.steps.station': 'Your station',
   'setup.steps.rig': 'Your rig',
   'setup.steps.log': 'Your log',
@@ -4455,7 +4455,7 @@ export const EN = {
   'setup.rig.network.hint':
     'A found Flex configures the WSJT-X-proven path: CAT through the SmartSDR CAT app on this PC — its default TCP port 5002 drives slice A (per-slice ports: B=60001, C=60002) — and audio through DAX. Other network rigs: pick their model later in Settings ▸ Radio ▸ Rig & CAT.',
   'setup.rig.dax.title':
-    "SmartSDR's DAX virtual audio devices were detected — pairs them as Ham Observer's audio in/out",
+    "SmartSDR's DAX virtual audio devices were detected — pairs them as SLOCTOP's audio in/out",
   'setup.rig.audioIn.label': 'Audio in',
   'setup.rig.audioOut.label': 'Audio out',
   'setup.rig.testCat.action': '⚡ Test CAT',
@@ -4477,14 +4477,14 @@ export const EN = {
   'setup.rig.second.swap':
     'Both radios use identical USB sound cards, shared out one each. If you later see the <em>wrong</em> rig’s meters move when audio plays,\u00a0<a>swap them</a>.',
   'setup.rig.second.twoWindows':
-    'To run both radios at the same time, open Ham Observer twice — each window drives one radio (the launcher asks which).',
+    'To run both radios at the same time, open SLOCTOP twice — each window drives one radio (the launcher asks which).',
 
   // Step 3 — the ADIF import. `.adi` / `.adif` are file extensions and the logger names are
   // products; both stay verbatim. The counts are plurals, so `Intl.PluralRules` picks the
   // form instead of the hand-rolled `s` this step used to carry.
   'setup.log.title': 'Bring in your existing log',
   'setup.log.sub':
-    "Ham Observer works best when it knows your history. Importing your ADIF log is what powers <b>worked-before</b> flags, the <b>Needed</b> board (new DXCC / states / grids), and your <b>awards</b> progress — without it, the app starts blind and treats every station as new. This is optional and you can import anytime from the Logbook, but it's the single biggest thing that makes the app useful on day one.",
+    "SLOCTOP works best when it knows your history. Importing your ADIF log is what powers <b>worked-before</b> flags, the <b>Needed</b> board (new DXCC / states / grids), and your <b>awards</b> progress — without it, the app starts blind and treats every station as new. This is optional and you can import anytime from the Logbook, but it's the single biggest thing that makes the app useful on day one.",
   'setup.log.import.action': 'Import my ADIF log…',
   'setup.log.import.again': 'Import another ADIF file',
   'setup.log.import.busy': 'Importing…',
@@ -4506,7 +4506,7 @@ export const EN = {
   // `id` beside each one is the token that turns the privilege lockout on.
   'setup.finish.title': 'You get everything',
   'setup.finish.sub':
-    'Every mode and every section starts ON — FT8/FT4, Phone, CW, RTTY, SSTV, APRS, satellites, the maps, the lot. Ham Observer is one program instead of six; there’s nothing to unlock. If you ever want a leaner app, trim sections in Settings.',
+    'Every mode and every section starts ON — FT8/FT4, Phone, CW, RTTY, SSTV, APRS, satellites, the maps, the lot. SLOCTOP is one program instead of six; there’s nothing to unlock. If you ever want a leaner app, trim sections in Settings.',
   'setup.finish.license.title': 'What’s your license?',
   'setup.finish.license.sub':
     'Sets your transmit privileges — the app parks the dial in your licensed band segments and won’t let you transmit outside them. Pick “Outside the US” for no limits.',
@@ -4543,7 +4543,7 @@ export const EN = {
   // (VarAC, FreeDV, WSJT-X, JS8Call, fldigi, Hamlib, rigctld) — other people's software, named
   // as they name themselves. The backup FILE NAME is built invariantly in the panel for the
   // batch-8 reason: a translated word in it would leave a non-Latin locale with
-  // `nexus-settings-.json`.
+  // `sloctop-settings-.json`.
   'settings.transmit.legend': 'Transmit limits & sharing',
 
   'settings.transmit.bandEdgeTones.label': 'Band-edge tones',
@@ -4557,7 +4557,7 @@ export const EN = {
   // `Test CAT`, `Rig Model` and `Serial Port` are the names of controls in Rig & CAT, and
   // `rigctld` is the daemon's own; the call site supplies the emphasis for each.
   'settings.transmit.note':
-    "Saving applies your rig settings live (no restart). <b>Test CAT</b> saves, launches the bundled <code>rigctld</code> (Hamlib ships with Ham Observer on Windows — no separate install), and reads your rig's frequency to confirm CAT. For CAT, pick your <em>Rig Model</em> and <em>Serial Port</em>; serial RTS/DTR and VOX need no model.",
+    "Saving applies your rig settings live (no restart). <b>Test CAT</b> saves, launches the bundled <code>rigctld</code> (Hamlib ships with SLOCTOP on Windows — no separate install), and reads your rig's frequency to confirm CAT. For CAT, pick your <em>Rig Model</em> and <em>Serial Port</em>; serial RTS/DTR and VOX need no model.",
 
   'settings.transmit.backup.label': 'Back up your setup',
   'settings.transmit.backup.action': 'Back up',
@@ -4575,16 +4575,16 @@ export const EN = {
   'settings.transmit.share.copy.action': 'Copy',
   'settings.transmit.share.copy.title': 'Copy the address to paste into the other program',
   'settings.transmit.share.hint.on':
-    'Ham Observer itself answers at this address, so <b>VarAC</b>, <b>FreeDV</b>, <b>WSJT-X</b>, <b>JS8Call</b> and <b>fldigi</b> can use the radio while Ham Observer runs — pick the rig <em>Hamlib NET rigctl</em> (VarAC and FreeDV call it a network or rigctld connection), give it the address above, and leave their serial port blank. They stay connected even while Ham Observer tests or reconfigures the radio link, and they follow whichever radio is active. Only for this computer — the address is not reachable from the network. Takes effect right away. Both programs can command the rig, so expect them to argue if you tune in both at once.',
+    'SLOCTOP itself answers at this address, so <b>VarAC</b>, <b>FreeDV</b>, <b>WSJT-X</b>, <b>JS8Call</b> and <b>fldigi</b> can use the radio while SLOCTOP runs — pick the rig <em>Hamlib NET rigctl</em> (VarAC and FreeDV call it a network or rigctld connection), give it the address above, and leave their serial port blank. They stay connected even while SLOCTOP tests or reconfigures the radio link, and they follow whichever radio is active. Only for this computer — the address is not reachable from the network. Takes effect right away. Both programs can command the rig, so expect them to argue if you tune in both at once.',
   'settings.transmit.share.hint.off':
-    'Off — other programs cannot use the radio while Ham Observer runs. Turn it on and point them at the address that appears here (<em>Hamlib NET rigctl</em>).',
+    'Off — other programs cannot use the radio while SLOCTOP runs. Turn it on and point them at the address that appears here (<em>Hamlib NET rigctl</em>).',
   // `{{address}}` is the per-radio loopback address the panel builds — a wire value.
   'settings.transmit.share.hint.direct':
-    'Driving a specific radio that is <em>not</em> the active one: use its direct address <code>{{address}}</code> (per-radio; this link drops briefly whenever Ham Observer reconfigures that radio).',
+    'Driving a specific radio that is <em>not</em> the active one: use its direct address <code>{{address}}</code> (per-radio; this link drops briefly whenever SLOCTOP reconfigures that radio).',
 
   'settings.transmit.foreignPtt.label': 'Other programs may key transmit',
   'settings.transmit.foreignPtt.hint':
-    'On: a shared program (WSJT-X, VarAC) can key the rig, exactly as it could when it owned the CAT cable — every Ham Observer transmit safeguard still applies. Off: shared programs tune and read but never transmit.',
+    'On: a shared program (WSJT-X, VarAC) can key the rig, exactly as it could when it owned the CAT cable — every SLOCTOP transmit safeguard still applies. Off: shared programs tune and read but never transmit.',
 
   // ── Settings ▸ Digital (FT8/FT4) ────────────────────────────────────────────────────
   //
@@ -4670,7 +4670,7 @@ export const EN = {
     'Off by default. A gentle “weeks on the air” counter on the Journey board — never a daily streak, never a penalty for a break.',
   'settings.digital.beacon.label': 'Beacon — announce presence (CQ)',
   'settings.digital.beacon.hint':
-    "Off = passive (hunt & pounce): Ham Observer listens and only transmits when you act. On = periodically calls CQ to announce you're on frequency.",
+    "Off = passive (hunt & pounce): SLOCTOP listens and only transmits when you act. On = periodically calls CQ to announce you're on frequency.",
   'settings.digital.harq.label': 'IR-HARQ — combine retransmissions',
   'settings.digital.harq.hint':
     'On (default) = a weak frame that fails is recovered by joint-combining its retransmissions (RV0+RV1+RV2), and unacknowledged QSO overs escalate redundancy. Off = RV0-only (each frame decoded on its own).',
@@ -4729,7 +4729,7 @@ export const EN = {
   'settings.beacons.txPercent.hint.roundRobin':
     '<b>Ignored while Round Robin is active</b> — the rotation decides which intervals transmit. Set the slot to 0 to schedule by percentage again.',
   'settings.beacons.txPercent.hint':
-    'Fraction of intervals to transmit on. 0 = listen only. A beacon that transmits every interval hears nothing, so a minority is the convention — 20–30% is typical. Below 40% Ham Observer also avoids back-to-back transmissions while still hitting the rate you asked for.',
+    'Fraction of intervals to transmit on. 0 = listen only. A beacon that transmits every interval hears nothing, so a minority is the convention — 20–30% is typical. Below 40% SLOCTOP also avoids back-to-back transmissions while still hitting the rate you asked for.',
   'settings.beacons.power.label': 'Transmit power (dBm)',
   'settings.beacons.power.hint':
     '<b>Required, and it has to be real.</b> WSPR reports are published to a public propagation database that other operators draw conclusions from, so a wrong figure corrupts their data as well as yours. The beacon stays silent until this is set. 23 = 200 mW, 30 = 1 W, 37 = 5 W, 43 = 20 W.',
@@ -4754,7 +4754,7 @@ export const EN = {
   'settings.fst4.period.hint':
     'Shared by both tiers. Longer periods hear weaker signals at fewer exchanges per hour. FST4W beacons run at 120/300/900/1800 s; FST4 QSO work is usually 15–60 s. Both stations (or the beacon you are listening for) must be on the same period.',
   'settings.fst4.hint':
-    '<b>FST4</b> is the QSO mode; <b>FST4W</b> is the WSPR-like beacon mode — pick which one on the tier selector. Ham Observer decodes both and transmits neither. Note that FST4W hashed callsigns show as <code><...></code>: the lookup table upstream fills from a file this build does not carry.',
+    '<b>FST4</b> is the QSO mode; <b>FST4W</b> is the WSPR-like beacon mode — pick which one on the tier selector. SLOCTOP decodes both and transmits neither. Note that FST4W hashed callsigns show as <code><...></code>: the lookup table upstream fills from a file this build does not carry.',
 
   // ── Settings ▸ Q65 ──────────────────────────────────────────────────────────────────
   // A…E are the submode names, and the multiplier beside each one is the tone spacing it
@@ -4863,7 +4863,7 @@ export const EN = {
   'settings.cw.keyer.winkeyer': 'WinKeyer — K1EL hardware keyer',
   'settings.cw.keyer.soundcard': 'Soundcard — audio tone through SSB (workaround)',
   'settings.cw.keyer.hint':
-    "How Ham Observer sends CW. <b>CAT</b> uses the rig's internal keyer, but older rigs (e.g. IC-756PRO III) don't support it. <b>Serial keyline</b> toggles DTR/RTS into the rig's KEY jack (rig in CW, rig shapes the signal — the clean N1MM/fldigi method, needs only a keying cable). <b>WinKeyer</b> drives a K1EL.<b>Soundcard</b> keys an audio tone through SSB — a workaround; set drive so ALC reads zero. Also switchable live from the CW cockpit.",
+    "How SLOCTOP sends CW. <b>CAT</b> uses the rig's internal keyer, but older rigs (e.g. IC-756PRO III) don't support it. <b>Serial keyline</b> toggles DTR/RTS into the rig's KEY jack (rig in CW, rig shapes the signal — the clean N1MM/fldigi method, needs only a keying cable). <b>WinKeyer</b> drives a K1EL.<b>Soundcard</b> keys an audio tone through SSB — a workaround; set drive so ALC reads zero. Also switchable live from the CW cockpit.",
   'settings.cw.pitch.label': 'Sidetone pitch (Hz)',
   'settings.cw.pitch.hint':
     'CW tone pitch (300–1200 Hz) — the soundcard keyer tone and the CW scope zero-beat marker.',
@@ -4921,7 +4921,7 @@ export const EN = {
   'settings.rtty.backend.afsk': 'AFSK — soundcard tones through the rig in LSB (default)',
   'settings.rtty.backend.fsk': 'True FSK — serial keyline (DTR/RTS), rig in RTTY mode',
   'settings.rtty.backend.hint':
-    "How Ham Observer transmits RTTY. <b>AFSK</b> plays the two-tone waveform through the same TX audio path as FT8 (soundcard-clocked = jitter-free; set drive so ALC reads just zero). <b>True FSK</b> bit-bangs the rig's FSK input over a serial control line with the rig in RTTY mode — unlocking its narrow RTTY filters (e.g. the FTDX10's) — with PTT on CAT or its own line. Software FSK timing is casual/Field-Day grade; AFSK is the timing-cleanest path.",
+    "How SLOCTOP transmits RTTY. <b>AFSK</b> plays the two-tone waveform through the same TX audio path as FT8 (soundcard-clocked = jitter-free; set drive so ALC reads just zero). <b>True FSK</b> bit-bangs the rig's FSK input over a serial control line with the rig in RTTY mode — unlocking its narrow RTTY filters (e.g. the FTDX10's) — with PTT on CAT or its own line. Software FSK timing is casual/Field-Day grade; AFSK is the timing-cleanest path.",
   'settings.rtty.fskPort.label': 'FSK serial port',
   'settings.rtty.fskPort.placeholder': "{{example}} — e.g. the FTDX10's USB Enhanced COM",
   'settings.rtty.fskPort.hint':
@@ -4929,7 +4929,7 @@ export const EN = {
   'settings.rtty.fskLine.label': 'FSK data line',
   'settings.rtty.fskLine.dtr': 'DTR (the common wiring — RTS stays free for PTT)',
   'settings.rtty.fskLine.hint':
-    'Which control line carries the data bits. PTT must ride its OWN path — CAT PTT or the separate PTT line, never this one; Ham Observer refuses a send if they collide.',
+    'Which control line carries the data bits. PTT must ride its OWN path — CAT PTT or the separate PTT line, never this one; SLOCTOP refuses a send if they collide.',
   'settings.rtty.signal.title': 'Signal',
   'settings.rtty.baud.label': 'Baud rate',
   'settings.rtty.baud.hf': '45.45 — the HF standard',
@@ -4971,7 +4971,7 @@ export const EN = {
   'settings.sstv.txPower.label': 'Transmit power',
   'settings.sstv.txPower.aria': 'SSTV transmit power percent',
   'settings.sstv.txPower.hint':
-    'The drive the SSTV screen starts on, and the level an image is sent at. Leave it blank and Ham Observer never touches your power. SSTV is up to 290 seconds of continuous key-down at full duty, so most operators run it well below their SSB drive. Your Phone power cap still applies on top of this.',
+    'The drive the SSTV screen starts on, and the level an image is sent at. Leave it blank and SLOCTOP never touches your power. SSTV is up to 290 seconds of continuous key-down at full duty, so most operators run it well below their SSB drive. Your Phone power cap still applies on top of this.',
   'settings.sstv.callsignNote':
     'Your callsign is burned into the top-left of every picture you transmit, and there is no switch for it: an SSTV over is one long carrier of picture-only audio, so the picture is the identification ({{rule}}). Send is refused until you have set a callsign in Settings ▸ Station. If a picture already shows your call — a pre-made QSO card — tick “My picture already shows my callsign” in the SSTV screen: that is per-picture on purpose and resets with every new image.',
 
@@ -4983,7 +4983,7 @@ export const EN = {
   'settings.aprs.legend': 'APRS',
   'settings.dv.legend': 'Digital Voice',
   'settings.dv.note':
-    'Software client for DMR, YSF, D-Star and EchoLink — same idea as QSO One: no hotspot and no radio. FT8 stays on Radio ▸ Audio (the QMX). Voice uses the headset devices on this tab so both can run at once. Directory, connect and PTT already work; the vocoder (live audio onto the network) is next.',
+    'Software client for DMR, YSF, D-Star and EchoLink — same idea as QSO One: no hotspot and no radio. FT8 stays on Radio ▸ Audio (the QMX). Voice uses the headset devices on this tab so both can run at once. EchoLink audio is live (GSM over the network). DMR / YSF / D-Star vocoders are next.',
   'settings.dv.dmrId.label': 'DMR ID (CCS7)',
   'settings.dv.dmrId.hint': 'Your radio ID from radioid.net. Required to connect DMR.',
   'settings.dv.dmrNetwork.label': 'DMR network',
@@ -5069,9 +5069,9 @@ export const EN = {
     'How long a station stays on the map after its last packet. Stations start to fade at a third of this. An hour by default: fixed stations often beacon only every ten to thirty minutes, and a shorter window makes the slow ones blink off between their own beacons. 0 keeps every station forever (no fade, no removal — the 2000-station ceiling still applies).',
   'settings.aprs.is.uplink.label': 'Receive-only iGate',
   'settings.aprs.is.uplink.hint.call':
-    'Contribute packets <b>your own antenna hears</b> to APRS-IS, so stations in your area reach the global map through you. Publishes under <b>{{call}}</b>, so it is a separate choice from watching the feed, and it needs the APRS decoder running to have anything to send. Ham Observer never sends the other way: gating the internet back onto the air means transmitting unattended.',
+    'Contribute packets <b>your own antenna hears</b> to APRS-IS, so stations in your area reach the global map through you. Publishes under <b>{{call}}</b>, so it is a separate choice from watching the feed, and it needs the APRS decoder running to have anything to send. SLOCTOP never sends the other way: gating the internet back onto the air means transmitting unattended.',
   'settings.aprs.is.uplink.hint.noCall':
-    'Contribute packets <b>your own antenna hears</b> to APRS-IS, so stations in your area reach the global map through you. Publishes under your callsign, so it is a separate choice from watching the feed, and it needs the APRS decoder running to have anything to send. Ham Observer never sends the other way: gating the internet back onto the air means transmitting unattended.',
+    'Contribute packets <b>your own antenna hears</b> to APRS-IS, so stations in your area reach the global map through you. Publishes under your callsign, so it is a separate choice from watching the feed, and it needs the APRS decoder running to have anything to send. SLOCTOP never sends the other way: gating the internet back onto the air means transmitting unattended.',
 
   // ── Settings ▸ Working Frequencies ──────────────────────────────────────────────────
   // ⚠️ NOT ONE FREQUENCY IS WRITTEN HERE. The stock table, the overrides and the "stock is …"
@@ -5166,7 +5166,7 @@ export const EN = {
     '○ HRD not reachable — {{count}} contact(s) queued, will send when HRD is back',
   'settings.integrations.companionAddr.label': 'Companion UDP address',
   'settings.integrations.companionAddr.hint':
-    'Where Ham Observer listens for WSJT-X, JTDX or MSHV in Companion source mode (those apps send Decode UDP here; MSHV default is the same port, 2237).',
+    'Where SLOCTOP listens for WSJT-X, JTDX or MSHV in Companion source mode (those apps send Decode UDP here; MSHV default is the same port, 2237).',
   'settings.integrations.allTxt.label': 'Write ALL.TXT decode log',
   'settings.integrations.allTxt.hint':
     'WSJT-X-format decode log for GridTracker / loggers to tail. Written only while this is on, and it first appears after the next decode.',
@@ -5243,10 +5243,10 @@ export const EN = {
   'settings.dxkeeper.host.hint': 'Usually 127.0.0.1 — same PC. Leave blank to disable.',
   // `{{port}}` is base + 1, computed and interpolated invariantly.
   'settings.dxkeeper.basePort.hint':
-    "The <em>Base Port</em> from DXKeeper's Network Service panel (default 52000). DXKeeper itself listens on <b>{{port}}</b> — Ham Observer adds the 1 for you.",
+    "The <em>Base Port</em> from DXKeeper's Network Service panel (default 52000). DXKeeper itself listens on <b>{{port}}</b> — SLOCTOP adds the 1 for you.",
   'settings.dxkeeper.uploads.label': 'Let DXKeeper do the uploads',
   'settings.dxkeeper.uploads.hint':
-    'Off by default: Ham Observer already uploads to LoTW / eQSL / ClubLog / QRZ, so turning this on would upload every QSO twice. Note DXKeeper ignores this for Club Log and QRZ if <em>Auto upload</em> is ticked on its own QSL Configuration tab — untick it there.',
+    'Off by default: SLOCTOP already uploads to LoTW / eQSL / ClubLog / QRZ, so turning this on would upload every QSO twice. Note DXKeeper ignores this for Club Log and QRZ if <em>Auto upload</em> is ticked on its own QSL Configuration tab — untick it there.',
 
   // ── Settings ▸ Logging & Connectors ▸ N3FJP ────────────────────────────────────────
   // ⚠️ `N3FJP`, `ACLog`, `Field Day Contest Log` and `Network Status Display` are the club
@@ -5255,7 +5255,7 @@ export const EN = {
   // written. The host/port EXAMPLES are invariant tokens in the panel.
   'settings.n3fjp.legend': 'N3FJP Integration (club master log)',
   'settings.n3fjp.note':
-    "Each FD contact lands in the club's <b>N3FJP Field Day Contest Log</b> the moment you log it — so the whole club's score updates in real time. Run N3FJP on the master computer; point Ham Observer at its IP + port (default 1100).",
+    "Each FD contact lands in the club's <b>N3FJP Field Day Contest Log</b> the moment you log it — so the whole club's score updates in real time. Run N3FJP on the master computer; point SLOCTOP at its IP + port (default 1100).",
   'settings.n3fjp.host.label': 'N3FJP host',
   'settings.n3fjp.host.placeholder': '{{example}} (empty = off)',
   'settings.n3fjp.host.hint':
@@ -5377,18 +5377,18 @@ export const EN = {
   'settings.confirmations.lotw.stationLocation.label': 'LoTW Station Location',
   'settings.confirmations.lotw.stationLocation.placeholder': 'exact TQSL Station Location name',
   'settings.confirmations.lotw.stationLocation.hint':
-    'For <b>uploading</b> to LoTW (the "Upload to LoTW" button in the Logbook). Signing is done by your installed <b>TQSL</b> against this named Station Location — set it up in TQSL first; the name must match exactly. No certificate or password is stored by Ham Observer.',
+    'For <b>uploading</b> to LoTW (the "Upload to LoTW" button in the Logbook). Signing is done by your installed <b>TQSL</b> against this named Station Location — set it up in TQSL first; the name must match exactly. No certificate or password is stored by SLOCTOP.',
   'settings.confirmations.lotw.adifLocation.label': 'Sign from ADIF location (travelers)',
   'settings.confirmations.lotw.adifLocation.aria': 'Sign LoTW uploads from the ADIF location',
   'settings.confirmations.lotw.adifLocation.hint':
-    'Turn on if you set TQSL to <em>"use the location in the ADIF file"</em> and don\'t create named Station Locations (handy if you travel). Ham Observer then stamps your call + grid (STATION_CALLSIGN / MY_GRIDSQUARE) into the upload and omits the <code>-l</code> argument, so TQSL signs from those and the Station Location above isn\'t required. <b>The whole batch is signed from your current grid above</b>, so if you operate from more than one location, upload <em>before</em> you move — otherwise earlier contacts are signed with the new grid.',
+    'Turn on if you set TQSL to <em>"use the location in the ADIF file"</em> and don\'t create named Station Locations (handy if you travel). SLOCTOP then stamps your call + grid (STATION_CALLSIGN / MY_GRIDSQUARE) into the upload and omits the <code>-l</code> argument, so TQSL signs from those and the Station Location above isn\'t required. <b>The whole batch is signed from your current grid above</b>, so if you operate from more than one location, upload <em>before</em> you move — otherwise earlier contacts are signed with the new grid.',
   'settings.confirmations.lotw.tqslPath.label': 'TQSL path (optional)',
   'settings.confirmations.lotw.tqslPath.placeholder': 'auto-detect (leave blank)',
   'settings.confirmations.lotw.tqslPath.hint':
     'Only if TQSL is installed somewhere non-standard; otherwise leave blank to auto-detect.',
   'settings.confirmations.lotw.autoUpload.label': 'Upload to LoTW automatically',
   'settings.confirmations.lotw.autoUpload.hint':
-    "Every few hours, Ham Observer hands your un-uploaded contacts to TQSL in one batch and TQSL signs and sends them — the same thing the Logbook's <b>Upload to LoTW</b> button does, on a timer. Needs TQSL installed and the Station Location above. If a batch is refused, this stops and waits for you rather than retrying; save any LoTW setting to start it again.",
+    "Every few hours, SLOCTOP hands your un-uploaded contacts to TQSL in one batch and TQSL signs and sends them — the same thing the Logbook's <b>Upload to LoTW</b> button does, on a timer. Needs TQSL installed and the Station Location above. If a batch is refused, this stops and waits for you rather than retrying; save any LoTW setting to start it again.",
   // A whole sentence, not a clause: it says why the switch above is dead, and it is only ever
   // shown while it is. Same for the run stamp — one sentence per state, never a glued ending.
   'settings.confirmations.lotw.autoUpload.blocked':
@@ -5487,7 +5487,7 @@ export const EN = {
   'settings.confirmations.repeaterbook.token.forget.title':
     'Remove the stored RepeaterBook token from the system keychain',
   'settings.confirmations.repeaterbook.token.hint':
-    "Optional. Without a token the <b>Program</b> section uses the open hearham.com directory. Add a personal token (from your RepeaterBook account's <b>API Apps</b> page) to pull from RepeaterBook.com under your own account instead. Stored in the OS keychain. Shared RepeaterBook access for every Ham Observer user is pending RepeaterBook's approval; if RepeaterBook is unreachable, Program falls back to hearham.com.",
+    "Optional. Without a token the <b>Program</b> section uses the open hearham.com directory. Add a personal token (from your RepeaterBook account's <b>API Apps</b> page) to pull from RepeaterBook.com under your own account instead. Stored in the OS keychain. Shared RepeaterBook access for every SLOCTOP user is pending RepeaterBook's approval; if RepeaterBook is unreachable, Program falls back to hearham.com.",
 
   'settings.confirmations.cloudlog.note':
     'Auto-forward each logged QSO to your self-hosted <b>Cloudlog</b> or <b>Wavelog</b> logbook (HTTP). The API key is a per-instance token for your own server — enter it, your station-profile id, and turn on the toggle.',
@@ -5514,10 +5514,10 @@ export const EN = {
   'settings.workspace.legend': 'Workspace',
   'settings.workspace.language.label': 'Language',
   'settings.workspace.language.hint':
-    'The language Ham Observer writes in. Frequencies, signal reports, callsigns, grid squares, band and mode names are never translated or reformatted — a dial reads the same in every language.',
+    'The language SLOCTOP writes in. Frequencies, signal reports, callsigns, grid squares, band and mode names are never translated or reformatted — a dial reads the same in every language.',
   'settings.workspace.theme.label': 'Theme',
   'settings.workspace.theme.hint':
-    'Ham is black and red (the shack look). Light reads best outdoors in daylight; the top bar’s Field chip boosts contrast and size in whichever theme you use.',
+    'Ham is black and red. Olive matches the logo (green and orange). Light reads best outdoors in daylight; the top bar’s Field chip boosts contrast and size in whichever theme you use.',
   'settings.workspace.waterfallCallsigns.label': 'Waterfall callsigns',
   'settings.workspace.waterfallCallsigns.aria': 'Waterfall callsign overlay',
   'settings.workspace.waterfallCallsigns.hover': 'Hover',
@@ -5591,7 +5591,7 @@ export const EN = {
   // states — a translator leaves all three exactly as they are.
   'settings.accessibility.legend': 'Accessibility & eyes-free',
   'settings.accessibility.note':
-    'Speech and sound cues for operating by ear (screen-reader users, or anyone who wants audible feedback). The keyboard and screen-reader labels throughout Ham Observer are always on — these settings only control what comes out of the speakers.',
+    'Speech and sound cues for operating by ear (screen-reader users, or anyone who wants audible feedback). The keyboard and screen-reader labels throughout SLOCTOP are always on — these settings only control what comes out of the speakers.',
   'settings.accessibility.announce.label': 'Announce decodes (screen reader)',
   'settings.accessibility.announce.off': 'Off',
   'settings.accessibility.announce.needed': 'Needed only (calling you / new / watched)',
@@ -5667,7 +5667,7 @@ export const EN = {
     'Rotator control appears here once you pick a rotator model and port in Settings ▸ Radio ▸ Rotator.',
   'connect.pane.scope.basic':
     "A live spectrum of the active radio's passband — band noise and signals at a glance.",
-  'connect.pane.scope.idle': "Flat — the radio's audio isn't reaching Ham Observer right now.",
+  'connect.pane.scope.idle': "Flat — the radio's audio isn't reaching SLOCTOP right now.",
   'connect.pane.contests.basic': 'Upcoming HF/VHF contests (WA7BNM) appear here once online.',
 
   // Where a snapshot came from. The words are the chip; the freshness is a number.
@@ -6144,10 +6144,10 @@ export const EN = {
   // "listening …" clause is a statement about where we are listening, not a tail.
   'operate.header.source.aria': 'Signal source',
   'operate.header.source.title':
-    'Where decodes come from — active: {{active}}. Native = Ham Observer decodes local audio; Companion = ride an upstream WSJT-X/JTDX/MSHV decode stream over UDP {{addr}}.',
+    'Where decodes come from — active: {{active}}. Native = SLOCTOP decodes local audio; Companion = ride an upstream WSJT-X/JTDX/MSHV decode stream over UDP {{addr}}.',
   'operate.header.source.title.listening':
-    'Where decodes come from — active: {{active}} · listening {{addr}}. Native = Ham Observer decodes local audio; Companion = ride an upstream WSJT-X/JTDX/MSHV decode stream over UDP {{addr}}.',
-  'operate.header.source.native.title': 'Native engine — Ham Observer decodes local audio',
+    'Where decodes come from — active: {{active}} · listening {{addr}}. Native = SLOCTOP decodes local audio; Companion = ride an upstream WSJT-X/JTDX/MSHV decode stream over UDP {{addr}}.',
+  'operate.header.source.native.title': 'Native engine — SLOCTOP decodes local audio',
   'operate.header.source.companion.title':
     'Companion — ride an existing WSJT-X / JTDX / MSHV decode stream over UDP {{addr}}',
 
@@ -6219,7 +6219,7 @@ export const EN = {
   //
   // Why a mode cannot run a QSO: one sentence each, shown on every control it disables.
   'operate.strip.rxOnly.why':
-    'This mode is receive-only in Ham Observer — it decodes but does not transmit',
+    'This mode is receive-only in SLOCTOP — it decodes but does not transmit',
   'operate.strip.beacon.why':
     'This is a beacon mode — it transmits your callsign, grid and power on a schedule. There is no QSO sequence. Set the transmit % and power in Settings ▸ Beacons (WSPR & FST4W).',
 
@@ -6240,10 +6240,10 @@ export const EN = {
   'operate.strip.state.txOff': '■ TX off',
 
   // The rig moved under us. `{{rigMode}}` is what the radio reports and `{{mode}}` what
-  // Ham Observer commanded — both mode names, and both data.
+  // SLOCTOP commanded — both mode names, and both data.
   'operate.strip.rigDiverge.label': 'rig: {{mode}}',
   'operate.strip.rigDiverge.title':
-    'Your rig is on {{rigMode}}, but Ham Observer has {{mode}}. Something moved it at the radio (SmartSDR, another program, or the mode knob). Transmit and logging use {{mode}} — set the radio to match, or re-pick the band here.',
+    'Your rig is on {{rigMode}}, but SLOCTOP has {{mode}}. Something moved it at the radio (SmartSDR, another program, or the mode knob). Transmit and logging use {{mode}} — set the radio to match, or re-pick the band here.',
   'operate.strip.narrowFilter.label': 'filter {{hz}} Hz',
   'operate.strip.narrowFilter.title':
     "The radio's receive filter is {{hz}} Hz — far narrower than an FT8/FT4 window. Signals outside it are not reaching the decoder at all. Widen the filter at the radio (2.4-3 kHz is normal).",
@@ -6628,14 +6628,14 @@ export const EN = {
   'psk.drive.text':
     "Keep the rig's ALC near zero — an overdriven PSK31 signal splatters (IMD). Lower TX audio until the ALC meter barely moves.",
   'psk.drive.title':
-    "PSK31 is an amplitude-shaped mode: if the rig's ALC is compressing, the signal splatters into the neighbors (IMD). Ham Observer keys at a modest drive by default — set TX audio / power so the rig's ALC meter barely moves.",
+    "PSK31 is an amplitude-shaped mode: if the rig's ALC is compressing, the signal splatters into the neighbors (IMD). SLOCTOP keys at a modest drive by default — set TX audio / power so the rig's ALC meter barely moves.",
 
   // ── SSTV ▸ what the file picker refuses, and why ────────────────────────────────────
   // Positive identification only: an unrecognised header falls through to the decoder, so
   // there is no "unknown format" entry here. The iPhone path names Apple's own menu items —
   // a locale should use the ones that OS actually shows.
   'sstv.refuse.heic':
-    "iPhone HEIC photos can't be read here — Ham Observer has no HEVC decoder. On the iPhone: Settings → Camera → Formats → Most Compatible (new photos are JPEG), or Settings → Photos → Transfer to Mac or PC → Automatic (converts on send). Then re-send this picture.",
+    "iPhone HEIC photos can't be read here — SLOCTOP has no HEVC decoder. On the iPhone: Settings → Camera → Formats → Most Compatible (new photos are JPEG), or Settings → Photos → Transfer to Mac or PC → Automatic (converts on send). Then re-send this picture.",
   'sstv.refuse.avif':
     'That is an AVIF file. SSTV sends JPEG, PNG, WebP, BMP or GIF — export or save-as one of those.',
   'sstv.refuse.tiff':
@@ -6777,9 +6777,9 @@ export const EN = {
   'sstv.tx.notice.exactFit': 'Already {{w}}×{{h}} — sent pixel for pixel, no crop needed.',
   'sstv.tx.notice.gif': 'Sending the first frame — SSTV transmits one still picture.',
   // `{{magic}}` is the file's first four bytes as hex — naming what it really starts with.
-  'sstv.tx.notice.notImage': "That file isn't an image Ham Observer can read (it starts with {{magic}}).",
+  'sstv.tx.notice.notImage': "That file isn't an image SLOCTOP can read (it starts with {{magic}}).",
   'sstv.tx.notice.damaged':
-    "That image is damaged and only decoded partly — Ham Observer won't transmit half a picture. Try re-exporting it.",
+    "That image is damaged and only decoded partly — SLOCTOP won't transmit half a picture. Try re-exporting it.",
   'sstv.tx.notice.tooLarge':
     "That's a {{w}}×{{h}} image ({{mp}} megapixels) — too large to work with. Export a smaller copy; anything over about 4000 px wide is already far more than SSTV can send.",
   'sstv.tx.pixels.failed': 'Could not read the image pixels',
@@ -6884,11 +6884,11 @@ export const EN = {
   // routed and the drive over ALC, so it is operating information, not chrome.
   'cw.keyer.cat.title': 'CAT keyer — the rig generates CW (rig in CW). Zero extra hardware.',
   'cw.keyer.serial.title':
-    "Serial keyline — Ham Observer toggles DTR/RTS into the rig's KEY jack (rig in CW, rig shapes the signal). The clean N1MM/fldigi method for rigs without CAT CW. Set the keyline port + line in Settings ▸ CW.",
+    "Serial keyline — SLOCTOP toggles DTR/RTS into the rig's KEY jack (rig in CW, rig shapes the signal). The clean N1MM/fldigi method for rigs without CAT CW. Set the keyline port + line in Settings ▸ CW.",
   'cw.keyer.winkeyer.title':
     'K1EL WinKeyer — hardware keyer over serial (rig in CW). Set its port in Settings ▸ CW.',
   'cw.keyer.soundcard.title':
-    "Soundcard keyer — a keyed audio tone through SSB (rig in USB). A workaround: works ONLY if Ham Observer's audio output is routed to the rig (like FT8) AND PTT works, and you must keep drive below ALC. WinKeyer or the serial keyline are the clean options.",
+    "Soundcard keyer — a keyed audio tone through SSB (rig in USB). A workaround: works ONLY if SLOCTOP's audio output is routed to the rig (like FT8) AND PTT works, and you must keep drive below ALC. WinKeyer or the serial keyline are the clean options.",
   'cw.pitch.label': 'Pitch',
   'cw.pitch.aria': 'CW pitch (Hz)',
   'cw.pitch.title': "Sidetone / zero-beat pitch (Hz) — the scope's dashed marker",
@@ -7236,9 +7236,9 @@ export const EN = {
   // words a translator replaces.
 
   // ── The shell: loading, window title, the rails, the crash escape ───────────────────
-  'shell.loading': 'Connecting to Ham Observer…',
-  // `Ham Observer 2` is the 2.0 product name — distinct from 1.7 in the taskbar.
-  'shell.windowTitle': '{{section}} — Ham Observer 2',
+  'shell.loading': 'Connecting to SLOCTOP…',
+  // `SLOCTOP` is the 2.0 product name — distinct from 1.7 in the taskbar.
+  'shell.windowTitle': '{{section}} — SLOCTOP',
   // Screen-reader announcement of the radio's transmit state. Not a control: the TX controls
   // themselves live in the cockpits and move with them.
   'shell.tx.announce.on': 'Transmitting',
@@ -7428,9 +7428,12 @@ export const EN = {
   'dv.ptt.failed': 'PTT failed',
   'dv.stop': 'Stop TX',
   'dv.link.idle': 'Idle — pick a destination and Connect',
+  'dv.link.connecting': 'Connecting — waiting for UDP…',
   'dv.link.linked': 'Linked · {{dest}}',
   'dv.note.idle':
     'QSO One-style software client: pick a destination, connect, then hold PTT (or Space). No hotspot.',
+  'dv.note.connecting':
+    'Directory is TCP. Voice is UDP 5198/5199 — waiting for the node to answer. This can take a few seconds.',
   'dv.heard.title': 'Recently heard',
   'dv.heard.empty': 'Nobody heard yet this session.',
   'dv.need.dmrId': 'Set your DMR ID before connecting.',
@@ -7438,6 +7441,12 @@ export const EN = {
   'dv.audio.in': 'Headset mic · {{device}}',
   'dv.audio.out': 'Headset speakers · {{device}}',
   'dv.audio.hint': 'FT8 keeps Radio ▸ Audio (the QMX). Pick a headset on the Voice settings tab.',
+  'dv.meter.aria': 'Digital-voice receive and transmit levels',
+  'dv.meter.rx': 'Receive',
+  'dv.meter.tx': 'Transmit',
+  'dv.meter.rx.title': 'Receive audio from the network',
+  'dv.meter.tx.title': 'Microphone level — talk and this bar should move, even before PTT',
+  'dv.meter.udp': '{{n}} UDP packets from the node',
 
   // ── The Now-Bar ─────────────────────────────────────────────────────────────────────
   // Three chips answering the three questions an operator actually asks, plus the connector
@@ -7563,7 +7572,9 @@ export const EN = {
   'theme.dark.label': 'Dark',
   'theme.dark.title': 'Dark (shack)',
   'theme.ham.label': 'Ham',
-  'theme.ham.title': 'Ham Observer (black and red)',
+  'theme.ham.title': 'SLOCTOP (black and red)',
+  'theme.olive.label': 'Olive',
+  'theme.olive.title': 'SLOCTOP (green and orange)',
 
   // ── The waterfall palette picker ────────────────────────────────────────────────────
   // Two wordings, and the difference is load-bearing: an UNSCOPED picker drives the master
@@ -7848,7 +7859,7 @@ export const EN = {
     'FST4W — LF/MF beacons. Transmits on a schedule; set the transmit % and power in Settings ▸ Beacons (WSPR & FST4W). Hashed calls show as <...>',
   // The same statement the Operate strip makes about a receive-only tier — deliberately its own
   // entry, because neither surface owns the other's wording.
-  'topbar.rxOnly.why': 'This mode is receive-only in Ham Observer — it decodes but does not transmit',
+  'topbar.rxOnly.why': 'This mode is receive-only in SLOCTOP — it decodes but does not transmit',
 
   'topbar.help.label': 'Help',
   'topbar.field.label': 'Field',
@@ -7861,7 +7872,7 @@ export const EN = {
   // `{{rig}}` and `{{believed}}` are mode names, straight through.
   'topbar.rigMode.chip': 'rig: {{mode}}',
   'topbar.rigMode.title':
-    "Your rig is on {{rig}}, but Ham Observer has {{believed}}. Turn the rig's mode knob (or pick the band in an operating cockpit) to match.",
+    "Your rig is on {{rig}}, but SLOCTOP has {{believed}}. Turn the rig's mode knob (or pick the band in an operating cockpit) to match.",
   'topbar.rxLevel.label': 'RX audio level',
   'topbar.rxLevel.title': 'RX audio level (aim ~30 dB, like WSJT-X)',
   'topbar.recording.title': 'Recording this QSO to a WAV — click to stop',

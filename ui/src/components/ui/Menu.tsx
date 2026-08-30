@@ -1,4 +1,4 @@
-// Radix DropdownMenu styled with Nexus tokens — context/overflow menus (e.g.
+// Radix DropdownMenu styled with SLOCTOP tokens — context/overflow menus (e.g.
 // per-row actions on decodes/roster in P2). Accessible roving focus for free.
 import * as RM from '@radix-ui/react-dropdown-menu'
 import type { ReactNode } from 'react'

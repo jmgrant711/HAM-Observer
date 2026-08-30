@@ -1,4 +1,4 @@
-# Nexus 1.0.2 — a transmit-safety fix, FT-mode compound callsigns, and a rebuilt CAT rate table
+# SLOCTOP 1.0.2 — a transmit-safety fix, FT-mode compound callsigns, and a rebuilt CAT rate table
 
 *2026-08-07*
 
@@ -15,7 +15,7 @@ serial interface, and the FT-mode work fixes QSOs that could never complete at a
 **Connecting to a serial rig could put it straight into transmit, and hold it there.**
 Opening the port left RTS asserted for the whole session. On an interface wired to key
 from RTS — a great many homebrew and commercial cables — that is the radio keyed the
-moment Nexus connects, with nothing on screen saying so. Nexus now lowers the line it
+moment SLOCTOP connects, with nothing on screen saying so. SLOCTOP now lowers the line it
 does *not* key with, and keeps holding the one it does, so PTT still works normally
 whichever line you use.
 
@@ -28,7 +28,7 @@ If you have ever seen a rig key on connect and blamed the cable, this was probab
 If your call has a `/P` or `/R` on it, or you chase stations whose calls do, this
 release changes what goes on the air.
 
-**A `/P` or `/R` station now sends its grid and exchanges signal reports.** Nexus was
+**A `/P` or `/R` station now sends its grid and exchanges signal reports.** SLOCTOP was
 treating any callsign containing a slash as one the protocol cannot carry, and dropping
 it onto the message type that has room for neither a locator nor a number. `/P` and
 `/R` are the *only* two suffixes the 77-bit protocol carries natively — they ride in
@@ -83,7 +83,7 @@ carries only what the rig's own driver declares: 22 radios that have exactly one
 rate. Every other radio keeps whatever you set.
 
 **The IC-725, IC-726, IC-728 and IC-729 are in the rig list.** From a field report: an
-IC-728 owner could not find his radio, picked the nearest-looking Icom, and Nexus drove
+IC-728 owner could not find his radio, picked the nearest-looking Icom, and SLOCTOP drove
 a 1990s rig with a modern radio's CI-V address — every read timed out forever while
 WSJT-X worked on the same cable at the same 1,200 baud.
 **If you substituted a different model to get going, re-pick your radio.**

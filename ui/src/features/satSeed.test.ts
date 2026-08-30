@@ -346,8 +346,8 @@ describe('seedSatFavorites — once, ever', () => {
     // toggle ever writes it, so an empty array is a list that was emptied on
     // purpose. Reading only the NORAD map re-stars ten birds for every one of
     // them.
-    localStorage.setItem('nexus.sats.chasing', '[]')
-    expect(localStorage.getItem('nexus.sats.chasingNorad')).toBeNull()
+    localStorage.setItem('sloctop.sats.chasing', '[]')
+    expect(localStorage.getItem('sloctop.sats.chasingNorad')).toBeNull()
     expect(seedSatFavorites(good(), true)).toBeNull()
     expect(satChasingSet().size).toBe(0)
     expect(satSeedRecord()).toBeNull()
@@ -381,7 +381,7 @@ describe('the seed notice', () => {
   })
 
   it('a corrupt marker reads as "never seeded" and never throws', () => {
-    localStorage.setItem('nexus.sats.seeded', '{not json')
+    localStorage.setItem('sloctop.sats.seeded', '{not json')
     expect(satSeedRecord()).toBeNull()
     expect(satSeedNoticeOpen()).toBe(false)
   })

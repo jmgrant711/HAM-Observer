@@ -39,7 +39,7 @@ pub fn rig_models() -> Vec<(u32, &'static str)> {
         (3078, "Icom IC-7610"),
         (3081, "Icom IC-9700"),
         // IC-7760 (split control-head/RF-deck flagship). Verified index 92 in the bundled
-        // Hamlib 4.7.1 riglist.h → model 3092. Driven via Hamlib rigctld, NOT Nexus's native
+        // Hamlib 4.7.1 riglist.h → model 3092. Driven via Hamlib rigctld, NOT SLOCTOP's native
         // CI-V/scope path (that stays limited to the hardware-verified 7300-family): the 7760
         // is typically LAN-connected, which uses Hamlib anyway, and its scope stream is
         // unverified. Adding it here is what makes CAT work — before, the 7760 was absent from
@@ -54,7 +54,7 @@ pub fn rig_models() -> Vec<(u32, &'static str)> {
         (3013, "Icom IC-718"),
         // The IC-725/726/728/729 family. Added 2026-08-06 from a field report: an operator
         // with an IC-728 could not find it in either tier, picked "Icom IC-705 (3085)" as the
-        // nearest-looking Icom, and Nexus drove his 1990s rig with the IC-705's CI-V address
+        // nearest-looking Icom, and SLOCTOP drove his 1990s rig with the IC-705's CI-V address
         // and command set — every read timed out, forever, while WSJT-X (which has the model)
         // worked on the same cable. Selecting 3085 also exposed and armed Native Icom CI-V,
         // a 115200-baud scope path, on a radio running at 1200. A missing catalog row is not a
@@ -370,14 +370,14 @@ pub fn program_from_banner(banner: &str) -> Option<(&'static str, u32)> {
 /// [`native_spectrum_kind`]) means the universal audio-FFT scope is the only option.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SpectrumKind {
-    /// Icom CI-V spectrum scope (command `0x27`) — requires Nexus to own the serial CI-V
+    /// Icom CI-V spectrum scope (command `0x27`) — requires SLOCTOP to own the serial CI-V
     /// port natively. Carries the rig's default CI-V bus address.
     IcomCiv { civ_addr: u8 },
     /// FlexRadio SmartSDR panadapter over VITA-49 UDP (the `sub pan` / `display pan` stream).
     FlexVita,
 }
 
-/// Map a curated Hamlib model number to the Icom rig whose native CI-V scope Nexus supports.
+/// Map a curated Hamlib model number to the Icom rig whose native CI-V scope SLOCTOP supports.
 /// Only the 7300-family radios that actually expose the `0x27` scope stream are listed.
 pub(crate) fn icom_scope_model(model: u32) -> Option<crate::civ::commands::IcomModel> {
     use crate::civ::commands::IcomModel::*;
@@ -601,7 +601,7 @@ pub fn native_spectrum_kind(model: u32, rig_conn: &str) -> Option<SpectrumKind> 
     }
 }
 
-/// Which SmartSDR **slice** a Flex CAT address drives — i.e. the slice Nexus is actually operating.
+/// Which SmartSDR **slice** a Flex CAT address drives — i.e. the slice SLOCTOP is actually operating.
 ///
 /// SmartSDR CAT serves slice A on its default TCP port **5002**, and the other slices on **60001**
 /// (B), **60002** (C), **60003** (D) — the mapping the catalog comment on model 2036 records, and
@@ -612,7 +612,7 @@ pub fn native_spectrum_kind(model: u32, rig_conn: &str) -> Option<SpectrumKind> 
 /// multi-client radio — while CAT stayed pinned to whichever slice the operator's address names.
 /// Nothing reconciled them, so the decoders could be listening to slice B while the dial, the
 /// waterfall and every logged frequency came from slice A, with no indication anywhere. The CAT
-/// port is the one thing that says which slice Nexus is *operating*, so it is what the audio
+/// port is the one thing that says which slice SLOCTOP is *operating*, so it is what the audio
 /// follows.
 ///
 /// `None` for a serial CAT link, an empty address, or a port outside that set (a custom SmartSDR
@@ -622,7 +622,7 @@ pub fn native_spectrum_kind(model: u32, rig_conn: &str) -> Option<SpectrumKind> 
 /// NEEDS-BENCH: whether the operator's SmartSDR CAT port is itself configured to follow the active
 /// slice (SmartSDR CAT can be set up either way) — that is a PC-side configuration this tree
 /// cannot read. RECIPE: with two slices open, move focus in SmartSDR and watch whether the dial
-/// Nexus reads through CAT changes with it; if it does, this mapping needs a "follows focus" case.
+/// SLOCTOP reads through CAT changes with it; if it does, this mapping needs a "follows focus" case.
 pub fn flex_slice_for_cat_addr(rig_addr: &str) -> Option<u32> {
     let port: u16 = rig_addr.trim().rsplit_once(':')?.1.trim().parse().ok()?;
     match port {
@@ -639,7 +639,7 @@ mod tests {
     use super::*;
     use std::collections::HashSet;
 
-    /// The CAT port names the slice Nexus operates (audit #1014/#1026).
+    /// The CAT port names the slice SLOCTOP operates (audit #1014/#1026).
     #[test]
     fn a_smartsdr_cat_port_maps_to_its_slice() {
         assert_eq!(flex_slice_for_cat_addr("127.0.0.1:5002"), Some(0)); // A
@@ -681,7 +681,7 @@ mod tests {
     /// crate boundary.
     ///
     /// `tempo_app::settings::MAIN_SUB_SAT_RIGS` lists the four Icoms whose satellite
-    /// mode fixes TX on Sub. Only some of them can reach Nexus's OWN CI-V daemon,
+    /// mode fixes TX on Sub. Only some of them can reach SLOCTOP's OWN CI-V daemon,
     /// because `native_civ_addr` gates on [`icom_scope_model`] — a table built for
     /// the `0x27` spectrum scope, not for satellites. `NATIVE_CIV_SAT_RIGS` is
     /// tempo-app's copy of that intersection, and `Engine::sat_split_tx_vfo` decides
@@ -927,7 +927,7 @@ mod tests {
     }
 
     /// THE FIELD REPORT (2026-08). A Hermes Lite 2 owner running Thetis could not make CAT
-    /// work in Nexus while it worked in WSJT-X. The catalog named no program an SDR operator
+    /// work in SLOCTOP while it worked in WSJT-X. The catalog named no program an SDR operator
     /// launches — only hardware — so the hunt for "Hermes Lite 2" found nothing and ended on
     /// the FLEX-6xxx profile, which does connect and then drives Thetis with the FLEX-6000
     /// command set (see `only_a_real_flexradio_gets_the_vita_panadapter` and the message in

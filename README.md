@@ -1,28 +1,21 @@
 # SLOCTOP
 
 **SLOCTOP** is a Windows amateur-radio app maintained by W9FST
-([@jmgrant711](https://github.com/jmgrant711)). It is a fork of
-[Nexus](https://github.com/kd9taw/Nexus) by KD9TAW and remains **GPLv3**
+([@jmgrant711](https://github.com/jmgrant711)). It is a GPLv3 fork of
+[Nexus](https://github.com/kd9taw/Nexus) by KD9TAW
 (see `COPYING` and `NOTICE`).
 
 ## Testers — install this
 
-Do **not** send or copy `HamObserver2.exe` by itself. It will not run without the
+Do **not** send or copy `SLOCTOP.exe` by itself. It will not run without the
 bundled Hamlib and MinGW DLLs. Download the Windows installer from **Releases**:
 
 **https://github.com/jmgrant711/SLOCTOP/releases/latest**
 
-Current build: **Ham Observer 2.0.1** (`Ham Observer 2_2.0.1_x64-setup.exe`) on the `v2` branch.
+Current build: **SLOCTOP 2.1.0** (`SLOCTOP_2.1.0_x64-setup.exe`).
 
-Installs **beside** 1.7 — it does not replace it. You get two Start Menu entries:
-**Ham Observer** (1.7.x on `main`) and **Ham Observer 2** (this line). Do not
-point both at the same CAT COM port.
-
-The 1.7.x tester line (QMX / FT8) stays on `main`:
-**https://github.com/jmgrant711/HAM-Observer/releases/tag/1.7.15**
-
-This v2 line adds digital voice. 64-bit Windows. WebView2 is already on Windows 11;
-Windows 10 may prompt to install it.
+64-bit Windows. WebView2 is already on Windows 11; Windows 10 may prompt to
+install it.
 
 Windows SmartScreen may say “Unknown publisher” because the installer is not
 code-signed. Choose **More info → Run anyway**.
@@ -30,31 +23,29 @@ code-signed. Choose **More info → Run anyway**.
 Close WSJT-X, JTAlert, or anything else using the radio’s COM port before you
 connect CAT.
 
-### This fork (vs upstream Nexus)
+### This fork
 
 - QMX+ CAT: DIGI-U is USB-side digital (transmit **and** FT8 decode). Auto no
   longer shows a false `rig: PKTLSB` mismatch on a working DIGI USB panel.
 - US state / Canadian province next to the callsign on Band Activity **and** on
   the Stations list.
-- Ham Observer name and logo.
+- SLOCTOP name and logo.
 - AI CW decoder (DeepCW model bundled in the installer).
-
-Linux / macOS / Raspberry Pi installers and the operator manual still live with
-upstream Nexus: [kd9taw/Nexus](https://github.com/kd9taw/Nexus).
+- EchoLink digital-voice audio (2.1.0).
 
 ---
 
-# Nexus (upstream)
+# SLOCTOP (upstream)
 
 <div align="center">
 
-<img src="docs/img/nexus-banner.jpg" alt="Nexus — the all-mode amateur radio operations center" width="840" />
+<img src="docs/img/nexus-banner.jpg" alt="SLOCTOP — the all-mode amateur radio operations center" width="840" />
 
 **One app from antenna to award. Eleven modes, real rig control, APRS, propagation, DX chasing, and a logbook that computes your awards offline.**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](COPYING)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Raspberry%20Pi-0078D6)
-[![Release](https://img.shields.io/github/v/release/kd9taw/Nexus?label=release)](https://github.com/kd9taw/Nexus/releases/latest)
+[![Release](https://img.shields.io/github/v/release/kd9taw/SLOCTOP?label=release)](https://github.com/kd9taw/Nexus/releases/latest)
 [![Downloads](https://img.shields.io/sourceforge/dt/nexus-ham-radio?label=downloads)](https://sourceforge.net/projects/nexus-ham-radio/files/)
 ![Status](https://img.shields.io/badge/status-1.0-brightgreen)
 
@@ -68,7 +59,7 @@ upstream Nexus: [kd9taw/Nexus](https://github.com/kd9taw/Nexus).
 
 ---
 
-**Nexus** is a free, GPLv3, all-mode amateur radio operations center for the desktop. It puts a
+**SLOCTOP** is a free, GPLv3, all-mode amateur radio operations center for the desktop. It puts a
 WSJT-X-parity **FT8/FT4** cockpit, seven more WSJT-X modes that **transmit as well as receive**,
 **RTTY**, **SSTV**, **APRS** with a live symbol map and an iGate, a **CW** keying station with an
 **AI decoder** (DeepCW model by e04), an **SSB phone** cockpit with a real RF panadapter, a live
@@ -81,7 +72,7 @@ treats **WSJT-X as the golden standard** for FT8/FT4 behavior. The auto-sequence
 decode cadence, split handling, Hound mode, and the UDP ecosystem protocol all match stock, so your
 WSJT-X muscle memory works unchanged inside a UI built this decade.
 
-## Why Nexus
+## Why SLOCTOP
 
 - **🎛️ All-mode, one app.** Digital, CW, and phone cockpits share one rig, one CAT layer, one
   logbook, and one needs engine. Entering a cockpit sets the rig up for it automatically: a DATA
@@ -90,11 +81,11 @@ WSJT-X muscle memory works unchanged inside a UI built this decade.
 - **📡 WSJT-X operational parity in a modern shell.** The FT8/FT4 core replicates the stock behavior
   the whole ecosystem depends on: the QSO sequencer state table, the early decode pass at 11.8 s,
   Split Operation (Rig / Fake It), Hound mode, directed CQ, the Tx1–Tx6 panel, the F-key shortcuts,
-  and the full WSJT-X UDP protocol, so JTAlert, GridTracker, and loggers see Nexus as a WSJT-X. A
+  and the full WSJT-X UDP protocol, so JTAlert, GridTracker, and loggers see SLOCTOP as a WSJT-X. A
   **Classic ↔ Roster** toggle gives you the stock layout or a modern sortable call roster.
 - **📻 Every mode transmits, each with its own rhythm.** FT8, FT4, **Q65, FST4, FST4W, MSK144, JT65
   and WSPR**, plus the two Tempo tiers. Every waveform was verified by generating a transmission in
-  Nexus and having **stock WSJT-X decode it**, rather than by testing Nexus against its own decoder,
+  SLOCTOP and having **stock WSJT-X decode it**, rather than by testing SLOCTOP against its own decoder,
   since both halves come from the same vendored source and a shared misreading would pass unnoticed.
   Q65 was additionally matched sample-for-sample against WSJT-X's own generator at 0.9985
   correlation. Each mode keeps its own operating discipline: MSK144 waits twelve transmit periods
@@ -135,18 +126,18 @@ WSJT-X muscle memory works unchanged inside a UI built this decade.
   callsigns that come through from anywhere, and read-only access that needs no passcode. It doubles
   as a diagnostic: internet stations arriving while your RF chip stays silent tells you the fault is
   in the radio chain rather than the app. You can also run a **receive-only iGate** and contribute
-  what your own antenna hears to the global map. Nexus honours every rule the network asks of an
+  what your own antenna hears to the global map. SLOCTOP honours every rule the network asks of an
   iGate (never re-gates an internet packet, respects `NOGATE` and `RFONLY`, suppresses duplicates,
   caps its own upload rate) and **never gates the other way**, because that direction means a radio
   keying up unattended.
 - **🎚️ Real rig control, not just CAT.** On a native-CI-V Icom (IC-7300 / 7610 / 9700 / 705 / 905)
-  Nexus drives the radio directly and streams the rig's **own spectrum scope** into the cockpit as a
+  SLOCTOP drives the radio directly and streams the rig's **own spectrum scope** into the cockpit as a
   real RF panadapter, alongside AGC speed, noise reduction and blanker, notch, filter width, mic
   gain, and SWR / ALC / power / compression meters on the rig's own calibration curves. FlexRadio
   streams the SmartSDR panadapter and DAX audio over the network (VITA-49), which keeps working
   under Remote Desktop where the DAX sound devices are invisible. Every other rig runs through
   bundled Hamlib and still gets click-to-tune and drag-a-passband on the audio scope.
-- **🔧 Rig control that recovers by itself.** Nexus stops polling a radio that has stopped
+- **🔧 Rig control that recovers by itself.** SLOCTOP stops polling a radio that has stopped
   answering, which is right, but that state used to be permanent: any hiccup cost you rig control
   until you restarted the app. It now retries quietly, backing off to about once every thirty
   seconds, and picks the radio back up within a couple of seconds of it answering again. It also
@@ -164,11 +155,11 @@ WSJT-X muscle memory works unchanged inside a UI built this decade.
   cockpit, and prefills the log, with split offsets parsed from cluster comments. A packed
   **callsign→state index** built from the FCC license file resolves NEW STATE on CW, SSB and cluster
   spots that carry no grid at all.
-- **⚡ Pounce.** Working a rare station is a race, and once the pileup builds you have lost it. Nexus
+- **⚡ Pounce.** Working a rare station is a race, and once the pileup builds you have lost it. SLOCTOP
   scores every skimmer and cluster spot as it arrives and, when something you actually need turns
-  up, plays a distinct tone whether or not Nexus is the focused window, raises a desktop
+  up, plays a distinct tone whether or not SLOCTOP is the focused window, raises a desktop
   notification, and shows a banner with the call, the entity and the frequency. One click works it.
-  **Nexus never touches the radio on its own for this.** It tells you, and you decide. Off until you
+  **SLOCTOP never touches the radio on its own for this.** It tells you, and you decide. Off until you
   switch it on, because how often it fires depends entirely on how much you still have to chase.
 - **🏆 A logbook that chases awards properly.** DXCC, DXCC Challenge, Honor Roll, WAS, WAZ, per-band
   VUCC and IOTA computed offline from your log, with **source-aware confirmations** (eQSL and QRZ
@@ -204,11 +195,11 @@ WSJT-X muscle memory works unchanged inside a UI built this decade.
   select, Shift+Enter to work, Alt+Enter to ignore). Optional spoken decodes, a TX/RX earcon, and a
   per-cycle decode tick are there for operating by ear.
 - **🔌 Zero-config setup, with a real transmit lockout.** Plug in the radio and click **Detect my
-  radio**: Nexus reads the USB descriptors, matches the rig model, pairs the audio CODEC, and links
+  radio**: SLOCTOP reads the USB descriptors, matches the rig model, pairs the audio CODEC, and links
   the one driver you need if it's missing. Digirig and RIGblaster interfaces are recognised by name.
   Hamlib ships inside the installer. A goal-driven first-run wizard shapes the app to you, and your
   declared license class becomes a real Part 97 transmit lockout, a software guard in **every** TX
-  path. Launching Nexus opens the rig **read-only** and commands nothing until you act, so a radio
+  path. Launching SLOCTOP opens the rig **read-only** and commands nothing until you act, so a radio
   parked on 40 m LSB for a net stays there.
 - **💬 The Tempo protocols.** Original weak-signal waveforms: **TempoFast** (a coherent 4-CPM tier on
   a four-second conversational cycle with **incremental-redundancy HARQ**, where a failed decode is
@@ -229,13 +220,13 @@ WSJT-X muscle memory works unchanged inside a UI built this decade.
   which means the numbers follow you when you operate portable. A per-repeater **Tune** names FM
   explicitly, so the frequency, shift, offset and tone all land together on the radio you mapped for
   FM rather than on whichever rig was last in use. Export a **CHIRP-ready CSV** (CHIRP flashes
-  roughly a thousand radio models), and Nexus warns you when the directory has a whole band missing
+  roughly a thousand radio models), and SLOCTOP warns you when the directory has a whole band missing
   rather than letting a short list look finished. Memories also ships 11 curated packs (172
   channels) with opt-in reminders before a net starts.
 
 ## Who it's for
 
-**The new ham.** Nexus compresses the painful first month into an afternoon: auto rig detection
+**The new ham.** SLOCTOP compresses the painful first month into an afternoon: auto rig detection
 instead of driver archaeology, a wizard that asks what you want to *do* rather than what you know,
 a license-class lockout so you can't transmit out of segment, an auto-sequencer that completes
 FT8 QSOs while you learn the flow by watching, a Needed board that says *who* to work and *why*,
@@ -265,7 +256,7 @@ are a hotkey away, with distance and bearing to each machine.
 
 **The club.** Field Day mode reshapes the app for the event weekend and feeds club infrastructure
 natively, with no JTAlert bridge and no end-of-day log merges. Plus a built-in CAT broker so other
-shack software can share the radio *through* Nexus.
+shack software can share the radio *through* SLOCTOP.
 
 ## Two or three radios, routed by band and mode
 
@@ -297,7 +288,7 @@ spot goes to and which one an APRS tune goes to.
 | Integration | What it does |
 |---|---|
 | **WSJT-X UDP protocol** | Full outbound Decode / Status / QsoLogged / Heartbeat + inbound HaltTx, Clear, Replay, Location, Highlight — JTAlert and GridTracker see a WSJT-X |
-| **CAT broker** | Nexus serves a rigctld-compatible TCP port so WSJT-X, N1MM+, and loggers share the radio through it |
+| **CAT broker** | SLOCTOP serves a rigctld-compatible TCP port so WSJT-X, N1MM+, and loggers share the radio through it |
 | **Companion mode** | Ride an upstream WSJT-X / JTDX / MSHV decode stream over UDP instead of owning the rig |
 | **N1MM+** | Native `<contactinfo>` UDP broadcast. **Broadcast every QSO** sends each logged contact, event or not, from every mode. Point OpenHamClock or GridTracker at the address and contacts plot as you log them. Off until you switch it on |
 | **N3FJP** | Real-time Field Day and everyday ACLog QSO push over the official TCP API, with a connection Test button |
@@ -309,7 +300,7 @@ spot goes to and which one an APRS tune goes to.
 | **ClubLog / eQSL / HRDLog** | Real-time push (official installers bundle the ClubLog API key; source builds supply their own free key) and InBox confirmation import |
 | **DX cluster / RBN** | Telnet feed with locality-gated VHF admission |
 | **PSK Reporter** | MQTT firehose in for propagation; standard UDP spot uploads out (you appear on the map) |
-| **CHIRP** | Full CSV round-trip, so channels flow Nexus ⇄ CHIRP ⇄ roughly 1,000 radio models |
+| **CHIRP** | Full CSV round-trip, so channels flow SLOCTOP ⇄ CHIRP ⇄ roughly 1,000 radio models |
 
 Credentials for every service live **only in the OS keychain**, never in config files, never in
 logs, and never shown back to the UI beyond "configured."
@@ -321,12 +312,12 @@ logs, and never shown back to the UI beyond "configured."
 
    | File | Platform |
    |---|---|
-   | `Nexus_<version>_x64-setup.exe` | **Windows 10/11 x64** — NSIS, per-user, no admin rights, bundles WebView2 **and** Hamlib so it works offline |
-   | `Nexus_<version>_aarch64.dmg` | **macOS on Apple Silicon** (M-series, macOS 12+) — signed and notarized; CAT via Homebrew Hamlib (`brew install hamlib`); Intel Macs build from source |
-   | `Nexus_<version>_amd64.AppImage` | **Linux on a PC, portable** — one file, runs from anywhere, updates itself in place |
-   | `Nexus_<version>_pc_amd64.deb` | **Debian / Ubuntu on a PC** — apt-managed, pulls `libhamlib-utils` in for CAT |
-   | `Nexus_<version>_pi_arm64_bookworm.deb` | **Raspberry Pi OS bookworm**, 64-bit (Pi 3/4/5) |
-   | `Nexus_<version>_pi_arm64_trixie.deb` | **Raspberry Pi OS trixie**, 64-bit (Pi 3/4/5) |
+   | `SLOCTOP_<version>_x64-setup.exe` | **Windows 10/11 x64** — NSIS, per-user, no admin rights, bundles WebView2 **and** Hamlib so it works offline |
+   | `SLOCTOP_<version>_aarch64.dmg` | **macOS on Apple Silicon** (M-series, macOS 12+) — signed and notarized; CAT via Homebrew Hamlib (`brew install hamlib`); Intel Macs build from source |
+   | `SLOCTOP_<version>_amd64.AppImage` | **Linux on a PC, portable** — one file, runs from anywhere, updates itself in place |
+   | `SLOCTOP_<version>_pc_amd64.deb` | **Debian / Ubuntu on a PC** — apt-managed, pulls `libhamlib-utils` in for CAT |
+   | `SLOCTOP_<version>_pi_arm64_bookworm.deb` | **Raspberry Pi OS bookworm**, 64-bit (Pi 3/4/5) |
+   | `SLOCTOP_<version>_pi_arm64_trixie.deb` | **Raspberry Pi OS trixie**, 64-bit (Pi 3/4/5) |
 
    The `.deb` names date from 1.0.0. The PC and Pi packages used to be told apart only by `amd64`
    versus `arm64`, so picking the right one meant already knowing that `amd64` means "PC" here —
@@ -352,7 +343,7 @@ New here? Start with **[Getting Started](docs/manual/Getting-Started.md)**.
 
 ## Status — the honest version
 
-**Nexus left beta at 1.0.0**, and what that claims is narrow: the modes, the rig control, the
+**SLOCTOP left beta at 1.0.0**, and what that claims is narrow: the modes, the rig control, the
 logbook and the awards engine have been run on the air through that period, on more than one
 station and on rigs the author does not own. It does not claim nothing is left. Every line below
 still says what a thing does *not* do, and so does every entry in the changelog.
@@ -441,24 +432,24 @@ The modem is Fortran + C behind a Rust FFI, so the **GNU toolchain** is required
 
 ## License & credits
 
-Nexus is **free software under the [GNU GPL v3](COPYING)** (GPL-3.0-only).
+SLOCTOP is **free software under the [GNU GPL v3](COPYING)** (GPL-3.0-only).
 
 - **WSJT-X** — Joe Taylor **K1JT**, Steve Franke **K9AN**, Bill Somerville **G4WJS**, and the WSJT
-  Development Group. Nexus's digital modem (`libtempo/`) is **derived from WSJT-X**: the FT8/FT4 codec,
+  Development Group. SLOCTOP's digital modem (`libtempo/`) is **derived from WSJT-X**: the FT8/FT4 codec,
   the 77-bit message packing, the LDPC(174,91) FEC, the CRC-14 check, and the Q65 / FST4 / FST4W /
   MSK144 / JT65 / WSPR mode sources are their GPL-licensed work, vendored and reused via a
   foreign-function interface (see **[NOTICE](NOTICE)** for the full lineage and marked
-  modifications). Nexus interoperates with their ecosystem over the standard WSJT-X UDP protocol;
+  modifications). SLOCTOP interoperates with their ecosystem over the standard WSJT-X UDP protocol;
   its auto-sequencer is original Rust modeled on WSJT-X's on-air behavior.
-  **Nexus is not endorsed by nor affiliated with the WSJT Development Group.** GPLv3.
+  **SLOCTOP is not endorsed by nor affiliated with the WSJT Development Group.** GPLv3.
 - **[qracodes](https://github.com/IV3NWV/qracodes)** — **Nico Palermo IV3NWV** / Microtelecom Srl
   (© 2016, GPL-3.0-or-later). The Q-ary Repeat-Accumulate LDPC codec that **Q65** decodes with,
   vendored at `libtempo/vendor/wsjtx/lib/qra/` with its per-file license headers intact. A separate
-  copyright from the WSJT Development Group's, credited separately for that reason. Nexus does not
+  copyright from the WSJT Development Group's, credited separately for that reason. SLOCTOP does not
   vendor or link the same author's SuperFox polar-code tables, which are not free software — see
   **[NOTICE](NOTICE)**.
 - **[Decodium](https://github.com/iu8lmc/decodium3-build)** (GPLv3) — **IU8LMC** (ARI Caserta).
-  Nexus's **FT2** mode is built from Decodium's modem sources, vendored at
+  SLOCTOP's **FT2** mode is built from Decodium's modem sources, vendored at
   `libtempo/vendor/wsjtx/lib/ft2/`: the triggered decoder, LDPC scheduling, bit-metric and
   channel-estimation chain are IU8LMC's work; the supporting files are K1JT's FT4 sources with
   a halved symbol time. Decodium's on-air behavior is the compatibility baseline for the mode
@@ -470,25 +461,25 @@ Nexus is **free software under the [GNU GPL v3](COPYING)** (GPL-3.0-only).
   `WaterfallHistoryBuffer`; its `PanadapterStream` was a wire-format reference for the
   native Flex DAX/VITA path (see **[NOTICE](NOTICE)**).
 - **[fldigi](http://www.w1hkj.com/)** (GPL-3.0-or-later) — **Dave Freese W1HKJ** and **Stefan Fendt
-  DL1SMF** (descended from **Tomi Manninen OH2BNS**'s gmfsk). Nexus's RTTY demodulator
+  DL1SMF** (descended from **Tomi Manninen OH2BNS**'s gmfsk). SLOCTOP's RTTY demodulator
   (`crates/tempo-core/src/rtty/demod.rs`) is **ported from fldigi's receive path** (`rtty.cxx` +
   `fftfilt.cxx`), implementing **Kok Chen W7AY**'s published ATC design as fldigi does; lineage and
   the deliberate differences are in **[NOTICE](NOTICE)**.
 - **[slowrx](https://github.com/windytan/slowrx)** (ISC) — **Oona Räisänen OH2EIQ**'s SSTV decoder,
   by way of the MIT **[`slowrx.rs`](https://github.com/jasonherald/slowrx.rs)** Rust port by
-  **Jason Herald**. Nexus's SSTV *receiver* (`crates/tempo-sstv/`) is vendored from it; the SSTV
-  transmitter is original Nexus code (see **[NOTICE](NOTICE)**).
+  **Jason Herald**. SLOCTOP's SSTV *receiver* (`crates/tempo-sstv/`) is vendored from it; the SSTV
+  transmitter is original SLOCTOP code (see **[NOTICE](NOTICE)**).
 - **[DeepCW](https://github.com/e04/deepcw-engine)** (AGPL-3.0) — **e04**. The neural-network model
-  behind Nexus's primary CW decoder, shipped as an app resource (`resources/deepcw/`) with its full
+  behind SLOCTOP's primary CW decoder, shipped as an app resource (`resources/deepcw/`) with its full
   AGPL-3.0 license text bundled in the installer; its corresponding source is the upstream
   repository (see **[NOTICE](NOTICE)**).
 - **[SatNOGS](https://satnogs.org)** / the **Libre Space Foundation** (CC BY-SA 4.0) — the open
-  satellite database and network of volunteer ground stations. Nexus's amateur-satellite list is
+  satellite database and network of volunteer ground stations. SLOCTOP's amateur-satellite list is
   *derived from* the SatNOGS DB: which birds are in orbit, what they are transmitting, and whether
   they are still alive — the curation no orbital-element source can provide. That derived catalog is
   published by this project every six hours and downloaded by every install, and a snapshot of it
   ships inside the installer so a new install has the full bird list before its first fetch — under
-  **CC BY-SA 4.0** with attribution carried inside the file. Their Doppler data serves a second purpose: Nexus's
+  **CC BY-SA 4.0** with attribution carried inside the file. Their Doppler data serves a second purpose: SLOCTOP's
   Doppler prediction is checked against carrier tracks recovered from eight real recorded passes on
   their network, so it is validated against signals that actually arrived at an antenna and not only
   against another implementation of the same theory. Thanks to stations 1696, 4803, 5049 and 5062
@@ -502,8 +493,8 @@ Nexus is **free software under the [GNU GPL v3](COPYING)** (GPL-3.0-only).
   [RepeaterBook.com](https://repeaterbook.com), city search powered by OpenStreetMap.
 
 This is **experimental amateur-radio software**. You are responsible for operating within your
-license privileges and local regulations. Nexus never transmits on launch; ARRL Field Day
-prohibits fully-automated contacts, and Nexus's Field Day workflow is operator-initiated by design.
+license privileges and local regulations. SLOCTOP never transmits on launch; ARRL Field Day
+prohibits fully-automated contacts, and SLOCTOP's Field Day workflow is operator-initiated by design.
 
 **Author:** **KD9TAW** · kd9taw@protonmail.com ·
 contributions welcome — see **[CONTRIBUTING.md](CONTRIBUTING.md)** and the

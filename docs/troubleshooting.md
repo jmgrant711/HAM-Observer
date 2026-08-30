@@ -27,9 +27,9 @@ Let it finish.
 
 Expected — the installers are unsigned. Click **More info → Run anyway**.
 
-### The window comes up blank — or Nexus doesn't start at all
+### The window comes up blank — or SLOCTOP doesn't start at all
 
-Nexus draws its whole interface in the **Microsoft Edge WebView2 runtime**, so when that
+SLOCTOP draws its whole interface in the **Microsoft Edge WebView2 runtime**, so when that
 runtime is missing, damaged, or has a corrupt cache, you get a blank window — or, worse,
 nothing at all: no window, no error, no sign the program ran.
 
@@ -39,18 +39,18 @@ causes, and if you have already tried it, skip straight past it.
 Work down this list:
 
 1. **Check your antivirus quarantine.** The installers are unsigned (see SmartScreen,
-   above), and some scanners react to that by silently deleting parts of Nexus *after* a
+   above), and some scanners react to that by silently deleting parts of SLOCTOP *after* a
    successful install. Open **Windows Security ▸ Virus & threat protection ▸ Protection
-   history** — third-party scanners have their own equivalent — and look for a Nexus entry.
+   history** — third-party scanners have their own equivalent — and look for a SLOCTOP entry.
    **Restore** it, then add an **exclusion** for the install folder
-   (`%LOCALAPPDATA%\Nexus`) so it does not happen again on the next update.
+   (`%LOCALAPPDATA%\SLOCTOP`) so it does not happen again on the next update.
 
 2. **Repair the WebView2 runtime.** Open **Settings ▸ Apps ▸ Installed apps**, find
-   **Microsoft Edge WebView2 Runtime**, and choose **Modify ▸ Repair**. Start Nexus again
-   when it finishes. If it is not in the list at all, it is not installed — run the Nexus
+   **Microsoft Edge WebView2 Runtime**, and choose **Modify ▸ Repair**. Start SLOCTOP again
+   when it finishes. If it is not in the list at all, it is not installed — run the SLOCTOP
    installer, which carries the full runtime.
 
-3. **Let Nexus repair its own cache.** Current builds detect this failure themselves: Nexus
+3. **Let SLOCTOP repair its own cache.** Current builds detect this failure themselves: SLOCTOP
    shows a dialog naming WebView2 instead of exiting silently, and on the first failure it
    sets the WebView2 cache folder aside and retries once, which clears a corrupt profile
    with nothing for you to do. If you get that dialog, its text tells you where you are.
@@ -58,19 +58,19 @@ Work down this list:
    message, you are on one of those, and updating is worth doing before anything else.
 
 4. **Read the diagnostic log** (below). It records each startup step as it happens, so the
-   last line in the file is the point Nexus got to before it stopped.
+   last line in the file is the point SLOCTOP got to before it stopped.
 
 ### The diagnostic log — what to send us when it won't start
 
-Nexus keeps a plain-text record of what it did, in its data folder:
+SLOCTOP keeps a plain-text record of what it did, in its data folder:
 
 | | |
 |---|---|
-| **Windows** | `%LOCALAPPDATA%\Nexus\nexus-diag.log` |
-| **macOS and Linux** | `~/.local/share/Nexus/nexus-diag.log` (or `$XDG_DATA_HOME/Nexus/`) |
+| **Windows** | `%LOCALAPPDATA%\SLOCTOP\sloctop-diag.log` |
+| **macOS and Linux** | `~/.local/share/SLOCTOP/sloctop-diag.log` (or `$XDG_DATA_HOME/SLOCTOP/`) |
 
-It sits beside `ALL.TXT` and the crash report `nexus-crash.txt`, so there is one folder to
-look in. If Nexus does start, **Settings ▸ Logging & Connectors ▸ Write ALL.TXT decode log ▸
+It sits beside `ALL.TXT` and the crash report `sloctop-crash.txt`, so there is one folder to
+look in. If SLOCTOP does start, **Settings ▸ Logging & Connectors ▸ Write ALL.TXT decode log ▸
 Reveal in folder** opens that folder for you.
 
 It holds timestamped, human-readable lines for the startup steps, the CAT and audio device
@@ -81,7 +81,7 @@ completed.
 Two things worth knowing:
 
 - **It cannot grow without bound.** There are two files at most — the active
-  `nexus-diag.log` and one previous generation, `nexus-diag.1.log` — about 8 MB in total,
+  `sloctop-diag.log` and one previous generation, `sloctop-diag.1.log` — about 8 MB in total,
   worst case. When the active file fills, it is simply renamed aside and a fresh one
   started, so a large log never slows a launch down.
 - **It is safe to attach to a public bug report.** Passwords, API keys and tokens are
@@ -106,15 +106,15 @@ devices and scans for FlexRadios on the LAN. If it finds nothing:
   does not cross a router — a Flex you reach over SmartLink or a port-forward
   will not appear.
 - **On macOS: local-network permission.** Every LAN scan leaves the Mac, and
-  macOS 15 gates that behind **Local Network** privacy. Nexus does not yet ship
+  macOS 15 gates that behind **Local Network** privacy. SLOCTOP does not yet ship
   the usage string that asks for it, so you may never see a prompt — and a
   denial looks exactly like an empty network: "No radios found", no error.
   Check **System Settings ▸ Privacy & Security ▸ Local Network**, enable
-  **Nexus** if it is listed, and relaunch.
+  **SLOCTOP** if it is listed, and relaunch.
 
 ### Driver hint: USB bridge chip detected but the rig won't open
 
-Nexus recognizes the four common USB-serial bridge chips by vendor ID and, on
+SLOCTOP recognizes the four common USB-serial bridge chips by vendor ID and, on
 Windows, links the driver each one needs:
 
 | Chip | Windows |
@@ -144,7 +144,7 @@ names Hamlib), waits ~1.3 s, and reads the dial frequency. A real frequency back
    the dropdown (for an unlisted rig, run an external `rigctld` and connect as
    NET rigctl, model 2).
 2. **Wrong COM port** — pick the right port and **Refresh**. Make sure nothing
-   else holds it: WSJT-X, another logger, or a leftover Nexus/`rigctld` from a
+   else holds it: WSJT-X, another logger, or a leftover SLOCTOP/`rigctld` from a
    previous session.
 3. **Wrong baud rate** — match the rig's CAT baud exactly (default 38400; common
    values 9600 / 19200 / 38400 / 57600).
@@ -152,14 +152,14 @@ names Hamlib), waits ~1.3 s, and reads the dial frequency. A real frequency back
    if something else is on it.
 5. **A slow rig or busy port** — the probe waits a fixed ~1.3 s. On a slow machine
    or a congested serial port that can be too short; just run **Test CAT** again,
-   or start Nexus with the rig already powered on. Slow serial rigs are otherwise
+   or start SLOCTOP with the rig already powered on. Slow serial rigs are otherwise
    handled fine once connected.
 
 <!-- TODO: capture screenshot — Settings ▸ Radio ▸ Rig & CAT after a successful Test CAT, showing the read-back dial frequency -->
 
 ### The rig won't change mode when I switch sections (FTDX10-class)
 
-Nexus commands the rig's mode over CAT every time you enter a section — the DATA
+SLOCTOP commands the rig's mode over CAT every time you enter a section — the DATA
 submode (`PKTUSB` / `PKTLSB`) for digital, `CW` for the keyer, the band-correct
 sideband for phone — so you shouldn't have to set mode by hand. On some rigs
 (the Yaesu FTDX10 is the one people ask about) the mode can appear "stuck." Check:
@@ -172,9 +172,9 @@ sideband for phone — so you shouldn't have to set mode by hand. On some rigs
   `PKTUSB`; plain USB will pass FT8 audio, but turn off the rig's RX DSP (NR, NB,
   APF) so it doesn't chew up decodes.
 
-One thing to know: Nexus **commands** mode but does not read it back over CAT, so
+One thing to know: SLOCTOP **commands** mode but does not read it back over CAT, so
 the sideband badge in the cockpit is computed from the dial frequency, not
-confirmed from the rig. If another program left the rig in the wrong mode, Nexus
+confirmed from the rig. If another program left the rig in the wrong mode, SLOCTOP
 corrects it on the next section entry rather than the moment it happens.
 
 ### FlexRadio — CAT won't connect / an address error
@@ -194,8 +194,8 @@ open. The rule generalizes to any network rig: the CAT address has to be a `host
 your PC can actually open a TCP connection to, with `rigctld` (or SmartSDR CAT)
 listening there. SmartSDR CAT must be running for the Flex path to work.
 
-`127.0.0.1:5002` assumes SmartSDR CAT is on the **same machine as Nexus**. If it
-runs on another PC — the normal arrangement when Nexus is on a Mac — use that
+`127.0.0.1:5002` assumes SmartSDR CAT is on the **same machine as SLOCTOP**. If it
+runs on another PC — the normal arrangement when SLOCTOP is on a Mac — use that
 PC's LAN address (`192.168.1.20:5002`) and its DAX devices.
 
 **On macOS**, a CAT address out on the LAN is subject to the **Local Network**
@@ -215,9 +215,9 @@ In **Settings ▸ Radio ▸ Audio** there are two device pickers, and getting th
 most audio problems:
 
 - **Input (RX)** — the sound card carrying your rig's *received* audio. This is
-  what Nexus decodes.
+  what SLOCTOP decodes.
 - **Output (TX)** — the sound card feeding audio *into* the rig's data/mic input.
-  This is what Nexus transmits.
+  This is what SLOCTOP transmits.
 
 For a typical USB interface (SignaLink, DigiRig, the codec inside an IC-7300) the
 same device appears for both — **Detect** fills them from the USB product string,
@@ -244,7 +244,7 @@ understanding *why*:
 
 **Headphone monitor** (Settings ▸ Radio ▸ Audio ▸ Headphone monitor): plays the exact
 audio the decoder hears — for level/RFI diagnosis and listening to the band.
-If you enable it and hear nothing, check the audio-status line: Nexus refuses
+If you enable it and hear nothing, check the audio-status line: SLOCTOP refuses
 to open the monitor on the rig's TX output device (monitoring into the TX
 path would transmit the received band) — pick your actual headphones or
 speakers, not the rig codec / DAX TX. What is NOT built is a live
@@ -255,13 +255,13 @@ that.
 
 ## No decodes
 
-If you can hear signals by ear but Nexus decodes nothing, check in order:
+If you can hear signals by ear but SLOCTOP decodes nothing, check in order:
 
 1. **On macOS: microphone permission.** The rig's RX audio arrives through the
    microphone input, and if the launch-time permission prompt was declined, macOS
    keeps delivering **silence** — no error, a flat waterfall, and every level
    reads zero. Open **System Settings ▸ Privacy & Security ▸ Microphone**, enable
-   **Nexus**, and relaunch the app.
+   **SLOCTOP**, and relaunch the app.
 2. **Input device** — Settings ▸ Radio ▸ Audio ▸ Input (RX) must point at the rig's
    receive audio. **Refresh** after plugging in.
 3. **Level** — watch the level meter in the top bar. Aim for the green zone. Too
@@ -287,7 +287,7 @@ top-bar clock-offset indicator should read close to zero.
   automatically**, or run `sudo sntp -sS time.apple.com` in Terminal.
 - **Off-grid, no internet:** use a GPS or a local NTP source.
 
-Nexus measures the NTP offset and steers its own TX/RX slot grid to compensate,
+SLOCTOP measures the NTP offset and steers its own TX/RX slot grid to compensate,
 but it can only correct a *measured* offset — an OS clock that isn't disciplined
 by NTP at all will eventually drift past the correction range.
 
@@ -305,7 +305,7 @@ controller ignores every byte because it is listening at a different rate. There
 is no universal rotator baud — the SPID Rot2Prog runs at **600**, the Rot1Prog at
 **1200**, and the Idiom Press Rotor-EZ, Hy-Gain DCU-1 and Green Heron RT-21 at
 **4800**, while only the GS-232 family, the M2 RC2800 and the Prosistels use
-9600. Go to **Settings ▸ Radio ▸ Rotator** and **re-pick your model**: Nexus
+9600. Go to **Settings ▸ Radio ▸ Rotator** and **re-pick your model**: SLOCTOP
 fills in the rate its Hamlib backend declares, and the hint under the baud box
 says in words when the saved number cannot work. (Before 1.7.0 every model was
 given 9600, which is why an owner of any of those five had a rotator that never
@@ -320,14 +320,14 @@ immediately.
 ### Reading the daemon's own error
 
 **Settings ▸ Radio ▸ Connections log**, filtered to **Rotator**, is where the
-answer is. Nexus captures `rotctld`'s stderr and prints Hamlib's own words:
+answer is. SLOCTOP captures `rotctld`'s stderr and prints Hamlib's own words:
 
 - `rotctld launched (model 901 on COM7 @ 600, :4533)` — it is up. Any failure
   after this is on the wire, not the daemon.
 - `rotctld could not start … serial_open: serial port COM7 does not exist` — the
   port name is wrong, or the adapter is unplugged.
 - `… serial port COM7 is already open` — another program (a logger, another copy
-  of Nexus, PstRotator) holds it. Close that first; a serial port has one owner.
+  of SLOCTOP, PstRotator) holds it. Close that first; a serial port has one owner.
 - `Hamlib's rotctld isn't installed` — macOS/Linux only, and it is not bundled
   there. `brew install hamlib` / `sudo apt install libhamlib-utils`.
 - `the rotator stopped answering during the … pass` — the daemon is fine and the
@@ -356,7 +356,7 @@ Full setup guide: [Antenna rotator setup](rigs/rotators.md).
 
 ### TX won't arm / Enable TX has no effect
 
-- **The arm latch** — like WSJT-X, Nexus requires you to arm TX explicitly
+- **The arm latch** — like WSJT-X, SLOCTOP requires you to arm TX explicitly
   (Enable TX in the Operate cockpit) before any transmission. Digital does not
   auto-arm on section entry; Phone and CW do.
 - **License-class lockout** — if the dial is outside your declared license
@@ -430,9 +430,9 @@ A report we can act on has three things:
 3. **What you saw vs. what you expected** — band, dial, mode, and for connector
    issues, the relevant lines from the **Connections log**.
 
-4. **The diagnostic log** — attach `nexus-diag.log` ([where to find it](#the-diagnostic-log--what-to-send-us-when-it-wont-start)).
+4. **The diagnostic log** — attach `sloctop-diag.log` ([where to find it](#the-diagnostic-log--what-to-send-us-when-it-wont-start)).
    It is the single most useful thing you can send, and it is the *only* thing that helps
-   when Nexus will not start far enough to show you a version number. Credentials are masked
+   when SLOCTOP will not start far enough to show you a version number. Credentials are masked
    before they are written, so it is safe to post publicly.
 
 File it at <https://sourceforge.net/p/nexus-ham-radio/tickets/>. That detail is the difference

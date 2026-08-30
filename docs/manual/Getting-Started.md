@@ -1,12 +1,12 @@
 # Getting Started
 
-Nexus is an all-mode amateur-radio operations center (FT8/FT4, CW, Phone, and the Tempo TempoFast/TempoDeep chat layer) that installs in a single offline package and guides you from plug-in to first QSO.
+SLOCTOP is an all-mode amateur-radio operations center (FT8/FT4, CW, Phone, and the Tempo TempoFast/TempoDeep chat layer) that installs in a single offline package and guides you from plug-in to first QSO.
 
 ---
 
 ## Download
 
-Grab the latest installer from the Nexus releases page:
+Grab the latest installer from the SLOCTOP releases page:
 
 **<https://sourceforge.net/projects/nexus-ham-radio/files/latest/download>**
 
@@ -15,7 +15,7 @@ On Windows the file is a standard `.exe` setup — per-user, no administrator ri
 - **WebView2** runtime (installs cleanly on air-gapped machines)
 - **Hamlib** (`rigctld.exe`, `libhamlib-4.dll`, and companion DLLs) — CAT rig control works with no separate Hamlib install on Windows
 
-On macOS, download the `.dmg` (Apple Silicon; signed and notarized, so no Gatekeeper hoop), drag **Nexus** to **Applications**, and for CAT run `brew install hamlib` once in Terminal — Nexus finds Homebrew's `rigctld` itself, no PATH setup. Linux users install the system Hamlib once (`sudo apt install libhamlib-utils` for the AppImage; the `.deb` pulls it in automatically).
+On macOS, download the `.dmg` (Apple Silicon; signed and notarized, so no Gatekeeper hoop), drag **SLOCTOP** to **Applications**, and for CAT run `brew install hamlib` once in Terminal — SLOCTOP finds Homebrew's `rigctld` itself, no PATH setup. Linux users install the system Hamlib once (`sudo apt install libhamlib-utils` for the AppImage; the `.deb` pulls it in automatically).
 
 ---
 
@@ -31,7 +31,7 @@ The app installs per-user. Settings are written to `%APPDATA%\tempo\settings.jso
 
 ## First-run wizard
 
-On the first launch Nexus shows a one-time setup wizard (stored under localStorage key `nexus.features.wizardSeen`). You can reopen it any time from Settings.
+On the first launch SLOCTOP shows a one-time setup wizard (stored under localStorage key `nexus.features.wizardSeen`). You can reopen it any time from Settings.
 
 The wizard is a three-step flow — **Station** (callsign + grid), **Rig**
 (detect-my-radio, connection, audio), then **Goals** (goal cards, operating
@@ -52,7 +52,7 @@ Select one or more cards simultaneously. There is also a **Turn everything on (E
 
 **License class** — Pick **Technician**, **General**, **Amateur Extra**, or **Outside the US**. This is persisted immediately as a transmit lockout enforced against FCC Part 97 Region 2 sub-band rules. The default is Open so a fresh install is never silently restricted. Examples of what the lockout does:
 
-- A Technician on 40 m is limited to the CW segment; Nexus blocks Phone and FT8 TX outside that window and shows a toast explaining why.
+- A Technician on 40 m is limited to the CW segment; SLOCTOP blocks Phone and FT8 TX outside that window and shows a toast explaining why.
 - A General on 20 m cannot transmit in the Extra-only portion at the low end.
 - The 60 m channelized segments (updated 2026-02-13) are included.
 
@@ -62,7 +62,7 @@ You are responsible for knowing your privileges; the lockout is a safety net, no
 
 ## Detect my radio
 
-Before leaving Settings, open **Settings → Radio ▸ Rig & CAT** and click **Detect my radio**. Nexus scans USB devices and does three things simultaneously:
+Before leaving Settings, open **Settings → Radio ▸ Rig & CAT** and click **Detect my radio**. SLOCTOP scans USB devices and does three things simultaneously:
 
 1. **Identifies the bridge chip** by USB vendor ID (Silicon Labs CP210x, FTDI, CH340, Prolific) and tells you whether you need a driver download (Windows) or already have one (Linux, modern macOS).
 2. **Fuzzy-matches the USB product string** against a curated table of ~50 Hamlib rig models (Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Xiegu, QRP Labs, and others, verified against Hamlib 4.7.1) and fills in the Hamlib model number and name if the radio identifies itself.
@@ -70,7 +70,7 @@ Before leaving Settings, open **Settings → Radio ▸ Rig & CAT** and click **D
 
 If your rig connected via a generic cable (CH340 reporting only "USB Serial"), detection fills the port and audio but leaves the model blank — select it from the dropdown. For radios whose model cannot be found in the table, enter the Hamlib model number directly; the definitive list for your Hamlib version is `rigctld -l`.
 
-After filling in the fields, click **Test CAT**. Nexus saves your settings, spawns rigctld internally on port `4532` (configurable), waits up to 1.3 s for it to connect, and reports the read dial frequency or a specific error. CAT and PTT are independent axes: a VOX rig still receives frequency and mode commands over the CAT channel if one is configured.
+After filling in the fields, click **Test CAT**. SLOCTOP saves your settings, spawns rigctld internally on port `4532` (configurable), waits up to 1.3 s for it to connect, and reports the read dial frequency or a specific error. CAT and PTT are independent axes: a VOX rig still receives frequency and mode commands over the CAT channel if one is configured.
 
 ### PTT method
 
@@ -88,11 +88,11 @@ Full rig and audio walkthrough: [Rig and Audio Setup](Rig-and-Audio-Setup.md).
 
 In **Settings → Station**, fill in:
 
-- **Callsign** — stored uppercase; required before Nexus will enable live feeds or transmit.
+- **Callsign** — stored uppercase; required before SLOCTOP will enable live feeds or transmit.
 - **Grid** — your 4-character Maidenhead locator (e.g. `EN52`); required for the propagation map, VHF opening locality, and range-ring display.
 - **Name** — used in the CW `{NAME}` macro and logbook QRZ autofill.
 
-Nexus will not start PSK Reporter or the RBN/cluster feed until a valid callsign is set (3–10 characters, at least one letter and one digit).
+SLOCTOP will not start PSK Reporter or the RBN/cluster feed until a valid callsign is set (3–10 characters, at least one letter and one digit).
 
 ---
 
@@ -113,7 +113,7 @@ For a full walkthrough of the cockpit — Tx1–Tx6 panel, split operation, Houn
 ## Your first QSO (the two-click path)
 
 1. Find a station calling CQ in the Band Activity pane.
-2. **Double-click** the decode row. Nexus arms the sequencer, sets your TX parity (even/odd slot), and fires the first transmission immediately. The sequencer advances automatically through the five-step FT8 exchange (grid → report → R-report → RR73 → 73) — you do not need to manage message slots manually.
+2. **Double-click** the decode row. SLOCTOP arms the sequencer, sets your TX parity (even/odd slot), and fires the first transmission immediately. The sequencer advances automatically through the five-step FT8 exchange (grid → report → R-report → RR73 → 73) — you do not need to manage message slots manually.
 3. Watch the Tx panel to see which message will go out next. When the QSO completes, it is logged silently (auto-log is on by default).
 
 A single click populates the DX Call/Grid fields without starting a QSO. `Ctrl`+double-click moves the RX marker without arming TX. `Esc` halts TX immediately. `F6` re-decodes the last period if you want a second look.
@@ -167,14 +167,14 @@ UI scale has four steps: **90%, 100%, 110%, 125%**. The default is **125%**, cho
 
 ## Limits / not yet
 
-- The installer bundles Hamlib for **Windows only**. Linux users install `libhamlib-utils` once; macOS users run `brew install hamlib` once (Nexus searches the Homebrew/MacPorts prefixes itself — "on PATH" is not the mechanism, since a Finder-launched app never sees your shell PATH).
+- The installer bundles Hamlib for **Windows only**. Linux users install `libhamlib-utils` once; macOS users run `brew install hamlib` once (SLOCTOP searches the Homebrew/MacPorts prefixes itself — "on PATH" is not the mechanism, since a Finder-launched app never sees your shell PATH).
 - Rig auto-detection requires the full `radio` Cargo feature (the headless/UI-dev build returns empty lists for ports, audio, and detected rigs).
 - The curated rig model table covers ~50 radios. For a rig not in the table, run an external `rigctld` and select **NET rigctl** (model 2) in the dropdown.
 - Generic-cable rigs (CH340, FTDI dongle reporting only "USB Serial") get a driver hint and port fill but no model match — the operator must select the model manually.
 - Serial PTT (RTS/DTR) is not available in builds compiled without the `serial` Cargo feature.
 - Transmit privilege lockout enforces **US FCC Part 97 / ITU Region 2** rules only. Non-US operators should select **Open** to disable it; no other national band plans are modeled.
 - Theme and UI scale are stored in localStorage, not `settings.json`, so they do not roam with a copied settings file and reset if localStorage is cleared.
-- The **Test CAT** probe allows 1.3 s for rigctld to start; on very slow machines or heavily loaded serial ports this may not be enough — try again or start Nexus with the rig already powered on.
+- The **Test CAT** probe allows 1.3 s for rigctld to start; on very slow machines or heavily loaded serial ports this may not be enough — try again or start SLOCTOP with the rig already powered on.
 
 ---
 

@@ -29,7 +29,7 @@ const DXCC_PROGRAM = 'DXCC'
 
 /**
  * Manage the user watch list — "alert me loudly when THIS shows up." Self-contained: it
- * persists to localStorage and dispatches `nexus:watchlist-changed` so the live decode
+ * persists to localStorage and dispatches `sloctop:watchlist-changed` so the live decode
  * alerter (App) re-syncs immediately. Generalizes the DXpedition chase-star to any
  * operator-defined target (a call/prefix, a whole DXCC entity, or a grid square).
  */
@@ -42,7 +42,7 @@ export function WatchlistPanel() {
   const commit = (next: WatchFilter[]) => {
     setList(next)
     saveWatchlist(next)
-    window.dispatchEvent(new Event('nexus:watchlist-changed'))
+    window.dispatchEvent(new Event('sloctop:watchlist-changed'))
   }
   const add = () => {
     const v = value.trim()

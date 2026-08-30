@@ -1,4 +1,4 @@
-# Nexus release pipeline — tag → build every platform → verify → publish.
+# SLOCTOP release pipeline — tag → build every platform → verify → publish.
 #
 # GitHub is primary. Push a version tag and this builds Windows, Linux x86_64, and the
 # two Raspberry Pi bases, verifies each artifact, and publishes a GitHub Release with all
@@ -67,7 +67,7 @@ jobs:
     # x86_64 artifact, so an unpinned label makes the supported-distro list move on GitHub's
     # schedule rather than ours. The arm64 jobs below have always been pinned AND containerised
     # (`debian:${BASE}`) and name their base in the filename; this is the same discipline for
-    # x86_64. Changing this line changes who can run Nexus — keep it in step with GLIBC_FLOOR
+    # x86_64. Changing this line changes who can run SLOCTOP — keep it in step with GLIBC_FLOOR
     # and docs/install.md.
     runs-on: ubuntu-24.04
     steps:
@@ -123,7 +123,7 @@ jobs:
           # The model must be IN the package — the failure that shipped on 2026-07-20 is
           # invisible to every check except looking inside the artifact.
           dpkg-deb -x "$deb" /tmp/dc
-          m=/tmp/dc/usr/lib/Nexus/resources/deepcw/model.onnx
+          m=/tmp/dc/usr/lib/SLOCTOP/resources/deepcw/model.onnx
           [ -s "$m" ] || { echo "DeepCW model missing from the .deb"; exit 1; }
           echo "$MODEL_SHA  $m" | sha256sum -c -
           # GLIBC FLOOR — the check that makes the supported-distro list a decision instead of
@@ -156,8 +156,8 @@ jobs:
             fi
             echo "$1: needs GLIBC_$need, floor GLIBC_$GLIBC_FLOOR — ok"
           }
-          floor_ok "deb payload" /tmp/dc/usr/bin/Nexus
-          floor_ok "AppImage inner binary" "$appdir/squashfs-root/usr/bin/Nexus"
+          floor_ok "deb payload" /tmp/dc/usr/bin/SLOCTOP
+          floor_ok "AppImage inner binary" "$appdir/squashfs-root/usr/bin/SLOCTOP"
           # THE WAYLAND CLIENT LIBRARY MUST NOT BE IN HERE (#138). It has to match the host's
           # compositor, which is why it is on AppImage's own excludelist; linuxdeploy's GTK plugin
           # copies it in anyway and build-linux.sh removes it again before signing. That removal is
@@ -177,13 +177,13 @@ jobs:
           echo "AppImage: libwayland-client.so.0 absent, webkit present — ok"
           mkdir -p out && cp "$app" out/
           # NAME THE PC PACKAGE FOR THE MACHINE IT INSTALLS ON, not just its architecture
-          # (operator ask, 1.0.0). Tauri emits Nexus_<ver>_amd64.deb; the Pi jobs emit
-          # Nexus_<ver>_pi_arm64_<base>.deb. Someone scanning the release page should not have to
+          # (operator ask, 1.0.0). Tauri emits SLOCTOP_<ver>_amd64.deb; the Pi jobs emit
+          # SLOCTOP_<ver>_pi_arm64_<base>.deb. Someone scanning the release page should not have to
           # know that amd64 means "PC" and arm64 means "Pi" to pick the right file. The AppImage
           # keeps its name deliberately: it is one of the two SIGNED self-updating artifacts and
           # is not a Debian package, so renaming it would churn the updater manifest for nothing.
           ver=$(dpkg-deb -f "$deb" Version)
-          cp "$deb" "out/Nexus_${ver}_pc_amd64.deb"
+          cp "$deb" "out/SLOCTOP_${ver}_pc_amd64.deb"
           # The AppImage's updater signature, when the signing secrets were present.
           [ -f "$app.sig" ] && cp "$app.sig" out/ || echo "note: unsigned build (no signing secrets)"
           ( cd out && sha256sum ./* )
@@ -395,10 +395,10 @@ jobs:
           echo "$MODEL_SHA  $m" | shasum -a 256 -c -
           mkdir -p out
           ver=$(grep -m1 '"version"' src-tauri/tauri.conf.json | sed -E 's/.*"version": *"([^"]+)".*/\1/')
-          cp "$dmg" "out/Nexus_${ver}_aarch64.dmg"
+          cp "$dmg" "out/SLOCTOP_${ver}_aarch64.dmg"
           if [ -n "$tarball" ] && [ -f "$tarball.sig" ]; then
-            cp "$tarball" "out/Nexus_${ver}_aarch64.app.tar.gz"
-            cp "$tarball.sig" "out/Nexus_${ver}_aarch64.app.tar.gz.sig"
+            cp "$tarball" "out/SLOCTOP_${ver}_aarch64.app.tar.gz"
+            cp "$tarball.sig" "out/SLOCTOP_${ver}_aarch64.app.tar.gz.sig"
           elif [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
             # The key was present, so a missing tarball/.sig is a bundler regression,
             # not a fork build — and it must fail HERE, with the same hard bar as the
@@ -445,13 +445,13 @@ jobs:
           [ -n "$app" ] || { echo "no .app inside the DMG"; exit 1; }
           # A FRESH machine's verdict — this runner never saw the signing keychain.
           spctl -a -t exec -vv "$app"
-          cp -R "$app" "$RUNNER_TEMP/Nexus.app"
+          cp -R "$app" "$RUNNER_TEMP/SLOCTOP.app"
           hdiutil detach "$mnt"
 
       - name: Gate on the SIGNED entitlements + Info.plist (the dead-mic class)
         run: |
           set -euo pipefail
-          app="$RUNNER_TEMP/Nexus.app"
+          app="$RUNNER_TEMP/SLOCTOP.app"
           # The microphone entitlement must be in the SIGNATURE of the shipped app, not
           # merely in the repo's Entitlements.plist: it reaches the bundle through two
           # config hops (bundle.macOS.entitlements -> Entitlements.plist), and losing
@@ -472,7 +472,7 @@ jobs:
       - name: Launch the app and require it to stay alive
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/Nexus.app/Contents/MacOS/"* &
+          "$RUNNER_TEMP/SLOCTOP.app/Contents/MacOS/"* &
           pid=$!
           # Same bar as smoke-windows: first run does real work; after 45 s the
           # only question is whether it is still running.
@@ -507,7 +507,7 @@ jobs:
           upapp=$(find "$RUNNER_TEMP/updater" -maxdepth 1 -name '*.app' -print -quit)
           [ -n "$upapp" ] || { echo "no .app inside the updater tarball"; exit 1; }
           codesign --verify --deep --strict "$upapp"
-          dmgver=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$RUNNER_TEMP/Nexus.app/Contents/Info.plist")
+          dmgver=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$RUNNER_TEMP/SLOCTOP.app/Contents/Info.plist")
           upver=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$upapp/Contents/Info.plist")
           [ "$dmgver" = "$upver" ] || { echo "version mismatch: DMG=$dmgver updater=$upver"; exit 1; }
           # The signature check, with the real verifier. brew is already a hard
@@ -567,10 +567,10 @@ jobs:
           dpkg-deb -x "$deb" /tmp/debcheck
           bin=$(find /tmp/debcheck/usr/bin -type f -print -quit)
           file "$bin" | grep -q 'ARM aarch64' || { echo "payload is not ARM aarch64"; exit 1; }
-          m=/tmp/debcheck/usr/lib/Nexus/resources/deepcw/model.onnx
+          m=/tmp/debcheck/usr/lib/SLOCTOP/resources/deepcw/model.onnx
           [ -s "$m" ] || { echo "DeepCW model missing from the package"; exit 1; }
           echo "$MODEL_SHA  $m" | sha256sum -c -
-          mv "$deb" "pi-out/${{ matrix.base }}/Nexus_${ver}_pi_arm64_${{ matrix.base }}.deb"
+          mv "$deb" "pi-out/${{ matrix.base }}/SLOCTOP_${ver}_pi_arm64_${{ matrix.base }}.deb"
           sha256sum pi-out/${{ matrix.base }}/*.deb
 
       - uses: actions/upload-artifact@v4
@@ -614,9 +614,9 @@ jobs:
         shell: pwsh
         run: |
           # Per-user NSIS install → find the installed exe under LOCALAPPDATA.
-          $exe = Get-ChildItem "$env:LOCALAPPDATA" -Recurse -Depth 3 -Filter 'Nexus.exe' -ErrorAction SilentlyContinue |
+          $exe = Get-ChildItem "$env:LOCALAPPDATA" -Recurse -Depth 3 -Filter 'SLOCTOP.exe' -ErrorAction SilentlyContinue |
                  Select-Object -First 1
-          if (-not $exe) { throw "Nexus.exe not found under $env:LOCALAPPDATA after install" }
+          if (-not $exe) { throw "SLOCTOP.exe not found under $env:LOCALAPPDATA after install" }
           Write-Host "launching $($exe.FullName)"
           $p = Start-Process -FilePath $exe.FullName -PassThru
           # First run does real work (profile creation, webview init) — give it
@@ -696,7 +696,7 @@ jobs:
             # Fall back to the commit range since the previous tag. Hand-written notes in
             # docs/RELEASE_NOTES-<ver>.md take precedence when present.
             prev=$(git describe --tags --abbrev=0 "${{ steps.ver.outputs.tag }}^" 2>/dev/null || true)
-            echo "# Nexus $ver" > "$notes"; echo >> "$notes"
+            echo "# SLOCTOP $ver" > "$notes"; echo >> "$notes"
             if [ -n "$prev" ]; then
               echo "Changes since $prev:" >> "$notes"; echo >> "$notes"
               git log --no-merges --pretty='- %s' "$prev..${{ steps.ver.outputs.tag }}" >> "$notes"
@@ -707,7 +707,7 @@ jobs:
           echo "----- notes -----"; cat "$notes"
 
       - name: Checksums
-        run: ( cd dist && sha256sum Nexus_* | tee SHA256SUMS.txt )
+        run: ( cd dist && sha256sum SLOCTOP_* | tee SHA256SUMS.txt )
 
       # The self-update manifest. Generated FROM the .sig files the bundler just produced, so it
       # can never disagree with what actually shipped — a hand-maintained manifest is a signature
@@ -749,9 +749,9 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "${{ steps.ver.outputs.tag }}" \
-            --title "Nexus ${{ steps.ver.outputs.ver }}" \
+            --title "SLOCTOP ${{ steps.ver.outputs.ver }}" \
             --notes-file dist/NOTES.md \
-            dist/Nexus_* dist/SHA256SUMS.txt \
+            dist/SLOCTOP_* dist/SHA256SUMS.txt \
             $( [ -f dist/latest.json ] && echo dist/latest.json )
 
   # Second wave (operator's release order: Windows + Linux first, then Pi): attach the
@@ -819,8 +819,8 @@ jobs:
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
           ls -la pidist/
-          gh release upload "$tag" --repo "${{ github.repository }}" pidist/Nexus_* --clobber
+          gh release upload "$tag" --repo "${{ github.repository }}" pidist/SLOCTOP_* --clobber
           # Append the Pi sums to the published SHA256SUMS.txt so one file covers all.
           gh release download "$tag" --repo "${{ github.repository }}" --pattern SHA256SUMS.txt --dir . --clobber
-          ( cd pidist && sha256sum Nexus_* ) >> SHA256SUMS.txt
+          ( cd pidist && sha256sum SLOCTOP_* ) >> SHA256SUMS.txt
           gh release upload "$tag" --repo "${{ github.repository }}" SHA256SUMS.txt --clobber

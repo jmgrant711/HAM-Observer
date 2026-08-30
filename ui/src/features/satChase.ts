@@ -7,16 +7,16 @@ import { disarmSatAlarm } from './satAlarm'
 import { surfaceGet, surfaceSet } from './windowScope'
 import { durableGet, durableSet } from './durableStore'
 
-const KEY = 'nexus.sats.chasing'
-const NORAD_KEY = 'nexus.sats.chasingNorad'
-const FAV_ONLY_KEY = 'nexus.sats.favOnly'
+const KEY = 'sloctop.sats.chasing'
+const NORAD_KEY = 'sloctop.sats.chasingNorad'
+const FAV_ONLY_KEY = 'sloctop.sats.favOnly'
 
 /** Same-window change event, fired on every star toggle and ★/All chip flip.
  * localStorage has no same-window event, and the three Connect surfaces (pane,
  * 2-D map, 3-D globe) each hold their own React state over the ONE shared key —
  * without this, a chip flip on one surface reached the others only on their
  * next poll (up to 30 s of visible disagreement on the globe). */
-export const SAT_CHASE_EVENT = 'nexus:satchase-changed'
+export const SAT_CHASE_EVENT = 'sloctop:satchase-changed'
 
 function notifyChanged(): void {
   try {

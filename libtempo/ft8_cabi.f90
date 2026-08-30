@@ -1,4 +1,4 @@
-! Nexus: C ABI wrappers for native FT8 decode/encode, built on the vendored
+! SLOCTOP: C ABI wrappers for native FT8 decode/encode, built on the vendored
 ! WSJT-X GPL modem sources (lib/ft8). Exposes a clean iso_c_binding interface so
 ! the FT8 mode can be driven headlessly from C / Rust, mirroring tempofast_cabi.f90.
 ! No Qt, no GUI, and none of WSJT-X's nzhsym streaming / shmem machinery: this
@@ -511,7 +511,7 @@ contains
     ! `ncontest=iand(params%nexp_decode,7)`, built at mainwindow.cpp:3796-3802
     ! from int(m_specOp) — with values 0 NONE / 1 NA_VHF / 2 EU_VHF / 3 FIELD
     ! DAY / 4 RTTY / 5 WW_DIGI / 6 FOX / 7 HOUND / 8 ARRL_DIGI (ft8b.f90:
-    ! 294-302). We pass the literal 0, and Nexus HAS both live consumers: Field
+    ! 294-302). We pass the literal 0, and SLOCTOP HAS both live consumers: Field
     ! Day (Mode::FieldDay transmits the i3=3 exchange, so ncontest should be 3)
     ! and Hound (SpecialOp::Hound, ncontest 7 — and ft8b.f90:266 gives Hounds AP
     ! unconditionally, `if(lapon.or.ncontest.eq.7)`). The measured cost is real:

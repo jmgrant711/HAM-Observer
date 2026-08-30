@@ -14,7 +14,7 @@
 // separate platform lists said nothing about.
 //
 // THE RULE: a shipped section is a promise to explain it. If `features/registry.ts` — the
-// single source of truth for what Nexus offers — lists a section, the manual owes it a
+// single source of truth for what SLOCTOP offers — lists a section, the manual owes it a
 // chapter, and the guide index owes that chapter a link. A capability nobody can read about
 // is, from the operator's chair, a capability that does not exist, which is the same
 // reasoning the settings registry and its 228 deep links were built on.

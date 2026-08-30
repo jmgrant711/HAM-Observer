@@ -580,7 +580,7 @@ pub struct RadioStatus {
     /// mode, not the sideband it was generated on) without a settings round-trip.
     #[serde(default)]
     pub operating_mode: String,
-    /// The rig keyed by something that is NOT Nexus (mic PTT / straight key), read back
+    /// The rig keyed by something that is NOT SLOCTOP (mic PTT / straight key), read back
     /// over CAT (#57). Display-only — feeds the TX badge and the meter pane.
     #[serde(default)]
     pub rig_keyed: bool,

@@ -26,7 +26,7 @@ interface Props {
   varName: string
   /** The container the variable is scoped to and measured against. */
   target: React.RefObject<HTMLElement | null>
-  /** localStorage key (nexus.split.<section>.<id>). PER-SURFACE — scoped here rather
+  /** localStorage key (sloctop.split.<section>.<id>). PER-SURFACE — scoped here rather
    *  than at the three call sites, so a split fraction can never be shared between a
    *  window and a pop-out with a different aspect. */
   storageKey: string

@@ -1,7 +1,7 @@
 // SmartSDR DAX virtual-audio detection — shared by the Settings network-rig
 // section and the setup wizard's rig step (one matcher, no copy-paste drift).
 // DAX devices are plain Windows sound devices ("DAX Audio RX 1", "DAX Audio TX");
-// when both sides exist, one click pairs them as Nexus's audio in/out.
+// when both sides exist, one click pairs them as SLOCTOP's audio in/out.
 
 export interface DaxPair {
   input: string

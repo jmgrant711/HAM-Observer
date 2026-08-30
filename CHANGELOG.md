@@ -1,20 +1,29 @@
 # Changelog
 
-All notable changes to Nexus (formerly Tempo) are documented in this file.
+All notable changes to SLOCTOP (formerly Tempo) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-08-30
+
 ### Added
 
-- **EchoLink voice is live.** The digital-voice audio path is wired end to end:
-  log in to the EchoLink directory, resolve a station, and **connect and hold a
-  QSO over real network audio** (GSM 06.10 / pure-Rust codec, UDP 5198 voice /
-  5199 control). The operator talks on the headset mic and hears the remote
-  node's audio on the headset speakers; PTT gates only the transmitted side so
-  inbound voice is always decoded. Loopback passthrough is kept for testing.
+- **EchoLink voice is live.** Log in to the directory, pick a node or conference,
+  and hold a QSO over real network audio (GSM 06.10, UDP 5198/5199). Headset mic
+  and speakers are independent of Radio ▸ Audio. Connect waits for a UDP reply
+  before saying Linked; a silent directory list is no longer treated as a live
+  link. TX/RX meters show headset levels; EchoTest stays quiet until you PTT.
+- **Olive theme** — black field, olive chrome, signal-orange accents to match
+  the crest. Ham (black and red) stays the default.
+
+### Changed
+
+- **Rebranded to SLOCTOP** throughout the app, installer, and docs. This is a
+  GPLv3 fork of Nexus by KD9TAW; `NOTICE` keeps that attribution. Operator data
+  stays in `%APPDATA%\tempo-v2` so a reinstall does not wipe settings.
 
 ## [2.0.1] — 2026-08-24
 
@@ -27,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.0] — 2026-08-23
 
-v2.0 is the **digital-voice** line. Ham Observer **1.7.x** (QMX / FT8 testers) stays on `main`.
+v2.0 is the **digital-voice** line. SLOCTOP **1.7.x** (QMX / FT8 testers) stays on `main`.
 The two installers are **separate Windows products** and can run at the same time.
 
 ### Added
@@ -45,9 +54,9 @@ and halt already work so the operating surface is usable while that lands.
 ### Changed
 
 - **Installs and runs beside 1.7.** This line is a separate Windows product:
-  Start Menu **Ham Observer 2**, `HamObserver2.exe`, bundle `com.kd9taw.tempo.v2`,
-  settings in `%APPDATA%\tempo-v2`. The 1.7.x installer (`Ham Observer` /
-  `HamObserver.exe` / `%APPDATA%\tempo`) is not overwritten. First launch copies
+  Start Menu **SLOCTOP**, `SLOCTOP.exe`, bundle `com.kd9taw.tempo.v2`,
+  settings in `%APPDATA%\tempo-v2`. The 1.7.x installer (`SLOCTOP` /
+  `SLOCTOP.exe` / `%APPDATA%\tempo`) is not overwritten. First launch copies
   1.7's settings (callsign, CAT, audio) into the 2.0 folder; after that they
   diverge. The logbook still lives in `%APPDATA%\tempo\log.adi` so both lines
   share contacts. Both still cannot own the same CAT COM port at once. 2.0 is
@@ -101,7 +110,7 @@ and halt already work so the operating surface is usable while that lands.
 
 ## [1.7.10] — 2026-08-23
 
-Ham Observer UX pass.
+SLOCTOP UX pass.
 
 ### Changed
 
@@ -135,13 +144,13 @@ Ham Observer UX pass.
 
 - **A failed OmniRig connection stops telling you to check a serial port.** If Test CAT
   could not read a frequency over OmniRig, the message advised checking the serial port,
-  baud rate and CI-V — none of which Nexus uses on an OmniRig connection, as that same
+  baud rate and CI-V — none of which SLOCTOP uses on an OmniRig connection, as that same
   Settings page says. It now points at what actually matters: which OmniRig slot, and
   whether OmniRig's own window shows that radio online.
 
 - **Special-event callsigns are recognised as CQs again, so double-click works on them.**
   A call like `II7MGBR` or `EN3SUKR` does not fit the standard callsign shape, so FT8 sends
-  it in a form that carries no grid — and Nexus was only treating the *compound* kind (the
+  it in a form that carries no grid — and SLOCTOP was only treating the *compound* kind (the
   ones with a `/`) as real CQs. The rest were read as free text: no CQ chip, and
   double-clicking them did nothing, while the Work button in the Stations list started a QSO
   perfectly well. Both now behave the same way.
@@ -168,7 +177,7 @@ Ham Observer UX pass.
 
 - **The filter width the radio actually took is now checked, not assumed.** Some rigs accept
   a mode change with a filter width, answer "done", and quietly keep their own filter — so
-  FT8 ended up on a 6 kHz SSB filter with nothing saying so. Nexus now reads the width back
+  FT8 ended up on a 6 kHz SSB filter with nothing saying so. SLOCTOP now reads the width back
   after a mode change and re-asserts it once if the radio kept its own, and if the second
   attempt is ignored too it tells you the actual width instead of implying success. Rigs
   that round to the nearest filter they own are left alone: asking for 3 kHz and getting
@@ -199,7 +208,7 @@ Ham Observer UX pass.
 
 ### Added
 
-- **Deutsch.** Nexus can now run in German — the first language it has ever offered. Pick it in
+- **Deutsch.** SLOCTOP can now run in German — the first language it has ever offered. Pick it in
   Settings ▸ Appearance ▸ Language, or just run it on a German Windows and it starts in German
   by itself. Anything not yet translated appears in English rather than blank, so nothing can
   break by being missing.
@@ -230,20 +239,20 @@ Ham Observer UX pass.
   keys the carrier for the whole over, so it wants running well under the rig's SSB rating.
   The ATU button appears only if your rig actually reports a tuner.
 
-- **Periodic logbook backups, in a `backups/` folder beside your log.** Nexus now keeps dated
+- **Periodic logbook backups, in a `backups/` folder beside your log.** SLOCTOP now keeps dated
   snapshots of `log.adi`: at most one a day, only when the log has actually changed, **plus**
   an immediate copy any time a save is about to make the log *smaller* — the one shape of
   failure that has ever cost QSOs here. The folder is bounded three ways so it cannot creep:
   the ten most recent snapshots, a 64 MB ceiling over the whole folder, and the one-a-day
   rule. Oldest go first. The original `log.adi.bak` anchor is separate and is never rotated or
   deleted. Snapshots are taken when the log is **saved**, never when it is opened, so however
-  large your log gets, launching Nexus does no extra disk work for this.
+  large your log gets, launching SLOCTOP does no extra disk work for this.
 
-- **A diagnostic log you can send us.** Nexus now keeps a plain-text record of what it did:
-  `nexus-diag.log`, in the same folder as `ALL.TXT` and the crash report
-  (`%LOCALAPPDATA%\Nexus` on Windows) — the Reveal button beside the ALL.TXT path in Settings
+- **A diagnostic log you can send us.** SLOCTOP now keeps a plain-text record of what it did:
+  `sloctop-diag.log`, in the same folder as `ALL.TXT` and the crash report
+  (`%LOCALAPPDATA%\SLOCTOP` on Windows) — the Reveal button beside the ALL.TXT path in Settings
   opens it. Timestamped, human-readable lines covering the startup steps, the CAT and audio
-  device open and any failure, updater checks, and crashes. Until now Nexus wrote nothing at
+  device open and any failure, updater checks, and crashes. Until now SLOCTOP wrote nothing at
   all about its own health, so "it won't start" reports arrived with nothing to look at. It
   bounds itself: two files, about 8 MB in total worst case, and the older one is simply
   renamed aside rather than rewritten, so a big log never slows a launch down. Passwords, API
@@ -255,14 +264,14 @@ Ham Observer UX pass.
 ### Fixed
 
 - **OmniRig failing with "requires elevation" now says what to do about it.** If Windows
-  refuses to start OmniRig for Nexus (`0x800702E4`), it is because OmniRig is set to run as
-  administrator and Nexus is not — nothing in Nexus is missing or misconfigured. The message
-  now says that, and tells you the fix: start OmniRig yourself and leave it running (Nexus
+  refuses to start OmniRig for SLOCTOP (`0x800702E4`), it is because OmniRig is set to run as
+  administrator and SLOCTOP is not — nothing in SLOCTOP is missing or misconfigured. The message
+  now says that, and tells you the fix: start OmniRig yourself and leave it running (SLOCTOP
   attaches to the copy already up), or clear "Run this program as an administrator" on
   OmniRig.exe, or run both as administrator.
 
 - **The Connection help now says how a LAN-connected Icom gets in.** Icom's network protocol
-  is its own, so the route is wfview (or RS-BA1) against the radio and Nexus pointed at
+  is its own, so the route is wfview (or RS-BA1) against the radio and SLOCTOP pointed at
   wfview's rigctld server with Rig Model **NET rigctl** — which has always worked, and was
   written down nowhere.
 
@@ -286,7 +295,7 @@ Ham Observer UX pass.
 - **CW speed slider now reaches a WinKeyer.** Moving the speed slider between overs did
   nothing on the WinKeyer back-end: the speed was only ever sent to the keyer at the
   moment a word left the queue, so a hardware keyer sat on its own front-panel pot or
-  power-on speed and the number in the cockpit was a number Nexus alone believed. The
+  power-on speed and the number in the cockpit was a number SLOCTOP alone believed. The
   speed now goes to the keyer as soon as you move the slider — idle, or part-way through
   a message — and is re-sent whenever the keyer's port opens, so one plugged in late or
   power-cycled comes back at your speed. Switching from the CAT keyer to a WinKeyer at
@@ -320,10 +329,10 @@ Ham Observer UX pass.
 - **A logbook with accented or non-English text in it could load as EMPTY — and the next save
   wrote that empty log to disk.** If your `log.adi` held a single byte that wasn't plain
   English — a Greek name, a German umlaut, a French accent in NAME, QTH or COMMENT, which is
-  exactly what a Greek, German or French Windows writes — Nexus failed to read the file,
+  exactly what a Greek, German or French Windows writes — SLOCTOP failed to read the file,
   treated it as an empty logbook, skipped its own safety copy *because* it looked empty, and
   the next save rewrote `log.adi` from zero records. Every QSO, gone, silently, with no
-  backup. Nexus now reads the log as raw bytes and never fails a load over an encoding: the
+  backup. SLOCTOP now reads the log as raw bytes and never fails a load over an encoding: the
   contacts all load, and the one-time safety copy is taken from the original bytes. Found
   while investigating a Greek-Windows launch report. If this bit you, `log.adi.bak` beside
   your log holds the original.
@@ -347,12 +356,12 @@ Ham Observer UX pass.
 
 - **The QSL chip now says which confirmations count.** The chip on a worked-but-unconfirmed
   station read "a QSL from this station would close it", which left you to guess whether eQSL or
-  QRZ would clear it. They will not: Nexus counts a LoTW match or a paper card — the same grade
+  QRZ would clear it. They will not: SLOCTOP counts a LoTW match or a paper card — the same grade
   the awards screens count, so the chip and your award progress can never disagree — and the
   tooltip now says exactly that. (Asked on air: the chip is easy to read as QSO at pill size,
   and relabelling it LoTW would have been wrong for the card half.)
 
-- **Nexus could arrive in FT8 with the transmitter already armed.** Entering PSK31, CW, Phone or
+- **SLOCTOP could arrive in FT8 with the transmitter already armed.** Entering PSK31, CW, Phone or
   RTTY arms transmit — correct for those modes, which are a live key or mic, and arming by
   itself sends nothing. But nothing disarmed on the way back, so returning to FT8 left the
   transmitter armed from the previous mode, and in FT8 an armed transmitter is what turns
@@ -361,7 +370,7 @@ Ham Observer UX pass.
   armed only by Monitor, a double-click, or Call CQ — the three gates it always claimed to have.
   A queued CW or RTTY over waiting for you to come back is still held, exactly as before.
 
-- **A Windows update no longer throws away what Nexus was holding in memory.** Installing an
+- **A Windows update no longer throws away what SLOCTOP was holding in memory.** Installing an
   update on Windows hands off to the installer and ends the app then and there — so the
   conversation history, the Field Day log, a propagation opening still in progress and your
   window positions were never written, and the diagnostic log lost the lines covering the
@@ -370,10 +379,10 @@ Ham Observer UX pass.
   tuning, in a QSO, running or merely TX-armed. macOS and Linux were never affected — there
   the app restarts through its normal shutdown.
 
-- **Nexus could fail to start with no window, no error and nothing to send.** If the Microsoft
-  Edge WebView2 runtime — the component Nexus uses to draw its window — was missing, damaged or
+- **SLOCTOP could fail to start with no window, no error and nothing to send.** If the Microsoft
+  Edge WebView2 runtime — the component SLOCTOP uses to draw its window — was missing, damaged or
   had a corrupt cache, the app exited without a trace: no window, no message, no crash file.
-  That is the Greek-Windows report, and it is why reinstalling did not help. Nexus now says so
+  That is the Greek-Windows report, and it is why reinstalling did not help. SLOCTOP now says so
   in a dialog that names WebView2 and gives the repair steps, writes the reason to the new
   diagnostic log, and repairs the commonest case itself: the WebView2 cache folder is set aside
   and startup is retried once before giving up.
@@ -381,7 +390,7 @@ Ham Observer UX pass.
 - **Frequencies and coordinates typed with a comma decimal separator were read wrong.** On a
   Greek, German, French or any other comma-decimal Windows, typing `14,074` into the cluster
   spot box, a memory channel or the APRS beacon latitude produced a wrong number — the APRS
-  case put bad position data on the air. Every place Nexus takes a typed number now accepts
+  case put bad position data on the air. Every place SLOCTOP takes a typed number now accepts
   both `14,074` and `14.074`, and rejects what is not a number instead of storing it.
 
 ## [1.7.0] — 2026-08-18
@@ -392,15 +401,15 @@ Ham Observer UX pass.
   & CAT gains **OmniRig** — VE3NEA's rig-control server, the one much of the Windows
   logging and contest world already runs. Pick it and your radio is configured once, in
   OmniRig, and every program shares it instead of fighting over the COM port. Because
-  OmniRig owns the rig type, the port and the baud, Nexus stops asking for them: the only
+  OmniRig owns the rig type, the port and the baud, SLOCTOP stops asking for them: the only
   thing it needs is **which** radio — `RIG 1` or `RIG 2`, matching OmniRig's own two tabs,
   defaulting to RIG 1, and per radio, so a two-radio station can put one on each. Dial and
   mode follow both ways, exactly as on a serial rig. **PTT:** leaving PTT Method on `CAT`
   keys through OmniRig with nothing else to set up, and the other choices are unchanged
-  and deliberately independent of it — pick `RTS`/`DTR` with a PTT Serial Port and Nexus
+  and deliberately independent of it — pick `RTS`/`DTR` with a PTT Serial Port and SLOCTOP
   asserts that hardware line itself, which is how many operators run. It is Windows only
   (OmniRig is a Windows program), so on macOS and Linux the choice is shown greyed out
-  with that reason rather than hidden. If OmniRig isn't installed Nexus says so plainly,
+  with that reason rather than hidden. If OmniRig isn't installed SLOCTOP says so plainly,
   and if it is running but the rig is off, on a busy port, or not answering, the CAT
   status shows OmniRig's own words for it instead of a bare "no reply". See the
   [rig setup guide](docs/rigs/index.md).
@@ -410,7 +419,7 @@ Ham Observer UX pass.
   code, so the flutter or static crash that prints a wrong character in PSK31 is simply
   corrected. Receive and transmit both work — pick QPSK31, click a trace, and the same
   macros, continuous TX and stop controls apply. One thing to know on the air: QPSK31
-  cares which sideband the other station transmits on. Nexus runs the standard (USB)
+  cares which sideband the other station transmits on. SLOCTOP runs the standard (USB)
   polarity; if a station warbles but prints garbage, click the Rev toggle beside the mode
   picker. Mode and polarity switch only between overs — never mid-transmission.
 
@@ -424,7 +433,7 @@ Ham Observer UX pass.
   your license can key. Stop TX, the Esc/Stop button and Esc all cut a transmission
   instantly, leaving the section or QSYing out of your privileges unkeys within a tick,
   and a hard 10-minute ceiling bounds a continuous over no matter what. One deliberate
-  courtesy: Nexus transmits at a modest drive and the dock reminds you to keep the rig's
+  courtesy: SLOCTOP transmits at a modest drive and the dock reminds you to keep the rig's
   ALC near zero — an overdriven PSK31 signal splatters into the neighbors (IMD).
 
 - **Export a date range from the logbook.** Compact from/to date pickers now sit beside
@@ -455,16 +464,16 @@ Ham Observer UX pass.
 - **FLEX-8400 and FLEX-8600 owners can find their radio in the list.** The rig picker, the
   detected-radio row and the Flex page all said "FLEX-6xxx", so the current flagship line
   appeared to be unsupported. It always worked — SmartSDR CAT presents the same commands for a
-  6000 and an 8000, and Nexus drives both through one profile — but nothing said so. The entry
+  6000 and an 8000, and SLOCTOP drives both through one profile — but nothing said so. The entry
   is now "FlexRadio FLEX-6xxx / 8xxx (SmartSDR CAT)".
 
-- **Nexus now notices when the radio is keyed and no RF is coming out.** Every check Nexus had
+- **SLOCTOP now notices when the radio is keyed and no RF is coming out.** Every check SLOCTOP had
   was on the *unkey* side: it made sure the transmitter came down. Nothing ever asked whether
   anything went out in the first place. A transmit inhibit, an antenna port that only receives,
   an amplifier interlock, a transmit profile pointed at an audio source that is not running —
   each of them looks like a completely normal over: PTT is accepted, the meters move or don't,
   the QSO is logged, PSK Reporter is told, and the first evidence is nobody coming back to you.
-  If your radio reports forward power over CAT, Nexus now watches that reading during an FT8,
+  If your radio reports forward power over CAT, SLOCTOP now watches that reading during an FT8,
   RTTY, PSK or SSTV over, and after a couple of seconds of zero watts it says so in the radio
   status line. It is a **message and nothing else** — it never stops or blocks a transmission.
   It stays quiet on radios that do not report forward power (most do not), during a tune-up,
@@ -474,7 +483,7 @@ Ham Observer UX pass.
 
 - **Phone tells a FlexRadio operator when native DAX has taken their microphone.** Switching
   on **Flex native DAX audio** — the early-access toggle you would turn on for FT8 — tells the
-  radio to take transmit audio from DAX. That is a *radio-wide* setting, not a Nexus one: while
+  radio to take transmit audio from DAX. That is a *radio-wide* setting, not a SLOCTOP one: while
   it is on, your Flex's microphone is disconnected on every slice, in every program, SmartSDR's
   own MOX included. Turn it on for digital, pick up the mic later for an SSB contact, and you
   transmit silence with nothing anywhere saying why. The Phone screen now shows a **mic off
@@ -485,13 +494,13 @@ Ham Observer UX pass.
   fallen back to your sound card. The Flex setup guide gained a matching
   [Phone (SSB) section](docs/rigs/flexradio.md).
 
-- **CW on 160, 80 and 40 m now actually puts an SDR radio into CW.** Below 10 MHz Nexus asks
+- **CW on 160, 80 and 40 m now actually puts an SDR radio into CW.** Below 10 MHz SLOCTOP asks
   the radio for **CW-L**, which is the right thing to ask for and what most radios call it.
   Four rig profiles do not offer it under that name — **FlexRadio SmartSDR CAT**, **SmartSDR
-  native**, **PowerSDR** and **Thetis** — and they refused the request outright. Nexus then
+  native**, **PowerSDR** and **Thetis** — and they refused the request outright. SLOCTOP then
   gave up and left the radio in whatever mode it happened to be in *while the keyer went right
   on sending*, so a CW macro could go out of a radio still sitting in USB or a data mode, on
-  the three lowest CW bands, with nothing on screen naming the cause. Nexus now notices the
+  the three lowest CW bands, with nothing on screen naming the cause. SLOCTOP now notices the
   refusal and sets plain **CW** instead. It is the same signal on the same frequency —
   CW-reverse only changes which side of the carrier you listen on — so nothing about your
   transmission changes. The Flex setup guide gained a [CW section](docs/rigs/flexradio.md)
@@ -504,8 +513,8 @@ Ham Observer UX pass.
 
 - **Rotators: the baud now comes from the model, so five of them work for the first time.**
   If you own a **SPID Rot2Prog or Rot1Prog**, an **Idiom Press Rotor-EZ**, a **Hy-Gain
-  DCU-1/DCU-1X** or a **Green Heron RT-21**, your rotator has never answered Nexus — and
-  this is why. Nexus gave *every* rotator model the same 9,600 baud and told you in the
+  DCU-1/DCU-1X** or a **Green Heron RT-21**, your rotator has never answered SLOCTOP — and
+  this is why. SLOCTOP gave *every* rotator model the same 9,600 baud and told you in the
   tooltip that was right, then forced it on the control daemon over the top of the rate
   Hamlib knows your controller actually uses: 600 for the Rot2Prog, 1,200 for the
   Rot1Prog, 4,800 for the Rotor-EZ, the DCU-1 and the RT-21. At the wrong line rate a
@@ -517,7 +526,7 @@ Ham Observer UX pass.
   in Settings ▸ Radio ▸ Rotator** — and if the saved number cannot work, the hint under
   the box now says so in words, with the number to use.
 
-- **A rotator command that got no answer was reported as success.** Nexus treated silence
+- **A rotator command that got no answer was reported as success.** SLOCTOP treated silence
   from the rotator daemon as "done", so the compass slew, the ↗ point-at-call and a whole
   satellite pass could report that the antenna had moved while it sat still — and the
   "the rotator stopped answering, point it yourself" warning could never fire, because
@@ -528,7 +537,7 @@ Ham Observer UX pass.
 
 - **A rotator daemon that died at launch was logged as "launched".** The commonest rotator
   failure — a port that is not there, a port another program already has, a model number
-  the bundled Hamlib does not carry — kills the daemon within milliseconds, and Nexus
+  the bundled Hamlib does not carry — kills the daemon within milliseconds, and SLOCTOP
   reported success and then went quiet forever; re-saving Settings did not bring it back.
   It is noticed now, at launch and afterwards, restarted, and reported with **Hamlib's own
   words for what went wrong** in the Connections log, where before there was nothing to
@@ -553,7 +562,7 @@ Ham Observer UX pass.
   elevation axis, and for everything else a park that did not complete is reported and the
   antenna is left where the pass ended.
 
-- **A stuck or jammed mast was invisible during a pass.** Nexus never asked the rotator
+- **A stuck or jammed mast was invisible during a pass.** SLOCTOP never asked the rotator
   where it actually was, so a controller that accepted every command and then stopped
   moving — a jam, a hit stop, a slipped belt, a box left in local — tracked "perfectly" for
   the whole pass. The position is read back now, and a mast that is neither on target nor
@@ -594,7 +603,7 @@ Ham Observer UX pass.
   a Flex set up through the wizard arrived in Settings with both native features offered
   and no address for them to use; switching a native feature on *before* filling the
   address in left it permanently dead — typing the address afterwards did nothing at all,
-  and neither did re-picking the radio, so only restarting Nexus (or toggling the feature
+  and neither did re-picking the radio, so only restarting SLOCTOP (or toggling the feature
   off, saving, on, saving) brought it back; and turning one on with no address set did
   nothing and said nothing, which now reads as a plain message telling you which field to
   fill in. Two more: the one-click "found a Flex" button applied a Windows-only SmartSDR
@@ -606,7 +615,7 @@ Ham Observer UX pass.
 
 - **A radio moved out from under you is finally visible in the FT8 screen.** Change the
   mode at the radio — in SmartSDR, from a Maestro, or with the front-panel knob — and
-  Nexus keeps its own idea of the mode, by design: the read-back is a display value and
+  SLOCTOP keeps its own idea of the mode, by design: the read-back is a display value and
   never overrides what you commanded. Every screen that could show the disagreement did,
   except the one that transmits unattended for hours. The Operate strip now shows a "rig:
   …" chip when the radio disagrees, and flags a receive filter far too narrow for an FT8
@@ -618,7 +627,7 @@ Ham Observer UX pass.
   every 20-millisecond tick, for the rest of the session — a continuous stream of CAT
   traffic on the one thread that also draws the waterfall, times the FT8 slot and holds
   PTT. That is the "waterfall hangs for a moment, then it's fine, then it lags again"
-  report, at many times the rate of the case already fixed for the DSP controls. Nexus now
+  report, at many times the rate of the case already fixed for the DSP controls. SLOCTOP now
   tries once, gives up, and says the radio would not take it; moving the slider tries
   again, as does any CAT reconnection. The same discipline reached two more places: the
   750 ms rig read-back now has a time budget, so a radio at the end of a slow or remote
@@ -628,28 +637,28 @@ Ham Observer UX pass.
   CAT radio benefits, not only a Flex.
 
 - **The CAT helper is watched now, and split is put back the way it was found.** If
-  rigctld — the helper process Nexus talks to your radio through — died, nothing noticed:
+  rigctld — the helper process SLOCTOP talks to your radio through — died, nothing noticed:
   CAT stayed dead until you re-saved Settings, and because the unkey command travels the
-  same path, a crash mid-transmission took away the ability to stop transmitting. Nexus
+  same path, a crash mid-transmission took away the ability to stop transmitting. SLOCTOP
   now spots it, restarts it, unkeys through the fresh connection and tells you it
   happened. Separately, ending an over with Split Operation set to "Rig" wrote split OFF
-  and left VFO B where Nexus had put it — cancelling a split you had set yourself at the
+  and left VFO B where SLOCTOP had put it — cancelling a split you had set yourself at the
   radio (or that another program sharing the radio had set) and clobbering its transmit
   frequency. Both are restored to what they were. Also: when the radio reports it is
-  already transmitting under another program's control while Nexus is armed, that is now
+  already transmitting under another program's control while SLOCTOP is armed, that is now
   said out loud instead of passing unmentioned.
 
-- **FlexRadio native audio and panadapter (early access): Nexus now shares the radio
+- **FlexRadio native audio and panadapter (early access): SLOCTOP now shares the radio
   properly, listens to the right slice, and comes back after a network blip.** These are
   the opt-in "Flex native DAX audio" and "Flex native panadapter" toggles in Settings —
   both off by default and still unverified on real hardware, so nothing here changes
   anything for an operator who has not turned them on. The theme is that the code assumed
   it was the only client on the radio, and a Flex almost never is: SmartSDR's own window is
-  usually running, and a Maestro, N1MM or a second Nexus window can be too. What that cost:
+  usually running, and a Maestro, N1MM or a second SLOCTOP window can be too. What that cost:
   the native panadapter would latch onto *any* panadapter on the radio — including
   SmartSDR's own — then retune it, rescale it and delete it on the way out; native audio
   would adopt whatever DAX stream held channel 1, even another program's, and remove it on
-  teardown. Nexus now creates and steers only its own, and removes nothing it did not
+  teardown. SLOCTOP now creates and steers only its own, and removes nothing it did not
   create. Which slice you hear was the other half: audio followed whichever slice had focus
   while the dial, the waterfall and the log all came from the slice your CAT connection
   drives, so on a two-slice radio you could be decoding one slice and logging another with
@@ -677,10 +686,10 @@ Ham Observer UX pass.
   one-click "Pair DAX audio" setup fed the radio two copies and anyone with speakers
   selected heard every over in the room; a 12-second over was flung at the radio in a few
   milliseconds instead of streamed in real time; and if the radio refused or was slow to
-  answer the request that sets the transmit stream up, Nexus switched the rig's audio to
-  DAX anyway and never switched it back — leaving the microphone dead even after Nexus
+  answer the request that sets the transmit stream up, SLOCTOP switched the rig's audio to
+  DAX anyway and never switched it back — leaving the microphone dead even after SLOCTOP
   had quit. All four are fixed: one route carries an over, at the drive you set, paced in
-  real time, and the mic is always put back. Nexus also puts your slice's own DAX channel
+  real time, and the mic is always put back. SLOCTOP also puts your slice's own DAX channel
   back the way it found it now, instead of leaving it moved to channel 1 for good. Stop TX
   cuts a native over the same way it cuts any other. Finally, a Flex address that does not
   answer — a stale home LAN IP used from away, a VPN down — no longer freezes the app for
@@ -775,18 +784,18 @@ Ham Observer UX pass.
   Windows has always killed the CAT and rotator daemons with the app; on Mac and Linux
   a crash, a Force Quit, or a hung shutdown could leave one running — holding your
   serial port open and sometimes making the next launch's CAT land on the stale
-  daemon. Nexus now tracks every daemon it starts, stops any stragglers on quit, and
+  daemon. SLOCTOP now tracks every daemon it starts, stops any stragglers on quit, and
   each launch first cleans up anything a dead instance left behind (a second running
-  Nexus and its daemons are recognized and left alone).
+  SLOCTOP and its daemons are recognized and left alone).
 
-- **Installing an update on macOS and Linux now actually restarts Nexus.** The banner
-  said "Nexus will restart…" but on those platforms the updater only swapped the app
+- **Installing an update on macOS and Linux now actually restarts SLOCTOP.** The banner
+  said "SLOCTOP will restart…" but on those platforms the updater only swapped the app
   on disk and left the old build running — the banner hung there forever and nothing
   restarted (Windows was fine; its installer restarts by itself). The restart now
   happens, and it goes through the normal shutdown: transmitter unkeyed, logs and
   window position saved, never a hard kill.
 
-- **⌘Q now quits Nexus properly on the Mac.** The menu quit (and its ⌘Q shortcut)
+- **⌘Q now quits SLOCTOP properly on the Mac.** The menu quit (and its ⌘Q shortcut)
   bypassed the entire shutdown path: no wait for the transmitter to unkey, no
   conversation or Field Day flush, and no window-geometry save — a Mac operator who
   always quit with ⌘Q reopened at the default window box every launch, with the last
@@ -802,7 +811,7 @@ Ham Observer UX pass.
   microphone access, and declining it silently kills all decoding — Troubleshooting's
   "No decodes" checklist now starts with **System Settings ▸ Privacy & Security ▸
   Microphone**. The old "put rigctld on PATH" advice for Mac is gone everywhere; the
-  actual mechanism is `brew install hamlib` (Nexus searches the Homebrew/MacPorts
+  actual mechanism is `brew install hamlib` (SLOCTOP searches the Homebrew/MacPorts
   prefixes itself — a Finder-launched app never sees your shell PATH).
 
 - **CAT trouble on a Mac is now diagnosed in Mac terms — and a missing Hamlib is never
@@ -824,7 +833,7 @@ Ham Observer UX pass.
   Earlier Mac builds (1.5.0–1.6.1) listed every serial port twice and let you pick the
   /dev/tty.\* row — a node that hangs CAT on carrier detect instead of failing. The
   later picker fix only stopped NEW picks; a port already saved kept hanging after the
-  upgrade. Nexus now substitutes the cu.\* twin wherever the stored name is consumed —
+  upgrade. SLOCTOP now substitutes the cu.\* twin wherever the stored name is consumed —
   the CAT daemon, native CI-V, PTT keying and Test CAT's baud ladder — and rewrites the
   saved setting once at launch when the twin is present, so the Settings screen shows
   the port that actually opens. A lone tty.\* with no cu.\* twin is left exactly as
@@ -842,7 +851,7 @@ Ham Observer UX pass.
   showing up as a phantom station.
 - **N3FJP general logging now carries your reports, the operator's name, and power.**
   The ACLog push was sending only the contest fields, so RST sent/received, name and
-  TX power logged in Nexus never reached the ACLog side. The Field Day push is
+  TX power logged in SLOCTOP never reached the ACLog side. The Field Day push is
   unchanged byte for byte — a contest exchange carries none of these. (#106)
 - **Changing bands mid-period no longer lets the old band's last seconds decode into
   the new one.** Audio captured before a QSY was still decoded at the period boundary
@@ -864,14 +873,14 @@ Ham Observer UX pass.
   cure for the wrong operating system. On a Mac the message now says `brew install hamlib`,
   the FAQ covers macOS, and the in-app guide no longer claims Hamlib ships inside the
   installer on platforms where it doesn't. (WSJT-X and the Mac loggers link the Hamlib
-  *library*; Nexus drives CAT through the `rigctld` *program*, a separate package — those
+  *library*; SLOCTOP drives CAT through the `rigctld` *program*, a separate package — those
   apps working is not evidence rigctld is installed.)
 - **The rig port picker on macOS no longer lists the tty twin of every port.** The #92
   collapse (1.6.0) filtered rig *detection* but not the Settings picker, so `/dev/tty.*`
   rows still sat beside their `/dev/cu.*` twins — and a picked `tty.*` hangs on carrier
   detect instead of failing. The picker now gets the same collapse; a lone `tty.*` with no
   `cu.*` twin is still kept.
-- **Removing a radio: the button is always there now, and a refusal says why.** Nexus
+- **Removing a radio: the button is always there now, and a refusal says why.** SLOCTOP
   refuses to remove the active radio, but expressed that by not rendering the Remove button
   at all — from the operator's chair, "the radio won't delete." It now renders disabled
   with the rule spelled out: make another radio active first. A
@@ -893,7 +902,7 @@ Ham Observer UX pass.
   promised that Detect auto-matches an X6100/X6200 — it never could, because those radios
   report their USB bridge chip and not a model name — and never mentioned the two serial
   ports they present or the 19200 baud the family runs at. The FlexRadio page told you to
-  launch a second copy of Nexus for a second slice, which is not how multi-radio works
+  launch a second copy of SLOCTOP for a second slice, which is not how multi-radio works
   (add a second radio, tick "Run both radios at the same time", one window each), and
   named a PowerSDR model string the dropdown does not contain. Both are rewritten from the
   code, and the Flex page gains a section on the two *early access* native toggles: off by
@@ -902,7 +911,7 @@ Ham Observer UX pass.
   while it is on.
 
 - **macOS: the Local Network permission is now documented where it bites.** A FlexRadio,
-  or any network rig on the LAN, is reached through a permission macOS 15 gates and Nexus
+  or any network rig on the LAN, is reached through a permission macOS 15 gates and SLOCTOP
   does not yet have a usage string for — so there may be no prompt, and a denial is silent
   rather than an error: "No radios found", or CAT reporting that nothing answered. The
   install, troubleshooting and FlexRadio pages now describe that and point at System
@@ -926,7 +935,7 @@ Ham Observer UX pass.
   failed to open with "the requested stream type is not supported." A 1.3.0 Linux fix taught
   the audio open to share one device handle when the input and output names match — right on
   Linux, where a device is the whole sound card, and wrong on Windows, where a device is a
-  one-direction endpoint and a USB rig interface carries the same name on both. Nexus was
+  one-direction endpoint and a USB rig interface carries the same name on both. SLOCTOP was
   handing the output stream a capture endpoint. Sharing is now platform-aware, and even where
   sharing is believed correct, a handle that can't produce an output config falls back to
   real resolution instead of failing the open. Until you have this fix: renaming the rig's
@@ -973,7 +982,7 @@ Ham Observer UX pass.
   a labelled line — voice extends to the right on USB, to the left on LSB, exactly as a rig
   draws it — and the CW scope centers on **your sidetone pitch**, so a zero-beat station and
   the pitch hairline sit mid-window. The quiet half of the Phone display is honest: on the
-  soundcard feed the radio filtered that side away before Nexus ever heard it; rigs with a
+  soundcard feed the radio filtered that side away before SLOCTOP ever heard it; rigs with a
   native panadapter feed (Flex, CI-V scope) show real signal on both sides as before.
 
 - **Satellite passes stop losing their split half a second into an over.** Found on the air
@@ -986,14 +995,14 @@ Ham Observer UX pass.
   over. **Needs on-air verification.**
 - **The uplink mode is now stated, not assumed.** An FM bird's transmit VFO kept whatever
   mode the previous pass left on it — this morning that was an inverting bird's LSB on
-  145.990. Nexus now commands the uplink mode whenever it owns the transmit leg (once per
+  145.990. SLOCTOP now commands the uplink mode whenever it owns the transmit leg (once per
   pass, not per tick), and the write reaches the Icom's unselected VFO directly so it lands
   on the register the rig actually transmits from. Same fix covers non-inverting linear birds.
 - **A same-band (V/V) pass takes the 9700 out of satellite mode first, and puts it back.**
-  The rig's satellite mode is crossband-only, so a V/V pass fought it and lost — Nexus now
+  The rig's satellite mode is crossband-only, so a V/V pass fought it and lost — SLOCTOP now
   probes the front-panel state, steps it aside for the pass, restores it after, and says so
-  in the CAT detail. Only a state Nexus changed is ever restored.
-- **FM uplinks carry their CTCSS tone.** The ISS repeater needs 67.0 Hz and Nexus was
+  in the CAT detail. Only a state SLOCTOP changed is ever restored.
+- **FM uplinks carry their CTCSS tone.** The ISS repeater needs 67.0 Hz and SLOCTOP was
   actively zeroing it on satellite passes — the repeater could never open. Known FM birds
   (ISS, SO-50, AO-91, PO-101) now key their published tone; the tone ends with the pass.
 
@@ -1010,7 +1019,7 @@ Ham Observer UX pass.
 
 - **FT2.** The fast slotted mode from the Decodium community (IU8LMC's WSJT-X fork) joins the
   FT dropdown: FT4 with a halved symbol time — 3.75 s periods, ~167 Hz wide, decoding to
-  −10.8 dB — for when the band turnover is worth more than the last few dB. Nexus follows
+  −10.8 dB — for when the band turnover is worth more than the last few dB. SLOCTOP follows
   Decodium's own band plan (a few kHz above each FT8 hole, 160 m through 23 cm), runs the
   same auto-sequencer as FT8/FT4, shows a-priori decodes with the same `a` marker, and logs
   as MFSK/FT2 so LoTW and the online logbooks accept the record. Built from Decodium's own
@@ -1036,7 +1045,7 @@ Ham Observer UX pass.
 
 ### Added
 
-- **Nexus runs on the Mac.** A native Apple Silicon build (M-series, macOS 12+), signed and
+- **SLOCTOP runs on the Mac.** A native Apple Silicon build (M-series, macOS 12+), signed and
   notarized, with the same self-updater as Windows and Linux. CAT control uses Hamlib from
   Homebrew (`brew install hamlib`); Intel Macs can build from source, which works out of the
   box as of 1.5.0. First macOS release — treat it as fresh ground and report what you find.
@@ -1049,7 +1058,7 @@ Ham Observer UX pass.
   sits at 1500 Hz and lives for milliseconds, so a frequency waterfall showed one unmoving
   stripe while the actual event was invisible. A 5/10/15/30 s T/R selector sits beside the
   mode pills — on meteor scatter the period is an operating decision, not configuration.
-- **MSK144 pings appear while the period is still running.** Nexus used to decode once at the
+- **MSK144 pings appear while the period is still running.** SLOCTOP used to decode once at the
   period boundary, so you watched a silent screen for 15 seconds and then got history. Pings
   now reach the decode list about two seconds after they land, mid-period, with the T column
   showing when in the period each one arrived.
@@ -1089,10 +1098,10 @@ Ham Observer UX pass.
   entry is listed now. (#92)
 - **A rigctld that cannot actually run no longer wins the CAT probe** — contributed by on8st.
   A Hamlib built from source can be first on PATH yet die before main with an unloadable
-  library; Nexus committed to it and CAT came up dead with no usable diagnosis. Every
+  library; SLOCTOP committed to it and CAT came up dead with no usable diagnosis. Every
   candidate is now spawn-checked first, and one that cannot run is skipped for one that can.
   (#70)
-- **Nexus builds on a Mac without hand-set linker paths** — contributed by on8st. The
+- **SLOCTOP builds on a Mac without hand-set linker paths** — contributed by on8st. The
   gfortran and FFTW3f runtimes live under Homebrew's prefix, which Apple's linker does not
   search; the build now asks the toolchain where its own libraries are. With the golden
   fixture made portable across architectures (#90), the test suite passes on Apple Silicon
@@ -1153,38 +1162,38 @@ Ham Observer UX pass.
 ### Fixed
 
 - **A radio that refuses the filter width no longer strands you on its widest one.** Reported on
-  a Flex 6400: the filter ends up at 6000 Hz after a mode or band change. In the data modes Nexus
+  a Flex 6400: the filter ends up at 6000 Hz after a mode or band change. In the data modes SLOCTOP
   sends the mode and a 3 kHz width in one command, so a radio recalling a narrow DATA filter
-  cannot clip FT8. If that command keeps being refused, Nexus retries a while and then sends the
+  cannot clip FT8. If that command keeps being refused, SLOCTOP retries a while and then sends the
   mode with the width left to the radio's own default — otherwise a radio that objects only to
   the width would end up with no mode set at all. On a Flex that default is the full 6 kHz SSB
   filter, which is not a filter anyone wants for FT8, and nothing on screen said where it came
-  from. Nexus now asserts the 3 kHz again the moment the mode is in; if the radio refuses the
+  from. SLOCTOP now asserts the 3 kHz again the moment the mode is in; if the radio refuses the
   width as well, the CAT status says so and tells you to set the DATA filter on the radio, rather
   than leaving you with a 6 kHz filter and no explanation. (#82)
 - **Signal reports are logged in the form they went out on the air.** Reported by an operator
   running Log4OM: contacts arrived in Log4OM complete except for the sent and received reports,
-  which were blank. Nexus transmits `-07` and `+03` — the two-digit signed form every FT mode
+  which were blank. SLOCTOP transmits `-07` and `+03` — the two-digit signed form every FT mode
   puts in the message, and the form WSJT-X writes to its log — but recorded them as `-7` and,
   worse, `3`, dropping the plus sign entirely. A report with no sign is not a signal report a
-  logging program can read, which is why the field came through empty. The report Nexus logs is
+  logging program can read, which is why the field came through empty. The report SLOCTOP logs is
   now byte-for-byte the report it transmitted, so it reads correctly in Log4OM and any other
   logger on the WSJT-X link, and in your own logbook, ADIF exports and LoTW and QRZ uploads.
   Contacts logged before this keep whatever they were written with; re-exporting does not change
   them.
 - **The AGC Fast/Mid/Slow buttons reach the radio every time you press one.** Reported from CW:
-  "AGC changes for F-M-S work slowly or not at all." Two things were wrong. Nexus only sent an
+  "AGC changes for F-M-S work slowly or not at all." Two things were wrong. SLOCTOP only sent an
   AGC command when the speed differed from the one it had last sent — but your radio's AGC moves
-  without Nexus (the front-panel knob does it, and so does the radio recalling its own per-mode
-  AGC when Nexus puts it into CW), so once the two disagreed, pressing the speed Nexus thought
+  without SLOCTOP (the front-panel knob does it, and so does the radio recalling its own per-mode
+  AGC when SLOCTOP puts it into CW), so once the two disagreed, pressing the speed SLOCTOP thought
   it had already set sent nothing at all, for the rest of the session. Pressing a button is now
   always a command. And if the radio refuses a step — Hamlib's AGC is a fixed list and not every
-  radio has every entry, Mid least of all — Nexus used to re-send that rejected command every
+  radio has every entry, Mid least of all — SLOCTOP used to re-send that rejected command every
   20 ms forever, which is what made everything else on the CAT link feel sluggish. It now stops,
   says so, and the highlighted button drops back to the speed the radio is actually on instead
   of claiming one it never took.
 - **Push to Talk tells you when transmit is switched off instead of doing nothing.** Reported on
-  an FTdx10: clicking Push to Talk did not key the rig, and nothing on screen said why. Nexus
+  an FTdx10: clicking Push to Talk did not key the rig, and nothing on screen said why. SLOCTOP
   drops a mic key for two different reasons — you are outside your licence privileges, or
   transmit is simply switched off — and the button only ever showed the first. With transmit off
   (Stop TX, the transmit watchdog, or a logger sending Halt Tx all switch it off) the button
@@ -1200,12 +1209,12 @@ Ham Observer UX pass.
   full of configured ones. Every text box in the app now draws its hint in the same faint ink
   the rest of the interface uses for secondary text, in all four themes, so an empty field looks
   empty at a glance.
-- **Your RX filter stays where you put it when you change frequency.** In the data modes Nexus
+- **Your RX filter stays where you put it when you change frequency.** In the data modes SLOCTOP
   sends the mode and a 3 kHz width together, so a rig that recalls a narrow DATA filter cannot
   clip FT8. It was sending that width on *every* frequency change — so each spot click, Needed
   pick or in-band QSY reset the filter and popped the rig's Width display, undoing anything you
   had set by hand. Now the width only goes out when the mode or the band actually changed, which
-  is when the rig might have recalled a filter of its own. Move around inside a band and Nexus
+  is when the rig might have recalled a filter of its own. Move around inside a band and SLOCTOP
   leaves the filter alone. (#67)
 - **Changing the operator no longer drops you out of the QSO you are in.** Handing the key to
   the next operator — the chip in the top bar, the Field Day panel's Operator field, or the
@@ -1228,13 +1237,13 @@ Ham Observer UX pass.
 - **Opening POTA / SOTA no longer puts your radio into DATA.** Reported on an FT-991A and seen
   again on a Flex 6400: clicking POTA / SOTA in the sidebar flipped the rig from SSB into
   DATA-USB, on every band, since 1.0.0. The hunting board declares a workspace so it can borrow
-  the wide layout, and Nexus was reading "has a workspace" as "is an operating mode", then
+  the wide layout, and SLOCTOP was reading "has a workspace" as "is an operating mode", then
   falling back to digital for anything it did not recognise. A hunting board is not a mode — you
   work a park on whatever the activator is running — so it no longer touches the radio at all.
   Clicking HUNT still sets the frequency and mode of the spot you picked, which is the moment
   that should move your rig. (#80)
 - **Signals rise and fall on the CW and Phone scope again.** Reported from an FTdx10: "I see big
-  vertical spikes where the voice is; on Nexus it seems like it's all smoothed out without the
+  vertical spikes where the voice is; on SLOCTOP it seems like it's all smoothed out without the
   aggressive peaks, the whole spectrum is up with minimal rises and falls." Two separate faults
   made that picture. The scope set its top of scale from the loudest thing on screen, refitted
   every row, so a signal 40 dB out of the noise drew at exactly the same height as one 12 dB
@@ -1245,7 +1254,7 @@ Ham Observer UX pass.
   does: the noise sits at the bottom, the scale above it is fixed, and how tall a signal draws
   is how strong it is. The readout beside the palette controls now shows how far the strongest
   signal stands above the noise, which is the number worth watching.
-- **A carrier is a line on the scope, not a block.** Every scope in Nexus assigned the analysed
+- **A carrier is a line on the scope, not a block.** Every scope in SLOCTOP assigned the analysed
   frequencies to display columns in a way that let neighbouring columns claim the same data, so
   one carrier was painted into two or three columns at identical height — a flat-topped block
   before anything was drawn. Carriers now land in one column with real shoulders either side.
@@ -1273,7 +1282,7 @@ Ham Observer UX pass.
   your callbook account returning one.
 - **A DXpedition worked with a bracketed callsign logs as itself.** Reported by an operator
   working a DXpedition on FT8. When a callsign will not fit in the message, the FT8 protocol
-  sends it wrapped in angle brackets, and Nexus was writing those brackets into the log. The
+  sends it wrapped in angle brackets, and SLOCTOP was writing those brackets into the log. The
   contact then read as a different station from every other one with that callsign, and it
   counted for nothing on the awards board — the country lookup cannot match a callsign with
   brackets in it, so a new country and a new band both came back false, silently. The brackets
@@ -1281,25 +1290,25 @@ Ham Observer UX pass.
   air, where the protocol requires them. (#84)
 - **A station repeating their report gets answered instead of ignored.** Reported on FT8:
   contacts closing early, with the other station still calling. When you have sent your final
-  roger and the other operator did not copy it, they send their report again — and Nexus had no
+  roger and the other operator did not copy it, they send their report again — and SLOCTOP had no
   answer for that, so it went quiet at the exact moment they were asking it to speak, and moved
   on. It now sends the roger again, which is what WSJT-X does in the same spot. (#59)
-- **A radio that keys the moment Nexus starts can be told why.** Reported on a Kenwood TS-2000
+- **A radio that keys the moment SLOCTOP starts can be told why.** Reported on a Kenwood TS-2000
   through a Digirig: the rig goes into transmit as the app launches, whatever the PTT setting
   is. A one-cable interface keys the radio from the same serial line the CAT commands travel on,
-  and that line has to be held down or the radio reads it as a mic key. Nexus can only hold it
+  and that line has to be held down or the radio reads it as a mic key. SLOCTOP can only hold it
   down for cables it recognises, and a Digirig reports itself to Windows with exactly the same
   identity as several radios do — so it cannot be told apart from a rig that needs that line for
   its own handshake, and guessing wrong the other way takes CAT away from Yaesu owners entirely.
   So Settings ▸ Radio ▸ Rig & CAT now has **Interface keys RTS on the CAT port**. Tick it if your
-  radio transmits as soon as Nexus starts, and it will stop. Leave it alone otherwise — the
+  radio transmits as soon as SLOCTOP starts, and it will stop. Leave it alone otherwise — the
   default is exactly the behaviour you have today. (#44)
 
 ### Added
 
 - **A resolution control on the CW and Phone scope.** A button beside the palette controls that
   steps between three analysis widths, labelled by how sharply the scope can separate two
-  signals: **23 Hz** is what Nexus has always used and stays the default, **12 Hz** halves the
+  signals: **23 Hz** is what SLOCTOP has always used and stays the default, **12 Hz** halves the
   width of a carrier for picking a weak one out of a crowded passband, and **47 Hz** goes the
   other way. The last is worth knowing about if you work CW: at the default, the scope looks at
   a longer slice of audio than a dit lasts at 25 WPM, so keying cannot be seen as keying no
@@ -1314,8 +1323,8 @@ Ham Observer UX pass.
   right-click on Tune does in WSJT-X. It appears only on radios that report having a tuner over
   CAT — if your rig has none, there is no button to press and no mystery about why nothing
   happened. Because a tune-up makes the radio transmit, the button answers to the same rules as
-  every other transmit control in Nexus: transmit has to be on, the dial has to be inside your
-  licence privileges, and nothing else may be keying. When one of those is not true, Nexus says
+  every other transmit control in SLOCTOP: transmit has to be on, the dial has to be inside your
+  licence privileges, and nothing else may be keying. When one of those is not true, SLOCTOP says
   which, instead of quietly doing nothing. **Not yet tested against a radio** — the tuner command
   is Hamlib's standard one, and what each brand does with it is worth a report either way.
 - **The Call Roster shows who each station is calling, and what state or province they are in.**
@@ -1336,7 +1345,7 @@ Ham Observer UX pass.
 - **The waterfall runs downward now, and you can put it back.** A **Scrolls up / Scrolls
   down** button in the waterfall header. Scrolls down is the new default — the newest line
   lands at the top and history slides downward, the way most rigs and a lot of other software
-  draw it — and Scrolls up is what Nexus did before, with the newest line arriving at the
+  draw it — and Scrolls up is what SLOCTOP did before, with the newest line arriving at the
   bottom and the picture climbing. If you preferred the old direction it is one click away and
   it stays clicked. The switch repaints the history you have already collected, so nothing tears, and
   the paused scrollback wheel follows the same direction. Each waterfall remembers its own
@@ -1357,7 +1366,7 @@ Ham Observer UX pass.
   new line on the air instead of sending. Enter-per-line still works exactly as before when the
   TX button is off — nothing about the old way changed.
 
-  Because this is the one transmission in Nexus that keys with no fixed end, it is wrapped in
+  Because this is the one transmission in SLOCTOP that keys with no fixed end, it is wrapped in
   more stops than anything else, not fewer. Stop TX, the dock's Esc/Stop macro, the TX-enable
   switch and **Esc** (RTTY now has the keyboard shortcut CW always had) each cut it instantly.
   So does anything that takes RTTY off the rig without you pressing a stop at all — leaving the
@@ -1395,7 +1404,7 @@ Ham Observer UX pass.
   *below* and then left you to find it. Those are buttons now. The rotator's "not answering"
   chip, for one, now opens the rotator settings — nearly always a wrong model or port — instead
   of naming a location and leaving you to hunt for it.
-- **Nexus can hand your log to TQSL on a timer.** Settings ▸ Confirmations ▸ LoTW gained
+- **SLOCTOP can hand your log to TQSL on a timer.** Settings ▸ Confirmations ▸ LoTW gained
   **Upload to LoTW automatically** — every few hours it runs the same batch the Logbook's
   "Upload to LoTW" button runs, signed by your own TQSL. It is off until you turn it on, and
   it is deliberately not a per-QSO push like the other services: LoTW takes one signed batch
@@ -1422,11 +1431,11 @@ Ham Observer UX pass.
   to the band you came from, and the frequency readout only turns TX-red when your licence
   actually says so, rather than whenever the dial leaves the band plan.
 
-  Transmitting is deliberately unchanged. Nexus does not refuse to transmit merely because a
+  Transmitting is deliberately unchanged. SLOCTOP does not refuse to transmit merely because a
   frequency is off *its* band table — that table is written around the US allocations, and the
   table is not the law everywhere. The UK 60 m allocation starts at 5.2585 MHz, below the 5.3
   the table calls the bottom of 60 m, so a blanket refusal would have blocked operators working
-  their own legal frequencies. If you have told Nexus your US licence class it still fails
+  their own legal frequencies. If you have told SLOCTOP your US licence class it still fails
   closed off-band, exactly as before; if you have not, it trusts you, exactly as before. Leaving
   the bands still cuts a transmission that is in progress.
 - **SSTV can be told a custom frequency is FM.** The USB/FM pick is now in the SSTV cockpit's
@@ -1482,7 +1491,7 @@ Ham Observer UX pass.
   Connections painted every dot from "is a password saved?", which is not the question anyone
   opens that panel to ask. Revoke your ClubLog app-password, rotate a QRZ Logbook key, mistype
   an HRDLog upload code — the secret is still in your keychain, so the dot stayed green while
-  nothing reached the service. Each row now reports the last time Nexus really talked to that
+  nothing reached the service. Each row now reports the last time SLOCTOP really talked to that
   service: **working** with when it last got through, **failing** with the service's own
   reason, **paused** when ClubLog's auth kill-switch has tripped (which until now only ever
   appeared as one line in a log you had probably scrolled past), and **stored — not verified
@@ -1502,7 +1511,7 @@ Ham Observer UX pass.
   duty, which is exactly what the digital cap is for, and RTTY already used it. SSTV now takes
   the **lower** of your digital and phone caps, so it can only ever come down, never up.
   Worth watching your PA the first time you send a picture.
-- **Japan's APRS channel wants a local check.** Nexus derives your APRS channel from your grid,
+- **Japan's APRS channel wants a local check.** SLOCTOP derives your APRS channel from your grid,
   and ships 144.660 for Japan while its own band-pack data says 144.640/660. If you're in JA,
   confirm the channel before you beacon — the picker changes it in one click.
 - **SSTV has a Settings section.** It was the only mode with a cockpit and no settings, so
@@ -1510,7 +1519,7 @@ Ham Observer UX pass.
   thing that did persist (the ISS pass auto-arm) was filed under Rig & CAT, where nothing else
   is about a satellite. Settings ▸ Digital ▸ SSTV now holds all of it: a **default transmit
   mode**, so a station that always sends Scottie 1 stops re-picking it; an **SSTV transmit
-  power** that is remembered and applied at Send — leave it blank and Nexus never touches your
+  power** that is remembered and applied at Send — leave it blank and SLOCTOP never touches your
   power, which is what it has always done; and a switch for **starting the receiver when the
   SSTV screen opens**, on by default, for operators who keep SSTV up as a monitor on a shared
   rig. Your callsign is still burned into every transmitted picture and still has no off
@@ -1522,7 +1531,7 @@ Ham Observer UX pass.
   **derived from your grid square** when you have not picked one — open APRS in Europe and it
   lands on 144.800 with nothing configured, and fixing your grid updates it without a restart.
   There is also a **beacon SSID** control for the first time (-9 mobile, -10 iGate, -7
-  handheld): leave it on **From my callsign** and Nexus sends exactly what your callsign
+  handheld): leave it on **From my callsign** and SLOCTOP sends exactly what your callsign
   already spells out, which is what it has always sent. Beaconing gains the two
   alternate-table symbols a fixed station wants, **digipeater** and **iGate**.
 - **Settings has a tab for each way you operate — Phone, CW and Digital.** The single Modes
@@ -1577,14 +1586,14 @@ Ham Observer UX pass.
 - **Linux: the sound card you picked actually opens now.** Since 1.0.1 the device menu
   listed cards correctly, but the code that opened your pick checked it against the audio
   library's probe list — and the probing held each card open, so a card's `plughw` entry
-  was "busy" against its own `hw` entry, your saved pick never matched, and Nexus silently
+  was "busy" against its own `hw` entry, your saved pick never matched, and SLOCTOP silently
   fell back to the default device (the capture loop akhepcat documented; the tune tone on
   the PC headphones instead of the CM108 on mw0cqu's FT-847). Devices are now probed one
   at a time and released between probes, and picking one card for both input and output
   shares a single open instead of fighting itself. And when the menu saved a card's
   `plughw:CARD=…` name but the audio library only ever offers that same card as
   `hw:CARD=…` — a different access path to one physical device, which is what mw0cqu's
-  capture showed — Nexus now matches by the card itself and opens it anyway, instead of
+  capture showed — SLOCTOP now matches by the card itself and opens it anyway, instead of
   reporting a card that is plainly there as "not available". (#2, #8)
 - **A DXpedition Fox's two-in-one message is recognized outside Hound mode.** A Fox packs two
   messages into one transmission — `KR4FQG RR73; W3DIY <YS/WE9G> -06`. In ordinary FT8
@@ -1606,17 +1615,17 @@ Ham Observer UX pass.
   missing credential pauses ClubLog for the session with one notice, genuine failures back
   off, and entering the password re-queues every QSO that never uploaded. From F4MQS.
 - **QSOs logged while HRD is closed are no longer lost.** The push to HRD Logbook was
-  fire-and-forget — if HRD wasn't running, the contact vanished. Nexus now queues it and
+  fire-and-forget — if HRD wasn't running, the contact vanished. SLOCTOP now queues it and
   sends when HRD is reachable, with a reachable/queued indicator under the HRD setting.
 - **A portable-callsign warning for QRZ.** A QRZ logbook is tied to one exact callsign, so
   a /P operator uploading against their base-call book has every contact rejected. Test
   Connection now compares the book's owner to your station callsign and warns plainly, and
   QRZ's terse "Unable to add QSO" errors get a plain-language explanation. From F4MQS.
 - **Clicking a spot no longer sends the radio haywire.** On a rig with no data submode — an
-  FT-950 was the report — clicking a spot asked for a mode the radio refused, and Nexus kept
+  FT-950 was the report — clicking a spot asked for a mode the radio refused, and SLOCTOP kept
   asking: it re-commanded the dial about fifty times a second, indefinitely. The frequency
   readout stopped following the VFO knob, the S-meter froze, and the radio fought you for the
-  dial. Nexus now stops re-asking once the rig has refused a mode, and changing band no longer
+  dial. SLOCTOP now stops re-asking once the rig has refused a mode, and changing band no longer
   re-asks for a mode that was already refused. From the FT-950 report.
 - **Changing the audio device no longer risks taking the app down.** Swapping the sound backend
   — an ordinary device change, or switching radios — could collide with the device enumeration
@@ -1660,7 +1669,7 @@ Ham Observer UX pass.
 - **Phone and CW now show TX and live meters whenever the transmitter is actually keyed.**
   The TX badge and the SWR/ALC/power pane watched a flag only the FT8/FT4 transmitter set,
   so voice and CW overs never lit them — the readings were being polled and shown to
-  no-one. Both now follow the real transmit arbiter. And Nexus now asks the rig for its own
+  no-one. Both now follow the real transmit arbiter. And SLOCTOP now asks the rig for its own
   PTT once a second while idle, so keying the radio from the radio — mic PTT, a straight
   key — finally shows as TX with live meters too. (#57)
 - **WSPR spots resolve their country from the callsign again.** A WSPR line reads
@@ -1692,15 +1701,15 @@ Ham Observer UX pass.
   last decode offset; Hold Tx is respected as always (RX follows, TX stays put when held).
 
 - **Sharing your radio with VarAC, WSJT-X or a logger is now solid — and on by default.**
-  The address under Settings ▸ Radio ▸ *Share this radio* is now answered by Nexus itself from
+  The address under Settings ▸ Radio ▸ *Share this radio* is now answered by SLOCTOP itself from
   its live radio state, instantly. Until now it pointed at the underlying `rigctld`: on a busy
   serial link its reply could arrive late enough that the other program asked again and then
   read two answers stuck together — VarAC's "Input string was not in a correct format" — and
-  the link dropped whenever Nexus tested or reconfigured CAT. None of that can happen against
+  the link dropped whenever SLOCTOP tested or reconfigured CAT. None of that can happen against
   the new address: shared programs stay connected through Test CAT and every settings save, and
   their connections show in the connection log. Long command spellings (`\get_freq` and
   friends, which VarAC sends) are now understood too. Shared programs can still key the radio —
-  turn that off in the same block if you want them read-only — and every Nexus transmit
+  turn that off in the same block if you want them read-only — and every SLOCTOP transmit
   safeguard applies to them regardless. Upgrading from 1.0.4 or earlier turns sharing on
   automatically; if you installed 1.0.5, flip it on once in Settings ▸ Radio.
 
@@ -1713,7 +1722,7 @@ Ham Observer UX pass.
   never open.
 
 - **The radio-control helpers no longer listen on your whole network.** The `rigctld` and
-  `rotctld` servers Nexus starts accepted connections from any machine on your LAN, while the
+  `rotctld` servers SLOCTOP starts accepted connections from any machine on your LAN, while the
   share UI promised "this computer only". Both now bind localhost, matching the promise —
   sharing between computers was never a supported path, and rig control is not something to
   leave open on hotel Wi-Fi.
@@ -1735,9 +1744,9 @@ Ham Observer UX pass.
 - **Band changes no longer let the radio pick the wrong mode.** The big one from the bench:
   selecting 12 m or 30 m in the CW section landed the rig in DATA-U; picking 20 m back in the
   FT8 section landed it in CW-U. The radio itself was doing it — modern rigs keep a per-band
-  last-used-mode memory, and when Nexus commands the mode before the dial (required since
+  last-used-mode memory, and when SLOCTOP commands the mode before the dial (required since
   1.0.1 to stop the FTdx10's 650 Hz CW-pitch walk), a band-crossing dial write let the rig's
-  own memory override the mode Nexus had just set — and Nexus, believing its command stood,
+  own memory override the mode SLOCTOP had just set — and SLOCTOP, believing its command stood,
   never checked. Now every band-crossing retune reads the rig's real mode back and re-asserts
   once if the rig overrode it, then re-seats the dial. Your click wins, on every band, in
   every section — and the pitch-walk fix stays intact. (This was in 1.0.1 through 1.0.5 too:
@@ -1758,7 +1767,7 @@ difference below is chased to the award's actual rules:**
 
 - **Satellite contacts no longer inflate your band DXCC.** A QSO tagged as satellite counted
   toward 2 m DXCC and Mixed, which ARRL restricts to the satellite awards — one bird QSO was
-  enough to make Nexus disagree with your LoTW account by one on 2 m. Satellite entities now
+  enough to make SLOCTOP disagree with your LoTW account by one on 2 m. Satellite entities now
   stand in their own Satellite DXCC count, shown on the Sat VUCC card, matching LoTW's
   Satellite column.
 
@@ -1776,10 +1785,10 @@ difference below is chased to the award's actual rules:**
 - Clearer sentences where the numbers were right but the words weren't: Honor Roll now says
   "1 more confirmed needed — entry at 331" instead of the ambiguous "1 confirmed to Honor
   Roll"; the Confirmed tile says it counts LoTW-or-card only; the Sat VUCC card now states on
-  screen that it counts PROP_MODE=SAT-tagged contacts — which Nexus now writes automatically
+  screen that it counts PROP_MODE=SAT-tagged contacts — which SLOCTOP now writes automatically
   when you log on a bird's downlink (see below).
 
-- What is *not* changed, on purpose: Nexus computes from your log, so it will honestly differ
+- What is *not* changed, on purpose: SLOCTOP computes from your log, so it will honestly differ
   from an ARRL account that includes decades of paper-card credits applied at ARRL or QSOs
   from merged callsigns that aren't in the imported file. Import your full history and your
   LoTW report to close most of that gap.
@@ -1787,7 +1796,7 @@ difference below is chased to the award's actual rules:**
 **Installing:**
 
 - **The installer no longer looks frozen, and the docs no longer send you to install
-  WebView2 by hand.** Everything Nexus needs ships inside the installer — WebView2, Hamlib,
+  WebView2 by hand.** Everything SLOCTOP needs ships inside the installer — WebView2, Hamlib,
   the DSP stack — and always has. But the 209 MB WebView2 step ran silently (minutes of
   apparent hang), and an old troubleshooting page still said to go download the runtime
   yourself, which is exactly what a new operator did (IK6HQL's report). The WebView2 step now
@@ -1803,7 +1812,7 @@ difference below is chased to the award's actual rules:**
   ~250 MB, and the README's file table no longer hardcodes an old version number.
 
 - **Answering a station right after a mode switch could transmit on their own cycle.** Switching
-  FT8 to FT4 (or back) changes the length of the transmit periods, so everything Nexus knew about
+  FT8 to FT4 (or back) changes the length of the transmit periods, so everything SLOCTOP knew about
   who transmits in which half is discarded — correctly. But the Stations list survived the
   switch, still offering every station from the old mode, and answering one silently kept
   whatever cycle you were already on. If that was the DX's own cycle, you transmitted every time
@@ -1852,8 +1861,8 @@ difference below is chased to the award's actual rules:**
 
 - **A callsign with a stroke in it resolves in the callbook again.** Looking up `W1AW/1` found
   nothing, while clicking through to QRZ loaded the record straight away — which made it look like
-  Nexus could not find a call QRZ plainly has. The two are genuinely different: QRZ's website
-  redirects a stroked call to its base, and the data service Nexus queries does not. Nexus now asks
+  SLOCTOP could not find a call QRZ plainly has. The two are genuinely different: QRZ's website
+  redirects a stroked call to its base, and the data service SLOCTOP queries does not. SLOCTOP now asks
   for the call exactly as you typed it and, only if no callbook has it, asks again for the base
   call. That order matters — a portable or club call can hold a record of its own, and looking up
   the base first would hand you a different operator's details without saying so. Reported by
@@ -1872,7 +1881,7 @@ difference below is chased to the award's actual rules:**
   going back a version loses nothing either. Genuinely cosmetic things — a collapsed panel, the
   tab you were last on — stay where they were, which is what that storage is for.
 
-- **Some rigs were keyed the moment Nexus connected, whatever you set PTT to.** Reported on a
+- **Some rigs were keyed the moment SLOCTOP connected, whatever you set PTT to.** Reported on a
   TS-2000 with a Digirig, and it is not specific to either: about fifty radios tell Hamlib they use
   hardware flow control on the serial port — the Kenwood TS-2000, TS-590 and TS-990S, the Yaesu
   FTDX10, FT-991 and FT-891 among them. On those, the RTS line belongs to flow control and sits
@@ -1881,7 +1890,7 @@ difference below is chased to the award's actual rules:**
   the radio went into transmit as the port opened and stayed there, which is also why changing the
   PTT setting made no difference: flow control is not keying, so no PTT choice ever touched it.
 
-  Nexus now turns that flow control off — but only when RTS on that port is genuinely wired to
+  SLOCTOP now turns that flow control off — but only when RTS on that port is genuinely wired to
   keying: a recognised keying interface (the Digirig class) or a serial PTT/CW line you have
   configured there. A rig on its own plain USB CAT cable keeps its hardware handshake untouched.
   Hardware flow control is close to meaningless for the short messages CAT exchanges — WSJT-X
@@ -1895,7 +1904,7 @@ difference below is chased to the award's actual rules:**
   it. Nothing in the install said anything was missing, because as far as `dpkg` was concerned
   nothing was. It only ever worked by luck: on a machine that happened to have both libraries
   already, for some other reason. The package now declares `libgfortran5` and `libfftw3-single3`,
-  so `apt` installs them with Nexus — and on a system that genuinely cannot supply them, the
+  so `apt` installs them with SLOCTOP — and on a system that genuinely cannot supply them, the
   install refuses up front instead of handing you an application that cannot open.
   Reported and fixed by Justin Johnson (G0KSC).
 
@@ -1918,12 +1927,12 @@ difference below is chased to the award's actual rules:**
   in the app, and upload to LoTW as creditable satellite contacts, with nothing to edit by
   hand. The passband check means an HF contact made while a bird is still held from an
   earlier pass is never mistagged. One honest exception: ISS contacts stay untagged (there
-  is no LoTW designator Nexus can safely derive from the catalog name) — add the two fields
+  is no LoTW designator SLOCTOP can safely derive from the catalog name) — add the two fields
   yourself for those.
 
 - **The wizard no longer asks what you want to do — you get everything.** The goals step
   (pick DX chasing / POTA / contesting…) is gone: every mode and every section starts ON,
-  because Nexus is one program instead of six and there is nothing to unlock. The final step
+  because SLOCTOP is one program instead of six and there is nothing to unlock. The final step
   is now just your license class, the optional starter channels, and the walkthrough offer.
   The goal profiles still exist in Settings ▸ Appearance for anyone who wants a leaner app.
 
@@ -1952,12 +1961,12 @@ difference below is chased to the award's actual rules:**
   and saves the port, speed and its own sound card to the new radio's profile. If both rigs
   use identical USB sound cards, they are shared out one each and the wizard tells you the
   one thing to check — and gives you a single *swap them* button if the wrong rig's meters
-  move. It also finally says out loud: run both radios at once by opening Nexus twice.
+  move. It also finally says out loud: run both radios at once by opening SLOCTOP twice.
 
 - **Field mode — one tap for operating outdoors.** A POTA activator reported the screen was
   very difficult to read outdoors even shaded, in either theme, and he is right about "either":
   daylight on the panel washes out low-contrast text first, and about two-thirds of the text in
-  Nexus is deliberately de-emphasised grey — that, not the type size, is what disappears in the
+  SLOCTOP is deliberately de-emphasised grey — that, not the type size, is what disappears in the
   sun. The new **Field** chip in the top bar turns the de-emphasised text near-solid, pushes
   the surfaces to full black-and-white (in whichever theme you are in), and steps the whole
   interface up a size or two to match what your window can hold. Tap it again and you are back
@@ -1970,7 +1979,7 @@ difference below is chased to the award's actual rules:**
   Tick *My picture already shows my callsign* under the transmit preview and the plate is left
   off — for that picture only. The tick clears every time you load a new image, on purpose: it is
   a statement about one picture, and identification is your responsibility when you make it —
-  Nexus cannot read your artwork. With the box unticked nothing changes, and a station with no
+  SLOCTOP cannot read your artwork. With the box unticked nothing changes, and a station with no
   callsign set still cannot transmit at all. Asked for by akhepcat.
 
 - **Back up your whole setup to a file, and restore it on another computer.** Settings ▸ Radio
@@ -2013,7 +2022,7 @@ difference below is chased to the award's actual rules:**
   with your dial marked on it, but it was the one place showing frequencies that you could not
   act on: the readout digits and the waterfall both tune by wheel, so the map staying inert read
   as something broken rather than something missing. Click anywhere on the track to go there, or
-  scroll to tune the way every other dial in Nexus does — same step, same sensitivity setting.
+  scroll to tune the way every other dial in SLOCTOP does — same step, same sensitivity setting.
   Clicking a spot still works that station rather than tuning to it, because a spot's label is
   nudged aside from its true frequency to keep a crowded band readable, so the label is not where
   the signal is. The map stays read-only while CAT is down or you are transmitting. Asked for by
@@ -2028,7 +2037,7 @@ difference below is chased to the award's actual rules:**
   it. Same button in the header, same stop in the top bar.
 
 - **You can delete a received SSTV image from inside the app.** There was no delete anywhere — once
-  a picture decoded it was permanent as far as Nexus was concerned, and the gallery only ever grew.
+  a picture decoded it was permanent as far as SLOCTOP was concerned, and the gallery only ever grew.
   Hover a thumbnail and a ✕ appears; it asks first, naming the picture rather than just "are you
   sure", because the tiles are small and several look alike. It is not recoverable afterwards: a
   received picture is the only copy of something somebody sent you.
@@ -2043,7 +2052,7 @@ difference below is chased to the award's actual rules:**
 
 ### Changed
 
-- **When an audio device will not open, Nexus now says what it actually found.** The old message
+- **When an audio device will not open, SLOCTOP now says what it actually found.** The old message
   claimed the device was "missing, or in use by another application" without having established
   either, which sent at least one operator chasing a busy device for two releases. It now names
   the device you asked for, counts and lists the devices the audio backend could see at that
@@ -2052,8 +2061,8 @@ difference below is chased to the award's actual rules:**
   Selecting one sound card for both input and output is the usual way to hit it.
 
 - **Your recordings and your received SSTV pictures now live where you would look for them.**
-  Recordings go to **Documents ▸ Nexus ▸ Recordings** and received SSTV images to
-  **Pictures ▸ Nexus SSTV**. Both used to sit in Nexus's own configuration folder, which is hidden,
+  Recordings go to **Documents ▸ SLOCTOP ▸ Recordings** and received SSTV images to
+  **Pictures ▸ SLOCTOP SSTV**. Both used to sit in SLOCTOP's own configuration folder, which is hidden,
   is not the same place for a second radio, and is not somewhere anyone thinks to look — several
   people concluded recording was simply broken, and they were reasonable to. Pictures you were sent
   are worth being able to find, open and share without going through the app.
@@ -2062,7 +2071,7 @@ difference below is chased to the award's actual rules:**
   and their index are moved into the new folder, so the gallery looks exactly as it did — nothing
   is left stranded and nothing needs re-importing. Recordings you already have are left where they
   are rather than moved out from under you; only new ones go to Documents. If Windows cannot tell
-  Nexus where your Documents or Pictures folders are, it carries on using the old location rather
+  SLOCTOP where your Documents or Pictures folders are, it carries on using the old location rather
   than guessing at a path.
 
   Voice-keyer messages are unchanged. Those are app state rather than something you browse — they
@@ -2083,7 +2092,7 @@ difference below is chased to the award's actual rules:**
 
 ### Fixed
 
-- **Contacts never reached N1MM+, HRD or Log4OM unless you were running Field Day.** Nexus speaks
+- **Contacts never reached N1MM+, HRD or Log4OM unless you were running Field Day.** SLOCTOP speaks
   the WSJT-X UDP protocol on 2237, and loggers pick up your decodes and your status from it — which
   is exactly why this was so hard to spot. The connection looked alive: N1MM's WSJT window filled up
   with decodes. But the one message a logger actually writes a contact from, `QsoLogged`, was only
@@ -2104,13 +2113,13 @@ difference below is chased to the award's actual rules:**
   nothing at all on yours. Curiously your CQ was fine — that path already trimmed it — so this only
   bit once you actually answered somebody.
 
-  Nexus now sends four characters, the same as WSJT-X, which trims to four in exactly one place for
+  SLOCTOP now sends four characters, the same as WSJT-X, which trims to four in exactly one place for
   exactly this reason. Your settings and your log are untouched: a six-character locator is correct
   in both, and it is only what leaves the antenna that is cut. Reported by kr4fqg.
 
 - **Clicking the waterfall moved your transmit frequency as well as your receive frequency.** The
   hint under the waterfall says left-click sets RX, Shift or right sets TX, Ctrl sets both, and that
-  is what WSJT-X does — but a plain left-click in Nexus was moving both markers, so a click meant to
+  is what WSJT-X does — but a plain left-click in SLOCTOP was moving both markers, so a click meant to
   listen to someone also moved you on top of them. The only way to stop it was to switch Hold Tx Freq
   on, which is a workaround for a bug rather than what that switch is for. A plain click now moves
   the green RX marker and leaves your TX frequency exactly where you put it, whatever Hold Tx Freq is
@@ -2118,24 +2127,24 @@ difference below is chased to the award's actual rules:**
   you are holding — that is what Hold Tx Freq is actually for, and it is what WSJT-X does too.
   Reported by akhepcat.
 
-- **A station Nexus had given up calling stayed armed to transmit, with no time limit.** When you
-  call a station in FT8 or FT4 and it never answers, Nexus stops calling after eight overs. It kept
+- **A station SLOCTOP had given up calling stayed armed to transmit, with no time limit.** When you
+  call a station in FT8 or FT4 and it never answers, SLOCTOP stops calling after eight overs. It kept
   the QSO open while it waited, which is what you want — but the TX watchdog, the six-minute limit
   that exists to stop an unattended radio, was only ever checked at the moment an over was being
   built. A held-back over is not built, so the clock was never looked at. The QSO sat there armed
-  with Enable TX still lit, and if that station was decoded again later — minutes or hours — Nexus
+  with Enable TX still lit, and if that station was decoded again later — minutes or hours — SLOCTOP
   answered it without you touching anything.
 
   On the shipping defaults the give-up always came first: eight FT8 overs is four minutes against a
   six-minute watchdog, so on a called station the watchdog could not fire at all. The watchdog now
   runs while a station is being held back, so the six minutes you set is the six minutes you get,
   and when it expires TX disarms as it does everywhere else. Nothing about the message sequence,
-  slot timing or when Nexus decides to stop calling has changed — only that being stopped is now
+  slot timing or when SLOCTOP decides to stop calling has changed — only that being stopped is now
   bounded by the clock. If you are simply monitoring with TX armed and waiting for a decode, you are
   unaffected: the watchdog still does not start until there is something it is holding back.
 
 - **The Pwr slider lagged several seconds behind what was actually going out, and its useful range
-  was crushed into the bottom of the travel.** Moving it only affected audio Nexus had not generated
+  was crushed into the bottom of the travel.** Moving it only affected audio SLOCTOP had not generated
   yet, and it generates well ahead — an FT8 over is built and queued in one go, all thirteen seconds
   of it — so the level was already baked into everything waiting to go out. Hold Tune, move the
   slider, and the rig's ALC sat where it was for a good few seconds before catching up, which makes
@@ -2169,11 +2178,11 @@ difference below is chased to the award's actual rules:**
   ambiguous — a bare `MFSK` row that could be several things, or the generic `PH` some loggers
   write — it is left alone rather than guessed at.
 
-  Separately, an imported contact whose band field did not name a band Nexus recognises matched
+  Separately, an imported contact whose band field did not name a band SLOCTOP recognises matched
   nothing at all, so the band you were sitting on read as new against it every single time, and no
   amount of operating would ever clear it. The frequency is now used to work out the band when the
   band field itself is no help. When there is neither — old imports often carry no usable band and
-  a frequency of zero — Nexus now says nothing rather than claiming the band is new, because it
+  a frequency of zero — SLOCTOP now says nothing rather than claiming the band is new, because it
   genuinely cannot tell.
 
   Entities are untouched and were already right: European Russia, Asiatic Russia, Kaliningrad and
@@ -2186,7 +2195,7 @@ difference below is chased to the award's actual rules:**
   band plan knows more than that on those frequencies: 14.074 is FT8 and 14.080 is FT4, and it has
   always known, the detail was just being thrown away. Spots on a known FT8 or FT4 watering hole
   now say so. Anywhere else there genuinely is nothing more specific to be had from a bare
-  frequency, so those still read Digital rather than Nexus inventing a mode. Clicking a row takes
+  frequency, so those still read Digital rather than SLOCTOP inventing a mode. Clicking a row takes
   you exactly where it did before. Reported from the 1.0.3 test build.
 
 - **The Call Roster never showed which station you were actually working.** In a busy roster there
@@ -2202,14 +2211,14 @@ difference below is chased to the award's actual rules:**
   up.** The gallery kept its own list of images and never checked it against the folder, so removing
   a `.bmp` yourself left an entry pointing at nothing, which is exactly what you had to do given
   there was no delete. It now reconciles with the folder when it loads: entries whose file is gone
-  drop out quietly, and images sitting in the folder that Nexus has not seen before are picked up,
+  drop out quietly, and images sitting in the folder that SLOCTOP has not seen before are picked up,
   dated and named from their own filename. Managing the folder yourself works now instead of
   breaking things — which matters more since the gallery moved to Pictures.
 
 - **A QSO recording that could not be saved said nothing at all.** Both steps — creating the folder
   and writing the file — threw their result away, so a full disk, a read-only folder or a
   permissions problem produced no file, no message and nothing in any log. The only evidence was an
-  empty folder, which is also exactly what a perfectly healthy Nexus looks like before your first
+  empty folder, which is also exactly what a perfectly healthy SLOCTOP looks like before your first
   recording lands. If a recording cannot be written you now get told, and the message names the
   full path it was trying to write, so you can see straight away whether it is a permissions
   problem or you were looking in the wrong place. The contact itself is unaffected — it is logged
@@ -2230,8 +2239,8 @@ difference below is chased to the award's actual rules:**
 - **macOS: CAT could fail to connect even with Hamlib installed via Homebrew.** A Finder/Dock-
   launched app is started by launchd with a fixed `PATH` of `/usr/bin:/bin:/usr/sbin:/sbin` —
   never the interactive shell's `PATH`, so a Homebrew `rigctld` (`/opt/homebrew/bin` on Apple
-  Silicon, `/usr/local/bin` on Intel) or a MacPorts one (`/opt/local/bin`) was invisible to Nexus
-  even though it worked fine from Terminal. Nexus now also checks those common install
+  Silicon, `/usr/local/bin` on Intel) or a MacPorts one (`/opt/local/bin`) was invisible to SLOCTOP
+  even though it worked fine from Terminal. SLOCTOP now also checks those common install
   directories before giving up, the same way the Windows build already prefers a binary bundled
   next to the app. A `rigctld` already on `PATH` still always wins.
 
@@ -2244,7 +2253,7 @@ difference below is chased to the award's actual rules:**
   everywhere the files are listed, with the one command that checks it (`ldd --version`).
 
   Behind that, the build that produces those files was pinned. It had been following whatever image
-  GitHub happened to call "latest", so the oldest distro Nexus ran on was never a decision anyone
+  GitHub happened to call "latest", so the oldest distro SLOCTOP ran on was never a decision anyone
   made — and the next time that label moved it would have risen again and cut off working
   installations, with a completely green build and nothing to point at. The release now refuses to
   publish a Linux binary that needs more than the stated minimum.
@@ -2257,11 +2266,11 @@ difference below is chased to the award's actual rules:**
   into every picture.** This is the plain fact and it is worth stating plainly: an SSTV over is one
   continuous key-down of up to about five minutes carrying nothing but picture, and until now
   nothing in that transmission said who was sending it. There was no callsign drawn into the image,
-  no CW ident after it, and the FSK ID that some stations append is something Nexus has only ever
+  no CW ident after it, and the FSK ID that some stations append is something SLOCTOP has only ever
   *read*, never transmitted. Your call now appears in the top-left corner of every transmitted
   image, white on a solid black plate, with no switch to turn it off — and **Send is refused
   outright if you have not set a callsign** in Settings ▸ Station. §97.119(b)(4) allows the call to
-  ride in the image when the picture is the communication, and since the longest over Nexus can key
+  ride in the image when the picture is the communication, and since the longest over SLOCTOP can key
   is PD-290 at about 4:50, back-to-back images stay inside the ten-minute rule with room to spare.
   The end-of-communication ident is still yours to send if the QSO finishes on voice or you stop an
   image part-way. The plate is designed to survive the mode rather than merely be present in the
@@ -2288,19 +2297,19 @@ difference below is chased to the award's actual rules:**
   nothing. Change the mode and the crop re-derives at the new shape, keeping your framing. JPEG,
   PNG, WebP, BMP and GIF are accepted (a GIF sends its first frame); a picture smaller than the mode
   is enlarged with a warning that stays on screen rather than being refused. **iPhone HEIC photos
-  are refused by name**, with both of the fixes on the phone spelled out, because Nexus has no HEVC
+  are refused by name**, with both of the fixes on the phone spelled out, because SLOCTOP has no HEVC
   decoder and "could not load that image" would have sent you looking in the wrong place. The
   composer now also tells you the original size, the size it was resized to, and — before you key
   anything — exactly how long the rig will be transmitting.
 
 ### Fixed
 
-- **Nexus reopens at the size and the place you left it.** The main window went back to its stock
+- **SLOCTOP reopens at the size and the place you left it.** The main window went back to its stock
   1200×720, centred, on every single launch — resize it to suit your screen, quit, and the next
   start threw that away. It was most visible to operators running a manual UI scale on a 4K display,
   because the scale itself *was* being remembered: the app came back at 150% in a window sized for
   100%, the wrong shape for the setting it had just restored. The size was in fact being lost at
-  every scale; the scale mismatch only made it obvious. Nexus now records the window's size and
+  every scale; the scale mismatch only made it obvious. SLOCTOP now records the window's size and
   position when you close it and restores both next time, per radio, so two rigs do not fight over
   one size. Maximized stays maximized, and un-maximizing afterwards gives you back the size you had
   before rather than the whole screen; closing while minimized keeps your last real size rather than
@@ -2370,7 +2379,7 @@ difference below is chased to the award's actual rules:**
 
 - **A contact whose closing `73` never arrived was lost, and a CQ run stopped there.** In the
   callsign pairs above the roles of the exchange swap over: your roger is the transmission that
-  ends the QSO, the other station takes it as the finish, logs you and signs off. Nexus was still
+  ends the QSO, the other station takes it as the finish, logs you and signs off. SLOCTOP was still
   treating that roger as the middle of the exchange, so it sat waiting for a confirmation the other
   operator had no reason to send, and if their parting `73` was lost to fading — which is precisely
   the transmission most likely to be lost, since nobody repeats it — the contact went unlogged, and
@@ -2384,7 +2393,7 @@ difference below is chased to the award's actual rules:**
   Answer a station at the moment it answers you and both sides believed the other owed the first
   signal report, so both re-sent their grid, over after over, indefinitely — legal, correctly
   addressed transmissions that went nowhere. WSJT-X answers a grid addressed to it with a report
-  whatever else it is doing, and Nexus does now too: whichever of you decodes first sends the
+  whatever else it is doing, and SLOCTOP does now too: whichever of you decodes first sends the
   report, the other rogers it, and the contact finishes in the ordinary five overs.
 
 - **The SSTV mode picker understated every mode's airtime by about a second.** The pixel sizes were
@@ -2398,12 +2407,12 @@ difference below is chased to the award's actual rules:**
 
 - **Connecting to a serial rig could put it straight into transmit — and hold it there.**
   If your PTT Method is anything other than RTS or DTR on the CAT port — VOX and CAT keying, which
-  is the default and what most operators run — Nexus started Hamlib's `rigctld` without telling it
+  is the default and what most operators run — SLOCTOP started Hamlib's `rigctld` without telling it
   anything about the port's control lines. A serial port's driver raises RTS and DTR when the port
   is opened, and Hamlib only puts a line back down when it is the line it has been asked to key
   with, so on the default both stayed up for the whole session. On an interface wired to key the
   radio from RTS (or from DTR) that is the transmitter switched on by the act of connecting, with
-  nothing in Nexus that would switch it off. Nexus now asks the daemon to hold those lines low when
+  nothing in SLOCTOP that would switch it off. SLOCTOP now asks the daemon to hold those lines low when
   it opens the port, and closes the same gap in the two places it opens a serial port itself:
   serial PTT, which drove only the line it keys and left the other one up, and the native CI-V
   connection used by scope-capable Icoms, which keys nothing and so left both up. The CW and RTTY
@@ -2417,18 +2426,18 @@ difference below is chased to the award's actual rules:**
   the reports are about. A network/TCP rig has no control lines and was never affected.
   **What to check:** if you have ever seen the radio key on connect, drop to receive, or show TX
   with nothing sending, this was a candidate cause. **What has NOT changed:** if you key by RTS or
-  DTR, Nexus never touches that line, so keying works exactly as before. Neither is RTS touched on
+  DTR, SLOCTOP never touches that line, so keying works exactly as before. Neither is RTS touched on
   a radio whose Hamlib backend uses it for hardware flow control (the FTDX10, FT-991, TS-2000 and
   TS-590 among about fifty others), nor is either line touched on a radio whose Hamlib backend keys
   the transmitter from that pin in its own right — the Yaesu FT-980 keys from RTS and the FT-757GXII
-  from DTR, and Hamlib refuses to open either of them if it is also asked to hold that pin. Nexus
+  from DTR, and Hamlib refuses to open either of them if it is also asked to hold that pin. SLOCTOP
   asks the Hamlib you actually have, per radio, which lines it will accept before it starts the
   daemon, so this stays right when Hamlib changes: four popular radios gained the flow-control
   declaration between two Hamlib releases, and a list baked in here would have gone stale in the
   direction that costs you CAT. Anything it cannot establish, it leaves alone. If your interface
   takes its power from the DTR or RTS pin rather than from USB — a design from the RS-232 era — it
   will now see those pins low. **What this is not:** it is a real defect, found by reading the
-  Hamlib source and confirmed against the Hamlib Nexus ships, and it matches a published report of
+  Hamlib source and confirmed against the Hamlib SLOCTOP ships, and it matches a published report of
   the same behaviour with the same FT-847 cable under a different program. It is not established as
   the cause of any particular report of a silent radio, and it is not claimed as one — silence and
   a stuck transmitter are different symptoms. Nobody here has a serial rig: every Hamlib refusal
@@ -2437,7 +2446,7 @@ difference below is chased to the award's actual rules:**
 - **The Needed board hid US-spotted rows on exactly the pileups where a US spotter matters.**
   An HF spot reaches the board when someone on your continent heard the DX — a JA station a
   Kansas skimmer copied says something about a path from your QTH; the same station heard only
-  in Europe and Japan does not. Nexus keeps a list of the other stations that reported each DX,
+  in Europe and Japan does not. SLOCTOP keeps a list of the other stations that reported each DX,
   capped at eight so a busy pileup cannot grow it without limit, and it was keeping the eight
   that arrived *first*. So the moment a ninth reporter came in, the newest voice was the one
   thrown away — and on a pileup being re-spotted from Europe and Asia several times a minute,
@@ -2456,7 +2465,7 @@ difference below is chased to the award's actual rules:**
   refuses a number that belongs to a clock no longer running.
 
 - **A 6 m spot's local reports were being thrown away in favour of ones the 6 m gate cannot use.**
-  Nexus keeps up to eight of the other stations that reported each spot, and the entry above
+  SLOCTOP keeps up to eight of the other stations that reported each spot, and the entry above
   taught that cap to keep the reports nearest you first. It measured "near" once, at the widest
   radius any band uses — 800 km, which is the 2 m figure. On 6 m the board asks a tighter question:
   it wants two reports from inside 250 km, because that is the size of a sporadic-E patch. From
@@ -2509,7 +2518,7 @@ difference below is chased to the award's actual rules:**
   awards card read "3% — 816 of 26,007 QSOs confirmed": DXCC 131 against LoTW's 249, the
   Challenge 277 against 1,202, WAZ 31 of 40, and 23 DXCC credits against the 248 ARRL had
   granted him. Every worked total was right and every confirmed total was wrong. Each service is
-  synced incrementally — Nexus remembers the date of your last confirmation and asks the service
+  synced incrementally — SLOCTOP remembers the date of your last confirmation and asks the service
   only for what has been matched since — and purging the log did not clear that date. So the
   next "Sync LoTW now" asked for the last few days of matches against a log that had just been
   emptied, and brought back a few hundred confirmations instead of a whole history. That date
@@ -2535,19 +2544,19 @@ difference below is chased to the award's actual rules:**
   your confirmations are behind, download your report from LoTW (or Club Log, or eQSL) and
   import it, and it lands on the contacts you already hold instead of being thrown away.
 
-- **Logging a contact re-read your whole logbook off the disk.** Two copies of Nexus can share
-  one `log.adi`, so before rewriting that file Nexus checks whether the other copy has written to
-  it since — a cheap comparison of the file's timestamp and size against what Nexus last saw.
-  Writing a contact onto the end moved both, and Nexus never updated its own note of them, so the
+- **Logging a contact re-read your whole logbook off the disk.** Two copies of SLOCTOP can share
+  one `log.adi`, so before rewriting that file SLOCTOP checks whether the other copy has written to
+  it since — a cheap comparison of the file's timestamp and size against what SLOCTOP last saw.
+  Writing a contact onto the end moved both, and SLOCTOP never updated its own note of them, so the
   check missed every time and re-parsed the entire file instead: measured at 60 ms on a
   26,007-QSO, 3.7 MB log, on every contact you log and on every contact WSJT-X hands over in
-  companion mode. Nexus now notes what it wrote — but only when it can account for every byte in
+  companion mode. SLOCTOP now notes what it wrote — but only when it can account for every byte in
   the file, so a contact written by the other copy still forces the re-read that keeps it from
   being overwritten.
 
 - **A confirmation marked `V` read as unconfirmed.** ADIF spells a confirmation you hold two
   ways — `Y`, and `V` for one an award credit has been granted against — and Club Log and
-  DXKeeper both write `V`. Nexus read only `Y`, so importing a master log from either of them
+  DXKeeper both write `V`. SLOCTOP read only `Y`, so importing a master log from either of them
   silently dropped the confirmations on exactly your *best* contacts, the credited ones. Both
   are now read; `N`, `R` (requested, not received) and `I` still confirm nothing. A value padded
   with spaces by a sloppy export is no longer read as a refusal. This is separate from the two
@@ -2588,9 +2597,9 @@ difference below is chased to the award's actual rules:**
   design token that does not exist, so it had been doing nothing and the banner was shipping
   square-cornered.
 
-- **A Hermes Lite 2 running Thetis could not get CAT working — and Nexus told its operator to
+- **A Hermes Lite 2 running Thetis could not get CAT working — and SLOCTOP told its operator to
   check the radio was powered on while quoting that radio's own greeting back at them.** CAT
-  worked in WSJT-X. It worked in Nexus too, but only after the operator discovered that
+  worked in WSJT-X. It worked in SLOCTOP too, but only after the operator discovered that
   picking a *FlexRadio* profile got it going, which is not a thing anyone should have to find
   out. Three faults, one report.
 
@@ -2607,17 +2616,17 @@ difference below is chased to the award's actual rules:**
   never was. These four are list entries only: a program is not a USB device, so Detect and
   the CAT port auto-test never suggest one and never replace the model you configured.
 
-  **Nexus mistook a rig's CAT port for a rigctld.** Before starting its own copy of Hamlib's
-  rigctld, Nexus checks whether one is already running so it can share it rather than fight
+  **SLOCTOP mistook a rig's CAT port for a rigctld.** Before starting its own copy of Hamlib's
+  rigctld, SLOCTOP checks whether one is already running so it can share it rather than fight
   for the radio. That check accepted *any* reply as proof — and Thetis greets every program
-  that connects to it. So the greeting alone convinced Nexus a raw CAT port was a rigctld, and
+  that connects to it. So the greeting alone convinced SLOCTOP a raw CAT port was a rigctld, and
   it spoke the wrong protocol at a perfectly healthy CAT server until the timeout ran out. The
-  check now reads what came back. When the program announces itself, Nexus names it: *"…is
+  check now reads what came back. When the program announces itself, SLOCTOP names it: *"…is
   Thetis's CAT server, not a rigctld"*, quotes the greeting it was sent, and names the profile
   written for that program. If you are on a FlexRadio profile it also spells out what that
   profile is costing you. **Nothing is changed for you** — the message says what to set.
 
-  **Both ends of the chain on one port.** When Nexus starts its *own* rigctld, that daemon
+  **Both ends of the chain on one port.** When SLOCTOP starts its *own* rigctld, that daemon
   binds a port and then dials your rig — it cannot dial the port it is listening on, and
   nothing checked. Giving the rig's Network Address and the rigctld TCP Port the same number
   is now caught before that daemon is launched, with both numbers read back so you can see the
@@ -2625,12 +2634,12 @@ difference below is chased to the award's actual rules:**
   purpose: when a rigctld **you** started is already on that port — the setup the manual
   prescribes for a radio outside the rig list (**NET rigctl**, Network Address
   `127.0.0.1:4532`, rigctld TCP Port 4532) — the two ends genuinely are one endpoint, and
-  Nexus shares it exactly as it always has.
+  SLOCTOP shares it exactly as it always has.
 
   What this does *not* do: recognition is by greeting, and only Thetis and PowerSDR announce
   themselves. piHPSDR, SmartSDR CAT and rigctld itself all stay silent until spoken to, and
   Thetis's greeting can be switched off in its own settings — in every one of those cases
-  Nexus reports what answered and quotes it, rather than guessing a program. No hardware is
+  SLOCTOP reports what answered and quotes it, rather than guessing a program. No hardware is
   ever inferred from a greeting: the interesting-looking tail of a Thetis banner is a
   build label, not your radio.
 
@@ -2696,10 +2705,10 @@ difference below is chased to the award's actual rules:**
   An operator with eight sound cards — an FTDX10 among them — was offered one card, named
   `hw:CARD=Device,DEV=0`, while his system, `aplay -l`, KDE, pavucontrol and WSJT-X all called his
   radio `USB AUDIO CODEC`. Nothing in the list matched anything he could see anywhere else, and his
-  log filled with ALSA errors. Two causes, both in the audio library Nexus used to enumerate
+  log filled with ALSA errors. Two causes, both in the audio library SLOCTOP used to enumerate
   devices: it named each device by its raw ALSA PCM string and threw the human description away,
   and it tried to *open* every device to see whether it existed — so anything held by PipeWire, or
-  by another application, silently disappeared. Nexus now reads ALSA's own device list directly. It
+  by another application, silently disappeared. SLOCTOP now reads ALSA's own device list directly. It
   opens nothing, so a card that is momentarily busy is still offered; it uses ALSA's own
   input/output flags instead of guessing; and it shows one entry per card, under the name the rest
   of your desktop uses. The error flood is gone because nothing is being probed. **After updating,
@@ -2715,12 +2724,12 @@ difference below is chased to the award's actual rules:**
   and macOS too).
 - **A radio audio device that will not open now says so instead of quietly using the wrong one.**
   If you had explicitly chosen your rig's codec and it was unavailable — powered off, unplugged,
-  or held by another program — Nexus fell back to the system default without a word. On a laptop
+  or held by another program — SLOCTOP fell back to the system default without a word. On a laptop
   that means receiving from the built-in microphone and sending transmit audio to the speakers,
   while PTT still keys the radio over CAT: a dead unmodulated carrier on the air that looks like
-  everything is working. You now get a banner naming the device that failed. Nexus keeps running on
+  everything is working. You now get a banner naming the device that failed. SLOCTOP keeps running on
   the system default so the radio is not dead in the water, and **keeps retrying your chosen device
-  every couple of seconds** — so a rig you switch on after Nexus, or a codec another program was
+  every couple of seconds** — so a rig you switch on after SLOCTOP, or a codec another program was
   holding for a moment, is picked up on its own within a few seconds and the banner clears itself.
   "System default" is still a real choice and still behaves exactly as before. If you have a device
   saved that is not one of the ones offered, the picker now says **saved, not in the list** rather
@@ -2731,14 +2740,14 @@ difference below is chased to the award's actual rules:**
 - **FT8 decodes the station answering your CQ when you transmit off your receive frequency.**
   WSJT-X gives its deepest decoding two frequency windows, not one: around where you listen, and
   around where you transmit. The second exists because a caller normally answers on *your*
-  transmit frequency, and with "Hold Tx Freq" on those are different places. Nexus only ever had
+  transmit frequency, and with "Hold Tx Freq" on those are different places. SLOCTOP only ever had
   the first, so the one signal in the slot you most want was the one decoded with the least help.
   Measured on a caller 900 Hz away from the receive marker: 12 of 12 recovered with the window,
   0 of 12 without. Nothing changes for operators who transmit and receive on the same frequency —
   the two windows land on top of each other, which is what WSJT-X computes too.
 - **The FT8 early decode no longer costs twice what it should.** WSJT-X runs the peek at
   11.8 seconds deliberately cheap — a higher sync threshold and none of the a-priori passes —
-  because the real decode re-reads the same audio at the end of the period anyway. Nexus was
+  because the real decode re-reads the same audio at the end of the period anyway. SLOCTOP was
   running the full-price decoder there. On the reference off-air recording that peek took 540 ms
   where it now takes 265 ms, and it returned the *same thirteen* signals either way. That matters
   beyond CPU: an early pass still running when the period ends makes the whole period's decode get
@@ -2773,7 +2782,7 @@ difference below is chased to the award's actual rules:**
 - **An FT1 over could run past the end of its own slot** and transmit into the period it should be
   receiving in. The transmit deadline had no slot bound, so any delay in keying the radio — a slow
   CAT link can spend a full second — pushed the end of the over out with it. WSJT-X clamps the
-  window to the period and can never cross it; Nexus now does the same, for every mode. FT8 and
+  window to the period and can never cross it; SLOCTOP now does the same, for every mode. FT8 and
   FT4 were never affected in practice: they carry over two seconds of slack. FT1 carries none at
   all — its transmit buffer fills its whole 4-second period, so every FT1 over now ends exactly at
   the slot boundary. FT1's 4-second timing is unchanged. (An earlier draft of this entry said FT1
@@ -2816,7 +2825,7 @@ difference below is chased to the award's actual rules:**
 
 ## [1.0.0] — 2026-08-04
 
-Nexus has been a beta since its first public build, and this release closes the beta period.
+SLOCTOP has been a beta since its first public build, and this release closes the beta period.
 What that means here is narrow, and worth saying plainly: the modes, the rig control, the logbook
 and the awards engine have been run on the air through that period, on more than one station and
 on rigs the author does not own, and what came back from that is what the last several releases
@@ -2859,7 +2868,7 @@ the views; POTA's private escape is dead now and is deleted with the cause.
 taller than the pane holding it — what changed is that you reach the button by scrolling instead
 of not at all. Nothing moves at any size where it already fit.
 
-### Fixed: Phone and CW stop cutting controls off at the window Nexus opens at
+### Fixed: Phone and CW stop cutting controls off at the window SLOCTOP opens at
 
 Reported as Phone and CW looking bad at low resolution, and the diagnosis is upside down from the
 obvious one. At 1024×768 the panes run in a single column and that column has always scrolled —
@@ -2896,7 +2905,7 @@ the pane region and are untouched.
 ### Changed: the CW decode window is the pane the CW cockpit gives room to
 
 The decode transcript is the pane a CW operator actually works from, and it is declared the
-primary one — but at the window Nexus opens at it was showing **three lines**. The reason is
+primary one — but at the window SLOCTOP opens at it was showing **three lines**. The reason is
 arithmetic rather than a bug: at that width the cockpit runs two columns, so the Sent echo, the
 scope controls, the DSP toggles, the RX DSP levels, Band Activity and the Copilot all share the
 decode's column, and none of them can shrink. The transcript is the only pane that can, so it paid
@@ -2952,7 +2961,7 @@ unreachable; it was simply further away than it needed to be.
 Two of those panes were drawing a second card inside the pane's card, and one was printing a
 paragraph that no longer needed a line of its own. Both are gone: the band strip's own border,
 padding and margin, and the voice keyer's. That is 60 px, plus 41 px for the keyer's note, out of a
-column that was over-full by 237 px at the window Nexus opens at — a bit over 40 % of the overflow,
+column that was over-full by 237 px at the window SLOCTOP opens at — a bit over 40 % of the overflow,
 recovered without moving a single control and **without making any type smaller**.
 
 The band strip also stops printing "Band activity" one line under a pane head that already reads
@@ -2973,7 +2982,7 @@ header row that wraps at small windows.
 ### Changed: the log strip commits above the fold
 
 Reported at low resolution: "the Log button ends up below the fold with a half-typed QSO above
-it." Measured at the window Nexus opens at (1200×720), the strip stood 422 px inside a 392 px log
+it." Measured at the window SLOCTOP opens at (1200×720), the strip stood 422 px inside a 392 px log
 pane — the **Log** button 30 px past the bottom edge, so committing a contact meant scrolling to
 find the button that commits it.
 
@@ -3017,7 +3026,7 @@ and Tune stay where they are, outside every removable pane.
 
 ### Fixed: the APRS header stops cutting off its own controls
 
-APRS was the one full view in Nexus with no way to scroll an overflow at all, and the reason
+APRS was the one full view in SLOCTOP with no way to scroll an overflow at all, and the reason
 nothing caught it is that nothing ever checked — the census that computes this for the other
 cockpits did not have APRS in it. Both are fixed.
 
@@ -3089,7 +3098,7 @@ Three faces of one defect: pixel limits written onto strips whose height is a sh
   The drag takes its limits from the same place the panel takes its size now, so the whole travel
   is live. Nothing renders at a different height on a 768-tall window; only the ends of the drag
   become real.
-- **RTTY's waterfall had a 120-pixel floor and no way out of it.** RTTY is the one scope in Nexus
+- **RTTY's waterfall had a 120-pixel floor and no way out of it.** RTTY is the one scope in SLOCTOP
   with no splitter for you to drag, so that floor was unrecoverable: on a 768-tall window at
   175 % UI zoom the effective viewport is 439 px and at 200 % it is 384, and a large part of that
   was a floor you could not move. It yields now, and never claims more than 28 % of the window.
@@ -3118,7 +3127,7 @@ nowhere is worse than a bound that holds. "Everything for the pass" means the sk
 rise/set readout, the ground-track globe, the pass timeline, the log strip down to its **Log**
 button, and the honesty line under it.
 
-- **From a 1200×750 window upward — every size a Nexus window normally opens at — the whole set is
+- **From a 1200×750 window upward — every size a SLOCTOP window normally opens at — the whole set is
   on screen at once.** The only thing below the fold is the Birds catalog you use between passes,
   which is where this column deliberately parks its spare room.
 - **At 1024×768, the smallest supported window, it does not quite fit.** The **Log** button sits
@@ -3195,7 +3204,7 @@ threshold — wider and narrower windows both get the full saving.
 
 The callbook still fills the box when it is blank, and it will **not** overwrite a square you
 typed — and a callbook answer that is not a locator at all (a rover's `EN52/EN53`, free text)
-does not go into the box, because an empty box logs an empty grid. Nexus takes a **4-, 6- or
+does not go into the box, because an empty box logs an empty grid. SLOCTOP takes a **4-, 6- or
 8-character** locator (`EN52`, `EN52XA`, `EN52XA25`) — every length ADIF carries, so every one of
 them uploads. Anything else holds the **Log** button until you fix it or clear it, and says so on
 the line above the button. A blank grid is not an error — most contacts have none.
@@ -3236,7 +3245,7 @@ contact once your hands are free.
 
 **It logs an ordinary contact.** The call, your dial, your band, the mode you are on, the time —
 exactly what the Phone strip logs from the same state. It does **not** tag the contact as a
-satellite QSO: LoTW wants the ADIF `PROP_MODE` and `SAT_NAME` fields for that, and Nexus does not
+satellite QSO: LoTW wants the ADIF `PROP_MODE` and `SAT_NAME` fields for that, and SLOCTOP does not
 write them. The strip says so under the fields, so nobody waits on satellite credit that isn't
 coming. If you want it, add **both** fields yourself in whatever you upload from — LoTW turns away
 a contact carrying only one of the pair, so half the tag is worse than none.
@@ -3245,10 +3254,10 @@ a contact carrying only one of the pair, so half the tag is worse than none.
 this way — they are the price of dropping the existing strip in unchanged instead of building a
 satellite-aware one, and each is meant to be closed.
 
-- **Your satellite grids land in the wrong place, in Nexus and at ARRL.** Nexus decides "was this a
+- **Your satellite grids land in the wrong place, in SLOCTOP and at ARRL.** SLOCTOP decides "was this a
   satellite QSO?" from `PROP_MODE=SAT` alone; LoTW wants that *and* the satellite's name. With
   neither written, a contact logged here counts toward neither the **Satellite VUCC** totals on the
-  Awards screen nor the satellite needs board — and its grid does not simply go uncounted. Nexus
+  Awards screen nor the satellite needs board — and its grid does not simply go uncounted. SLOCTOP
   keeps per-band grid counts for 160 m through 2 m only, so anywhere outside that range — 2200 m
   and 630 m below it, and 1.25 m, 70 cm, 23 cm, 13 cm, 9 cm, 5 cm, 3 cm and 1.2 cm above it — the
   grid lands nowhere at all. On the bands that do have a slot — for satellite work that means
@@ -3285,50 +3294,50 @@ the pass ends — and a transponder you pick without arming a pass is never hand
 an HF contact made an hour later got tagged as a satellite QSO too, and went out that way to LoTW,
 eQSL, ClubLog, QRZ Logbook and Cloudlog.
 
-Nexus no longer writes either field for any contact it logs. Records that arrive carrying them —
+SLOCTOP no longer writes either field for any contact it logs. Records that arrive carrying them —
 a foreign ADIF import, or one you fixed by hand — are untouched, on import, on export and in the
 logbook.
 
-**That has a cost inside Nexus too, and it is not permanent.** The same `PROP_MODE=SAT` field is
-what Nexus reads to decide a contact was a satellite QSO, so with nothing writing it your
-**Satellite VUCC** totals and the satellite needs board no longer see contacts Nexus logs for you
-either — and on a band Nexus keeps a per-band grid count for (2 m most commonly, since it is every
+**That has a cost inside SLOCTOP too, and it is not permanent.** The same `PROP_MODE=SAT` field is
+what SLOCTOP reads to decide a contact was a satellite QSO, so with nothing writing it your
+**Satellite VUCC** totals and the satellite needs board no longer see contacts SLOCTOP logs for you
+either — and on a band SLOCTOP keeps a per-band grid count for (2 m most commonly, since it is every
 U/V bird's downlink) the grid is counted toward your terrestrial VUCC for that band instead, which
-is not a grid a satellite QSO earns. Writing a satellite name Nexus can stand behind is work that
+is not a grid a satellite QSO earns. Writing a satellite name SLOCTOP can stand behind is work that
 has not been done yet, not work that was ruled out.
 
 **Writing just `PROP_MODE=SAT` is not a shortcut** — that was looked at and rejected, not
 overlooked. TQSL refuses to sign a contact whose propagation mode is `SAT` when it names no
 satellite ("PROP_MODE = 'SAT' but no SAT_NAME"), exactly as it refuses a name it doesn't
 recognise. Half the tag costs you the whole QSO at LoTW — including the DXCC and WAS credit an
-untagged upload *does* earn — and it takes the upload with it: Nexus asks TQSL to skip bad records
+untagged upload *does* earn — and it takes the upload with it: SLOCTOP asks TQSL to skip bad records
 rather than abort, so the batch signs without that one and comes back marked **Rejected**, and it
-will keep coming back that way every time you upload while the record is in your log. Until Nexus
+will keep coming back that way every time you upload while the record is in your log. Until SLOCTOP
 can write a name it can stand behind it writes neither, and adding **both** fields by hand restores
-everything: the LoTW credit on your next upload, and the in-app totals the next time Nexus starts
+everything: the LoTW credit on your next upload, and the in-app totals the next time SLOCTOP starts
 and re-reads the log file.
 
 **Contacts already logged that way are left alone**, and deliberately: some of them were real
 satellite QSOs that want the name corrected, some were ordinary contacts that want the tag gone,
 and nothing in the record tells them apart — that call is yours. To find them, search your log
 file (`~/.config/tempo/log.adi`, or `%APPDATA%\tempo\log.adi` on Windows) for `SAT_NAME`, and edit
-it there with Nexus closed. The guide's [satellite chapter](docs/guide/satellites.md) walks
+it there with SLOCTOP closed. The guide's [satellite chapter](docs/guide/satellites.md) walks
 through it.
 
 ### Fixed: the microwave bands go out to N1MM / N3FJP in metres
 
-The `band` field on the club-log wire is a **metre count** — "20", "0.7". Nexus converted 70 cm,
+The `band` field on the club-log wire is a **metre count** — "20", "0.7". SLOCTOP converted 70 cm,
 33 cm and 23 cm by hand and guessed at everything else by chopping the letters off the end, which
 cannot tell centimetres from metres. So every other centimetre band left as a bare number: a
 13 cm contact was broadcast as "13", a 3 cm contact as "3".
 
 Those are not hypothetical bands. The Q65 band plan ships 13 cm, 9 cm, 5 cm, 3 cm and 1.2 cm
 channels (JT65 the first three), and the band you pick is the band that goes on the wire. Nobody
-is known to have been caught by this — what is on record is that Nexus could send it.
+is known to have been caught by this — what is on record is that SLOCTOP could send it.
 
 Centimetre bands are now converted by the same rule the three hand-written ones already followed,
 so 13 cm goes out as "0.13". **The three values that have always gone out are unchanged**, no band
-was added to any list, and nothing else about what Nexus broadcasts moved.
+was added to any list, and nothing else about what SLOCTOP broadcasts moved.
 
 ### Fixed: the ⊞ Panels menu no longer offers a checkbox that changes nothing, and it gains a Voice Keyer entry
 
@@ -3401,13 +3410,13 @@ what "hide a pane" sounds like, so the entry says both before you tick.
 
 **Undo last change** puts the keyer away by the same door, so it now says the same thing before
 you press it. (Untick the keyer, tick it back, start a recording, press Undo — the recording used
-to go with no word at all.) And whichever door you came through, Nexus says what it did when it
+to go with no word at all.) And whichever door you came through, SLOCTOP says what it did when it
 did it: an over it cut short, or a recording it binned — so walking off the Phone screen without
 opening a menu tells you too. Stopping an over used to be the silent one of the two, which was
 backwards. If the recorder cannot be stopped, that is what it says, instead of reporting a discard
 that did not happen.
 
-Reaching all of this from the keyboard works the way the rest of Nexus does: every entry is a tab
+Reaching all of this from the keyboard works the way the rest of SLOCTOP does: every entry is a tab
 stop, takes focus with an undimmed focus ring, and reads its reason aloud with the panel name —
 the operator who cannot see the line under it is the one it was written for. **Esc** closes the
 menu and puts focus back on the ⊞ button you opened it with, instead of dropping you at the top of
@@ -3422,7 +3431,7 @@ or UI zoom.
 
 ### Fixed: the focus outline in light mode was a hair under the readable minimum
 
-The ring Nexus draws around whatever has keyboard focus is one colour used everywhere. In light
+The ring SLOCTOP draws around whatever has keyboard focus is one colour used everywhere. In light
 mode it measured 2.999:1 against the page background, where the accessibility standard for a focus
 indicator asks for 3:1 — not enough to look broken, and enough to be genuinely hard to follow on a
 bright screen or a laptop panel at an angle. It is the same blue, one shade darker, and it clears
@@ -3459,7 +3468,7 @@ rotator, and was still steering your radio, went nameless everywhere outside the
 section. It now shows both: the honest dash for the mast, and beside it the bird, what Doppler is
 holding, and the ■ that stops the track.
 
-At the end of a pass whose rotator went quiet, Nexus still sends one stop — the controller may be
+At the end of a pass whose rotator went quiet, SLOCTOP still sends one stop — the controller may be
 back by then, and a stop can only ever take motion away. It does **not** run "park" or "go to
 ready" for that pass: you were told the pointing was yours, so the antenna stays where you left it.
 A pass that kept its rotator parks as configured, unchanged.
@@ -3555,7 +3564,7 @@ the dial still gets there every few seconds.
 
 ### Added: Lock on — put the radio back on the bird
 
-Move the dial inside the transponder's passband and Nexus already follows you: that is you
+Move the dial inside the transponder's passband and SLOCTOP already follows you: that is you
 chasing a station across the passband, and your uplink moves with you (mirrored, on an inverting
 bird). Move it *outside* — by hand, or because the rig came back somewhere else — and the dial is
 somewhere the pass does not describe, with no way back short of hunting for the transponder you
@@ -3598,13 +3607,13 @@ mode by hand in the Phone cockpit during a pass now wins for the rest of that pa
 as well as a linear one. The uplink stands down at the same moment rather than swapping sidebands
 underneath you, which is what it already did. Picking a transponder again is you asking for that
 bird's tuning back, and re-asserts it. (Previously an FM bird could not be overruled at all: it
-was decided above the mode picker, which is exactly the case Nexus is most likely to have wrong.)
+was decided above the mode picker, which is exactly the case SLOCTOP is most likely to have wrong.)
 
 Two judgement calls worth stating, because they are deliberate:
 
 - **A transponder that advertises CW is worked in USB, not CW.** Through a linear transponder you
   copy the tone inside the SSB passband — that is how it is done, and it is what everything in
-  Nexus's passband and Doppler model already assumes. Commanding the rig's CW mode would make the
+  SLOCTOP's passband and Doppler model already assumes. Commanding the rig's CW mode would make the
   displayed dial mean something rig- and menu-dependent while Doppler is steering it, and it would
   lose an inverting transponder's sideband swap entirely. A CW **beacon** is not special-cased for
   the same reasons; it copies perfectly well as an audio tone in USB.
@@ -3615,10 +3624,10 @@ Two judgement calls worth stating, because they are deliberate:
 Data downlinks (BPSK, PSK31, FT8, MFSK and the rest) are worked on the linear path as they always
 were; only the FM-carried ones (AFSK, FSK, GMSK, DUV, satellite SSTV) command FM, unchanged.
 
-### Fixed: a satellite downlink Nexus cannot name is no longer refused
+### Fixed: a satellite downlink SLOCTOP cannot name is no longer refused
 
 "There are some frequencies that say in sat that it isn't in my band plan — you should allow me
-to go to those." Correct, and the refusal was ours, not the law's. Nexus's band table stops at
+to go to those." Correct, and the refusal was ours, not the law's. SLOCTOP's band table stops at
 23 cm, so QO-100 at 10.489 GHz — and every IC-905-class microwave bird — was declined with
 "outside the band plan", on an operator running Open class with no restriction of any kind.
 
@@ -3632,7 +3641,7 @@ frequency carrying the truth.
 Routing still works, and works from what you actually wrote. A rule that names bands cannot claim
 a dial that has no band, and no per-radio band list is consulted (asking either with a blank would
 have matched every catch-all and sent the bird to whichever rig owns "everything else"). But a
-rule with no band selector — "satellite work goes to the IC-9700", the shape Nexus itself
+rule with no band selector — "satellite work goes to the IC-9700", the shape SLOCTOP itself
 recommends — answers the same for every band and therefore for no band, so it still routes these
 birds to the rig you designated. Where nothing answers, the existing fallback applies: if the
 active rig cannot reach the downlink and exactly one other radio could, the pass goes to it.
@@ -3648,7 +3657,7 @@ ceiling, so the band table was fixed around rather than extended.
 
 Both satellite split refusals were true and neither told the operator what to do about it. On
 an IC-9700 holding a cross-band bird under a VFO A/B mapping, the CAT status explained that
-Nexus has no verified cross-band A/B split for that radio and that nothing was written — and
+SLOCTOP has no verified cross-band A/B split for that radio and that nothing was written — and
 stopped there, with the working layout one selector away and unnamed.
 
 Each refusal now ends with a cure clause chosen by the radio in play, using the same rule the
@@ -3657,7 +3666,7 @@ CI-V daemon itself uses to decide whether it can serve a rig:
 - **An IC-9700 or IC-905 on a serial/USB port.** The A/B refusal names the layout that does
   carry a cross-band uplink there — Main = downlink / Sub = uplink — and both places it can
   be picked (Settings ▸ Radio ▸ Satellite Doppler, or the mapping selector on the pass rail).
-  Ask for that layout while something other than Nexus's own CI-V backend is serving the
+  Ask for that layout while something other than SLOCTOP's own CI-V backend is serving the
   radio and the refusal names the switch that changes it (Settings ▸ Radio ▸ Rig Control ▸
   Native Icom CI-V), plus Test CAT for what is serving right now. It names the switch rather
   than telling you to turn it on, because it may already be on.
@@ -3677,7 +3686,7 @@ corrected wherever it already was.
 Naming the working layout in the CAT status is one thing; you still had to go and set it. The
 pass rail now offers it — one click, on the button that is already there.
 
-Nexus suppresses every uplink offer once you have chosen and confirmed a mapping, so it can
+SLOCTOP suppresses every uplink offer once you have chosen and confirmed a mapping, so it can
 never nag you into replacing your own choice. That rule is right everywhere except one place:
 when the mapping you chose **provably cannot carry the pass you are on**. Then the rail shows
 **switch mapping**, naming the layout that can and the radio it applies to, and the Doppler
@@ -3687,7 +3696,7 @@ Offering a correction to a choice that cannot work is not overwriting your choic
 changes until you click:
 
 - The offer appears **only** when the uplink was genuinely written and genuinely refused for
-  this pass, on a radio where Nexus's own CI-V backend is switched on and can serve it — i.e.
+  this pass, on a radio where SLOCTOP's own CI-V backend is switched on and can serve it — i.e.
   only when switching actually gets you an uplink.
 - A mapping that works is **never** second-guessed. Work a V/V bird on VFO A/B on the same
   IC-9700 and the rail says nothing: that is how that pass is worked, and the split lands.
@@ -3696,7 +3705,7 @@ changes until you click:
   one click could fix. Those stations get the refusal text above instead.
 
 The click goes through the same confirmation path as every other mapping change, records it
-for the radio the button names, and still means Nexus writes nothing to the transmit VFO you
+for the radio the button names, and still means SLOCTOP writes nothing to the transmit VFO you
 have not consented to.
 
 ## [0.27.0] — 2026-08-02
@@ -3717,33 +3726,33 @@ The callbook button is also now labelled **Lookup** rather than QRZ, and is styl
 utility it is instead of a second action button. Lookup is the honest name: it asks QRZ first
 and falls through to HamQTH, so it has never been QRZ-only, and it works with a free HamQTH
 account and no QRZ subscription at all.
-### Fixed: a satellite uplink Nexus cannot verify is now refused instead of reported applied
+### Fixed: a satellite uplink SLOCTOP cannot verify is now refused instead of reported applied
 
 Hold a linear bird on an IC-9700, pick "Main = downlink, Sub = uplink" — the layout the
 radio is actually built for — and the pass rail answered "the uplink was not written". It
 never said why, and the mapping the operator picked was the right one for their rig.
 
-The missing piece was which CAT backend was serving. Nexus can drive an IC-9700's satellite
-mode two ways, and only one of them is wired: **Native CI-V**, where Nexus owns the CI-V port
+The missing piece was which CAT backend was serving. SLOCTOP can drive an IC-9700's satellite
+mode two ways, and only one of them is wired: **Native CI-V**, where SLOCTOP owns the CI-V port
 itself, engages the rig's satellite mode, writes the uplink into the Sub band and reads every
 step back off the radio before reporting it done. Native CI-V is off by default, so the usual
 IC-9700 station runs on Hamlib's `rigctld` instead — and this build has no verified satellite
 split there.
 
-- **"Main = downlink, Sub = uplink" when Native CI-V is not what is serving.** Nexus now
+- **"Main = downlink, Sub = uplink" when Native CI-V is not what is serving.** SLOCTOP now
   sends nothing at all — no split command, no transmit frequency — and the CAT status line
-  says so in one sentence: Nexus drives that layout only through its own native CI-V
+  says so in one sentence: SLOCTOP drives that layout only through its own native CI-V
   backend, that backend is not what is serving this radio, nothing was written and nothing
   was transmitted, and your receive dial is still being corrected. It does not guess which
-  backend *is* serving. Nexus may have started `rigctld` itself, fallen back to it when its
+  backend *is* serving. SLOCTOP may have started `rigctld` itself, fallen back to it when its
   own daemon failed to start, or simply attached to a `rigctld` someone else launched — and
   in that last case it has never even read the radio's model. Test CAT names the one in use.
   Before, the split went out, and a `rigctld` that answered "ok" was enough for the pass rail
   to display a transmit frequency the radio was not on.
 - **Every uplink mapping that rides VFO A/B on the IC-9700, IC-910, IC-9100 and IC-905 — a
-  behaviour change.** Nexus has no verified cross-band VFO A/B satellite split for these four
+  behaviour change.** SLOCTOP has no verified cross-band VFO A/B satellite split for these four
   radios; sending one unverified is how 0.24.2's "uplink" went nowhere. The rule is now that
-  the uplink is written only where Nexus can place **both** legs of the pass on the same
+  the uplink is written only where SLOCTOP can place **both** legs of the pass on the same
   band. A cross-band pass is refused — and so is a pass it cannot place on the band plan at
   all, because then it cannot prove the two legs share a band. That second case is not
   hypothetical: the band plan stops at 23 cm, so an IC-905 microwave bird is refused even
@@ -3754,11 +3763,11 @@ split there.
   TS-2000, TS-790 and FT-736R class, and every ordinary HF rig — is untouched and still
   takes a cross-band uplink on VFO B as before.
 - **Settings no longer pre-fills a mapping it cannot drive.** The one-click "Main = downlink,
-  Sub = uplink" offer now appears only where Nexus's own CI-V engine can actually serve the
+  Sub = uplink" offer now appears only where SLOCTOP's own CI-V engine can actually serve the
   radio — an IC-9700 or IC-905 on a serial/USB port. The IC-910 and IC-9100 are outside that
   engine's coverage in this build, and so is any radio reached over the network rather than a
   serial port, so those stations are asked instead of pre-filled. "Serial" here means exactly
-  what the CI-V daemon itself means by it, so a settings file written before Nexus had a
+  what the CI-V daemon itself means by it, so a settings file written before SLOCTOP had a
   connection setting counts as serial, the same as it does everywhere else in the app.
 
 Doppler keeps correcting your **receive** dial wherever it was already correcting one, so no
@@ -3783,7 +3792,7 @@ everyone else working the bird.
 ### Fixed: switching modes no longer forgets your frequency
 
 Working a station on 20 m phone at 14.240, a stray click into CW and back reset the dial to
-14.225 — the start of the phone segment — and the contact was gone. Nexus now remembers the
+14.225 — the start of the phone segment — and the contact was gone. SLOCTOP now remembers the
 frequency you were using, per band and per mode, for the whole session. Switch from Phone to
 CW and back and you are on your own frequency again, not the segment default.
 
@@ -3796,18 +3805,18 @@ names an exact frequency still goes exactly there, with no memory overlay — a 
 band-plan channel, a spot or Needed click carrying the spot's own frequency.
 
 The first visit to any band/mode this session behaves as it always has, and a restart starts
-genuinely fresh: the memory is never saved to disk, and the frequency Nexus starts on is not
+genuinely fresh: the memory is never saved to disk, and the frequency SLOCTOP starts on is not
 counted as one you chose — neither the dial in the settings file nor the one read off the rig
 when the CAT link first opens. It cannot be: those say where the radio IS, never who put it
 there, and that could as easily have been APRS, a repeater, an ISS pass or a satellite as you.
-So closing Nexus parked on the national APRS channel and opening it the next morning will
+So closing SLOCTOP parked on the national APRS channel and opening it the next morning will
 never turn 144.390 into "your 2 m phone frequency". Memory starts the moment you tune
 somewhere yourself. License privileges are still checked on every return — if your class
 changed mid-session, the dial falls back to the legal segment start.
 
 Turning the VFO knob counts as choosing a frequency, with two exceptions. The first dial the
 CAT link reports is not a knob move at all — it only says where the rig already was, as above.
-And while Nexus is holding the dial on one of its own channels — APRS, an FM repeater or
+And while SLOCTOP is holding the dial on one of its own channels — APRS, an FM repeater or
 simplex channel, the ISS SSTV downlink, a satellite transponder — tuning around inside it is
 working that channel, not picking a frequency for the band, so it is not remembered. Move the
 knob to another band and the dial is yours again. The knob reports a frequency and nothing
@@ -3818,13 +3827,13 @@ Two coarsenesses worth naming. An FM channel or FM-bird hold stays in force unti
 somewhere explicitly (that is what keeps the rig in FM instead of dropping it the moment you
 nudge the VFO), and while it is set any knob move at 29 MHz or above counts as the
 machinery's, whichever VHF/UHF band you are on; APRS is held to 2 m only. The channel mark
-Nexus sets when it tunes one of its own channels lasts the same way: it is dropped at the next
+SLOCTOP sets when it tunes one of its own channels lasts the same way: it is dropped at the next
 frequency you choose yourself — a band pick, a typed MHz, a mode home, or a knob move onto
 another band — and until then a knob move inside that band is the channel's. It names the one
 band the app parked on, so anywhere else it says nothing at all.
 
 Frequencies the app tunes for its own machinery are never mistaken for yours, and never the
-other way round either. Each part of Nexus that moves the dial says whose frequency it is at
+other way round either. Each part of SLOCTOP that moves the dial says whose frequency it is at
 the moment it moves it, so the answer never depends on when the question is asked:
 
 - Work a satellite from 20 m phone and your 14.240 is still waiting when you come back.
@@ -3847,7 +3856,7 @@ start of your licensed segment.
 ### Added: hear the pass — AOS and LOS alerts for the armed track
 
 Arm a pass with "Work this pass" and walk away from the screen: the moment the bird rises,
-Nexus now plays a rising three-tone and shows a loud popup with the facts you need at the
+SLOCTOP now plays a rising three-tone and shows a loud popup with the facts you need at the
 rotor — the bird, the azimuth it rises on, how high the pass peaks, and how long you have.
 At LOS a falling tone (tellable from the rising one blind) accompanies the pass-complete
 notice, which keeps saying exactly what was handed back — the dial, the uplink split, and
@@ -3928,7 +3937,7 @@ full set of receive controls the built-in WSJT-X decoder actually takes. A-prior
 decoding — the hypothesis-assisted passes that pull marginal replies out of the noise using
 your call, the DX call and the QSO state, including the cross-cycle replay — now has its
 WSJT-X "Enable AP" switch, on by default exactly as before. A second control restricts AP to
-the bare CQ hypothesis, the guard WSJT-X applies by itself after five idle minutes; Nexus
+the bare CQ hypothesis, the guard WSJT-X applies by itself after five idle minutes; SLOCTOP
 makes it an explicit choice. And Single decode narrows the search to ±25 Hz around your RX
 marker — the same one-station window WSJT-X uses for a double-click re-decode — to isolate
 one weak station instead of working the whole passband. Single decode is FT8 and FT4 only:
@@ -3949,23 +3958,23 @@ and the decoder behaves byte-for-byte as it did.
 
 Work a station on Phone or CW and the card that appears when the call resolves reported a
 bearing that did not match the one on the station's QRZ page. The maths was right — the
-inputs were coarse. QRZ measures between the two stations' exact coordinates; Nexus was
+inputs were coarse. QRZ measures between the two stations' exact coordinates; SLOCTOP was
 measuring between the centres of grid squares, and a square is a box, not a point.
 
 QRZ and HamQTH both hand us the station's real position in the same lookup that fills in
-the name and QTH, and Nexus was throwing it away. It now keeps it, and the caller card
+the name and QTH, and SLOCTOP was throwing it away. It now keeps it, and the caller card
 measures from it. Worked against a 4-character locator that is worth about a degree of
 bearing and a dozen miles — W1AW from EN52 read 823 mi · 89°, and now reads 835 mi · 88°,
 measured to the same pin QRZ computes its own figures from.
 
-Nexus only accepts a position the callbook actually vouches for. QRZ returns coordinates
+SLOCTOP only accepts a position the callbook actually vouches for. QRZ returns coordinates
 for every record, but tags where they came from — a real pin, a geocoded address, or a
 fallback back-derived from the grid square or the DXCC entity. The last of those can sit
-hundreds of miles from the station, so Nexus uses only the first two and falls back to the
+hundreds of miles from the station, so SLOCTOP uses only the first two and falls back to the
 locator otherwise. A station with no position on file is unchanged.
 
 The larger half of the gap is your own grid. Everything is measured from where you say you
-are, and a 4-character locator says only "somewhere in this ~100-mile square" — so Nexus
+are, and a 4-character locator says only "somewhere in this ~100-mile square" — so SLOCTOP
 measures from the middle of it. On a DX path that costs about a degree, but on a station a
 couple of hours away it is worth up to ~30°, whatever the other end does, and it puts every
 distance out by up to ~60 miles at any range. The setup wizard used to tell you 4 characters
@@ -4199,7 +4208,7 @@ in progress keeps its real rise time and its full peak. This also corrects the m
 pass pane and the first-run favorites seeding, which read the same scan.
 ### Changed: the FT8 Classic view puts the decode window where you operate
 
-Field feedback from an advanced DX operator, running Nexus beside WSJT-X on an
+Field feedback from an advanced DX operator, running SLOCTOP beside WSJT-X on an
 ultrawide: the Rx Frequency pane — the stream you actually run a QSO from — was a
 small box at the bottom of the side rail, and too much of the screen went to chrome.
 
@@ -4236,7 +4245,7 @@ sending/free-text/meters below; on narrow windows everything stacks in one
 column as before.
 ### Changed: Doppler corrects your downlink without being asked
 
-Arming a pass and picking a transponder is the whole ask. Nexus corrects the receive dial
+Arming a pass and picking a transponder is the whole ask. SLOCTOP corrects the receive dial
 for the pass from that moment, with nothing to switch on first.
 
 Before this, two settings stood between an armed pass and a moving dial — Satellite
@@ -4261,9 +4270,9 @@ uplink and Doppler drives IC-9700 as Main = downlink, Sub = uplink" — with one
 the mapping list beside it if the derived answer is wrong. Confirm it once and that radio
 is never asked again.
 
-Where the answer is not certain, Nexus asks instead of guessing. An IC-9700, IC-910,
-IC-9100 or IC-905 running on Nexus's own CI-V connection has exactly one full-duplex
-layout it can express, and that is the one offered. A full-duplex radio Nexus drives
+Where the answer is not certain, SLOCTOP asks instead of guessing. An IC-9700, IC-910,
+IC-9100 or IC-905 running on SLOCTOP's own CI-V connection has exactly one full-duplex
+layout it can express, and that is the one offered. A full-duplex radio SLOCTOP drives
 through Hamlib, an FT-847, FT-736R, TS-2000 or TS-790, or a radio it cannot identify gets
 the question, not a pre-filled answer. A single-VFO radio is offered nothing at all: its
 downlink is corrected and the transmit dial stays yours.
@@ -4359,7 +4368,7 @@ The installer now carries a snapshot of the full catalog — 430 birds, 367 of t
 elements — so the Satellites screen is complete from the first launch, with no network
 at all. The snapshot is a floor, never a ceiling: it fills in what your copy is missing
 and never replaces newer elements with its own, never overwrites the statuses you
-already have, and never counts as a fetch, so Nexus still refreshes from the mirror at
+already have, and never counts as a fetch, so SLOCTOP still refreshes from the mirror at
 the first opportunity exactly as before. Upgrading from an earlier version keeps
 everything already cached and gains the catalog beside it. Elements from the snapshot
 age like any other: past 30 days they stop being used, because SGP4 accuracy is gone by
@@ -4382,7 +4391,7 @@ stays stopped for the rest of the session, and nothing here can transmit.
 The line under the waterfall now states what the receiver actually hears rather than
 one fixed hint. It tells apart a stopped receiver, a capture device delivering nothing,
 an input that is alive but silent, a picture in progress, and — new — a station sending
-in a mode Nexus cannot decode, which previously looked exactly like a dead band because
+in a mode SLOCTOP cannot decode, which previously looked exactly like a dead band because
 it was only ever written to a console log. Hearing the signal on the speaker says
 nothing about what the app is capturing, and the screen now says so instead of leaving
 you to guess.
@@ -4406,7 +4415,7 @@ longer described as Technician-accessible: US Technicians have 10 m images only 
 
 ### Fixed: the map stopped throwing away its canvas every second
 
-On a wide display Nexus's memory use oscillated by ~20 MB once a second — visible in
+On a wide display SLOCTOP's memory use oscillated by ~20 MB once a second — visible in
 Task Manager as a steady sawtooth. The map's draw pass reassigned the canvas size on
 every run, and assigning that size discards the whole image buffer and allocates a
 fresh one even when nothing about the size changed. Since the draw pass runs on a
@@ -4434,10 +4443,10 @@ naming the bird, with a stop button that hands the dial straight back; stopping 
 always releases the dial.
 
 **The uplink's sideband is set with its frequency.** On an inverting bird you listen USB and
-transmit LSB. Nexus now puts the TX (split) VFO in the right sideband along with its frequency
+transmit LSB. SLOCTOP now puts the TX (split) VFO in the right sideband along with its frequency
 while a pass owns the uplink — commanded once per answer, only when the two legs genuinely differ,
 and only onto the satellite's own uplink: a terrestrial pile-up split worked while a transponder
-is held keeps its own sideband. Reach for the rig's mode knob yourself and Nexus stands down for
+is held keeps its own sideband. Reach for the rig's mode knob yourself and SLOCTOP stands down for
 the rest of the pass rather than fighting you. If the rig refuses the command, the status line
 says which sideband to set by hand — a wrong uplink sideband sounds exactly like nobody answering.
 The Doppler readout and the transponder chooser show what is actually being commanded, and say so
@@ -4507,7 +4516,7 @@ raw error riding the tooltip for troubleshooting. Element age is enforced where 
 SSTV auto-arm refuse plainly, naming the bird and the age, instead of pointing the antenna with a
 fiction. A pass keeps the elements it armed with (their age shown on the readiness rail), a bad
 or empty download never replaces a good cache, and a CelesTrak rename no longer orphans your
-starred birds, alarms or schedule — Nexus remembers the catalog number behind each name.
+starred birds, alarms or schedule — SLOCTOP remembers the catalog number behind each name.
 
 **Connect's satellite layer follows your stars.** Turning on satellites in Connect now shows the
 birds you have starred in the Satellites section — on the 2-D map, the 3-D globe and the Passes
@@ -4522,7 +4531,7 @@ overprint each other in a cluster shuffle apart so both names stay readable. Sta
 catalog number too, so an upstream rename never drops a bird from your filtered sky.
 
 **The bird list is the birds that are actually up there — and it says when one stops being one.**
-Nexus used to show one Celestrak list of 97 objects, and measured against AMSAT's live reports
+SLOCTOP used to show one Celestrak list of 97 objects, and measured against AMSAT's live reports
 roughly 60 of those had not been heard in a month, while eight birds heard on the air that same
 day were missing from it entirely (IO-86, Foresail-1p, SAKHACUBE, QMR-KWT 2, Ten-Koh 2, Marina and
 two more). The list is now built the other way round: start from the satellites the SatNOGS
@@ -4546,7 +4555,7 @@ six months ago drops off: by then it is history, not a catalog.
 
 **And your first ★ birds are set for you — once.** A fresh install used to open Satellites on an
 empty schedule beside a list of hundreds of birds, with nothing to say which are worth chasing.
-Nexus now stars the ten most workable active birds over your grid the first time it can: alive,
+SLOCTOP now stars the ten most workable active birds over your grid the first time it can: alive,
 carrying a live amateur transmitter, with current elements, and flying real passes over you —
 ranked by how many of those passes you get and how high they climb. A line at the top of the
 section says it happened and disappears when you dismiss it, and every star it set is one you turn
@@ -4558,7 +4567,7 @@ is worse than waiting.
 
 The mirror that feeds all this refreshes every six hours and refuses to publish at all if any of
 its sanity checks fail, so a bad upstream day leaves your last good list in place rather than
-replacing it with a short one. If the mirror itself is unreachable for a day, Nexus falls back to
+replacing it with a short one. If the mirror itself is unreachable for a day, SLOCTOP falls back to
 fetching Celestrak's amateur group directly — a shorter list, and every bird it does not carry
 keeps its row, marked as having no current elements.
 
@@ -4595,11 +4604,11 @@ share the dial instead of printing the VFO mapping twice. Cross-band FM channels
 
 **Cross-band uplink on the IC-9700 rides satellite mode.** The uplink used to be written as an
 A/B split — which on a dual-band rig lands in the *downlink's own band* and goes nowhere. Under a
-Main = downlink / Sub = uplink mapping, Nexus now engages the rig's satellite mode, writes the
+Main = downlink / Sub = uplink mapping, SLOCTOP now engages the rig's satellite mode, writes the
 uplink (and its sideband, on an inverting bird) into the Sub band with a read-back check, and
 hands the tuning selection straight back to Main, so the dial, the scope and every poll keep the
 downlink. Releasing the split releases satellite mode; switch it off on the front panel yourself
-and Nexus reports that instead of re-engaging over you. A rig without a Sub band refuses the
+and SLOCTOP reports that instead of re-engaging over you. A rig without a Sub band refuses the
 mapping honestly, Main = uplink / Sub = downlink is refused as undrivable (satellite mode always
 transmits on Sub), and A/B rigs keep the existing split behaviour byte for byte. An ordinary A/B
 split commanded while satellite mode is engaged — WSJT-X setting up split for a digital over
@@ -4647,7 +4656,7 @@ characters; from that point a brief marginal burst can be averaged in with the g
 it and shown solid. That is a deliberate trade, and it is only ever charged on copy already too
 broken to trust.
 
-**A stalled radio can no longer stop the window from responding.** Nexus talks to the rig over
+**A stalled radio can no longer stop the window from responding.** SLOCTOP talks to the rig over
 a serial link that can take up to 2.5 seconds to answer, and while it waits it holds the lock
 that the rest of the app needs to read anything. Those reads were running on the same thread
 Windows uses to paint and respond to clicks, so a slow or wedged rig could park the window long
@@ -4661,7 +4670,7 @@ it in a different way.
 
 **One misbehaving companion app can no longer freeze the radio loop.** A logger that jams the
 WSJT-X control port with stop-transmit commands was previously handled all in one pass, each one
-costing a full round trip to the rig — with the app-wide lock held the whole time. Nexus now
+costing a full round trip to the rig — with the app-wide lock held the whole time. SLOCTOP now
 handles a bounded batch per cycle; the rest waits for the next cycle a few milliseconds later,
 so nothing is dropped.
 
@@ -4726,8 +4735,8 @@ from an older or newer version can never wedge startup into a dead screen.
 
 ### Added: satellite operating — full Doppler, and a rotator that behaves
 
-Nexus now works a satellite pass end to end. Your rotator, a standard computer interface, and
-Nexus — no separate tracking appliance.
+SLOCTOP now works a satellite pass end to end. Your rotator, a standard computer interface, and
+SLOCTOP — no separate tracking appliance.
 
 **Doppler on both legs, continuously.** Your downlink is corrected so you hear the bird where it
 actually is, and your uplink is corrected so the bird hears *you* where it is listening. Both,
@@ -4773,12 +4782,12 @@ exactly what LoTW needs to credit it.
 running — a proper polar plot with labelled elevation rings and the track weighted so the high,
 workable part of the pass reads first. The satellite moves along it as the pass runs.
 
-Beside the satellite, Nexus draws where your *antenna* was actually pointed, and states the gap
+Beside the satellite, SLOCTOP draws where your *antenna* was actually pointed, and states the gap
 between the two as a single angle. Every other display prints satellite position and antenna
 position as two rows of numbers and leaves you to do the subtraction, which matters because a
 deadband means the two legitimately differ by a degree or two — knowing that is normal is the
 difference between trusting the rotator and chasing a fault that is not there. If your rotator is
-azimuth-only, Nexus draws an azimuth line and says in words that no elevation was sent, rather than
+azimuth-only, SLOCTOP draws an azimuth line and says in words that no elevation was sent, rather than
 drawing an antenna lying on the horizon. Before the pass, when auto-track is deliberately keeping
 its hands off your rotator, it draws nothing at all and tells you the azimuth the bird will rise at.
 
@@ -4915,7 +4924,7 @@ situation where the tested decoder version differed from the shipped one), and t
 parser was replaced by its patched line. CI now scans the shipped dependency set, runs the
 38 propagation tests that previously ran nowhere — including the ones that prove connector
 credentials never travel unencrypted — and keeps the two dependency trees aligned. Building
-Nexus from source now needs Rust 1.91 (the patched inference library's own minimum).
+SLOCTOP from source now needs Rust 1.91 (the patched inference library's own minimum).
 
 ### Fixed: every transmitting mode now refuses to key without a real callsign and grid
 
@@ -4951,7 +4960,7 @@ notice instead of a line in a log nobody sees.
 
 ### Fixed: an APRS beacon or auto-ack could transmit on top of your live microphone or a logger's over
 
-With the mic keyed on FM — or WSJT-X keying the rig through Nexus's CAT broker — a queued APRS
+With the mic keyed on FM — or WSJT-X keying the rig through SLOCTOP's CAT broker — a queued APRS
 beacon or an armed auto-ack would key anyway and lay packet audio across the transmission in
 progress. Every transmit gate now asks one shared "who owns the transmitter" arbiter that knows
 about all of it: a slot over, the tune carrier, your mic, a broker client's key, the voice keyer,
@@ -5008,7 +5017,7 @@ unknown" (a genuine 00:00 UTC contact carries one, and still counts as timed).
 
 ### Fixed: correcting a busted callsign now actually reaches LoTW and the other services
 
-Fixing a mis-copied call used to change it only inside Nexus: the record still counted as
+Fixing a mis-copied call used to change it only inside SLOCTOP: the record still counted as
 "already uploaded", so the correction never went out, the QSO could never confirm — and any
 confirmation that had matched the WRONG call stayed attached to the corrected contact. A
 callsign correction now clears the upload record (the QSO re-queues to every service under the
@@ -5036,7 +5045,7 @@ last-saved settings rather than a half-edited form.
 
 ### Fixed: importing a master log from another logger silently threw fields away
 
-The importer kept only the fields Nexus models and discarded the rest — contest exchanges, QSL
+The importer kept only the fields SLOCTOP models and discarded the rest — contest exchanges, QSL
 dates, COUNTY, and the satellite fields LoTW requires for satellite credit were gone from the
 moment of import, while the manual claimed a full round-trip. Every field now survives import
 and export verbatim, and the award-relevant ones (numeric DXCC entity, PROP_MODE/SAT_NAME,
@@ -5214,7 +5223,7 @@ need:
 - **Band labels are compared case-insensitively.** A log that carries both `30m` and `30M` (both
   spellings occur in a real logbook) credited the same slot in the awards engine but not in the
   decode feed's chip gate.
-- **Nexus's own tier names are recognised on POTA/SOTA spots.** `TempoFast`/`TempoDeep`/`FT1`/`DX1`
+- **SLOCTOP's own tier names are recognised on POTA/SOTA spots.** `TempoFast`/`TempoDeep`/`FT1`/`DX1`
   fell through to guessing the mode from the frequency, which on a CW-only band segment could invent
   a CW mode need.
 
@@ -5235,7 +5244,7 @@ APRS used to show you exactly what your own antenna decoded, and nothing else. T
 picture of what your radio can reach, but on a quiet channel it is also indistinguishable from a
 broken receiver — which is what several operators were looking at.
 
-Nexus can now also connect to **APRS-IS**, the internet side of APRS, and plot what the wider
+SLOCTOP can now also connect to **APRS-IS**, the internet side of APRS, and plot what the wider
 network is reporting near you alongside what you actually hear. Turn it on in
 **Settings ▸ Modes ▸ APRS**, where every APRS setting now lives, beside RTTY and CW.
 
@@ -5264,26 +5273,26 @@ It is a separate switch from the feed, and it stays in Settings rather than on t
 it publishes under your callsign — contributing to a global network under your own call should be a
 considered decision, not something a stray click can start.
 
-Nexus only ever sends packets it actually heard on the air, and honours every rule the network asks
+SLOCTOP only ever sends packets it actually heard on the air, and honours every rule the network asks
 of an iGate: it never re-sends a packet that already came from the internet, never sends one whose
 sender marked it `NOGATE` or `RFONLY`, suppresses duplicates, and caps its own upload rate so a
 stuck transmitter nearby cannot flood the network in your name.
 
-**Nexus does not gate the other way** — internet traffic is never transmitted on the air. That
+**SLOCTOP does not gate the other way** — internet traffic is never transmitted on the air. That
 direction means a radio keying up unattended, which is not something this app will do.
 
 ### The APRS map grows up
 
 Every station on the APRS map was the same grey dot. The packets were carrying the answer the whole
-time — APRS stations pick their own icon, and Nexus was throwing it away.
+time — APRS stations pick their own icon, and SLOCTOP was throwing it away.
 
 Stations now draw as their **actual APRS symbol**, on the map and in the station list: cars, trucks,
 bicycles and people, weather stations, digipeaters and iGates, campsites, balloons, boats and
 aircraft. Vehicles under way point the way they are heading. Where an operator has put an **overlay
 character** on their symbol — the `I` on a full iGate, the `R` on a receive-only one, the hop count
 on a digipeater — it shows on top of the icon, because that character is often the most useful thing
-about the station. A symbol Nexus does not recognise draws the standard "unknown" glyph, never a
-blank. The icons are drawn in Nexus rather than borrowed, so there is nothing extra to install.
+about the station. A symbol SLOCTOP does not recognise draws the standard "unknown" glyph, never a
+blank. The icons are drawn in SLOCTOP rather than borrowed, so there is nothing extra to install.
 
 Symbols also carry a colour for their family: homes and portable stations, vehicles, aircraft,
 boats, weather stations, digipeaters and gateways, and hand-placed objects. Colour says what a
@@ -5315,7 +5324,7 @@ It now opens a detail card, from either the map or the list:
 - Position with grid square, and distance and bearing from your station.
 - Course, speed and altitude when the station is moving.
 - **The weather, when it is a weather station.** Those readings used to be shown as the raw field
-  string — `220/004g011t085r000p000P000h68b10156`. Nexus now reads it: temperature, wind direction
+  string — `220/004g011t085r000p000P000h68b10156`. SLOCTOP now reads it: temperature, wind direction
   and speed, gusts, rainfall, humidity and barometric pressure. A sensor a station does not have is
   left out rather than shown as zero — `r...` on the wire means "no rain gauge fitted", not "no
   rain", and reporting 0.00 in would be inventing a measurement.
@@ -5423,9 +5432,9 @@ restart it behind you.
 
 ### Route each mode to the radio that does it best
 
-Nexus already handed a band to the radio configured for it: pick 2 m and it switched to your VHF
+SLOCTOP already handed a band to the radio configured for it: pick 2 m and it switched to your VHF
 rig. But a band is not fine enough. If you have a 2 m/70 cm rig for weak-signal digital and a
-different rig for FM and APRS, both of them cover 2 m — and Nexus had no way to tell them apart, so
+different rig for FM and APRS, both of them cover 2 m — and SLOCTOP had no way to tell them apart, so
 a 2 m FT8 spot and an APRS tune went to whichever radio it happened to pick first.
 
 You can now route on the band **and the mode**. In **Settings ▸ Radio** there is a routing table
@@ -5525,7 +5534,7 @@ time now share a row rather than each burning one, so the calendar stays short.
 looking at is one click from the team's own page — bands, schedule, QSL route, pilot station. The
 Details rail carries the same link on each entry, labelled, so you can see where it goes before you
 click it. About a third of announced operations publish a website, and the calendar source has been
-carrying those links all along — Nexus was throwing them away while reading the page. The rest now
+carrying those links all along — SLOCTOP was throwing them away while reading the page. The rest now
 open the callsign's QRZ page instead, which is where their details and QSL route live when there is
 no expedition site. Either way the tooltip names the destination first, and says plainly when it is
 the QRZ fallback rather than the operation's own page. Clicking a calendar bar still selects that
@@ -5535,7 +5544,7 @@ click now.
 ### Fixed: the N1MM contact broadcast sent nothing unless Field Day was running
 
 Set the N1MM address, log QSOs, watch the network: nothing. An operator running it alongside Ham
-Radio Deluxe saw HRD's packets go out on 12060 and not one from Nexus on 12061. The address had
+Radio Deluxe saw HRD's packets go out on 12060 and not one from SLOCTOP on 12061. The address had
 looked like a standing integration sitting next to HRD, and it was not one — the broadcast only
 ever fired during a Field Day event, and said so nowhere.
 
@@ -5544,7 +5553,7 @@ Turn it on and each logged contact goes out as an N1MM contact packet, event or 
 digital modes, from the CW and Phone cockpits, from a hand-typed logbook entry, all of them. Point
 OpenHamClock or GridTracker at the address and every QSO plots on its map as you log it. The
 packet leaves at the moment the QSO is logged, in the same breath as the HRD one. Turn the switch
-on with the address field empty and Nexus fills in the usual local target for you. The address
+on with the address field empty and SLOCTOP fills in the usual local target for you. The address
 field now also states which of the two it is doing, so a configured-but-silent output can never
 look like a working one again.
 
@@ -5563,13 +5572,13 @@ listens there), and the port you type is the port that is used.
 ### CW keying now works with rigs that refuse 1200 baud on their keying port
 
 A tester with a new Yaesu FTX-1 could not key CW through the rig's built-in Standard COM port.
-Nexus reported that it could not open the port; Windows, asked directly, said "a device attached to
-the system is not functioning." The port was fine. Nexus was asking for it at 1200 baud, and the
+SLOCTOP reported that it could not open the port; Windows, asked directly, said "a device attached to
+the system is not functioning." The port was fine. SLOCTOP was asking for it at 1200 baud, and the
 FTX-1's firmware refuses that one rate while accepting every other.
 
-A keying port sends no data at all — Nexus only flips a control line up and down, and the rig shapes
+A keying port sends no data at all — SLOCTOP only flips a control line up and down, and the rig shapes
 the CW — so the baud rate never meant anything on the air. It was a number we had to name to open
-the port, and 1200 was an arbitrary choice that eventually met a radio that says no. Nexus now asks
+the port, and 1200 was an arbitrary choice that eventually met a radio that says no. SLOCTOP now asks
 for 9600, and if a port refuses that it works down through 19200, 4800, 2400 and 1200 until one is
 accepted, then keys normally. Nothing to set, and nothing to notice: existing keying interfaces
 behave exactly as before.
@@ -5584,35 +5593,35 @@ PowerShell because our error message withheld the one useful sentence.
 ### Opening APRS on an HF-only radio no longer breaks CAT
 
 Reported on an FTdx10, which covers HF and 6 m and has no 2 m at all. Rig control worked normally
-in the Phone and CW cockpits; clicking into APRS killed it, and it stayed dead until Nexus was
+in the Phone and CW cockpits; clicking into APRS killed it, and it stayed dead until SLOCTOP was
 restarted. Going back to Phone afterwards showed the dial parked on 144.390 — a frequency the
 radio had never been on.
 
 Opening the APRS cockpit tunes your radio to the APRS channel, which is on 2 m. On a radio that
-cannot go there the radio refused the command, and Nexus did not notice: it took the refusal for
+cannot go there the radio refused the command, and SLOCTOP did not notice: it took the refusal for
 success, wrote 144.390 into its own idea of where the radio was, and stopped checking. Everything
 after that followed from believing a thing that never happened.
 
 Three fixes, and each one stands on its own:
 
-**Nexus now knows what your radio covers before it commands it anywhere.** It reads the receive
+**SLOCTOP now knows what your radio covers before it commands it anywhere.** It reads the receive
 range straight out of the radio's own capability table over CAT, so an HF-only radio is never sent
 to 2 m in the first place. Where the ranges cannot be read — no rig control, or a rig-control
 daemon that does not report them — nothing is blocked; the check only ever refuses on information
 it actually has.
 
-**A refused command is now treated as a refusal.** Nexus checks what the radio said back, keeps
+**A refused command is now treated as a refusal.** SLOCTOP checks what the radio said back, keeps
 showing where the radio really is rather than where it was asked to go, tells you the radio would
 not accept that frequency, and stops asking after a few tries instead of hammering the link. A
 command your rig will not take no longer wedges rig control until you restart the app, whatever the
 rig and whatever the command.
 
-**Rig control recovers on its own.** Nexus stops polling a radio that has stopped answering, which
+**Rig control recovers on its own.** SLOCTOP stops polling a radio that has stopped answering, which
 is right — but that state used to be permanent, so any hiccup meant no rig control until you
 restarted. It now retries quietly, backing off to about once every thirty seconds, and picks the
 radio back up within a couple of seconds of it answering again. This one is not specific to APRS:
 anything that interrupted the link used to cost you rig control for the rest of the session, on
-every rig Nexus talks to.
+every rig SLOCTOP talks to.
 
 **In the cockpit**, an HF-only station now reads *"No 2 m radio"* with an explanation, instead of a
 Tune button that could only ever fail. The internet feed is genuinely useful without a VHF radio —
@@ -5621,24 +5630,24 @@ looking broken.
 
 ### Credit where the code came from
 
-Two of the modes Nexus decodes stand on other people's work, and the NOTICE file — the document
-that records exactly what Nexus borrowed and from whom — did not say so. It does now.
+Two of the modes SLOCTOP decodes stand on other people's work, and the NOTICE file — the document
+that records exactly what SLOCTOP borrowed and from whom — did not say so. It does now.
 
 The RTTY decoder is a port of **fldigi**'s receive path, by Dave Freese W1HKJ and Stefan Fendt
 DL1SMF, whose own lineage runs back to Tomi Manninen OH2BNS's gmfsk. The threshold detector that
 makes it print through noise is a design Kok Chen W7AY published and gave away. The SSTV receiver
-is vendored from **slowrx** by Oona Räisänen OH2EIQ, reaching Nexus through Jason Herald's Rust
+is vendored from **slowrx** by Oona Räisänen OH2EIQ, reaching SLOCTOP through Jason Herald's Rust
 port of it. Each now has a full entry in NOTICE naming the project, the author, the license, and
 which files came from where, plus a line in the README credits.
 
 Nothing about how the radio behaves changes — these are comments and documents. What changes is
 that anyone reading the source can now trace every borrowed line to the person who wrote it.
 
-Two smaller corrections in the same pass. The RTTY *transmitter* is Nexus's own code, not fldigi's,
+Two smaller corrections in the same pass. The RTTY *transmitter* is SLOCTOP's own code, not fldigi's,
 and its file header now says so outright, so no future reader assumes the transmit side came along
 with the receive side. That header also credited "the W7AY dual-oscillator scheme" without naming
 Kok Chen or linking what he actually published; it now cites the paper, and is honest that the
-shaped edge treatment is Nexus's answer to the problem that paper measures, not something taken
+shaped edge treatment is SLOCTOP's answer to the problem that paper measures, not something taken
 from it.
 
 ## [0.21.0] — 2026-07-29
@@ -5685,7 +5694,7 @@ the space available.
 
 ### QRZ confirmations arrive on their own
 
-Nexus could already pull your QRZ logbook down — QSOs logged elsewhere and their confirmations —
+SLOCTOP could already pull your QRZ logbook down — QSOs logged elsewhere and their confirmations —
 but only when you pressed Sync. Turn on Settings ▸ Logbook & QSL ▸ QRZ ▸ "Pull confirmations
 automatically" and it happens hourly instead, so confirmations appear as people post them.
 
@@ -5734,7 +5743,7 @@ work happens at the same moment, the interface just stays alive through it.
 
 ## [0.20.0] — 2026-07-28
 
-### Fixed: JT65 could crash Nexus outright, and it is transmitting again
+### Fixed: JT65 could crash SLOCTOP outright, and it is transmitting again
 
 On Windows, pressing Call CQ on JT65 killed the app the moment the transmit cycle came
 round — before the radio was keyed. Transmit was switched off in 0.19.17 as a stopgap.
@@ -5744,7 +5753,7 @@ Nothing was ever wrong with the transmit path. The crash came from the *decode* 
 at the same instant, which is why it looked like a transmit bug and why it appeared right
 when you pressed Call CQ.
 
-Nexus decodes a full minute of audio for JT65. When it has not yet collected a full
+SLOCTOP decodes a full minute of audio for JT65. When it has not yet collected a full
 minute — the first minute after you select the mode, or after the buffer is reset as
 transmit begins — it pads the front of that minute with silence. Past about 28 % silence,
 a brightness reference inside the decoder went to zero, everything downstream became
@@ -5762,8 +5771,8 @@ of live audio.
 
 ### Added: native crash reports on Windows
 
-When Nexus dies from a fault in the DSP layer rather than a normal error, Windows tells
-you nothing and the window just disappears. Nexus now writes `nexus-crash.txt` — beside
+When SLOCTOP dies from a fault in the DSP layer rather than a normal error, Windows tells
+you nothing and the window just disappears. SLOCTOP now writes `sloctop-crash.txt` — beside
 the program, or in your `%TEMP%` folder — naming the component at fault and the call path
 into it. Sending that file with a bug report turns a crash like the one above from a
 multi-day hunt into a single look. It records only addresses and module names: no
@@ -5772,11 +5781,11 @@ callsign, no log, no personal information.
 
 ### Six more modes now transmit
 
-Nexus decoded eight WSJT-X modes. It now transmits six of them: **Q65, FST4, FST4W,
+SLOCTOP decoded eight WSJT-X modes. It now transmits six of them: **Q65, FST4, FST4W,
 MSK144, JT65 and WSPR**, alongside FT8, FT4 and the Tempo tiers.
 
-Every waveform was checked by generating a transmission in Nexus and having **stock
-WSJT-X decode it**, rather than by testing Nexus against its own decoder — both halves
+Every waveform was checked by generating a transmission in SLOCTOP and having **stock
+WSJT-X decode it**, rather than by testing SLOCTOP against its own decoder — both halves
 come from the same vendored source, so a shared misreading would pass unnoticed. That is
 not hypothetical: FST4 at the 15-second period was going out half a second late and every
 in-house test passed, because the transmit duration and the modulation start time are two
@@ -5785,7 +5794,7 @@ was additionally compared sample by sample against WSJT-X's own generator and ma
 0.9985 correlation.
 
 JT65 is the exception: upstream's JT65 decoder depends on KVASD, a non-free component
-Nexus does not ship, so there is no stock decoder to check against. It is verified by
+SLOCTOP does not ship, so there is no stock decoder to check against. It is verified by
 round-trip against WSJT-X's own signal generator instead.
 
 Each mode keeps its own operating rhythm rather than inheriting FT8's. MSK144 waits twelve
@@ -5823,7 +5832,7 @@ while nothing was transmitted. Modes that cannot transmit now say so.
 - **A second radio that was switched off could spawn a CAT process every second, forever.**
   There was no retry backoff. On Windows this is expensive process creation plus a 12 MB
   driver library re-scanned by antivirus each time, so it appeared as system CPU rather
-  than as Nexus. Retries now back off to once a minute and recover when the radio returns.
+  than as SLOCTOP. Retries now back off to once a minute and recover when the radio returns.
 - **A decoder crash could silently stop all receive.** The app kept running and the
   waterfall kept painting, so it looked alive while it had gone deaf until restart.
 - **A slow decode could delay or prevent a transmission.** Modes other than FT8 and FT4
@@ -5852,7 +5861,7 @@ full 22,574-record hearham feed at eight locations, it fires at one.
 
 ### Fixed — the app and the README disagreed about where repeater data comes from
 
-Settings told you the Program section "gets RepeaterBook data through Nexus's shared access
+Settings told you the Program section "gets RepeaterBook data through SLOCTOP's shared access
 automatically". It does not. Shared access is still pending RepeaterBook's approval, so every
 install has been using hearham.com, and the README described a third arrangement again. Both now
 say the same true thing: hearham by default, your own RepeaterBook token if you add one, shared
@@ -5861,7 +5870,7 @@ access when and if RepeaterBook approves it.
 ## [0.19.7] — 2026-07-27
 
 ### Decoder: vendored WSJT-X modem sources moved from 2.7.0 to 3.0.2
-Nexus builds its FT8/FT4 decoder from WSJT-X's own DSP sources. Those were pinned at WSJT-X 2.7.0;
+SLOCTOP builds its FT8/FT4 decoder from WSJT-X's own DSP sources. Those were pinned at WSJT-X 2.7.0;
 upstream has since released 3.0.2. This build takes the parts of that update worth having, one
 change at a time, each measured against the previous build on identical recorded audio.
 
@@ -5885,7 +5894,7 @@ What does change:
 ### Rovers keep decoding
 WSJT-X 3.0.2 discards any decode containing `/R` outside contest mode. `/R` is the rover flag —
 stations that drive between grid squares during the VHF contests, which is exactly the traffic
-worth catching on 6 m and 2 m. Nexus does not take that filter, and there is now a test that fails
+worth catching on 6 m and 2 m. SLOCTOP does not take that filter, and there is now a test that fails
 if anyone reintroduces it.
 
 ### Under the hood
@@ -5965,7 +5974,7 @@ have already worked stops reporting as new. A station whose grid has never been 
 blank, because a grid that is not known cannot be credited.
 
 ### Single-cable interfaces keep CAT
-A Digirig Mobile carries CAT and the keying line on one port. Nexus only recognised the opposite
+A Digirig Mobile carries CAT and the keying line on one port. SLOCTOP only recognised the opposite
 arrangement — a separate keying port, as on an SO2R controller — and everything else fell back to
 keying with no CAT at all, while reporting success. The band never followed and nothing said why.
 That configuration now keeps full CAT and keying together on the one cable.
@@ -5997,13 +6006,13 @@ The POTA/SOTA map opened as a flat world map while Chase DX, Ragchew and 6m/VHF 
 globes. It is a globe now, like the rest.
 
 ### Digital modes can run plain SSB, per radio
-Nexus puts the radio in its DATA submode (DATA-U / USB-D) for FT8, FT4, RTTY and SSTV, because on
+SLOCTOP puts the radio in its DATA submode (DATA-U / USB-D) for FT8, FT4, RTTY and SSTV, because on
 most rigs that is the only mode where the USB sound device actually reaches the transmitter. That
 is still the default and nothing changes unless you go looking for this.
 
 If your transmit audio goes in through the **microphone** instead — an interface wired to the mic
 jack, as several RIGblaster models are — there is now a per-radio setting, **Settings ▸ Radio ▸
-Data modes use plain SSB**. Nexus then commands plain USB or LSB for those modes and stays there,
+Data modes use plain SSB**. SLOCTOP then commands plain USB or LSB for those modes and stays there,
 through band changes and when you call a station.
 
 It is per radio because it depends on how that particular rig is cabled. On a normally-wired radio
@@ -6026,14 +6035,14 @@ The last public release was 0.17.12. This gathers everything since.
 
 ### The waterfall no longer stalls
 Operators reported the waterfall freezing for about a second, over and over, on voice, CW and FT8
-alike. The waterfall line was being built by the same part of Nexus that talks to your radio, and
+alike. The waterfall line was being built by the same part of SLOCTOP that talks to your radio, and
 a radio that is slow to answer can hold that up for as long as two and a half seconds. Nothing new
 could be drawn for the whole of that time, so the last line was redrawn again and again, which is
 the vertical streaking people saw. The waterfall is now built from the incoming receive audio
 directly and cannot be held up by the radio at all. The Flex and Icom panadapter displays were
 being held up the same way and are fixed with it.
 
-### Nexus can update itself
+### SLOCTOP can update itself
 When a new version is out it downloads quietly in the background, then offers to install. Nothing
 installs behind your back and nothing happens on a schedule: the button waits for you, and stands
 down while you are transmitting, tuning, in a contact or running CQ, telling you which. Restarting
@@ -6042,12 +6051,12 @@ is applied. Windows and the Linux AppImage update in place; the .deb packages, i
 Raspberry Pi builds, are managed by your package system and continue to notify you instead.
 
 ### Pounce: know about a new one the moment it appears
-Working a rare station is a race, and once the pileup builds you have lost it. Nexus can now score
+Working a rare station is a race, and once the pileup builds you have lost it. SLOCTOP can now score
 every skimmer and cluster spot as it arrives and, when something you actually need turns up, play
-a distinct tone whether or not Nexus is the window you are looking at, raise a desktop
+a distinct tone whether or not SLOCTOP is the window you are looking at, raise a desktop
 notification, and show a banner with the call, the country and the frequency. One click works it.
 It is off until you switch it on, because how often it would fire depends entirely on how much you
-still have to chase. Settings, under Spots and Alerts, explains when to turn it on. Nexus never
+still have to chase. Settings, under Spots and Alerts, explains when to turn it on. SLOCTOP never
 touches the radio on its own for this: it tells you, and you decide. The Work button stands down
 while you are transmitting or already in a contact.
 
@@ -6119,7 +6128,7 @@ longer holds up the rest of the app while it runs.
 
 ## [0.17.19] — 2026-07-25 — Phone panes stay put, and Pounce starts quiet
 
-- **The DSP controls no longer vanish when you click a spot.** Changing frequency makes Nexus
+- **The DSP controls no longer vanish when you click a spot.** Changing frequency makes SLOCTOP
   re-check what your rig supports, and while that check is in flight the answer is briefly
   "unknown". The Phone view was treating that as "your rig doesn't have these" and removing the
   NB/NR/notch controls and the noise-reduction sliders, which made the area collapse and the band
@@ -6156,7 +6165,7 @@ longer holds up the rest of the app while it runs.
   keying line pointing at the previous radio, so transmit could key the rig you had just switched
   away from. The keying port is now part of each radio's own configuration and travels with it.
   The only workaround before was re-loading the radio's profile in Settings by hand.
-- **Nexus can update itself.** When a new version is out it downloads quietly in the background,
+- **SLOCTOP can update itself.** When a new version is out it downloads quietly in the background,
   then offers to install it. Nothing is ever installed behind your back and nothing happens on
   its own schedule: the button waits for you, and it stands down — telling you why — while you
   are transmitting, tuning, in a contact, or running CQ. Restarting mid-contact would lose the
@@ -6168,14 +6177,14 @@ longer holds up the rest of the app while it runs.
 ## [0.17.16] — 2026-07-25 — Pounce, and hand-logging that keeps the right time
 
 - **Pounce: you get told the instant a new one appears, not when the board next refreshes.**
-  Working a rare station is a race — once the pileup builds you have lost it. Nexus now scores
+  Working a rare station is a race — once the pileup builds you have lost it. SLOCTOP now scores
   every skimmer and cluster spot the moment it arrives and, when something you actually need
-  shows up, plays a distinct tone (whether or not Nexus is the window you are looking at), raises
+  shows up, plays a distinct tone (whether or not SLOCTOP is the window you are looking at), raises
   a desktop notification, and puts a banner up with the call, the entity and the frequency. One
   click works it. Deliberately rare so it stays worth trusting: the default is all-time-new DXCC
   entities only, with new zone and new state available as wider settings, and each station alerts
   once per band and mode. Set it under Settings, Spots and Alerts; it can be turned off entirely.
-  Nexus never touches the radio on its own for this — it tells you, and you decide. The Work
+  SLOCTOP never touches the radio on its own for this — it tells you, and you decide. The Work
   button stands down while you are transmitting or already in a contact, and says so.
 - **Hand-logged contacts keep the time they actually happened.** The manual log form now takes the
   UTC date and time, so logging a 2 m contact after the fact no longer stamps it with the moment
@@ -6186,7 +6195,7 @@ longer holds up the rest of the app while it runs.
 
 ## [0.17.15] — 2026-07-25 — The waterfall is drawn where the audio arrives
 
-- **The waterfall is no longer built by the part of Nexus that talks to your radio.** This is the
+- **The waterfall is no longer built by the part of SLOCTOP that talks to your radio.** This is the
   real fix for the periodic stall; 0.17.13 and 0.17.14 each addressed a piece of it and neither
   was the cause. The waterfall line was being computed by the same thread that sends and receives
   every CAT command, and a radio that is slow to answer can hold that thread for up to two and a
@@ -6205,9 +6214,9 @@ longer holds up the rest of the app while it runs.
 - **The waterfall stops stalling every 30 seconds.** 0.17.13 attacked the wrong half of this. The
   display was not waiting on anything; the radio loop was, so no new waterfall line was being
   produced and the last one got drawn over and over, which is the vertical streaking operators
-  reported. The cause: Nexus asks the radio whether it supports each DSP function (noise blanker,
+  reported. The cause: SLOCTOP asks the radio whether it supports each DSP function (noise blanker,
   noise reduction, notch, compression, VOX), one per cycle. A radio that does not cleanly answer
-  one of those makes Nexus wait up to two and a half seconds for a reply that never comes, and
+  one of those makes SLOCTOP wait up to two and a half seconds for a reply that never comes, and
   that wait happens on the same thread that draws the waterfall. Worse, a function that had been
   given up on was retried every 30 seconds for the whole session, so the stall came back forever.
   Retries now back off, from 30 seconds out to about half an hour, and reset the instant the radio
@@ -6246,7 +6255,7 @@ longer holds up the rest of the app while it runs.
   radio back in June, when the transmit path moved to per-section modes. Clicking FM could not
   command FM; all it did was force a retune that re-asserted the section's own mode, which is what
   dragged a rig sitting in FM into USB/USB-D. The dead buttons are gone, and when your radio is
-  actually in a different mode than Nexus thinks, the top bar now says so (`rig: FM`) instead of
+  actually in a different mode than SLOCTOP thinks, the top bar now says so (`rig: FM`) instead of
   confidently printing the wrong one.
 - **FT8/FT4: the DX call and grid fill in however the QSO started.** They were only ever populated
   by a single click on a decode row, so working a caller any other way — the Work/Call buttons, the
@@ -6419,7 +6428,7 @@ Rounds out the APRS feature after a completeness review, and cuts a minor releas
   it — same up-front TX gate as a beacon (TX must be enabled and the frequency in your privileges),
   so nothing keys unexpectedly.
 - **Auto-acknowledge.** An incoming message addressed to your callsign that asks for an ack is
-  acknowledged automatically — but only when TX is enabled and allowed; with TX off, Nexus stays
+  acknowledged automatically — but only when TX is enabled and allowed; with TX off, SLOCTOP stays
   silent (RX-only), exactly as before.
 - **More decode coverage.** Compressed position reports (base-91), object reports (`;`), and
   third-party / I-gated traffic (`}`) now decode to the real originating station.
@@ -6438,7 +6447,7 @@ Rounds out the APRS feature after a completeness review, and cuts a minor releas
   never decoded. FM is band-guarded, so it never follows you onto another band.
 - **The APRS window no longer shows the FT8/FT4 tier chrome** (it's a packet mode with its own
   band picker) — same treatment as RTTY/SSTV.
-- **Clearer CAT failures.** When the rig stops answering, Nexus now says *which* rig, on *which*
+- **Clearer CAT failures.** When the rig stops answering, SLOCTOP now says *which* rig, on *which*
   port and baud, isn't responding — and for an Icom points at the two-USB-port / CI-V-baud gotcha —
   instead of a silent reconnect loop. The rig-control diagnostic also captures rigctld's own error
   output and the launch config, so a "rig never answered" fault is finally diagnosable.
@@ -6600,14 +6609,14 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 ### Added
 
-- **Run two radios at the same time.** Nexus can now launch a second full instance pointed at a
+- **Run two radios at the same time.** SLOCTOP can now launch a second full instance pointed at a
   second rig, each with its own settings, while both share **one logbook**. A launch picker lets
   you choose which radio a window drives — no shortcuts or command-line flags. The shared log
   reconciles field-by-field (a contact edited in one window is merged, not clobbered, in the
   other), and each window keeps its needs fresh as the shared log changes. Set a portable/NAS log
   location with `NEXUS_DATA_DIR`.
 - **"New State" now lights up on cluster, CW, and SSB spots — not just FT8.** Those spots carry a
-  callsign but no grid, so a needed US state used to stay invisible. Nexus now ships a compact
+  callsign but no grid, so a needed US state used to stay invisible. SLOCTOP now ships a compact
   **callsign→state index** (built from the FCC license file) that resolves the licensed state
   precisely — no 4-character-grid border guessing. It downloads on first launch and refreshes
   itself; Settings ▸ Confirmations has a manual **Update now** button.
@@ -6625,7 +6634,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   address, so the auto-detect sweep now seeds those two models (not just the IC-7300) — and the
   "found the port but not the model" hint no longer says "common on Yaesu" to Icom/Kenwood/Elecraft
   operators.
-- **The app version shows under the Nexus wordmark** (top-left), so you can tell at a glance which
+- **The app version shows under the SLOCTOP wordmark** (top-left), so you can tell at a glance which
   build you're running.
 
 ### Changed
@@ -6653,7 +6662,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   and Settings keep their fixed spots. *(Fixing this surfaced that drag-and-drop was dead
   app-wide — see Fixed.)*
 - **Per-mode maximum-power ceiling.** Settings ▸ Rig now takes a separate power cap for Phone,
-  CW, and Digital. Set one and Nexus clamps commanded RF power to it — and re-clamps when you
+  CW, and Digital. Set one and SLOCTOP clamps commanded RF power to it — and re-clamps when you
   switch *into* a capped mode from a hotter one. A safety rail for the duty-cycle-heavy modes so
   a full-power SSB setting can't carry into an FT8 or RTTY session.
 - **US state borders on the Logbook globe.** The 3-D "world of contacts" globe now draws state
@@ -6665,7 +6674,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   NEW ONE) and a new band-slot shows a dimmer **BAND** (orange) — a band-slot never masquerades
   as a new country again.
 - **Log a contact from another radio.** The "Log this QSO" form now has editable band, frequency,
-  mode, and UTC time, so a contact made on a rig Nexus isn't driving can be logged correctly.
+  mode, and UTC time, so a contact made on a rig SLOCTOP isn't driving can be logged correctly.
 
 ### Changed
 
@@ -6677,7 +6686,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Fixed
 
 - **FT8: the closing 73 now goes out before auto-CQ resumes.** When a caller answered your CQ
-  with a bare report, Nexus could jump straight back to calling CQ without sending the final 73.
+  with a bare report, SLOCTOP could jump straight back to calling CQ without sending the final 73.
   Fixed and **confirmed on the air.**
 - **Drag-and-drop worked nowhere in the app.** Tauri's OS-level drag-drop handler was intercepting
   every HTML5 drag before the page saw it; it's now disabled on the main window (the app uses no
@@ -6702,7 +6711,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 ### Fixed — two ways QSOs were quietly being lost
 
-- **A QSO rejected by LoTW was stamped "sent" and never retried.** Nexus invokes TQSL with
+- **A QSO rejected by LoTW was stamped "sent" and never retried.** SLOCTOP invokes TQSL with
   `-x -a compliant`, which sets `ignore_err`, so a record TQSL refuses is skipped **silently
   and unidentified**. Exit 9 (some suppressed) was mapped to `Pending` and exit 8 (none
   processed) unconditionally to `Duplicate` — both count as *sent* — and one outcome is stamped
@@ -6731,7 +6740,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   Note the field asks for the **Base Port** (default 52000), matching DXKeeper's own config
   panel — DXKeeper listens on base **+1**, and nothing listens on the base itself, which is why
   "use port 52000" is such a common report. The hint shows the resolved port live.
-  Uploads default OFF, since Nexus already pushes to LoTW/eQSL/ClubLog/QRZ and enabling both
+  Uploads default OFF, since SLOCTOP already pushes to LoTW/eQSL/ClubLog/QRZ and enabling both
   would upload every QSO twice to four services.
 - **State and Country are editable in Log this QSO.** Both were always auto-filled from the
   QRZ lookup and written to the record — they were simply never shown, so correcting a
@@ -6768,14 +6777,14 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 *(Backfilled: 0.14.0 shipped on all five artifacts but was never written up here.)*
 
-### Changed — launching Nexus no longer touches your rig
+### Changed — launching SLOCTOP no longer touches your rig
 
-- Nexus now opens the radio **read-only**: it reads the actual frequency and mode and displays
-  them, and commands nothing. Park on 40 m LSB for a net, open Nexus, and the rig stays put.
+- SLOCTOP now opens the radio **read-only**: it reads the actual frequency and mode and displays
+  them, and commands nothing. Park on 40 m LSB for a net, open SLOCTOP, and the rig stays put.
   The first command happens when *you* act. Underneath, every transmit path now asserts the
   correct mode immediately before keying, so a transmit can never silently key into the wrong
   mode.
-- **FT8 transmits on the slot boundary**, like WSJT-X. Previously Nexus finished decoding the
+- **FT8 transmits on the slot boundary**, like WSJT-X. Previously SLOCTOP finished decoding the
   prior slot before keying, costing ~1 s of your own over. Decoding now runs in parallel.
 - **TX audio is a clean, flat signal.** The transmit path gained a proper anti-aliased
   resampler; the FT8/FT4 envelope previously carried a periodic amplitude ripple.
@@ -6819,7 +6828,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   it look arbitrary. Now persisted, written once when you finish adjusting rather than on every
   slider tick. The decoder's automatic speed-matching deliberately does NOT overwrite your
   stored speed.
-- **Nexus reopens where you left it, and no longer reconfigures your radio at launch.** The
+- **SLOCTOP reopens where you left it, and no longer reconfigures your radio at launch.** The
   app always reopened on the FT4/8 pane AND commanded the rig into DATA — worse, it *saved*
   that over your real operating mode, so a station left on 40m LSB for a net came up in DATA-L
   and relaunching could not recover it. The section is restored, and launching no longer
@@ -6849,10 +6858,10 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Fixed — Linux serial ports
 
 - **Virtual serial ports now appear in the port list on Linux.** Only real hardware ports were
-  listed, so anyone bridging Nexus to another program through a virtual pair (a rigctld or flrig
+  listed, so anyone bridging SLOCTOP to another program through a virtual pair (a rigctld or flrig
   bridge, WSJT-X interop, a GPS feed) saw an empty list — while CAT itself worked, because it
   connects to a path or a network host and never needs the list. The underlying enumeration
-  cannot see PTY-backed ports at all, so Nexus now finds them itself. Ordinary terminal sessions
+  cannot see PTY-backed ports at all, so SLOCTOP now finds them itself. Ordinary terminal sessions
   are deliberately excluded: listing those would bury your real ports.
 
 ### Changed — smaller things
@@ -6879,7 +6888,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 - **Enable-TX arm in the RTTY and SSTV cockpits.** Transmit is off by default (WSJT-X
   "Enable Tx"), but those screens gave no way to arm it, so every send hit "TX is off." The
   cockpit header's TX pill is now a click-to-arm control.
-- **Raspberry Pi (aarch64) support.** Nexus now builds an arm64 `.deb` for 64-bit Raspberry
+- **Raspberry Pi (aarch64) support.** SLOCTOP now builds an arm64 `.deb` for 64-bit Raspberry
   Pi OS (Pi 3/4/5). On a slower Pi, Settings ▸ Decode depth ▸ Fast keeps FT8/FT4 decoding
   real-time. (Fixed an ARM-only `c_char` signedness bug in the modem FFI.)
 - **CW copilot recovers space-split callsigns.** When CW copy dropped a gap mid-call
@@ -6898,7 +6907,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   anti-alias decimator (fc 4500 Hz — same spec as WSJT-X's, with deeper stopband).
   Measured on paired test audio: up to **+4 dB of effective sensitivity** on a noisy
   audio chain, and a doubled-to-tripled decode rate at the −21 dB weak tail even on a
-  clean chain. Benchmarked against stock WSJT-X's decoder on identical audio, Nexus's
+  clean chain. Benchmarked against stock WSJT-X's decoder on identical audio, SLOCTOP's
   decode floor now sits at −21.3 dB vs stock's −20.7, with zero false decodes.
 - **Busy slots no longer drop decodes.** The per-slot decode limit was 64 (weakest
   arrivals silently discarded on crowded bands); now 200, matching WSJT-X. Applies to
@@ -6947,7 +6956,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   preview cropped to that mode's exact resolution, and Send. It transmits as USB voice
   audio through the safety-gated TX path (nothing keys until you press Send, guaranteed
   unkey, a hard duration cap), with a progress bar and one-click Stop. Verified
-  end-to-end: every mode encodes and decodes back through Nexus's own receiver.
+  end-to-end: every mode encodes and decodes back through SLOCTOP's own receiver.
 - **RTTY auto-sequencer — hands-free QSOs.** Turn on **Auto** in the RTTY cockpit, then
   click **CQ** to run or **Answer** a decoded caller: the exchange sends, the contact
   auto-logs (mode RTTY), and the closing 73 goes out — the same operating discipline as
@@ -6963,7 +6972,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   operating modes alongside Phone and CW.
 - **SSTV FSK-ID capture.** The callsign FSK ID that trails an SSTV image is decoded and
   shown on the gallery entry (best-effort — a callsign appears only when cleanly recovered).
-- **Auto-arm SSTV for ISS passes (opt-in).** When enabled in Settings, Nexus tunes 145.800
+- **Auto-arm SSTV for ISS passes (opt-in).** When enabled in Settings, SLOCTOP tunes 145.800
   FM and arms the SSTV decoder when the ISS is overhead, then restores your dial at LOS.
   Off by default; never retunes without the opt-in.
 
@@ -7024,7 +7033,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   saved to a browsable gallery folder stamped with mode, frequency, and UTC time. The band
   selector includes **145.800 FM — the ISS downlink** — plus the HF calling frequencies
   (14.230 and friends).
-- **Tempo: Call CQ is now a RUN.** Toggle it on and Nexus keeps calling on every idle TX
+- **Tempo: Call CQ is now a RUN.** Toggle it on and SLOCTOP keeps calling on every idle TX
   slot until someone answers — then it auto-pauses while you chat and resumes when the
   conversation goes quiet (or on your Resume click). The control lives in the Tempo header
   with its state always visible; no more one-shot CQ dead-end.
@@ -7102,10 +7111,10 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Fixed
 
 - **"Share my radio" (CAT broker) turns on without a restart.** Enabling the broker — or changing its
-  port — now takes effect immediately; you no longer have to restart Nexus. It also works while Nexus
+  port — now takes effect immediately; you no longer have to restart SLOCTOP. It also works while SLOCTOP
   is sharing an external rigctld, so a logger (WSJT-X / N1MM) pointed at the broker connects right away.
 - **A rig that rejects PTT no longer transmits into silence.** On FT8/FT4 and phone, if the radio
-  NAK'd or timed out the key command, Nexus played (or armed) modem audio while the rig stayed in
+  NAK'd or timed out the key command, SLOCTOP played (or armed) modem audio while the rig stayed in
   receive — dead air on the band with no warning. It now surfaces "the rig didn't accept PTT — check
   your PTT method and CAT/port," so you know the key didn't take instead of calling into a void.
 - **AI CW decoder now finds its model on Linux.** The DeepCW model ships bundled inside the .deb and
@@ -7113,20 +7122,20 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   "model not installed." It now uses the platform resource directory, so the model loads on all
   platforms — there's nothing extra to download or install.
 - **"Sync from QRZ" now actually imports your QSOs.** QRZ returns the fetched logbook as ADIF with its
-  angle brackets HTML-escaped (`&lt;call:5&gt;…`), which Nexus was treating as literal — so the importer
-  saw no records and reported 0 QSOs with no error, even after a full re-sync. Nexus now decodes the
+  angle brackets HTML-escaped (`&lt;call:5&gt;…`), which SLOCTOP was treating as literal — so the importer
+  saw no records and reported 0 QSOs with no error, even after a full re-sync. SLOCTOP now decodes the
   ADIF before importing, matching how established QRZ clients read the response.
 - **The ALL.TXT decode log is now findable.** It moved to an app-named folder in your local app data
-  (`%LOCALAPPDATA%\Nexus\ALL.TXT` on Windows — the same class of place WSJT-X keeps its own), the folder
+  (`%LOCALAPPDATA%\SLOCTOP\ALL.TXT` on Windows — the same class of place WSJT-X keeps its own), the folder
   is created if missing, and Settings ▸ shows the exact path with a **"Reveal in folder"** button. The
   hint now says what tripped people up: it's written only while the toggle is on, and the file first
   appears after the next decode. (It can't live in the install folder — Program Files isn't writable
   without elevation, so writes there would silently fail.)
-- **WSJT-X UDP (GridTracker, JTAlert) and PSK Reporter now turn on without restarting Nexus.** The
+- **WSJT-X UDP (GridTracker, JTAlert) and PSK Reporter now turn on without restarting SLOCTOP.** The
   UDP emitters were built once at startup, so enabling them *after* launch — the normal order when you
-  set up GridTracker first, then point Nexus at it — did nothing until a restart. They're now rebuilt
+  set up GridTracker first, then point SLOCTOP at it — did nothing until a restart. They're now rebuilt
   live when you flip the toggle or change the target address, re-announcing on connect so GridTracker
-  registers Nexus immediately.
+  registers SLOCTOP immediately.
 
 ### Changed
 
@@ -7158,17 +7167,17 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   Watering Holes*, *POTA Activity*, and *Well-Known HF Nets* — deduped, so re-installing is safe.
   Offered both in first-run setup ("Start with some channels?") and from the empty Memories view.
   Re-installing a pack also **refreshes** it:
-  if a later Nexus release corrects a net's time or a note, installing again applies the correction.
+  if a later SLOCTOP release corrects a net's time or a note, installing again applies the correction.
   Any channel you've edited yourself becomes yours and is never overwritten — and turning a net
   reminder on won't stop that net receiving schedule corrections.
 - **Quick-recall hotkeys.** Press **Ctrl+1** through **Ctrl+9** from any section to tune your first
   nine ★ favorites — the same one-click tune (frequency, mode, shift, tone + cockpit switch) as the
   MEM strip, without reaching for the mouse. The strip's tooltips show each chip's hotkey.
 - **Opt-in net reminders.** Give an HF-net memory its meeting days and UTC time, tick **Remind me**, and
-  Nexus raises a one-click *Tune* reminder a few minutes before it starts. Reminders are per-net — only
+  SLOCTOP raises a one-click *Tune* reminder a few minutes before it starts. Reminders are per-net — only
   the nets you enable, never a firehose.
 - **Full CHIRP CSV round-trip.** Import and export the standard CHIRP format, so channels flow
-  Nexus ⇄ CHIRP ⇄ ~1,000 real radio models. The Program section still feeds repeaters straight into
+  SLOCTOP ⇄ CHIRP ⇄ ~1,000 real radio models. The Program section still feeds repeaters straight into
   Memories.
 
 ## [0.9.7] — 2026-07-17 — Serial CW keying + slow-rig CAT fix
@@ -7176,7 +7185,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Added
 
 - **A serial DTR/RTS CW keyline keyer — the clean way to key an older rig from the PC.** For rigs that
-  don't support CAT CW keying (the IC-756PRO III and most pre-2016 radios), Nexus can now toggle a DTR
+  don't support CAT CW keying (the IC-756PRO III and most pre-2016 radios), SLOCTOP can now toggle a DTR
   or RTS line into the rig's KEY jack the way N1MM and fldigi do: the rig stays in CW mode and shapes
   the CW envelope itself, so the signal is clean. Pick **Serial keyline (DTR/RTS)** in Settings ▸ CW,
   set the keying serial port (a separate USB-to-serial into your keying interface — a Buxcomm, US
@@ -7189,14 +7198,14 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 - **Xiegu G90 and vintage Kenwoods no longer drop CAT with "rig reply incomplete after 700 ms".** These
   radios have a slower CI-V / serial backend whose reply can arrive just after the old 700 ms cutoff, so
-  Nexus was giving up on a command the rig would have answered. They now get the same longer,
+  SLOCTOP was giving up on a command the rig would have answered. They now get the same longer,
   retry-tolerant window that network and native-CI-V rigs already use. No change to any other rig.
 
 ## [0.9.6] — 2026-07-16 — Fits any window or screen size + Program (radio programming)
 
 ### Changed
 
-- **Nexus now fits any window size and screen resolution, not just 1080p.** The whole
+- **SLOCTOP now fits any window size and screen resolution, not just 1080p.** The whole
   interface auto-scales to the window so the full cockpit stays visible instead of getting
   cut off at the bottom or the right rail. At 1080p and larger it sits at 100% as before;
   on a shorter or smaller window it scales down just enough to keep everything on screen,
@@ -7209,7 +7218,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 ### Accessibility
 
-- **Nexus now speaks and can be driven by keyboard — a first pass at full accessibility for blind
+- **SLOCTOP now speaks and can be driven by keyboard — a first pass at full accessibility for blind
   and low-vision operators.** These work with JAWS or NVDA on Windows (and are invisible to everyone
   else — no "accessibility mode" to turn on):
   - **The operating loop is now announced.** A screen reader hears the QSO sequencer advance
@@ -7257,7 +7266,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   the repeaters around it. Add the ones you want to a channel list with automatic offsets, tones,
   channel numbers, and radio-ready names (6–16 characters, picked for your radio), then:
   - **Export for CHIRP** — a CSV that CHIRP (free) imports and flashes to roughly a thousand radio
-    models, Baofeng to Kenwood. Nexus builds the list; CHIRP drives the cable.
+    models, Baofeng to Kenwood. SLOCTOP builds the list; CHIRP drives the cable.
   - **Export CSV** — a plain spreadsheet-friendly listing for Anytone CPS, RT Systems, or printing.
   - **Tune** — with a CAT rig connected, one click puts the rig on a repeater right now: FM, the
     machine's exact shift and offset (odd splits included), and its CTCSS tone.
@@ -7304,7 +7313,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 - **The FT8/FT4 waterfall showed only a flat colored field on Icom radios in native CI-V mode.** The
   Icom's built-in band scope kept feeding its RF spectrum into the display even in FT8, where the
   waterfall shows the received *audio* (0–4000 Hz) instead — so the wide radio-frequency sweep mapped
-  off the edge and painted flat. (Decoding was never affected.) Nexus now turns the native scope off
+  off the edge and painted flat. (Decoding was never affected.) SLOCTOP now turns the native scope off
   in FT8/FT4 so the audio waterfall shows normally, and keeps it on for SSB and CW where it belongs.
   Yaesu and other rigs were unaffected.
 
@@ -7335,7 +7344,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Added
 
 - **Click a signal on the Phone or CW scope to tune to it, the way a FlexRadio slice works.**
-  Nexus finds the signal near your click and puts the dial where it belongs for the mode:
+  SLOCTOP finds the signal near your click and puts the dial where it belongs for the mode:
   - **SSB:** on the signal's suppressed carrier (detected energy edge minus the 300 Hz voice
     low-cut), so the voice sounds natural immediately. No clear signal under the click parks the
     dial on the nearest 500 Hz.
@@ -7407,15 +7416,15 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 - **You can start a transmission a second or two into a period instead of waiting a full cycle.**
   Previously, if you keyed up more than ~2 s late you'd be deferred to the next same-parity slot — the
-  "clicked one second too late, now I wait 30 seconds" complaint. Nexus now keys the *current* period
+  "clicked one second too late, now I wait 30 seconds" complaint. SLOCTOP now keys the *current* period
   the WSJT-X way: the over stays time-aligned and just drops its leading samples, which the far-end
   decoder still syncs on. The budget is per mode and preserves the sync tones — up to ~6 s late for FT8,
   ~3 s for FT4.
-- **CAT no longer drops and reconnects every few seconds with the Elecraft K4 (QK4 Remote).** Nexus
+- **CAT no longer drops and reconnects every few seconds with the Elecraft K4 (QK4 Remote).** SLOCTOP
   polls the rig for RF power, mic gain, NR level and AGC to mirror the knobs into the UI. The K4 over
   QK4 Remote is slow or silent on those reads, so each one hit the command timeout and tore down the
   CAT socket — the ~5 s hang. Those reads are now capability-cached the same way the S-meter and DSP
-  toggles already were: after a few misses Nexus stops issuing the read, so a rig that doesn't answer
+  toggles already were: after a few misses SLOCTOP stops issuing the read, so a rig that doesn't answer
   it quickly keeps a stable connection. (WSJT-X, HRD and DXLab were unaffected because they don't poll
   those levels.)
 
@@ -7423,7 +7432,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 ### Added
 
-- **Linux build.** Nexus now ships a **.deb and an AppImage** alongside the Windows installer, built
+- **Linux build.** SLOCTOP now ships a **.deb and an AppImage** alongside the Windows installer, built
   with `scripts/build-linux.sh` (native Tauri, system FFTW). CAT on Linux uses the system Hamlib —
   the .deb pulls `libhamlib-utils` automatically; AppImage users run `sudo apt install libhamlib-utils`.
 
@@ -7446,8 +7455,8 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 - **RX audio no longer reads much lower than WSJT-X on the same interface.** Many rig USB codecs
   (the Xiegu DE-19 among them) are 2-channel but carry the receive audio on ONE channel, with the
-  other silent or just hiss. Nexus folded to mono by *averaging* the channels, which halved the
-  level (−6 dB) and mixed the dead channel's noise into the signal (worse SNR). Nexus now takes the
+  other silent or just hiss. SLOCTOP folded to mono by *averaging* the channels, which halved the
+  level (−6 dB) and mixed the dead channel's noise into the signal (worse SNR). SLOCTOP now takes the
   **channel that actually carries the signal**, restoring full level. Single-channel and true
   dual-mono devices are unchanged.
 - **Windows no longer cut off at 1080p while looking perfect at 4K.** The auto-zoom picked its
@@ -7458,7 +7467,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Added
 
 - **RX Gain control (Settings ▸ Audio).** A software boost (×1.0–×8.0) applied to received audio
-  before decode — headroom for a quiet interface whose line-out reads low in Nexus. Watch the RX
+  before decode — headroom for a quiet interface whose line-out reads low in SLOCTOP. Watch the RX
   Level meter and raise it until the level reaches the green zone. Default ×1.0 (unchanged).
 
 ## [0.8.8] — 2026-07-14 — Xiegu CAT fix ("os error 10049") + auto-baud
@@ -7466,9 +7475,9 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 ### Fixed
 
 - **CAT no longer fails with "the requested address is not valid in its context (os error 10049)"
-  on a radio whose rigctld port was left at 0.** Nexus runs a separate rigctld per radio, each on
+  on a radio whose rigctld port was left at 0.** SLOCTOP runs a separate rigctld per radio, each on
   its own TCP port, and connects to `127.0.0.1:<port>`. A profile that carried port 0 (from an older
-  or imported config) made Nexus try to reach `127.0.0.1:0`, which Windows rejects with
+  or imported config) made SLOCTOP try to reach `127.0.0.1:0`, which Windows rejects with
   WSAEADDRNOTAVAIL — so that one radio's CAT failed on **Test CAT** and on every mode change while
   its siblings (Yaesu, Icom) kept working. The on-load port repair now reassigns a 0/invalid port
   (not just *duplicate* ports), and the connection coerces a stray 0 to the default 4532, so this
@@ -7506,7 +7515,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 
 - **CW + Phone cockpits: panadapter controls for the native scope (span + reference level).** When a
   FlexRadio or Icom CI-V scope is streaming, a control row sets the RF span (±2.5k up to ±250k) and
-  the reference level directly from Nexus — the same knobs you'd reach for on the rig's own scope. On
+  the reference level directly from SLOCTOP — the same knobs you'd reach for on the rig's own scope. On
   dual-scope Icoms (IC-9700/7610) the commands target the Main scope; single-scope rigs
   (IC-7300/705/905) omit the selector, matching each rig's CI-V format.
 - **CW + Phone cockpits: RX DSP level controls (noise reduction + AGC speed).** Beside the DSP
@@ -7524,7 +7533,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 - **The torn-off Band map remembers its place — and docks to a screen edge.** The vertical band-map
   pop-out reopens at the size + position you left it (no more re-arranging every launch), and new
   **◧ / ◨** buttons snap it to the left/right screen edge as a full-height strip.
-- **Two-way QRZ logbook sync — pull your online QRZ logbook back down.** Until now Nexus only
+- **Two-way QRZ logbook sync — pull your online QRZ logbook back down.** Until now SLOCTOP only
   *pushed* QSOs to QRZ. **Settings ▸ Logbook & QSL ▸ QRZ ▸ "Sync from QRZ now"** now FETCHes your
   online QRZ logbook and merges it in: it **adds QSOs you logged elsewhere** (e.g. a phone logger in
   the field) and marks **QRZ-confirmed** contacts. QRZ-native confirmations count as confirmations
@@ -7551,12 +7560,12 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   **(1) A Windows-only socket bug killed every CAT connection after ~one command.** On WinSock —
   unlike Linux, where all our tests run — a socket returned by `accept()` inherits the listener's
   non-blocking mode. The native daemon's rigctld listener is non-blocking, so every accepted
-  connection's first idle read errored and the server closed it: Nexus's own rig-control link was
+  connection's first idle read errored and the server closed it: SLOCTOP's own rig-control link was
   silently reconnecting for *every command* all session. Accepted connections are now reset to
   blocking. **(2) The disconnect fail-safe stole our own transmit.** The daemon's rigctld server
   unkeys the radio when a PTT-asserting client disconnects (so a crashing WSJT-X/N1MM can't strand
   the rig keyed) — and the constant churn from (1) meant the connection that keyed always died
-  moments later, unkeying the over. The fail-safe now stands down while Nexus itself is
+  moments later, unkeying the over. The fail-safe now stands down while SLOCTOP itself is
   transmitting (published to the broker at every keying site, so there's no race), and still fires
   for a genuine external-client crash. (The scope-waveform stream is a separate matter — see the
   115200-baud fix below.)
@@ -7566,10 +7575,10 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 - **Native Icom scope: the IC-9700's "no scope" mystery solved — it's the rig's baud requirement.**
   Per Icom's own CI-V reference, wave-data output over USB requires CI-V USB Baud Rate = 115200
   ("Unlink from [REMOTE]"); at lower rates the rig refuses to stream (NAKs the enable) even though
-  CAT works fine. Nexus now: gates the scope stream at 115200 (matching the rig instead of inviting
+  CAT works fine. SLOCTOP now: gates the scope stream at 115200 (matching the rig instead of inviting
   the refusal), pins the **Main** scope on dual-receiver rigs (IC-9700/7610) before enabling the
   stream, and spells out the exact rig menu settings in the native CI-V hint. If your waterfall
-  shows no "CI-V RF": set the rig and Nexus to 115200.
+  shows no "CI-V RF": set the rig and SLOCTOP to 115200.
 - **Phone cockpit: the native scope is now a real RF panadapter.** When a FlexRadio or Icom CI-V
   scope is streaming, the Phone cockpit drops the audio-passband framing (the "RX audio" label and
   the audio-Hz span chips) and shows the rig's actual RF spectrum full-width, with RF zoom presets
@@ -7579,11 +7588,11 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   SSB), output power in watts, and speech compression — using the exact IC-9700 calibration curves,
   so the readings match the rig. Only the meters your rig actually reports show; all blank on unkey.
 - **Phone cockpit: mic-gain slider.** A mic-gain control beside the power slider (when the rig
-  reports it) so you set SSB mic gain from Nexus while watching the ALC meter — no reaching for the
+  reports it) so you set SSB mic gain from SLOCTOP while watching the ALC meter — no reaching for the
   radio. Mirrors the real rig level.
 - **Native Icom CI-V: the DSP buttons (NB / NR / ANF / COMP / VOX) now work.** They were live only on
   the Hamlib path; on the native CI-V path the rig never reported the states, so the buttons stayed
-  hidden. Nexus now reads and sets them over CI-V, so the cockpit's DSP toggles light up and work.
+  hidden. SLOCTOP now reads and sets them over CI-V, so the cockpit's DSP toggles light up and work.
 - **CI-V bus diagnostic log (Settings ▸ native Icom CI-V).** An opt-in support tool that records the
   raw CI-V bus traffic — every byte to and from the radio, timestamped and decoded (PTT on/off, mode
   set, scope waveform, ack…) — to a file in your Downloads. It's the way to root-cause hardware-only
@@ -7623,7 +7632,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
   New toggle in Settings ▸ Operating ▸ Transmit & Sequencing (on by default).
 - **"Mark on LoTW" bulk action** (Logbook) — if you imported a log that's already on LoTW via another
   tool, one click marks it so the "Upload to LoTW" count reflects reality instead of offering a large
-  redundant re-upload. Nothing is sent; only Nexus's own record changes.
+  redundant re-upload. Nothing is sent; only SLOCTOP's own record changes.
 
 ### Fixed
 
@@ -7675,7 +7684,7 @@ _A batched release consolidating the work since 0.15.1 (0.15.2–0.15.11)._
 - **Waterfall pop-out frees the main-window space** — the docked waterfall unmounts while it's popped
   out, and re-docks when you close the pop-out (or via an always-there "re-dock" button).
 - **LoTW "sign from the ADIF location"** (Settings ▸ Rig/LoTW) — for travelers who set TQSL to use the
-  location in the ADIF and never create named Station Locations. Nexus stamps `STATION_CALLSIGN` /
+  location in the ADIF and never create named Station Locations. SLOCTOP stamps `STATION_CALLSIGN` /
   `MY_GRIDSQUARE` into the upload and omits the `-l` argument. Default stays named-location.
 
 ## [0.8.2] — 2026-07-13 — Settings declutter + upload/credential hardening
@@ -7733,7 +7742,7 @@ A fast-follow after a full white-box QA + security audit of 0.8.0.
   down until restart). Malformed records are now read safely — this covers imported logs and
   downloaded LoTW/eQSL reports.
 - **A CAT-sharing client that drops mid-transmit now unkeys the rig.** If WSJT-X or N1MM crashed
-  or closed while keyed through Nexus's rig broker, the radio could stay transmitting; a dropped
+  or closed while keyed through SLOCTOP's rig broker, the radio could stay transmitting; a dropped
   broker connection now fail-safe unkeys.
 - **CW stops cleanly on Monitor / TX-off** — queued CW no longer survives to key the rig when you
   re-enable transmit.
@@ -7773,7 +7782,7 @@ value used in the debug period-WAV filename. Bumped `anyhow` to clear an advisor
   are selected automatically by date (with a manual override), each with its own rules.
 - **Worked-sections board.** A colored ARRL/RAC section grid (all 83 sections, grouped by
   division) that lights up each section as you work it — see your coverage at a glance.
-- **Club Log / N3FJP Field Day networking.** Nexus now logs into N3FJP using the contest-correct
+- **Club Log / N3FJP Field Day networking.** SLOCTOP now logs into N3FJP using the contest-correct
   ENTER path (so your Class and Section actually score), and can report your band to the club's
   N3FJP network display without needing CAT on the N3FJP side.
 - **CW Field Day macros** — new `{CLASS}` / `{SECTION}` / `{EXCH}` macro tokens send your
@@ -7902,7 +7911,7 @@ value used in the debug period-WAV filename. Bumped `anyhow` to clear an advisor
 ### Added
 
 - **Native Icom CI-V (early access, off by default)** — a per-radio toggle in Settings ▸ Rig
-  for scope-capable Icoms (IC-7300 / 7610 / 9700 / 705 / 905) on a serial connection. Nexus
+  for scope-capable Icoms (IC-7300 / 7610 / 9700 / 705 / 905) on a serial connection. SLOCTOP
   drives the rig's CI-V directly instead of launching Hamlib's rigctld: the waterfall shows
   the radio's **real spectrum scope** ("CI-V RF" badge) instead of soundcard audio, and dial
   tracking becomes instant (the rig pushes frequency changes as you turn the knob). All CAT —
@@ -7913,7 +7922,7 @@ value used in the debug period-WAV filename. Bumped `anyhow` to clear an advisor
 - **FlexRadio native panadapter** — when the active radio is a Flex (SmartSDR, network CAT)
   with its radio IP set, the waterfall streams the radio's true RF FFT ("FLEX RF" badge),
   with automatic fallback to the audio scope if the stream drops.
-- **Watch list** — tell Nexus the calls, prefixes (`VP8*`), or entities you're hunting
+- **Watch list** — tell SLOCTOP the calls, prefixes (`VP8*`), or entities you're hunting
   (Settings ▸ Alerts) and a decode or spot of one fires the loudest alert tier, above
   needed/new-DXCC.
 - **N3FJP ACLog forwarding for everyday logging** — every QSO you log can now push to N3FJP
@@ -8056,7 +8065,7 @@ Field-test fixes and polish for voice/CW operating, park activations, and rig tu
   QRZ/HamQTH profile photo, prior contacts, distance/bearing from your QTH, and a same-band dupe flag.
 - **Split RST fields** — separate Sent / Rcvd reports in the log entry (the CW decoder fills Rcvd).
 - **Auto callbook lookup** — name/QTH fill shortly after you stop typing a call, no Tab needed.
-- **Update check** — on launch (throttled to once a day) Nexus checks SourceForge for a newer
+- **Update check** — on launch (throttled to once a day) SLOCTOP checks SourceForge for a newer
   release and shows a dismissible notice, with a manual check in Settings; it only opens the
   download page, never downloads or runs anything.
 
@@ -8071,12 +8080,12 @@ Field-test fixes and polish for voice/CW operating, park activations, and rig tu
   staggered across poll cycles instead of stacking into one.
 - The 4 m band (70.0–70.5 MHz) is now recognized by the UI band ranges, matching the backend plan.
 
-## [0.3.0] — the Nexus transformation
+## [0.3.0] — the SLOCTOP transformation
 
-**Tempo became Nexus.** What began as a chat-first app for the FT1/DX1 waveforms
+**Tempo became SLOCTOP.** What began as a chat-first app for the FT1/DX1 waveforms
 is now an **all-mode amateur radio operations center**; the Tempo name lives on
 as the FT1/DX1 chat layer inside it. Builds now ship as
-`Nexus_0.3.0_x64-setup.exe` — the first versioned Nexus release.
+`SLOCTOP_0.3.0_x64-setup.exe` — the first versioned SLOCTOP release.
 
 ### Added
 
@@ -8094,7 +8103,7 @@ as the FT1/DX1 chat layer inside it. Builds now ship as
   HighlightCallsign, using the canonical NetworkMessage.hpp type numbers
   (pinned by test); JTAlert and GridTracker interop verified. Plus **Companion
   mode** (ride an upstream WSJT-X/JTDX decode stream) and a **rigctld-compatible
-  CAT broker** so other shack software shares the radio through Nexus.
+  CAT broker** so other shack software shares the radio through SLOCTOP.
 - **CW cockpit** — CAT (`send_morse`) and soundcard keyer back-ends, 5–50 WPM
   with on-the-fly nudge, eight token-expanding macros, zero-beat scope,
   automatic rig-mode policy, license-privilege TX gating, 599-default logging.
@@ -8134,7 +8143,7 @@ as the FT1/DX1 chat layer inside it. Builds now ship as
 
 ### Changed
 
-- **App renamed Tempo → Nexus**; repository moved to `kd9taw/nexus`.
+- **App renamed Tempo → SLOCTOP**; repository moved to `kd9taw/nexus`.
 - FT8/FT4 is now the production tier; FT1/DX1 remain beta pending on-air
   validation (unchanged honest framing).
 - Field Log merged into the Field Day workspace; the Logbook is the single log.

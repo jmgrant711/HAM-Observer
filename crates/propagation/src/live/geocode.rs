@@ -11,7 +11,7 @@
 
 use std::time::Duration;
 
-const UA: &str = "Nexus (radio programming; https://hamradiotools.io; kd9taw@protonmail.com)";
+const UA: &str = "SLOCTOP (radio programming; https://hamradiotools.io; kd9taw@protonmail.com)";
 
 /// One geocoding candidate the operator picks from.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]

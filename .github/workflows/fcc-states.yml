@@ -1,4 +1,4 @@
-# Weekly regeneration of the FCC callsign→state index that Nexus downloads for the
+# Weekly regeneration of the FCC callsign→state index that SLOCTOP downloads for the
 # WAS "New State" hint on grid-less cluster / CW / SSB spots (see
 # scripts/gen-fcc-states.mjs + crates/propagation/src/fccstate.rs).
 #
@@ -63,7 +63,7 @@ jobs:
           gh release view fcc-states >/dev/null 2>&1 \
             || gh release create fcc-states \
                  --title "FCC callsign→state index" \
-                 --notes "Auto-generated weekly from the FCC ULS complete amateur file. Nexus downloads this for the WAS New-State hint." \
+                 --notes "Auto-generated weekly from the FCC ULS complete amateur file. SLOCTOP downloads this for the WAS New-State hint." \
                  --latest=false
           gh release upload fcc-states out/fcc-states.bin out/fcc-states.json --clobber
 

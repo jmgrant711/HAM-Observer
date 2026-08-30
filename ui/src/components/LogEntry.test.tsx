@@ -207,7 +207,7 @@ describe('LogEntry standard variant — other-radio override (band/freq/mode/UTC
   it('logs the hand-entered band / freq / mode / UTC time when the override is open', () => {
     renderStd()
 
-    // Opt in, then set a contact made on the 2 m rig that Nexus can't see.
+    // Opt in, then set a contact made on the 2 m rig that SLOCTOP can't see.
     fireEvent.click(overrideToggle())
     fireEvent.change(screen.getByLabelText('Band'), { target: { value: '2m' } })
     fireEvent.change(screen.getByLabelText('Freq (MHz)'), { target: { value: '146.520' } })
@@ -605,7 +605,7 @@ describe('LogEntry — the grid the other station passed you', () => {
     // same alphabet as `isValidGrid` with the extended pair on the end, not a
     // second parser, and the two are deliberately different questions:
     // `isValidGrid` still gates the operator's OWN square at 4/6 (the setup
-    // wizard, the programming workbench), because that is what Nexus stores.
+    // wizard, the programming workbench), because that is what SLOCTOP stores.
     // A square you were PASSED goes to ADIF's GRIDSQUARE, which carries 8 — and
     // 8 is what the VHF/microwave and satellite operators who pass grids use.
     renderStd()

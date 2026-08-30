@@ -3,7 +3,7 @@
 //! Ported from fldigi `src/cw_rtty/rtty.cxx` (Copyright (C) 2012 Dave Freese
 //! W1HKJ, Stefan Fendt DL1SMF; descended from Tomi Manninen OH2BNS's gmfsk)
 //! and `src/filters/fftfilt.cxx` (Copyright (C) 2006-2008 Dave Freese W1HKJ),
-//! both GPLv3+ — license-compatible with Nexus (GPLv3). The design keeps
+//! both GPLv3+ — license-compatible with SLOCTOP (GPLv3). The design keeps
 //! fldigi's structure: mark/space baseband mixers → 1024-point overlap-add FFT
 //! filters with the Feher raised-cosine "enhanced Nyquist" response → the W7AY
 //! SNR-optimized ATC slicer → straddle-point bit-clock recovery → phase-

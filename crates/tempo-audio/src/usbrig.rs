@@ -415,14 +415,14 @@ pub fn match_interface(
                 "Digirig Mobile"
             },
             ptt_method: "rts",
-            // Lite keys via CM108 HID, which Nexus does not implement — say so rather than
+            // Lite keys via CM108 HID, which SLOCTOP does not implement — say so rather than
             // pre-filling a method that would never key.
             shares_cat_port: if lite { None } else { Some(true) },
             note: if lite {
-                "Digirig Lite keys over CM108 HID, which Nexus does not support yet — use VOX, \
+                "Digirig Lite keys over CM108 HID, which SLOCTOP does not support yet — use VOX, \
                  or a rig that keys over CAT."
             } else {
-                "One cable for CAT and keying: leave PTT Serial Port blank and Nexus keys RTS \
+                "One cable for CAT and keying: leave PTT Serial Port blank and SLOCTOP keys RTS \
                  on the CAT port."
             },
         });
@@ -1026,7 +1026,7 @@ mod tests {
             "the defining Digirig Mobile wiring: one cable for CAT and keying"
         );
 
-        // Lite keys via CM108 HID, which Nexus does not implement. It must NOT claim a serial
+        // Lite keys via CM108 HID, which SLOCTOP does not implement. It must NOT claim a serial
         // wiring that would never key — `None` means "ask", and the note says why.
         let lite = match_interface(0x10C4, 0xEA60, "Digirig Lite", "Digirig").unwrap();
         assert_eq!(lite.shares_cat_port, None);
@@ -1413,7 +1413,7 @@ mod qrplabs_descriptor_tests {
         }
     }
 
-    /// The maker alone must NOT be enough. A future QRP Labs product Nexus has no entry for
+    /// The maker alone must NOT be enough. A future QRP Labs product SLOCTOP has no entry for
     /// should come back unidentified rather than being prefilled as a QDX — a wrong model
     /// opens cleanly and then answers nothing, which is the hardest failure to diagnose.
     #[test]

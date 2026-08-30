@@ -669,7 +669,7 @@ fn ota_mode_class(mode: &str, freq_mhz: f64) -> ModeClass {
         "CW" => ModeClass::Cw,
         "SSB" | "USB" | "LSB" | "PHONE" | "PH" | "AM" | "FM" | "DV" => ModeClass::Phone,
         // The subject is already uppercased, so a mixed-case arm here is DEAD: the old
-        // "TempoFast" arm never matched and dropped Nexus's own tiers through to the
+        // "TempoFast" arm never matched and dropped SLOCTOP's own tiers through to the
         // frequency fallback, which can answer Cw/Phone from the band plan alone and
         // fabricate a NewMode. Spell the tiers in upper case with the rest.
         "FT8" | "FT4" | "FT2" | "TEMPOFAST" | "TEMPODEEP" | "FT1" | "DX1" | "RTTY" | "PSK"
@@ -2511,7 +2511,7 @@ mod tests {
     fn a_worked_but_unconfirmed_zone_raises_a_confirm_row() {
         // You worked CQ zone 5 on 20 m once but never got the QSL/LoTW match; a new zone-5
         // station on 20 m is a confirmation opportunity — SpotCollector shows it for every
-        // multiplier, and now so does Nexus (previously a worked zone was just dropped).
+        // multiplier, and now so does SLOCTOP (previously a worked zone was just dropped).
         let mut needs = LogNeeds::new();
         needs.add("W1AW", "20m", "CW", None, None, true); // USA/zone5/20m CW worked+CONFIRMED → entity satisfied
         let worked_zones: HashSet<(u8, Band)> = HashSet::from([(5, Band::B20)]);

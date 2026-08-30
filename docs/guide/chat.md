@@ -1,6 +1,6 @@
 # Chat (Tempo)
 
-Chat is Nexus's own weak-signal conversation mode — the thing the program was originally built
+Chat is SLOCTOP's own weak-signal conversation mode — the thing the program was originally built
 to be, and still the only part of it you cannot get anywhere else. It is a text messenger that
 runs over HF: a roster of who is on frequency, a threaded conversation per station, and free
 text that goes on the air in slot-synchronous overs like FT8, but carries sentences instead of
@@ -15,13 +15,13 @@ Both carry the same 77-bit payload the FT8 message set uses, and both decode the
 **Be honest with yourself about what this is.** Both tiers have closed real links on the air,
 and every sensitivity figure quoted for them is a bench number from simulation — none are
 proven on the air yet. Nobody else is running Tempo unless you have arranged it. This is a mode
-for a sked with somebody who also has Nexus, for a group net, or for finding out whether the
+for a sked with somebody who also has SLOCTOP, for a group net, or for finding out whether the
 thing works. If you want contacts today, the [Operate](operate-digital.md) cockpit is where
 the population is.
 
 ## The tour
 
-**The Stations roster**, down the left, is who Nexus has heard on Tempo — not the FT8 roster,
+**The Stations roster**, down the left, is who SLOCTOP has heard on Tempo — not the FT8 roster,
 which is a different list. Each card shows the callsign, entity, grid, distance and bearing,
 how long ago it was heard, and its SNR. The chips above it filter to **Heard now**,
 **Beaconing** (heard three or more times, so probably sitting there) or **Needed**, and the
@@ -48,7 +48,7 @@ idea:
 | Delivered | They acknowledged it. |
 | Confirmed | They answered *after* it went out, so you know they got it. |
 | Sent *n*× — no acknowledgement | It went out repeatedly and nothing came back. **Tap it to send again.** |
-| Not sent — abandoned on restart | It was still queued when Nexus closed. **Tap it to send again.** |
+| Not sent — abandoned on restart | It was still queued when SLOCTOP closed. **Tap it to send again.** |
 
 A partly-received message shows how much arrived — "3 of 5 received" — rather than pretending
 it is whole or throwing it away.
@@ -65,7 +65,7 @@ five-over message is twenty seconds of transmission. Short sentences get through
 not.
 
 **Call CQ** transmits the standard `CQ <YOURCALL> <YOURGRID>` on the band feed and arms
-transmit. **Heartbeat** is a presence beacon: leave it on and Nexus periodically says you are
+transmit. **Heartbeat** is a presence beacon: leave it on and SLOCTOP periodically says you are
 here, so other Tempo stations can hear you — which is what lets them deliver anything they have
 queued for you. Turn it off to sit silent.
 
@@ -100,7 +100,7 @@ reading "Sent 4× — no acknowledgement" is telling you the truth: it went out 
 nothing came back. Tap it to re-queue the same text. Do not retype it — tapping re-sends the
 identical message, which is what the error-correction machinery below wants.
 
-Underneath, failed overs are not simply thrown away. Nexus combines a failed frame with its
+Underneath, failed overs are not simply thrown away. SLOCTOP combines a failed frame with its
 retransmissions rather than starting over, so the third attempt at a marginal message is
 working with everything the first two brought in as well. It is on by default and there is
 nothing to configure; you will see it as messages completing that felt like they should not

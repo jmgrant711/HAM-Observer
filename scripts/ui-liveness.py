@@ -61,7 +61,7 @@ doubt leave it out; a false transmit-safety finding costs more than a missing li
     Xvfb :99 -screen 0 1920x1080x24 &
     python3 -m venv /tmp/xvenv && /tmp/xvenv/bin/pip install python-xlib
     cargo build --release --manifest-path src-tauri/Cargo.toml --features radio,custom-protocol
-    DISPLAY=:99 ./src-tauri/target/release/Nexus --profile liveness &     # dismiss the wizard
+    DISPLAY=:99 ./src-tauri/target/release/SLOCTOP --profile liveness &     # dismiss the wizard
     /tmp/xvenv/bin/python scripts/ui-liveness.py --display :99 --cockpit operate
 
 1920x1080 is not arbitrary: the app's auto-zoom is min(w/1200, h/900) capped at 100%, so at

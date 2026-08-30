@@ -68,7 +68,7 @@ pub fn available_ports() -> Vec<String> {
 /// `parent.is_some() || is_rfcomm(..)` (posix/enumerate.rs). PTY-backed virtual ports have no
 /// udev parent, and `/dev/pts/N` gets no persistent `/sys/class/tty` entry at all, so they are
 /// invisible to that API BY DESIGN — not a bug we can fix upstream-side. Hams hit this whenever
-/// a virtual pair bridges Nexus to another program (a rigctld/flrig bridge, WSJT-X interop, a
+/// a virtual pair bridges SLOCTOP to another program (a rigctld/flrig bridge, WSJT-X interop, a
 /// GPS feed). Reported symptom: "CAT works but no ports are listed" — CAT works because it
 /// connects to a typed path or a network host and never needs enumeration.
 ///
@@ -123,7 +123,7 @@ fn linux_virtual_ports(dev: &std::path::Path) -> Vec<String> {
 /// never the two (issue #117, SmartSDR CAT's virtual pair).
 ///
 /// SERIALCOMM is where every serial driver publishes its port name, physical or virtual, so
-/// UNIONING it can only ever add a port that genuinely exists. Nexus does not filter what it
+/// UNIONING it can only ever add a port that genuinely exists. SLOCTOP does not filter what it
 /// finds: a name here is a name the operator can open.
 ///
 /// Takes the key so it is testable without touching the real registry.
@@ -428,14 +428,14 @@ mod tests {
 
     /// ISSUE #117: SmartSDR CAT's virtual COM ports never appeared in the rig picker.
     ///
-    /// Nexus filters nothing — the gap is upstream. `serialport`'s Windows enumeration asks
+    /// SLOCTOP filters nothing — the gap is upstream. `serialport`'s Windows enumeration asks
     /// SetupAPI for the Ports/Modem classes only, and com0com-family virtual pairs install under
     /// their own class. Its SERIALCOMM fallback exists but is gated on a COUNT comparison, so
     /// with three real FTDI adapters present the registry names are thrown away unless there are
     /// strictly more than three of them. The reporter had exactly that: three adapters, and his
     /// virtual pair invisible.
     ///
-    /// The rule is a UNION, and this is it. (Nexus already does the same thing on Linux for the
+    /// The rule is a UNION, and this is it. (SLOCTOP already does the same thing on Linux for the
     /// same reason — `linux_virtual_ports` — and the Windows side was never mirrored.)
     #[test]
     fn the_registry_ports_are_unioned_not_count_compared() {
@@ -623,7 +623,7 @@ mod tests {
         assert_eq!(heal_stored_port(lone.to_string()), lone);
     }
 
-    /// ⭐ FAILING-FIRST for #132 (K4KCX, "Settings gear crashes Nexus on Windows 10 and 11").
+    /// ⭐ FAILING-FIRST for #132 (K4KCX, "Settings gear crashes SLOCTOP on Windows 10 and 11").
     ///
     /// [`available_usb_ports`] is on the Settings MOUNT path (`SettingsPanel` →
     /// `get_serial_ports_detailed`) and was the ONE of the three enumerations there with no

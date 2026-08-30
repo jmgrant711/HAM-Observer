@@ -10,11 +10,11 @@ string, so **Detect my radio** usually identifies the exact radio in one scan.
 
 1. Plug the rig into USB and power it on.
 2. **Settings ▸ Radio ▸ Rig & CAT ▸ Detect my radio.** For a radio that embeds its model
-   in the USB descriptor (IC-705, IC-7300, IC-9700, and similar), Nexus fills the
+   in the USB descriptor (IC-705, IC-7300, IC-9700, and similar), SLOCTOP fills the
    **Rig Model**, the serial port, and the paired USB Audio Codec in one click.
 3. On Windows, if the USB-serial driver is missing, Detect shows the exact
    download link — install it and re-scan.
-4. Set **Baud** to match the rig's CI-V menu (Nexus defaults to 38400; use the
+4. Set **Baud** to match the rig's CI-V menu (SLOCTOP defaults to 38400; use the
    same value on both sides).
 5. **Save**, then **Test CAT** for a frequency read-back.
 
@@ -24,24 +24,24 @@ string, so **Detect my radio** usually identifies the exact radio in one scan.
 
 The IC-7300 (and the 705/7610/905/9700) carry CAT and a USB Audio Codec over a
 single USB cable. That's the whole hardware setup: one cable, Detect fills
-everything, Test CAT confirms. This is the smoothest first-contact path in Nexus
+everything, Test CAT confirms. This is the smoothest first-contact path in SLOCTOP
 for a brand-new operator.
 
 ---
 
 ## IC-9700 — VHF/UHF and 23 cm
 
-The **IC-9700** is fully supported, including the **23 cm band**: Nexus knows the
+The **IC-9700** is fully supported, including the **23 cm band**: SLOCTOP knows the
 1296 MHz plan (FT8 at **1296.174 MHz**), so digital, phone, and CW all work up
 through 1.2 GHz with the same cockpits you use on HF.
 
 ### Satellite station
 
-The IC-9700 is the classic satellite radio, and Nexus has a matching workflow:
+The IC-9700 is the classic satellite radio, and SLOCTOP has a matching workflow:
 
 - The **Satellites** section shows the next passes over *your* grid, favorites,
   polar plots, and each bird's uplink/downlink frequencies.
-- Pair it with a rotator (see [rotators.md](rotators.md)) and Nexus **auto-tracks
+- Pair it with a rotator (see [rotators.md](rotators.md)) and SLOCTOP **auto-tracks
   the pass** — arming before AOS, prepositioning the antenna, then following the
   bird across the sky (falling back to azimuth-only on an az-only rotator).
 - The moving-satellite map layer draws each bird crawling in real time with its
@@ -54,13 +54,13 @@ scheduler and rotor tracking do the pointing.
 
 ---
 
-## What Nexus does automatically per section
+## What SLOCTOP does automatically per section
 
 - **Digital (FT8/FT4/TempoFast/TempoDeep)** → **USB-D** (Icom's data submode, Hamlib
   `PKTUSB`), opened to a wide data passband so decodes aren't clipped.
 - **Phone (SSB)** → **USB** above 10 MHz, **LSB** below.
 - **CW** → **CW** on the CAT keyer (the rig generates Morse); **USB/LSB** on the
-  soundcard keyer. Nexus sets this on section entry — no manual mode change.
+  soundcard keyer. SLOCTOP sets this on section entry — no manual mode change.
 
 ---
 

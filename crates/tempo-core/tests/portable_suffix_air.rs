@@ -9,7 +9,7 @@
 //! dedicated `p1`/`r1` bit in the Type 1/2 layouts (`c28 p1 c28 p1 R1 g15`), which
 //! keep BOTH a grid and a numeric report. WSJT-X's own `MainWindow::stdCall()`
 //! (`widgets/mainwindow.cpp:6627`) accepts them, and `genCQMsg`/`genStdMsgs` then
-//! take the plain grid/report branch. Nexus instead treated any slash as compound
+//! take the plain grid/report branch. SLOCTOP instead treated any slash as compound
 //! and routed the whole QSO down i3=4, which carries NEITHER field — so the grid and
 //! the report were dropped by us, before the modem ever saw them.
 //!

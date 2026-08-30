@@ -1,13 +1,13 @@
 # Rig Setup
 
-Nexus talks to your radio through **Hamlib** — the same CAT library WSJT-X uses.
+SLOCTOP talks to your radio through **Hamlib** — the same CAT library WSJT-X uses.
 The Windows installer bundles it, so CAT and rotor control work offline out of the
 box with nothing else to install; Linux and the Raspberry Pi use the system Hamlib
 instead, which the `.deb` pulls in for you (AppImage users run `sudo apt install
 libhamlib-utils` once). Around fifty rigs are curated into the model picker; the
 definitive list for your installed Hamlib is always `rigctl -l`.
 
-Nexus never transmits on launch — TX is always an explicit operator action, and
+SLOCTOP never transmits on launch — TX is always an explicit operator action, and
 your declared license class is enforced as a real Part 97 sub-band lockout (a
 software guard in every TX path).
 
@@ -53,14 +53,14 @@ read-only — never keys TX — and selects the one that answers CAT), or pick t
 so Detect fills the port and driver but you pick the model from the dropdown.
 
 **CW keyer choice matters.** On the **CAT keyer** or a **WinKeyer**, the rig goes
-to CW. On the **soundcard keyer**, Nexus keeps the rig in USB/LSB and synthesizes
+to CW. On the **soundcard keyer**, SLOCTOP keeps the rig in USB/LSB and synthesizes
 sidetone through the TX audio path — don't manually flip the rig to CW there, or
-the tone won't pass. Nexus sets the right mode on section entry. On the CAT keyer,
-Nexus keys CW through the rig's **internal keyer** (Hamlib `send_morse`) — that's
+the tone won't pass. SLOCTOP sets the right mode on section entry. On the CAT keyer,
+SLOCTOP keys CW through the rig's **internal keyer** (Hamlib `send_morse`) — that's
 what produces the RF, so a controller that only asserts TX (PTT) without driving
 the keyer will key up but put out no power.
 
-**FT-891 / FT-991 — turn OFF the CW Beacon.** Because Nexus keys the rig's internal
+**FT-891 / FT-991 — turn OFF the CW Beacon.** Because SLOCTOP keys the rig's internal
 keyer, if the **CW Beacon** (auto-repeat) is enabled in the radio's menu your keyed
 macro repeats on the beacon interval instead of sending once. Disable the CW Beacon
 in the rig menu before sending macros. (Same on the **FT-991/991A** and similar Yaesu.)
@@ -74,7 +74,7 @@ in the rig menu before sending macros. (Same on the **FT-991/991A** and similar 
 Icom rigs connect over **Serial** and speak CI-V. Modern Icoms report their model
 in the USB product string, so Detect usually identifies the exact radio in one
 scan. The IC-7300 (and 705 / 7610 / 905 / 9700) carry CAT and a USB Audio Codec
-over a single cable — the smoothest first-contact path in Nexus.
+over a single cable — the smoothest first-contact path in SLOCTOP.
 
 **IC-9700 and 23 cm.** Fully supported including the **1296 MHz band** (FT8 at
 1296.174 MHz), so digital, phone, and CW all work up through 1.2 GHz. Paired with
@@ -91,26 +91,26 @@ match it.
 
 ## FlexRadio — over the network
 
-FlexRadio is the one brand that connects over **Network**, not serial. Nexus
+FlexRadio is the one brand that connects over **Network**, not serial. SLOCTOP
 drives it the way WSJT-X does — through the **SmartSDR CAT** app on your PC, with
 audio over **DAX** virtual sound devices.
 
 **What must be running first:** SmartSDR (with a slice active), the SmartSDR CAT
 app, and DAX (for digital audio). Detect discovers the Flex on the LAN; click
-**Use this** and Nexus sets Connection = Network, Address = `127.0.0.1:5002`
+**Use this** and SLOCTOP sets Connection = Network, Address = `127.0.0.1:5002`
 (slice A), and the SmartSDR-CAT-proven Hamlib model. A **⚡ Pair DAX audio** button
 wires up the bit-clean DAX endpoints.
 
 **Multiple slices / instances.** SmartSDR CAT gives each slice its own TCP port
-(A = 5002, B = 60001, C = 60002, D = 60003). Nexus drives one slice per instance,
+(A = 5002, B = 60001, C = 60002, D = 60003). SLOCTOP drives one slice per instance,
 like WSJT-X's two-instance pattern.
 
 **Key gotcha.** The **SmartSDR native** model (23005) is alpha-grade and failed on
 real hardware — nothing auto-picks it. Use the SmartSDR CAT path (model 2036 at
 `127.0.0.1:5002`), which is the one that works.
 
-**Nexus's own native Flex path** is a separate thing from that Hamlib model, and
-it ships: Nexus speaks VITA-49 to the radio directly for the SmartSDR panadapter,
+**SLOCTOP's own native Flex path** is a separate thing from that Hamlib model, and
+it ships: SLOCTOP speaks VITA-49 to the radio directly for the SmartSDR panadapter,
 DAX RX and TX audio, and the rig's native meters. What it buys you is a real RF
 panadapter in the cockpit and audio that survives **Remote Desktop**, where the
 DAX sound devices are invisible to any app going through Windows. It is **opt-in
@@ -150,7 +150,7 @@ field reports genuinely valuable.
 
 ## Rotators
 
-Nexus drives rotators through Hamlib's `rotctld` — bundled and launched for you,
+SLOCTOP drives rotators through Hamlib's `rotctld` — bundled and launched for you,
 the same way CAT is. In **Settings ▸ Radio ▸ Rig & CAT ▸ Antenna rotator**, pick the model,
 set the serial port and baud (GS-232 defaults to 9600), and **Save**. Curated
 models include Yaesu GS-232A/B, SPID Rot2Prog, EasyComm II/III, Hy-Gain, Green
@@ -176,7 +176,7 @@ an az-only rotator).
 The picker is curated to ~50 common radios (Kenwood, Elecraft, Ten-Tec, QRP Labs,
 and Alinco follow the generic serial path), not the whole Hamlib catalog. If yours
 isn't there, run `rigctld` yourself for your exact model (`rigctl -l` lists every
-model number), then in Nexus select **NET rigctl (remote rigctld)**, set
+model number), then in SLOCTOP select **NET rigctl (remote rigctld)**, set
 **Connection ▸ Network**, and point the address at that daemon's `host:port`. The
 picker also includes **Dummy** (model 1) for click-through testing and **FLRig**
 (model 4) to route through an flrig instance.
@@ -194,5 +194,5 @@ picker also includes **Dummy** (model 1) for click-through testing and **FLRig**
 
 ---
 
-*Nexus is GPL-3.0-only. Not affiliated with any rig manufacturer. Built by
+*SLOCTOP is GPL-3.0-only. Not affiliated with any rig manufacturer. Built by
 KD9TAW.*

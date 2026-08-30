@@ -26,14 +26,19 @@ use std::net::{Ipv4Addr, SocketAddr, TcpStream, ToSocketAddrs, UdpSocket};
 use std::time::{Duration, Instant};
 
 use tempo_net::echolink::{
-    get_calls_cmd, is_bye, login_cmd, make_bye, make_sdes, make_voice_packet, parse_data_packet,
-    parse_sdes_name, parse_station_list, CtrlPacket, DataPacket, ListResult, LoginStatus,
+    get_calls_cmd, is_bye, is_sdes, login_cmd, make_bye, make_info, make_sdes, make_voice_packet,
+    parse_data_packet, parse_station_list, CtrlPacket, DataPacket, ListResult, LoginStatus,
     QsoSession, QsoState, Station, DEFAULT_PORT_BASE, DIRECTORY_PORT, VOICE_PAYLOAD_BYTES,
 };
 
-/// Directory server hostname. Standard across EchoLink clients; SVXLink uses the
-/// same. Also reachable as `server1.echolink.org`.
-const DIRECTORY_HOST: &str = "servers.echolink.org";
+/// Directory hosts, tried in order. Same set SVXLink ships. `servers.echolink.org`
+/// is a round-robin of several; the regional names are fallbacks.
+const DIRECTORY_HOSTS: &[&str] = &[
+    "servers.echolink.org",
+    "nasouth.echolink.org",
+    "naeast.echolink.org",
+    "backup.echolink.org",
+];
 
 /// How long we'll wait for the directory station list to finish (`+++`).
 const LIST_READ_TIMEOUT: Duration = Duration::from_secs(10);
@@ -61,64 +66,106 @@ pub struct Resolved {
 }
 
 /// The blocking TCP 5200 directory client: login + station-list resolution.
-pub struct DirectoryClient {
-    stream: TcpStream,
-}
+pub struct DirectoryClient;
 
 impl DirectoryClient {
-    /// Connect to the directory server and log in as `params.callsign` with
-    /// status ONLINE and the current (UTC) time in the status field. Fails if
-    /// the server rejects the login or the socket dies.
-    pub fn connect(params: &EchoParams) -> Result<Self, String> {
-        let sa = (DIRECTORY_HOST, DIRECTORY_PORT)
-            .to_socket_addrs()
-            .map_err(|e| format!("resolve {DIRECTORY_HOST}: {e}"))?
-            .next()
-            .ok_or_else(|| format!("no address for {DIRECTORY_HOST}"))?;
-        let mut stream = TcpStream::connect_timeout(&sa, Duration::from_secs(8))
-            .map_err(|e| format!("connect {DIRECTORY_HOST}:{DIRECTORY_PORT}: {e}"))?;
-        stream
-            .set_read_timeout(Some(LIST_READ_TIMEOUT))
-            .ok();
-        let hhmm = utc_hhmm();
+    fn open_stream() -> Result<TcpStream, String> {
+        let mut last = "no EchoLink directory server answered".to_string();
+        for host in DIRECTORY_HOSTS {
+            match try_open(host) {
+                Ok(s) => return Ok(s),
+                Err(e) => last = e,
+            }
+        }
+        Err(last)
+    }
+
+    /// Log in as `params.callsign` (ONLINE). EchoLink directory commands each
+    /// get their **own** TCP connection: login writes the `l…` command, reads
+    /// `OK`, and hangs up. A later [`get_calls`](Self::get_calls) opens a fresh
+    /// socket. SVXLink does the same; stuffing `s` onto the login socket is why
+    /// this client never saw a station list.
+    pub fn login(params: &EchoParams) -> Result<(), String> {
+        let mut stream = Self::open_stream()?;
+        let desc = if params.description.trim().is_empty() {
+            "SLOCTOP"
+        } else {
+            params.description.trim()
+        };
         let cmd = login_cmd(
             &LoginStatus::Online,
             &params.callsign,
             &params.password,
-            &hhmm,
-            &params.description,
+            &utc_hhmm(),
+            desc,
         );
         stream
             .write_all(&cmd)
             .map_err(|e| format!("directory login write: {e}"))?;
-        // The directory replies with a short "OK" (2 bytes) or an error line;
-        // we wait for it so a bad password / banned call fails fast here rather
-        // than silently at the later `s` request.
-        let mut rb = [0u8; 2];
-        let _ = stream.read(&mut rb);
-        Ok(Self { stream })
+        let mut rb = [0u8; 128];
+        let n = stream
+            .read(&mut rb)
+            .map_err(|e| format!("directory login read: {e}"))?;
+        if n >= 2 && &rb[..2] == b"OK" {
+            let _ = stream.shutdown(std::net::Shutdown::Both);
+            return Ok(());
+        }
+        let reply = String::from_utf8_lossy(&rb[..n]).trim().to_string();
+        if reply.is_empty() {
+            Err("EchoLink login failed (empty reply — check callsign and password)".into())
+        } else {
+            Err(format!("EchoLink login rejected: {reply}"))
+        }
     }
 
-    /// Request the station list and resolve `destination` to its real IP.
-    ///
-    /// Sends `s`, reads until the `+++` terminator, parses the station list,
-    /// and returns the matching entry (by callsign, case-insensitive, or decimal
-    /// node id). Errors surface the server's `INCORRECT PASSWORD` message when
-    /// one was returned.
-    pub fn resolve(&mut self, destination: &str) -> Result<Resolved, String> {
-        self.stream
+    /// After a successful [`login`](Self::login), open a **new** connection and
+    /// request the station list (`s` … `+++`).
+    pub fn get_calls() -> Result<ListResult, String> {
+        let mut stream = Self::open_stream()?;
+        stream
             .write_all(&get_calls_cmd())
             .map_err(|e| format!("get-calls write: {e}"))?;
-        let list = read_list(&mut self.stream)?;
+        read_list(&mut stream)
+    }
+
+    /// Login + station list in one shot. Used by the live directory and by
+    /// [`establish`].
+    pub fn fetch_stations(params: &EchoParams) -> Result<ListResult, String> {
+        Self::login(params)?;
+        let list = Self::get_calls()?;
         if list.incorrect_password() {
             return Err(format!("EchoLink login rejected: {}", list.message.trim()));
         }
+        Ok(list)
+    }
+
+    /// Request the station list and resolve `destination` to its real IP.
+    pub fn resolve(params: &EchoParams) -> Result<Resolved, String> {
+        let list = Self::fetch_stations(params)?;
         let station = list
-            .find(destination)
-            .ok_or_else(|| format!("destination not in directory: {destination}"))?
+            .find(&params.destination)
+            .ok_or_else(|| {
+                format!(
+                    "destination not in the EchoLink directory: {} (is it online?)",
+                    params.destination
+                )
+            })?
             .clone();
         Ok(Resolved { station })
     }
+}
+
+fn try_open(host: &str) -> Result<TcpStream, String> {
+    let sa = (host, DIRECTORY_PORT)
+        .to_socket_addrs()
+        .map_err(|e| format!("resolve {host}: {e}"))?
+        .next()
+        .ok_or_else(|| format!("no address for {host}"))?;
+    let stream = TcpStream::connect_timeout(&sa, Duration::from_secs(8))
+        .map_err(|e| format!("connect {host}:{DIRECTORY_PORT}: {e}"))?;
+    stream.set_read_timeout(Some(LIST_READ_TIMEOUT)).ok();
+    stream.set_write_timeout(Some(Duration::from_secs(8))).ok();
+    Ok(stream)
 }
 
 /// Read a directory station-list reply: accumulate until the `+++` terminator
@@ -178,21 +225,42 @@ fn utc_hhmm() -> String {
     format!("{:02}:{:02}", secs / 3600, (secs % 3600) / 60)
 }
 
+/// How long we'll wait for the remote's SDES (or first voice packet) before
+/// giving up. Faster than SVXLink's 50 s so the cockpit can fail honestly
+/// instead of sitting on a fake Linked.
+const CONNECT_BUDGET: Duration = Duration::from_secs(12);
+
 /// Establish an EchoLink voice session end to end: log in to the directory,
-/// resolve the destination to its real IP, bind the local UDP ports, and send
-/// the opening SDES. Returns the live [`Qso`] leg on success, or a clear error
-/// (bad login, destination unknown, ports in use) so the caller can fail the
-/// connect fast with a banner rather than a silently dead headset loop.
+/// resolve the destination to its real IP, bind the local UDP ports, send the
+/// opening SDES, and **wait until the remote answers**. The directory list is
+/// TCP 5200 only — a successful login does not mean UDP 5198/5199 is flowing.
+/// Returns the live [`Qso`] leg on success, or a clear error (bad login,
+/// destination unknown, ports in use, no UDP reply) so the caller can fail
+/// the connect instead of a silently dead "Linked".
 pub fn establish(params: &EchoParams) -> Result<Qso, String> {
-    let mut dir = DirectoryClient::connect(params)?;
-    let res = dir.resolve(&params.destination)?;
+    let res = DirectoryClient::resolve(params)?;
     let mut qso = Qso::open(res.station.ip)?;
-    qso.begin_connect(&params.callsign);
+    qso.set_peer_label(&format!("{} ({})", res.station.callsign, res.station.ip));
+    qso.begin_connect(&params.callsign, &params.description);
     tempo_core::applog::info(
         "dv",
         &format!(
-            "EchoLink connecting to {} ({}) at {}",
+            "EchoLink connecting to {} ({}) at {} — waiting for UDP on 5198/5199",
             res.station.callsign, res.station.id, res.station.ip
+        ),
+    );
+    if let Err(why) = qso.wait_connected(CONNECT_BUDGET) {
+        qso.disconnect();
+        return Err(why);
+    }
+    tempo_core::applog::info(
+        "dv",
+        &format!(
+            "EchoLink UDP linked to {} at {} ({} ctrl / {} audio datagrams)",
+            res.station.callsign,
+            res.station.ip,
+            qso.ctrl_rx(),
+            qso.audio_rx()
         ),
     );
     Ok(qso)
@@ -234,12 +302,23 @@ pub struct Qso {
     send_buf: Vec<u8>,
     /// True once the remote ever acknowledged us (SDES round-tripped).
     ever_connected: bool,
+    /// Local info string sent as `oNDATA` once CONNECTED (SVXLink handshake).
+    info: String,
+    /// `"CALL (ip)"` for error text.
+    peer_label: String,
+    ctrl_rx: u32,
+    audio_rx: u32,
+    voice_rx: u32,
+    /// Windows reports ICMP Port Unreachable as `ConnectionReset` on UDP recv.
+    icmp_unreachable: bool,
 }
 
-/// Keep-alive / connect-retry cadence (SVXLink `EchoLinkQso.cpp`).
+/// Keep-alive cadence once CONNECTED (SVXLink `KEEP_ALIVE_TIME`).
 const SDES_INTERVAL: Duration = Duration::from_secs(10);
-/// Give up CONNECTING after this many unanswered SDES.
-const MAX_CONNECT_ATTEMPTS: u32 = 5;
+/// While CONNECTING, punch the NAT hole more often than SVXLink's 10 s tick.
+const SDES_CONNECT_INTERVAL: Duration = Duration::from_millis(500);
+/// Give up CONNECTING after this many unanswered SDES (~12 s at 500 ms).
+const MAX_CONNECT_ATTEMPTS: u32 = 24;
 
 impl Qso {
     /// Bind the local audio + control UDP sockets and open a leg to `remote_ip`.
@@ -250,13 +329,22 @@ impl Qso {
             .map_err(|e| format!("bind audio {}: {e}", DEFAULT_PORT_BASE))?;
         let ctrl = UdpSocket::bind(("0.0.0.0", DEFAULT_PORT_BASE + 1))
             .map_err(|e| format!("bind control {}: {e}", DEFAULT_PORT_BASE + 1))?;
+        Ok(Self::from_sockets(audio, ctrl, remote_ip, DEFAULT_PORT_BASE))
+    }
+
+    fn from_sockets(
+        audio: UdpSocket,
+        ctrl: UdpSocket,
+        remote_ip: Ipv4Addr,
+        remote_base: u16,
+    ) -> Self {
         audio.set_nonblocking(true).ok();
         ctrl.set_nonblocking(true).ok();
-        Ok(Self {
+        Self {
             audio,
             ctrl,
-            remote_audio: SocketAddr::new(remote_ip.into(), DEFAULT_PORT_BASE),
-            remote_ctrl: SocketAddr::new(remote_ip.into(), DEFAULT_PORT_BASE + 1),
+            remote_audio: SocketAddr::new(remote_ip.into(), remote_base),
+            remote_ctrl: SocketAddr::new(remote_ip.into(), remote_base + 1),
             tx_seq: 0,
             session: QsoSession::new(),
             callsign: String::new(),
@@ -264,20 +352,93 @@ impl Qso {
             sdes_sent: 0,
             send_buf: Vec::new(),
             ever_connected: false,
-        })
+            info: String::new(),
+            peer_label: remote_ip.to_string(),
+            ctrl_rx: 0,
+            audio_rx: 0,
+            voice_rx: 0,
+            icmp_unreachable: false,
+        }
+    }
+
+    fn set_peer_label(&mut self, label: &str) {
+        self.peer_label = label.to_string();
+    }
+
+    pub fn ctrl_rx(&self) -> u32 {
+        self.ctrl_rx
+    }
+
+    pub fn audio_rx(&self) -> u32 {
+        self.audio_rx
+    }
+
+    pub fn datagrams_rx(&self) -> u32 {
+        self.ctrl_rx.saturating_add(self.audio_rx)
+    }
+
+    pub fn voice_rx(&self) -> u32 {
+        self.voice_rx
     }
 
     /// Send the opening SDES and move the leg to CONNECTING, remembering the
     /// callsign for the periodic keep-alive SDES.
-    pub fn begin_connect(&mut self, callsign: &str) {
+    pub fn begin_connect(&mut self, callsign: &str, info: &str) {
         self.callsign = callsign.trim().to_ascii_uppercase();
+        self.info = if info.trim().is_empty() {
+            "SLOCTOP".into()
+        } else {
+            info.trim().to_string()
+        };
         self.session.begin_connect();
         self.send_sdes();
     }
 
+    /// Block until the remote answers (SDES, info/chat, or a voice packet) or
+    /// `budget` elapses. Sends SDES every [`SDES_CONNECT_INTERVAL`] so a NAT
+    /// mapping stays warm.
+    pub fn wait_connected(&mut self, budget: Duration) -> Result<(), String> {
+        let start = Instant::now();
+        loop {
+            let (voice, note) = self.poll();
+            if self.ever_connected || !voice.is_empty() {
+                return Ok(());
+            }
+            match note {
+                Some(Note::Connected) => return Ok(()),
+                Some(Note::GiveUp) | Some(Note::RemoteBye) => return Err(self.give_up_message()),
+                _ => {}
+            }
+            if start.elapsed() >= budget {
+                self.session.connect_retry_exhausted();
+                return Err(self.give_up_message());
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+    }
+
+    fn give_up_message(&self) -> String {
+        if self.icmp_unreachable {
+            format!(
+                "UDP 5198/5199 unreachable at {}. That station is in the TCP directory but its voice ports are closed.",
+                self.peer_label
+            )
+        } else {
+            format!(
+                "No UDP reply from {}. The station list uses TCP 5200, which is why you can see nodes — voice needs UDP 5198 and 5199 inbound. Allow SLOCTOP in Windows Firewall (UDP 5198-5199) and, if you are behind a router, forward those ports to this PC.",
+                self.peer_label
+            )
+        }
+    }
+
     fn send_sdes(&mut self) {
         let pkt = make_sdes(&self.callsign, "");
-        let _ = self.ctrl.send_to(&pkt, self.remote_ctrl);
+        if let Err(e) = self.ctrl.send_to(&pkt, self.remote_ctrl) {
+            tempo_core::applog::warn(
+                "dv",
+                &format!("EchoLink SDES send to {}: {e}", self.remote_ctrl),
+            );
+        }
         self.last_sdes = Instant::now();
         self.sdes_sent += 1;
     }
@@ -287,49 +448,140 @@ impl Qso {
         let _ = self.ctrl.send_to(&pkt, self.remote_ctrl);
     }
 
+    fn send_info(&mut self) {
+        let pkt = make_info(&self.info);
+        let _ = self.audio.send_to(&pkt, self.remote_audio);
+    }
+
+    fn learn_ctrl(&mut self, from: SocketAddr) {
+        self.remote_ctrl = from;
+        if self.remote_audio.ip() != from.ip() {
+            self.remote_audio = SocketAddr::new(from.ip(), from.port().saturating_sub(1).max(1));
+        }
+    }
+
+    fn learn_audio(&mut self, from: SocketAddr) {
+        self.remote_audio = from;
+        if self.remote_ctrl.ip() != from.ip() {
+            self.remote_ctrl = SocketAddr::new(from.ip(), from.port().saturating_add(1));
+        }
+    }
+
+    fn mark_connected(&mut self) -> Option<Note> {
+        let st = self.session.on_ctrl(CtrlPacket::Sdes);
+        if st == QsoState::Connected && !self.ever_connected {
+            self.ever_connected = true;
+            self.send_info();
+            Some(Note::Connected)
+        } else {
+            None
+        }
+    }
+
+    fn drain_udp(&mut self, audio: bool) -> Vec<(Vec<u8>, SocketAddr)> {
+        let mut out = Vec::new();
+        let mut buf = [0u8; 4096];
+        loop {
+            let recvd = if audio {
+                self.audio.recv_from(&mut buf)
+            } else {
+                self.ctrl.recv_from(&mut buf)
+            };
+            match recvd {
+                Ok((n, from)) => out.push((buf[..n].to_vec(), from)),
+                Err(e)
+                    if e.kind() == std::io::ErrorKind::WouldBlock
+                        || e.kind() == std::io::ErrorKind::TimedOut =>
+                {
+                    break;
+                }
+                Err(e)
+                    if e.kind() == std::io::ErrorKind::ConnectionReset
+                        || e.kind() == std::io::ErrorKind::ConnectionRefused =>
+                {
+                    // Windows surfaces ICMP Port Unreachable this way. Keep
+                    // draining; one error is queued per ICMP.
+                    self.icmp_unreachable = true;
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(_) => break,
+            }
+        }
+        out
+    }
+
     /// Drive the leg one tick (see the struct docs). Re-arms the periodic SDES
     /// keep-alive from the callsign captured at [`begin_connect`](Self::begin_connect).
     ///
-    /// Returns `(inbound_voice, note)` where `inbound_voice` are the outbound
-    /// voice payloads received this tick (each `VOICE_PAYLOAD_BYTES`) for the
-    /// codec session, and `note` is a status transition to surface, if any.
+    /// Returns `(inbound_voice, note)` where `inbound_voice` are GSM payloads
+    /// received this tick (multiples of 33 bytes) for the codec session, and
+    /// `note` is a status transition to surface, if any.
     pub fn poll(&mut self) -> (Vec<Vec<u8>>, Option<Note>) {
         let mut voice = Vec::new();
         let mut note = None;
 
-        // Drain the control socket (SDES / BYE from the remote).
-        let mut cbuf = [0u8; 2048];
-        while let Ok((n, _)) = self.ctrl.recv_from(&mut cbuf) {
-            let d = &cbuf[..n];
-            if is_bye(d) {
+        for (d, from) in self.drain_udp(false) {
+            self.ctrl_rx += 1;
+            self.learn_ctrl(from);
+            if is_bye(&d) {
                 self.session.on_ctrl(CtrlPacket::Bye);
                 self.send_bye();
                 note = Some(Note::RemoteBye);
-                break; // leg winding down; stop draining
-            } else if parse_sdes_name(d).is_some() {
-                let st = self.session.on_ctrl(CtrlPacket::Sdes);
-                if st == QsoState::Connected && !self.ever_connected {
-                    self.ever_connected = true;
-                    note = Some(Note::Connected);
+                break;
+            } else if is_sdes(&d) {
+                if let Some(n) = self.mark_connected() {
+                    note = Some(n);
                 }
+            } else {
+                tempo_core::applog::info(
+                    "dv",
+                    &format!(
+                        "EchoLink unknown ctrl {} B from {from}: {:02X?}",
+                        d.len(),
+                        &d[..d.len().min(16)]
+                    ),
+                );
             }
         }
 
-        // Drain the audio socket (voice packets + NDATA info/chat).
-        let mut abuf = [0u8; 4096];
-        while let Ok((n, _)) = self.audio.recv_from(&mut abuf) {
-            match parse_data_packet(&abuf[..n]) {
-                DataPacket::Voice { payload, .. } if payload.len() >= VOICE_PAYLOAD_BYTES => {
-                    voice.push(payload);
+        for (d, from) in self.drain_udp(true) {
+            self.audio_rx += 1;
+            self.learn_audio(from);
+            match parse_data_packet(&d) {
+                DataPacket::Voice { payload, .. } => {
+                    let n = (payload.len() / 33) * 33;
+                    if n >= 33 {
+                        self.voice_rx += 1;
+                        voice.push(payload[..n].to_vec());
+                        if let Some(n) = self.mark_connected() {
+                            note = Some(n);
+                        }
+                    }
                 }
-                DataPacket::Info(s) => note = Some(Note::Info(s)),
-                DataPacket::Chat(s) => note = Some(Note::Chat(s)),
+                DataPacket::Info(s) => {
+                    if let Some(n) = self.mark_connected() {
+                        note = Some(n);
+                    } else {
+                        note = Some(Note::Info(s));
+                    }
+                }
+                DataPacket::Chat(s) => {
+                    if let Some(n) = self.mark_connected() {
+                        note = Some(n);
+                    } else {
+                        note = Some(Note::Chat(s));
+                    }
+                }
                 _ => {}
             }
         }
 
-        // Keep-alive / connect-retry cadence.
-        if self.last_sdes.elapsed() >= SDES_INTERVAL {
+        let interval = if self.session.state() == QsoState::Connecting {
+            SDES_CONNECT_INTERVAL
+        } else {
+            SDES_INTERVAL
+        };
+        if self.last_sdes.elapsed() >= interval {
             match self.session.state() {
                 QsoState::Connected | QsoState::Connecting => {
                     self.send_sdes();
@@ -371,9 +623,17 @@ impl Qso {
         )
     }
 
+    /// True once the remote's SDES (or first voice/info) round-tripped.
+    pub fn is_linked(&self) -> bool {
+        self.ever_connected && self.session.state() == QsoState::Connected
+    }
+
     /// Request a clean BYE and drop the leg.
     pub fn disconnect(&mut self) {
-        self.send_bye();
+        if self.session.state() != QsoState::Disconnected {
+            self.send_bye();
+            self.session.connect_retry_exhausted();
+        }
     }
 }
 
@@ -396,5 +656,53 @@ mod tests {
         assert_eq!(s.as_bytes()[2], b':');
         assert!(s[..2].bytes().all(|b| b.is_ascii_digit()));
         assert!(s[3..].bytes().all(|b| b.is_ascii_digit()));
+    }
+
+    fn open_loopback() -> Qso {
+        let audio = UdpSocket::bind("127.0.0.1:0").expect("audio");
+        let ctrl = UdpSocket::bind("127.0.0.1:0").expect("ctrl");
+        Qso::from_sockets(audio, ctrl, Ipv4Addr::LOCALHOST, DEFAULT_PORT_BASE)
+    }
+
+    #[test]
+    fn inbound_sdes_marks_connected() {
+        let mut qso = open_loopback();
+        qso.begin_connect("W9FST", "test");
+        let dest = qso.ctrl.local_addr().unwrap();
+        let sock = UdpSocket::bind("127.0.0.1:0").unwrap();
+        sock.send_to(&make_sdes("*ECHOTEST*", ""), dest).unwrap();
+        std::thread::sleep(Duration::from_millis(30));
+        let (_v, note) = qso.poll();
+        assert_eq!(note, Some(Note::Connected));
+        assert!(qso.is_linked());
+        assert!(qso.ctrl_rx() >= 1);
+    }
+
+    #[test]
+    fn wait_connected_times_out_without_peer() {
+        let mut qso = open_loopback();
+        qso.begin_connect("W9FST", "test");
+        let err = qso.wait_connected(Duration::from_millis(150)).unwrap_err();
+        assert!(
+            err.contains("UDP") || err.contains("5198"),
+            "honest UDP failure, got {err}"
+        );
+        assert!(!qso.is_linked());
+    }
+
+    #[test]
+    fn short_gsm_payload_counts_as_voice_and_connect() {
+        let mut qso = open_loopback();
+        qso.begin_connect("W9FST", "test");
+        let dest = qso.audio.local_addr().unwrap();
+        let pkt = make_voice_packet(&[0xAB; 33], 1);
+        let sock = UdpSocket::bind("127.0.0.1:0").unwrap();
+        sock.send_to(&pkt, dest).unwrap();
+        std::thread::sleep(Duration::from_millis(30));
+        let (voice, note) = qso.poll();
+        assert_eq!(voice.len(), 1);
+        assert_eq!(voice[0].len(), 33);
+        assert_eq!(note, Some(Note::Connected));
+        assert_eq!(qso.voice_rx(), 1);
     }
 }

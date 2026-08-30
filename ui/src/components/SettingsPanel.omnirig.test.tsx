@@ -242,7 +242,7 @@ describe('the pre-save checks leave OmniRig alone', () => {
       serialPort: '',
       rigConn: 'omnirig',
       pttMethod: 'cat', // the normal OmniRig setup: CAT keying through OmniRig
-      rigModel: 0, // …and no Nexus rig model, because OmniRig has the rig type
+      rigModel: 0, // …and no SLOCTOP rig model, because OmniRig has the rig type
     }
     expect(checkRigForm(omni, [], [0, 1, 2, 3, 4])).toEqual([])
     expect(blocks(checkRigForm(omni, [], [0, 1, 2, 3, 4]))).toBe(false)

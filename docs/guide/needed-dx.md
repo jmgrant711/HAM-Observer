@@ -61,10 +61,10 @@ it's telling you the truth about a marginal path.
 
 ### Work a spot in one click
 
-1. Click any row. Nexus **QSYs band + mode + exact frequency atomically**, opens
+1. Click any row. SLOCTOP **QSYs band + mode + exact frequency atomically**, opens
    the matching cockpit, and — for CW/Phone rows — prefills the callsign in the
    log strip.
-2. If the DX is running split, Nexus reads it: it **parses pileup split offsets
+2. If the DX is running split, SLOCTOP reads it: it **parses pileup split offsets
    from cluster comments** (`UP 2`, `DN 1.5`, `QSX 7.205`) and pre-sets rig split
    so your transmit lands where the DX is listening.
 

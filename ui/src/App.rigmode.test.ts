@@ -1,6 +1,6 @@
 // Which views may command the rig's MODE, and which spot-click may change it.
 //
-// Two reports, one fault: Nexus deciding the rig's mode from what you CLICKED rather than how
+// Two reports, one fault: SLOCTOP deciding the rig's mode from what you CLICKED rather than how
 // you are OPERATING.
 //
 //   #80 (FT-991A) — opening POTA/SOTA flipped the rig from USB to D-U. POTA/SOTA declares

@@ -618,7 +618,7 @@ mod tests {
     /// and are free to move between releases — and did: `log10f(3.3e-05)` differs by ONE MANTISSA
     /// BIT between glibc 2.39 and 2.43. With 512 bins hashed by bit pattern, one bin landing on
     /// such an input changes the digest, which is exactly what a bit-pattern hash is designed to
-    /// notice. Reported on (K)ubuntu 26.04 (#18) with nothing in Nexus changed between the pass and
+    /// notice. Reported on (K)ubuntu 26.04 (#18) with nothing in SLOCTOP changed between the pass and
     /// the fail, and it would have gone red in our own CI the day the runners rolled forward.
     ///
     /// So the row is compared against a REFERENCE ROW within [`ROW_TOLERANCE`] instead. That keeps

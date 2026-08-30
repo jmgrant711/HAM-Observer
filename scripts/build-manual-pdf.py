@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build-manual-pdf.py — the Nexus manual as one printable PDF.
+"""build-manual-pdf.py — the SLOCTOP manual as one printable PDF.
 
 Concatenates the quick start and every guide page, in the order docs/guide/index.md
 lists them, and prints it through Chrome DevTools Protocol.
@@ -157,7 +157,7 @@ FOOTER = """
         padding: 0 17mm; display: flex; justify-content: space-between; }
   b { color: #3d5a72; font-weight: 500; }
 </style>
-<div><span>Nexus __VER__ — Quick start &amp; reference manual</span>
+<div><span>SLOCTOP __VER__ — Quick start &amp; reference manual</span>
      <span><b class="pageNumber"></b> / <span class="totalPages"></span></span></div>
 """
 
@@ -322,7 +322,7 @@ def render_pdf(browser: str, src: pathlib.Path, out: pathlib.Path, footer: str) 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", type=pathlib.Path, default=REPO / "docs/Nexus-Manual.pdf")
+    ap.add_argument("--out", type=pathlib.Path, default=REPO / "docs/SLOCTOP-Manual.pdf")
     ap.add_argument("--version", default="1.0.0")
     args = ap.parse_args()
 
@@ -355,7 +355,7 @@ def main() -> int:
 
     cover = f"""<div class="cover">
       <div class="kicker">Amateur radio operations center</div>
-      <h1>Nexus</h1>
+      <h1>SLOCTOP</h1>
       <div class="rule"></div>
       <div class="sub">Quick start &amp; reference manual</div>
       <div class="lede">Every section of the app, screen by screen — what each control does, the
@@ -388,7 +388,7 @@ def main() -> int:
         body.append(f'<div class="chapter">{h}</div>')
         print(f"  {i:02d}  {p.relative_to(REPO)}")
 
-    doc = (f"<!doctype html><meta charset=utf-8><title>Nexus {args.version} Manual</title>"
+    doc = (f"<!doctype html><meta charset=utf-8><title>SLOCTOP {args.version} Manual</title>"
            f"<style>{CSS}</style>" + "\n".join(body))
 
     with tempfile.TemporaryDirectory() as td:

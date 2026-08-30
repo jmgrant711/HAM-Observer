@@ -205,7 +205,7 @@ const theView = (): SatView => ({
 
 beforeEach(() => {
   localStorage.clear()
-  localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44', 'AO-91']))
+  localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44', 'AO-91']))
   api.getSatellites.mockReset()
   api.getSatellites.mockImplementation(() => Promise.resolve(theView()))
   api.getSatSchedule.mockReset()

@@ -127,7 +127,7 @@ The split lookup uses a wider 1800-second (30-minute) window so a slightly aged 
 
 ---
 
-## Need Coloring Across Nexus
+## Need Coloring Across SLOCTOP
 
 The board's gated alert set propagates to three other surfaces from a shared `needByCall` map:
 

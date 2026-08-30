@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react'
  */
 export type Motion = 'system' | 'reduce'
 
-const STORAGE_KEY = 'nexus-motion'
+const STORAGE_KEY = 'sloctop-motion'
 
 function readInitial(): Motion {
   return localStorage.getItem(STORAGE_KEY) === 'reduce' ? 'reduce' : 'system'

@@ -8,7 +8,7 @@ import { t } from '../i18n'
 import { surfaceGet, surfaceSet } from '../features/windowScope'
 
 /** PER-SURFACE: which tab this window is parked on is "where I am", not "what I like". */
-const TAB_KEY = 'nexus.awardsTab'
+const TAB_KEY = 'sloctop.awardsTab'
 type Tab = 'journey' | 'official'
 
 /**

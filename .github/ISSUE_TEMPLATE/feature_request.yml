@@ -1,12 +1,12 @@
 name: Feature request
-description: Suggest an improvement or new capability for Nexus
+description: Suggest an improvement or new capability for SLOCTOP
 title: "[feat] "
 labels: ["enhancement", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea. Nexus aims to put the whole station in one modern app
+        Thanks for the idea. SLOCTOP aims to put the whole station in one modern app
         without hiding the radio from you.
 
         The most actionable requests describe the operating situation first. What
@@ -47,7 +47,7 @@ body:
     attributes:
       label: Which kind of operating does this serve?
       description: >-
-        Nexus serves three groups that want different things, and a feature tuned
+        SLOCTOP serves three groups that want different things, and a feature tuned
         for one can read as clutter to the others. Saying which helps balance it.
       multiple: true
       options:

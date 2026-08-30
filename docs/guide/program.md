@@ -3,7 +3,7 @@
 Program is the radio-programming workbench: it turns the repeaters around a
 location into a channel list, and gets that list out to a radio. The channel
 list is the artifact — the repeater results are a source feed that fills it, and
-nothing is fetched until you press **Fetch repeaters**. Nexus never drives a
+nothing is fetched until you press **Fetch repeaters**. SLOCTOP never drives a
 programming cable; **CHIRP** does that, free, for about a thousand models, and
 this section builds the CSV CHIRP imports. It is deliberately not a repeater
 directory: no map, no polling, no browsing for its own sake.
@@ -59,10 +59,10 @@ directory pulled whole (~22,000 rows worldwide) and cached. Add your own
 RepeaterBook token (`rbuapp_…`, from your RepeaterBook account's **API Apps**
 page) under **RepeaterBook** in Settings and US searches pull RepeaterBook state
 exports under your own account instead. RepeaterBook's API has no radius query,
-so Nexus pulls the origin's state plus whatever states sit under eight compass
+so SLOCTOP pulls the origin's state plus whatever states sit under eight compass
 points at your radius and filters by distance locally — a search on a state line
 gets the neighbouring state too, rather than half a circle of results. Shared
-RepeaterBook access for every Nexus user is pending RepeaterBook's approval:
+RepeaterBook access for every SLOCTOP user is pending RepeaterBook's approval:
 until it is granted that path answers 503 and the search falls through to
 hearham, which is why an install with no token is a hearham install. The
 attribution line under the results names whichever source answered, and the
@@ -122,13 +122,13 @@ list is empty:
 
 - **Export for CHIRP…** writes a CHIRP generic CSV to your Downloads as
   `nexus-chirp-YYYY-MM-DD.csv` and tells you the full path it wrote. The first
-  time, a **Flash with CHIRP** dialog explains the three steps first ("Nexus
+  time, a **Flash with CHIRP** dialog explains the three steps first ("SLOCTOP
   builds the list; CHIRP drives the cable. One list, every radio you own") and
   offers a "Don't show this again — just save the file" tick.
 - **Export CSV** writes `nexus-channels-YYYY-MM-DD.csv`: a plain sheet with RX
   *and* TX frequency both spelled out, for spreadsheets, Anytone CPS and RT
   Systems. It is not the CHIRP format.
-- **Save to Memory Bank** puts the channels into Nexus's own Memories with the
+- **Save to Memory Bank** puts the channels into SLOCTOP's own Memories with the
   machine's shift, offset and tone, deduped on frequency + mode + tone so
   re-saving the same list never piles up duplicates. A recall from a cockpit MEM
   strip then retunes the rig as a repeater, not just to a frequency.
@@ -159,7 +159,7 @@ list is empty:
 
 1. Press ☆ on the result row of the machine you actually want on the radio in
    front of you. Starring skips the channel list and the export entirely.
-2. Nexus saves it to Memories as a proper FM channel — shift, offset and access
+2. SLOCTOP saves it to Memories as a proper FM channel — shift, offset and access
    tone — named the way it is said out loud (`W9ABC 94`), and puts it on the MEM
    strip in the Phone, CW and Operate cockpits. Starring a machine Memories
    already holds stars *that* row rather than adding a second one.
@@ -178,15 +178,15 @@ list is empty:
    band. It is one step, not a QSY followed by fixing the tone, and naming FM
    explicitly is what makes it correct when you arrive from a data section,
    since a repeater is inaudible in a data mode.
-3. Read what Nexus confirms — "Tuned 146.9400 FM — −0.60 MHz · tone 103.5" — or
+3. Read what SLOCTOP confirms — "Tuned 146.9400 FM — −0.60 MHz · tone 103.5" — or
    the refusal in plain words when the rig cannot get there: "This radio doesn't
    cover 146.9400 MHz, so it can't work that repeater."
 4. **Tuning is all it does — nothing here arms transmit**, and you stay in
    Program with the rig sitting on the repeater.
 
-### Keep the list inside Nexus
+### Keep the list inside SLOCTOP
 
-Use this when the channels are for operating from Nexus rather than for a
+Use this when the channels are for operating from SLOCTOP rather than for a
 handheld; ☆ on a result row is the one-machine version.
 
 1. Build the channel list, then press **Save to Memory Bank**.
@@ -242,7 +242,7 @@ handheld; ☆ on a result row is the one-machine version.
   RepeaterBook approves it.
 - **Program has no ⧉ pop-out** — it renders in the main window only. (Memories
   does detach, if you want a channel list on a second monitor.)
-- **Nexus does not talk to your radio's programming port.** No cable, no CPS, no
+- **SLOCTOP does not talk to your radio's programming port.** No cable, no CPS, no
   cloning. The one thing it moves directly is a CAT rig's VFO, from the per-row
   **Tune** button.
 

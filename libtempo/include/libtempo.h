@@ -427,7 +427,7 @@ int fst4_decode_frame(const int16_t *iwave /*[ntrperiod*12000]*/,
  * point is to hear who is propagating where.
  *
  * ⭐ THIS DECODER WAS A PROGRAM. WSJT-X has no library-shaped WSPR decoder; it
- * runs the `wsprd` EXECUTABLE as a subprocess. Nexus converted main() into
+ * runs the `wsprd` EXECUTABLE as a subprocess. SLOCTOP converted main() into
  * wspr_decode_core() — see the MODIFIED FOR NEXUS blocks in wsprd.c for every
  * piece of the program shell that was removed.
  *

@@ -1,6 +1,6 @@
 ---
 name: release-docs
-description: Use as the FINAL step of every Nexus release, after the installers are uploaded and the update feeds are live — the documentation refresh. Runs the mechanised doc checks, ranks what a human still has to look at, and names the surfaces (SourceForge wiki, GitHub wiki, the site's manual copy) that nothing in the repo can reach.
+description: Use as the FINAL step of every SLOCTOP release, after the installers are uploaded and the update feeds are live — the documentation refresh. Runs the mechanised doc checks, ranks what a human still has to look at, and names the surfaces (SourceForge wiki, GitHub wiki, the site's manual copy) that nothing in the repo can reach.
 ---
 
 # Closing a release: the documentation pass

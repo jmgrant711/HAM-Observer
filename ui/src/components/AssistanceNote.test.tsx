@@ -57,7 +57,7 @@ describe('AssistanceNote', () => {
 
   it('does not claim ARRL bans a single-signal CW decoder', () => {
     // The rulesets genuinely differ here. ARRL's glossary names automated MULTI-channel
-    // decoders and defines them as software showing several decoded signals at once; Nexus
+    // decoders and defines them as software showing several decoded signals at once; SLOCTOP
     // decodes one. Flattening that into "ARRL bans CW decoders" would be a false claim.
     const { container } = render(<AssistanceNote unassisted={false} />)
     const why = container.querySelector('.assist-note-why')?.textContent ?? ''

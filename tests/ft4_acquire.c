@@ -1,5 +1,5 @@
 /*
- * Nexus: native FT4 full-frame acquisition + decode-parity test.
+ * SLOCTOP: native FT4 full-frame acquisition + decode-parity test.
  *
  * Pipeline (self-contained):
  *   for each of 3 known FT4 messages:

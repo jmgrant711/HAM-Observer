@@ -21,7 +21,7 @@ own explanation, so you can read the others before you switch:
 
 - **CAT** — the rig generates the Morse (Hamlib `send_morse`), with speed pushed
   over CAT. Zero extra hardware; needs a rig that supports CW keying over CAT.
-- **Serial** — Nexus toggles DTR or RTS into the rig's KEY jack and the rig
+- **Serial** — SLOCTOP toggles DTR or RTS into the rig's KEY jack and the rig
   shapes the signal (rig in CW). This is the N1MM/fldigi method for a rig with no
   CAT keying command. Set the keyline port and line in
   [Settings ▸ CW](settings-reference.md#cw).
@@ -29,10 +29,10 @@ own explanation, so you can read the others before you switch:
   no-ambiguity option: real hardware timing, nothing to route. Set its serial
   port under **WinKeyer port** in
   [Settings ▸ CW](settings-reference.md#cw).
-- **Soundcard** — Nexus synthesizes PARIS-timed, click-free Morse (5 ms
+- **Soundcard** — SLOCTOP synthesizes PARIS-timed, click-free Morse (5 ms
   raised-cosine envelopes) through the TX audio path, for rigs without a CW keyer
   command. This is the workaround, not the clean path: it works **only** if
-  Nexus's audio output is routed to the rig (as for FT8) *and* PTT works, and you
+  SLOCTOP's audio output is routed to the rig (as for FT8) *and* PTT works, and you
   must keep drive below ALC — otherwise it looks like it's sending and nothing
   reaches the air. The rig goes to USB/LSB for this path.
 
@@ -75,7 +75,7 @@ operator works from, and it is the one the layout grows: everything beside it �
 the Sent echo, Rig controls, Band Activity, the Copilot — is exactly as tall as
 what it holds, and the transcript takes the rest. There is a floor under it, so a
 column full of control strips can no longer starve it toward nothing. At the
-window Nexus opens at that comes to four lines of copy with one short drag left
+window SLOCTOP opens at that comes to four lines of copy with one short drag left
 to scroll; on a wide window the aux panes get a column of their own and the
 transcript keeps the whole gain. The leading column scrolls when it stands taller
 than the space it has, so a control never renders past the edge. **Stop TX**,
@@ -129,7 +129,7 @@ cut down to `5NN`** automatically. Set your operator name (for `{NAME}`) in
 
 ### Land here from the Needed board
 
-Click a CW row on the [Needed board](needed-dx.md) and Nexus QSYs to the spot and
+Click a CW row on the [Needed board](needed-dx.md) and SLOCTOP QSYs to the spot and
 opens this cockpit with the **callsign already typed** in the Log pane, ready
 for your first over. The Log pane pre-fills **CW / 599**.
 

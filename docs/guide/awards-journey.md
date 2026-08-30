@@ -23,7 +23,7 @@ required to *see* where you stand:
   confirmations still needed to get in, then "N to #1" once you're in,
 - **WAS** (Worked All States), with the 5BWAS count beside it,
 - **WAZ** (Worked All Zones),
-- **VUCC**, with satellite grids kept on their own **Sat VUCC** card — Nexus
+- **VUCC**, with satellite grids kept on their own **Sat VUCC** card — SLOCTOP
   doesn't tag a satellite contact as one, so that card only moves for records
   you tagged yourself ([Satellites](satellites.md) explains why),
 - **IOTA** (Islands On The Air).
@@ -89,7 +89,7 @@ message, an email, or a post.
   computation shows worked/confirmed from what you have; pull confirmations with
   the [LoTW / eQSL sync](logbook-qsl.md#upload-to-lotw) to fill in the
   award-confirmed column.
-- **eQSL and HRDLog.net don't earn ARRL award credit** — Nexus won't pretend they
+- **eQSL and HRDLog.net don't earn ARRL award credit** — SLOCTOP won't pretend they
   do.
 
 ## Related guides

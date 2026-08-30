@@ -178,7 +178,7 @@ const PAGES = [
 
 ---
 
-*Nexus is GPL-3.0-only. Built by KD9TAW.*
+*SLOCTOP is GPL-3.0-only. Built by KD9TAW.*
 `,
   },
   {
@@ -209,7 +209,7 @@ on GitHub covers CAT failures, drivers, port conflicts, and audio.
 
 ---
 
-*Nexus is GPL-3.0-only. Not affiliated with ARRL, the WSJT project, or any
+*SLOCTOP is GPL-3.0-only. Not affiliated with ARRL, the WSJT project, or any
 rig manufacturer. Built by KD9TAW.*
 `,
   },

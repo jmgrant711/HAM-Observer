@@ -1,5 +1,5 @@
 // Retained waterfall history — the data model behind the scroll (ported concept from
-// AetherSDR's WaterfallHistoryBuffer, GPLv3; reimplemented for Nexus's normalized rows).
+// AetherSDR's WaterfallHistoryBuffer, GPLv3; reimplemented for SLOCTOP's normalized rows).
 //
 // The old scroll was pixel-based: getImageData/putImageData shifting the canvas each row,
 // which (a) forces the canvas CPU-backed (willReadFrequently) because a GPU readback per
@@ -130,7 +130,7 @@ export class WaterfallHistory {
    * counts from the newest visible row whichever end of the viewport that is. Columns
    * outside a row's stored span render the palette floor (lut[0..2]).
    *
-   * `newestAtTop` is the operator's scroll-direction toggle (`nexus.waterfall.flow`):
+   * `newestAtTop` is the operator's scroll-direction toggle (`sloctop.waterfall.flow`):
    * DEFAULT FALSE = newest row at the BOTTOM, history travelling up the screen, which is
    * what every build before it did and what an upgrade must keep. True mirrors it — newest
    * at the top, history travelling down.

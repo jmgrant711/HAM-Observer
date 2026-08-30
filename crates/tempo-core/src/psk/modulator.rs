@@ -1,5 +1,5 @@
 //! BPSK31 modulator — the transmit half of the PSK31 pair, written from
-//! scratch for Nexus (no ported code; `demod.rs` is the receive half).
+//! scratch for SLOCTOP (no ported code; `demod.rs` is the receive half).
 //!
 //! The waveform is the G3PLX shape: a carrier at the tuned audio offset whose
 //! polarity holds through a `1` bit and reverses through a `0`, with every

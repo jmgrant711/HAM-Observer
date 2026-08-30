@@ -98,7 +98,7 @@ describe('OperateRoster works a station where they were heard', () => {
 describe('OperateRoster hide-blocked (blocklist display half)', () => {
   it('the checkbox drops blocked rows; the working station always stays', () => {
     localStorage.setItem(
-      'nexus.roster.filters',
+      'sloctop.roster.filters',
       JSON.stringify({ neededOnly: false, hideWorked: false, hideBlocked: true }),
     )
     render(

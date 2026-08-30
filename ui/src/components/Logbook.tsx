@@ -884,7 +884,7 @@ export function Logbook({
                 // Count what the file actually holds — with a date range the log length lies.
                 const n = (text.match(/<eor>/gi) ?? []).length
                 const stamp = new Date().toISOString().slice(0, 10)
-                const path = await saveTextToDownloads(`nexus-log-${stamp}.adi`, text)
+                const path = await saveTextToDownloads(`sloctop-log-${stamp}.adi`, text)
                 pushToast(t('logbook.export.done', { count: n, path }), 'success')
               }, t('logbook.export.failed'))
             }
@@ -912,12 +912,12 @@ export function Logbook({
                   for (const op of operators) {
                     const text = await exportLogForOperator(op)
                     const safe = op.replace(/[^A-Za-z0-9]+/g, '-')
-                    saved.push(await saveTextToDownloads(`nexus-log-${stamp}-${safe}.adi`, text))
+                    saved.push(await saveTextToDownloads(`sloctop-log-${stamp}-${safe}.adi`, text))
                   }
                   // The combined file as well, always: it is the only one that carries contacts
                   // logged with no operator set, and it is what the station itself uploads.
                   const all = await exportGeneralLog('adif')
-                  saved.push(await saveTextToDownloads(`nexus-log-${stamp}.adi`, all))
+                  saved.push(await saveTextToDownloads(`sloctop-log-${stamp}.adi`, all))
                   pushToast(t('logbook.export.perOperator.done', { count: saved.length }), 'success')
                 }, t('logbook.export.failed'))
               }
@@ -936,7 +936,7 @@ export function Logbook({
                 // Rows minus the header — with a date range the log length lies.
                 const n = Math.max(0, text.trim().split('\n').length - 1)
                 const stamp = new Date().toISOString().slice(0, 10)
-                const path = await saveTextToDownloads(`nexus-log-${stamp}.csv`, text)
+                const path = await saveTextToDownloads(`sloctop-log-${stamp}.csv`, text)
                 pushToast(t('logbook.export.done', { count: n, path }), 'success')
               }, t('logbook.export.failed'))
             }

@@ -60,7 +60,7 @@ describe('persist + migrate', () => {
 
   it('migrates the roster Hide-worked checkbox onto both flags', () => {
     localStorage.setItem(
-      'nexus.roster.filters',
+      'sloctop.roster.filters',
       JSON.stringify({ neededOnly: false, hideWorked: true, hideBlocked: false }),
     )
     expect(loadHideB4Band()).toBe(true)
@@ -69,7 +69,7 @@ describe('persist + migrate', () => {
 
   it('an explicit off wins over the roster Hide-worked fallback', () => {
     localStorage.setItem(
-      'nexus.roster.filters',
+      'sloctop.roster.filters',
       JSON.stringify({ neededOnly: false, hideWorked: true, hideBlocked: false }),
     )
     saveHideB4Band(false)

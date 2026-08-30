@@ -36,16 +36,16 @@ shows only the demo, update to the current release.
 
 **Test CAT** (Settings → Radio ▸ Rig & CAT) saves settings, restarts rigctld, waits 1300 ms, then reads the dial frequency. A failure means one of:
 
-1. **Wrong rig model** — confirm the Hamlib model number. The in-app list covers approximately 50 curated radios cross-referenced to Hamlib 4.7.1. For a rig that is not in the list, run an external `rigctld` for it and connect Nexus as **NET rigctl** (model 2).
-2. **Wrong COM port** — pick the correct serial port and hit **Refresh** to re-scan. Verify nothing else holds the port (WSJT-X, another logger, a leftover Nexus instance, a `rigctld.exe` from a previous session).
+1. **Wrong rig model** — confirm the Hamlib model number. The in-app list covers approximately 50 curated radios cross-referenced to Hamlib 4.7.1. For a rig that is not in the list, run an external `rigctld` for it and connect SLOCTOP as **NET rigctl** (model 2).
+2. **Wrong COM port** — pick the correct serial port and hit **Refresh** to re-scan. Verify nothing else holds the port (WSJT-X, another logger, a leftover SLOCTOP instance, a `rigctld.exe` from a previous session).
 3. **Wrong baud rate** — match the rig's CAT baud setting exactly. Common values: 9600, 19200, 38400, 57600. Default is 38400.
-4. **rigctld TCP port conflict** — Nexus binds rigctld on port `4532` by default. If another rigctld or the CAT broker is already on that port, change **rigctld Port** in Settings.
-5. **Bundled vs. system rigctld** — the Windows installer ships `rigctld.exe` under `resources/hamlib/` and prefers that over any PATH copy. Linux uses the system Hamlib (`sudo apt install libhamlib-utils` once, if the `.deb` didn't pull it in). macOS uses Homebrew's: `brew install hamlib` once, then restart Nexus — it searches the Homebrew/MacPorts prefixes itself, so no PATH setup is needed.
+4. **rigctld TCP port conflict** — SLOCTOP binds rigctld on port `4532` by default. If another rigctld or the CAT broker is already on that port, change **rigctld Port** in Settings.
+5. **Bundled vs. system rigctld** — the Windows installer ships `rigctld.exe` under `resources/hamlib/` and prefers that over any PATH copy. Linux uses the system Hamlib (`sudo apt install libhamlib-utils` once, if the `.deb` didn't pull it in). macOS uses Homebrew's: `brew install hamlib` once, then restart SLOCTOP — it searches the Homebrew/MacPorts prefixes itself, so no PATH setup is needed.
 6. **Slow machine / heavy COM load** — the Test CAT probe has a hard 1300 ms timeout. On a very slow machine or a congested COM port the daemon may not finish initializing in time; try once more after a moment.
 
 ### Driver hint: USB bridge chip detected but rig won't open
 
-Nexus auto-detects CP210x (VID 0x10C4), FTDI (VID 0x0403), CH340 (VID 0x1A86), and Prolific (VID 0x067B) bridge chips and shows a platform-specific driver hint:
+SLOCTOP auto-detects CP210x (VID 0x10C4), FTDI (VID 0x0403), CH340 (VID 0x1A86), and Prolific (VID 0x067B) bridge chips and shows a platform-specific driver hint:
 
 - **Windows:** all four bridge chips require a driver download (the hint includes the URL). Without the driver the COM port never appears.
 - **Linux:** all four are in-kernel — no extra driver needed.
@@ -55,13 +55,13 @@ After installing the driver, hit **Refresh** in Settings to re-scan ports.
 
 ### Generic bridge cable — "select model manually"
 
-If your radio connects via a CH340/FTDI cable that only reports "USB Serial," Nexus identifies the bridge chip and driver need but cannot guess the Hamlib model. Select your rig from the dropdown; if it is not listed, use an external `rigctld` with NET rigctl (model 2).
+If your radio connects via a CH340/FTDI cable that only reports "USB Serial," SLOCTOP identifies the bridge chip and driver need but cannot guess the Hamlib model. Select your rig from the dropdown; if it is not listed, use an external `rigctld` with NET rigctl (model 2).
 
 Native-USB rigs (IC-705, IC-7300, etc.) that embed their model name in the USB product string are matched automatically.
 
 ### Port is "in use" / COM conflict with WSJT-X
 
-Nexus spawns rigctld internally and holds the COM port. To share the radio with WSJT-X or N1MM+:
+SLOCTOP spawns rigctld internally and holds the COM port. To share the radio with WSJT-X or N1MM+:
 
 1. Enable **CAT Broker** in Settings (default off, default port `4532`).
 2. Point WSJT-X at `localhost:4532` as a NET rigctl rig (Hamlib model 2). The broker handles `f/F`, `m/M`, `t/T`, `v/V`, `s`, `\dump_state`, `\chk_vfo`, `\get_powerstat`.
@@ -71,7 +71,7 @@ Nexus spawns rigctld internally and holds the COM port. To share the radio with 
 
 ## No decodes (FT8/FT4)
 
-If you hear the band by ear but Nexus decodes nothing, check in order:
+If you hear the band by ear but SLOCTOP decodes nothing, check in order:
 
 1. **Audio input device** — Settings → Radio ▸ Audio → **Input Device (RX)** must point at the sound card carrying your rig's receive audio. Hit **Refresh** after plugging in.
 2. **RX level** — watch the level meter in the top bar. Aim for the green zone. Too low = nothing to decode; red/clipping = distortion.
@@ -92,7 +92,7 @@ If you hear the band by ear but Nexus decodes nothing, check in order:
 
 ### TX won't arm / Enable TX has no effect
 
-- **tx_enabled latch** — Nexus (like WSJT-X) requires you to arm TX explicitly before any transmission. The Enable TX control is in the Operate cockpit top bar. Digital mode does not auto-arm on section entry; Phone and CW do.
+- **tx_enabled latch** — SLOCTOP (like WSJT-X) requires you to arm TX explicitly before any transmission. The Enable TX control is in the Operate cockpit top bar. Digital mode does not auto-arm on section entry; Phone and CW do.
 - **License class lockout** — if the dial is outside your declared license-class segment, the TX button shows a lock icon and the engine independently blocks keying. Check Settings → Station. Default is **Open** (no lockout); US Technician licensees are segment-restricted on 80/40/15 m.
 - **TX watchdog fired** — after 6 minutes of continuous unattended TX (default `tx_watchdog_min: 6`) the engine auto-halts. A watchdog chip appears in the top bar. Re-arm Enable TX to clear it.
 
@@ -108,7 +108,7 @@ Hit `Esc` in any cockpit — it drops PTT and halts the sequencer immediately. F
 
 Default split mode is **None** (raw audio offset, no TX frequency shifting). To constrain TX to the 1500–2000 Hz passband the way WSJT-X does:
 
-- **Fake-It** — Nexus shifts the single VFO by a 500 Hz step before PTT and restores it after. TX audio is constrained to `1500 + (tx − 1500) mod 500 Hz`.
+- **Fake-It** — SLOCTOP shifts the single VFO by a 500 Hz step before PTT and restores it after. TX audio is constrained to `1500 + (tx − 1500) mod 500 Hz`.
 - **Rig Split** — uses VFO B for TX. Requires the rig and Hamlib to support dual-VFO split.
 
 Both modes share a single drain point: the VFO is always restored when PTT is released, whether via `Esc`, HaltTx UDP, or tune auto-release — no path strands a shifted dial.
@@ -123,11 +123,11 @@ Both modes share a single drain point: the VFO is always restored when PTT is re
 
 ### Audio devices missing under Remote Desktop (DAX, virtual audio)
 
-If you run Nexus over an RDP session and expected audio devices don't appear in the
-input/output pickers (FlexRadio DAX is the classic case — FlDigi sees it, Nexus and
+If you run SLOCTOP over an RDP session and expected audio devices don't appear in the
+input/output pickers (FlexRadio DAX is the classic case — FlDigi sees it, SLOCTOP and
 WSJT-X don't), check the RDP client's audio setting. With **remote audio** set to "play
 on this computer," Windows redirects sound to the RDP device and stops enumerating the
-machine's own devices through the standard (WASAPI/MME) lists Nexus uses — FlDigi is
+machine's own devices through the standard (WASAPI/MME) lists SLOCTOP uses — FlDigi is
 unaffected only because it reads low-level WDM-KS devices directly. Fix: in the RDP
 client, set remote audio to **"play on remote computer"** (or disable redirection),
 reconnect, and the DAX/virtual devices reappear.
@@ -140,7 +140,7 @@ Decoding FT8/FT4 requires UTC clock accuracy within roughly ±1 s; larger offset
 
 - **Windows:** Settings → Time & Language → Date & time → **Sync now**, or run `w32tm /resync` from an elevated prompt.
 - **Off-grid / no internet:** use a GPS or local NTP time source.
-- Nexus measures the NTP clock offset and steers the TX/RX slot grid independently of the OS clock, but the probe only corrects for a measured offset — an OS clock that is not running NTP at all will drift beyond the correction range.
+- SLOCTOP measures the NTP clock offset and steers the TX/RX slot grid independently of the OS clock, but the probe only corrects for a measured offset — an OS clock that is not running NTP at all will drift beyond the correction range.
 
 ---
 
@@ -169,13 +169,13 @@ The Now-Bar shows two feed-liveness pills — **Cluster** and **PSKR** — with 
 
 ### LoTW / TQSL
 
-Nexus shells out to your installed TQSL binary with:
+SLOCTOP shells out to your installed TQSL binary with:
 ```
 tqsl -d -u -x -a compliant -l <station_location> <adif_path>
 ```
 TQSL exit codes are classified:
 
-| Exit code | Meaning in Nexus |
+| Exit code | Meaning in SLOCTOP |
 |---|---|
 | 0, 9 | Pending (submitted to LoTW) |
 | 8 | Duplicate (benign, already uploaded) |
@@ -183,7 +183,7 @@ TQSL exit codes are classified:
 | 5 + cert/location marker in stderr | AuthFail — certificate or station location issue |
 | Other | Rejected |
 
-**TQSL is not bundled.** Install it from ARRL at <https://www.arrl.org/tqsl-download>. Nexus auto-detects TQSL from:
+**TQSL is not bundled.** Install it from ARRL at <https://www.arrl.org/tqsl-download>. SLOCTOP auto-detects TQSL from:
 - Windows: `%ProgramFiles(x86)%\TrustedQSL\tqsl.exe` (tried first) and `%ProgramFiles%\TrustedQSL\tqsl.exe` — the x86 path is the primary candidate because 32-bit TQSL installs there on 64-bit Windows
 - macOS: `/Applications/TrustedQSL/…`
 - Linux: `/usr/bin/tqsl`, `/usr/local/bin/tqsl`, `/opt/tqsl/bin/tqsl`, then PATH
@@ -212,9 +212,9 @@ All fetched URLs are pinned to `*.eqsl.cc` and forced to HTTPS, so a redirect to
 
 ## UDP interop (WSJT-X ecosystem)
 
-### JTAlert / GridTracker / N1MM not receiving Nexus data
+### JTAlert / GridTracker / N1MM not receiving SLOCTOP data
 
-Nexus emits outbound UDP on `127.0.0.1:2237` (WSJT-X default) — Decode (type 2), Status (type 1), QsoLogged (type 5), Heartbeat. Inbound: HaltTx, Clear, Replay, Location, HighlightCallsign, FreeText, Reply.
+SLOCTOP emits outbound UDP on `127.0.0.1:2237` (WSJT-X default) — Decode (type 2), Status (type 1), QsoLogged (type 5), Heartbeat. Inbound: HaltTx, Clear, Replay, Location, HighlightCallsign, FreeText, Reply.
 
 Type numbers are pinned to the canonical WSJT-X 0–15 range (an earlier +1 offset that corrupted JTAlert FreeText as HaltTx is fixed).
 
@@ -223,13 +223,13 @@ If downstream apps receive nothing:
 1. Enable **WSJT-X UDP** in Settings (`wsjtx_udp`, off by default) — no datagrams are emitted until this master switch is on.
 2. Check that **WSJT-X UDP target** in Settings is `127.0.0.1:2237` (or the logger's actual IP if on another machine).
 3. Windows Defender / firewall sometimes blocks UDP on non-standard ports. Add an inbound rule for port 2237 UDP or temporarily disable the firewall to test.
-4. If another app (actual WSJT-X, JTDX) is already bound on port 2237, only one can receive datagrams sent to that port from outside. Use a multicast forwarder (e.g. `logger32bridge`) or point Nexus at a different port and configure the logger to match.
+4. If another app (actual WSJT-X, JTDX) is already bound on port 2237, only one can receive datagrams sent to that port from outside. Use a multicast forwarder (e.g. `logger32bridge`) or point SLOCTOP at a different port and configure the logger to match.
 
 ### N3FJP Field Day push not working
 
 N3FJP TCP push (ADDDIRECT + CHECKLOG) requires:
 - N3FJP running with its TCP API enabled (Settings → Application Program Interface in N3FJP).
-- N3FJP host and port (`1100` default) configured in Nexus Settings → Logging & Connectors ▸ N3FJP Integration.
+- N3FJP host and port (`1100` default) configured in SLOCTOP Settings → Logging & Connectors ▸ N3FJP Integration.
 - The host reachable on your LAN — firewall between the two machines will block it.
 
 Use the **Test N3FJP** button in Settings to send the `<CMD><PROGRAM></CMD>` handshake and confirm the connection before the event starts. Push failures are logged to stderr and the Connector log, not surfaced as a UI toast after the initial Test.

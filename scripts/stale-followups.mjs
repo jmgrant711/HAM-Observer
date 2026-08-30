@@ -20,7 +20,7 @@
 import { execFileSync } from 'node:child_process'
 
 const DAYS = Number(process.argv[2] ?? 5)
-const REPO = 'kd9taw/Nexus'
+const REPO = 'kd9taw/SLOCTOP'
 const MAINTAINER = 'kd9taw'
 
 /** A question mark in our last comment is the signal that we asked for something. */

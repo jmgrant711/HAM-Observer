@@ -131,7 +131,7 @@ describe('checkDxpedAlarms', () => {
     expect(toasts).toHaveBeenCalledTimes(1)
     expect(toasts.mock.calls[0][0]).toContain('OPEN now')
     resetAlarms()
-    localStorage.removeItem('nexus.dxped.alarms.fired')
+    localStorage.removeItem('sloctop.dxped.alarms.fired')
     checkDxpedAlarms(windows, atUtc(11, 30)) // >1 h in — the moment has passed
     expect(toasts).toHaveBeenCalledTimes(1)
     resetAlarms()

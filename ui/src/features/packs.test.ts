@@ -3,7 +3,7 @@ import { importPack, STARTER_PACKS, type Pack } from './packs'
 import { emptyBank, coerceMemory, updateMemory, toggleFavorite } from './memories'
 
 /** A one-channel net pack we can "correct" between installs, to exercise the refresh
- * path the same way a later Nexus release would (packs are bundled, so a corrected
+ * path the same way a later SLOCTOP release would (packs are bundled, so a corrected
  * net time only reaches an installed operator via a re-install). */
 function netPack(over: { utcTime?: string; notes?: string; name?: string } = {}): Pack {
   return {

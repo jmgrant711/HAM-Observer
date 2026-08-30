@@ -1862,7 +1862,7 @@ function SatRadioBinding({
  * Operator report: "should we introduce a button to lock on to the implied
  * frequency if I move the dial on my own?"
  *
- * Nexus already adopts a knob move made INSIDE the passband as your position
+ * SLOCTOP already adopts a knob move made INSIDE the passband as your position
  * and mirrors the uplink to it. What had no way back was leaving the passband
  * — by hand, or because the rig came back on a different frequency — after
  * which the dial is somewhere the pass does not describe. The transponder

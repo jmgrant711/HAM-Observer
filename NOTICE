@@ -1,19 +1,22 @@
-# Nexus — Attribution and License Heritage
+# SLOCTOP — Attribution and License Heritage
 
-Nexus
+SLOCTOP is maintained by W9FST. It is a GPLv3 fork of Nexus by KD9TAW.
+
+SLOCTOP
+Copyright (C) 2026 W9FST
 Copyright (C) 2026 KD9TAW <kd9taw@protonmail.com>
-https://sourceforge.net/projects/nexus-ham-radio/
+https://github.com/jmgrant711/SLOCTOP
 
-Nexus is free software: you can redistribute it and/or modify it under the
+SLOCTOP is free software: you can redistribute it and/or modify it under the
 terms of the **GNU General Public License, version 3** (SPDX: `GPL-3.0-only`).
 The full license text is in the file `COPYING` at the repository root.
 
-Because Nexus incorporates and links GPLv3 code (most significantly the
-WSJT-X-derived modem internals it reuses), Nexus *as a whole* is licensed
+Because SLOCTOP incorporates and links GPLv3 code (most significantly the
+WSJT-X-derived modem internals it reuses), SLOCTOP *as a whole* is licensed
 under GPLv3 (v3-only: the WSJT-X-derived sources carry no "or any later
 version" grant, so the combined work cannot offer one). This NOTICE documents
 the upstream lineage and the
-third-party components that Nexus bundles, links, depends on, or queries at
+third-party components that SLOCTOP bundles, links, depends on, or queries at
 runtime, along with their licenses and what is used from each. Where a license
 cannot be confirmed from this repository, this file says so rather than
 asserting it.
@@ -25,9 +28,9 @@ asserting it.
 ### WSJT-X — Joe Taylor (K1JT) and the WSJT Development Group
 License: **GNU GPL, version 3** (GPLv3).
 
-Nexus's modem library, `libtempo/`, is derived from WSJT-X. The WSJT-X-derived
+SLOCTOP's modem library, `libtempo/`, is derived from WSJT-X. The WSJT-X-derived
 sources are **vendored in this repository** at `libtempo/vendor/wsjtx/` — the
-complete corresponding source (GPL §6) for the modem compiled into the Nexus
+complete corresponding source (GPL §6) for the modem compiled into the SLOCTOP
 binary: a ~70-file subset of WSJT-X's `lib/` (no Qt/GUI code), with KD9TAW's
 modifications marked and the full provenance documented in
 `libtempo/vendor/wsjtx/README.md`. From WSJT-X, `libtempo` reuses:
@@ -59,7 +62,7 @@ of the GNU General Public License (GPL)".
 ⚠️ THE GRANT NAMES NO VERSION, and that is deliberate to record rather than
 paper over. GPL-3 §14 covers exactly this wording: "If the Program does not
 specify a version number of the GNU General Public License, you may choose any
-version ever published by the Free Software Foundation." Nexus chooses version 3,
+version ever published by the Free Software Foundation." SLOCTOP chooses version 3,
 which is what makes these files compatible with a GPL-3.0-only combined work. The
 choice is the recipient's to make under the license itself; it is not an
 assumption about the author's intent.
@@ -70,7 +73,7 @@ soft-decision wrapper around this codec, `ftrsd/ftrsdap.c`, is by Steve Franke
 (K9AN) and Joe Taylor (K1JT) and is covered by the WSJT-X project grant above.
 
 ftrsd REPLACES KVASD, the non-free Reed-Solomon decoder JT65 historically shelled
-out to. Nexus does not ship, link, or invoke KVASD, and the vendored tree contains
+out to. SLOCTOP does not ship, link, or invoke KVASD, and the vendored tree contains
 no copy of it.
 
 ### Convolutional decoders — Phil Karn (KA9Q) and Steve Franke (K9AN)
@@ -111,7 +114,7 @@ License: **GNU GPL, version 3 or later** (GPL-3.0-or-later), © 2016.
 The Q-ary Repeat-Accumulate LDPC codec behind **Q65**, vendored at
 `libtempo/vendor/wsjtx/lib/qra/` (11 C sources + headers, copied byte-identical
 from upstream with their per-file GPL-3-or-later headers retained verbatim).
-Nexus is GPL-3.0-only; the "or later" grant is compatible one-way inbound, so
+SLOCTOP is GPL-3.0-only; the "or later" grant is compatible one-way inbound, so
 these files keep their own more permissive terms while the combined work stays
 v3-only.
 
@@ -123,7 +126,7 @@ unmodified rather than having a header added, which is this tree's convention fo
 vendored sources. They are not optional extras: `q65.c` `#include`s both directly
 (q65.c:273-274), so the codec does not compile without them.
 
-qracodes reaches Nexus through WSJT-X, which vendors the same sources, but it is a
+qracodes reaches SLOCTOP through WSJT-X, which vendors the same sources, but it is a
 SEPARATE COPYRIGHT from the WSJT Development Group's and is credited separately for
 that reason. Nico Palermo is also listed among the WSJT-X contributors above; that
 is a different role from holding copyright in this codec.
@@ -132,18 +135,18 @@ is a different role from holding copyright in this codec.
 checklist requires a per-FILE determination rather than a per-author one:
 `lib/superfox/qpc/qpc_n127k50q128.c` — the SuperFox (127,50) polar-code parameter
 tables, by the same author — states it is **NOT free software** and is "licensed
-only for use with WSJT-X". Nexus does **not** vendor that file, does not link it,
+only for use with WSJT-X". SLOCTOP does **not** vendor that file, does not link it,
 and must not port, transliterate or table-extract it. Verified absent from Q65's
 dependency closure before Q65 was vendored.
 
 Project: <https://github.com/IV3NWV/qracodes>
 
-Nexus treats WSJT-X as the reference standard for FT8/FT4 on-air behavior. It
+SLOCTOP treats WSJT-X as the reference standard for FT8/FT4 on-air behavior. It
 is an independent application and is **not affiliated with or endorsed by** the
 WSJT project.
 
 ### TempoFast waveform — KD9TAW
-License: **GPL-3.0** (part of Nexus / `libtempo`; upstream WSJT-X is GPLv3 and
+License: **GPL-3.0** (part of SLOCTOP / `libtempo`; upstream WSJT-X is GPLv3 and
 its `lib/` sources carry no "or later" boilerplate, so no later-version grant
 can be claimed for the derived work).
 
@@ -191,8 +194,8 @@ and not re-vendored. Decodium's `normalizebmet` was deliberately not vendored
 ### AetherSDR — waterfall history + 3D stacked-spectrum
 License: **GNU GPL, version 3** (GPLv3). <https://github.com/aethersdr/AetherSDR>
 
-Two of Nexus's waterfall components are **ported from AetherSDR** (a GPLv3 Qt6/C++
-FlexRadio workstation) and reimplemented for Nexus's normalized history rows:
+Two of SLOCTOP's waterfall components are **ported from AetherSDR** (a GPLv3 Qt6/C++
+FlexRadio workstation) and reimplemented for SLOCTOP's normalized history rows:
 
 - **`ui/src/dss.ts`** — the 3D stacked-spectrum ("3DSS") *alternate waterfall*
   renderer, ported from AetherSDR's `src/gui/DssRenderer.cpp` (a perspective
@@ -203,19 +206,19 @@ FlexRadio workstation) and reimplemented for Nexus's normalized history rows:
   AetherSDR's `WaterfallHistoryBuffer`.
 
 Both files carry header-level attribution to their AetherSDR origin. AetherSDR is
-GPLv3 and Nexus is GPLv3-only, so the ported code combines cleanly into the GPLv3
-whole. Additionally, Nexus's native FlexRadio DAX / VITA-49 code
+GPLv3 and SLOCTOP is GPLv3-only, so the ported code combines cleanly into the GPLv3
+whole. Additionally, SLOCTOP's native FlexRadio DAX / VITA-49 code
 (`crates/tempo-net/src/flexvita.rs`, `crates/tempo-audio/src/flexdax.rs`) used
 AetherSDR's `PanadapterStream` as a **reference for the public wire-format layout**
 (VITA-49 packet-class codes and DAX audio framing — protocol facts); the
 implementation itself is original (see the FlexRadio SmartSDR note below). AetherSDR
-is an independent project; Nexus is not affiliated with it.
+is an independent project; SLOCTOP is not affiliated with it.
 
 ### fldigi — RTTY demodulator
 License: **GNU GPL, version 3 or later** (GPL-3.0-or-later). <http://www.w1hkj.com/> ·
 <https://sourceforge.net/p/fldigi/fldigi/>
 
-Nexus's RTTY receive path (`crates/tempo-core/src/rtty/demod.rs`) is **ported
+SLOCTOP's RTTY receive path (`crates/tempo-core/src/rtty/demod.rs`) is **ported
 from fldigi**: `src/cw_rtty/rtty.cxx` (Copyright (C) 2012 Dave Freese, W1HKJ,
 and Stefan Fendt, DL1SMF; descended from Tomi Manninen, OH2BNS's gmfsk modem,
 also GPL) and `src/filters/fftfilt.cxx` (Copyright (C) 2006-2008 Dave Freese,
@@ -232,11 +235,11 @@ differences are documented there: 12 kHz sample rate (vs fldigi's 8 kHz), a
 per-character soft-confidence output (fldigi discards the slicer's continuous
 value), an acquire-then-freeze AFC (fldigi's is free-running), and a
 matched-filter-based signal-presence squelch. fldigi is GPL-3.0-or-later and
-Nexus is GPLv3-only; the ported code is incorporated by electing version 3
-(see "License compatibility" below). fldigi is an independent project; Nexus
+SLOCTOP is GPLv3-only; the ported code is incorporated by electing version 3
+(see "License compatibility" below). fldigi is an independent project; SLOCTOP
 is not affiliated with or endorsed by it.
 
-> The Nexus RTTY **transmitter** (`crates/tempo-audio/src/rtty_afsk.rs`) is
+> The SLOCTOP RTTY **transmitter** (`crates/tempo-audio/src/rtty_afsk.rs`) is
 > **not** derived from fldigi. Its shaped two-oscillator AFSK generator is an
 > independent implementation of the published FSK-generation analysis by Kok
 > Chen, W7AY (<http://www.w7ay.net/site/Technical/RTTY%20Sidebands/sidebands.html>) —
@@ -247,7 +250,7 @@ License: **ISC** (the original C) and **MIT** (the Rust port).
 <https://github.com/windytan/slowrx> ·
 <https://github.com/jasonherald/slowrx.rs>
 
-Nexus's SSTV **receiver** (`crates/tempo-sstv/`) is vendored third-party code,
+SLOCTOP's SSTV **receiver** (`crates/tempo-sstv/`) is vendored third-party code,
 and its lineage runs two steps:
 
 - **slowrx** — the C SSTV decoder by **Oona Räisänen (OH2EIQ)**, © 2007-2013,
@@ -256,19 +259,19 @@ and its lineage runs two steps:
   callsign-ID decode (`fsk.c`) originate here.
 - **`slowrx.rs`** — the pure-Rust port of that decoder by **Jason Herald**
   (© 2026, **MIT**; crates.io `slowrx` v0.5.3, commit `aa384b4`). This is the
-  form Nexus vendored.
+  form SLOCTOP vendored.
 
 Per-file headers under `crates/tempo-sstv/src/` name the slowrx C file each
 module translates (for example `src/fsk.rs` ← `fsk.c`, `src/mode_scottie.rs` ←
 `video.c`), and the crate keeps its own `crates/tempo-sstv/NOTICE.md` (slowrx's
 full ISC permission notice) and `crates/tempo-sstv/LICENSE` (the MIT text of the
 Rust port), which is why its manifest declares `license = "MIT"` rather than the
-workspace GPL-3.0-only. Nexus's own additions are the PD50/90/160/290 mode-table
+workspace GPL-3.0-only. SLOCTOP's own additions are the PD50/90/160/290 mode-table
 entries, a single-bin Goertzel FSK-ID slicer in place of slowrx's 2048-point FFT
 (same framing constants), and the **entire transmitter** (`src/encode*.rs`,
-original Nexus code covering all 15 modes). ISC and MIT are both permissive and
+original SLOCTOP code covering all 15 modes). ISC and MIT are both permissive and
 GPL-compatible, so the vendored receiver redistributes cleanly inside the GPLv3
-whole. slowrx is an independent project, unmaintained upstream; Nexus is not
+whole. slowrx is an independent project, unmaintained upstream; SLOCTOP is not
 affiliated with or endorsed by it.
 
 ---
@@ -281,7 +284,7 @@ license texts with the binaries; the staging script
 (`scripts/fetch-hamlib.sh`) places them, along with `rigctld.exe`,
 `rigctl.exe`, and the required DLLs, under
 `src-tauri/resources/hamlib/`, which the Tauri bundle then includes
-(`tauri.conf.json` → `bundle.resources`). Nexus launches the bundled
+(`tauri.conf.json` → `bundle.resources`). SLOCTOP launches the bundled
 `rigctld` for offline CAT rig control. The Hamlib binaries are **not committed
 to this repository** — `scripts/fetch-hamlib.sh` reproduces them from the
 official Hamlib release. Refer to the license files shipped under
@@ -350,7 +353,7 @@ implementation validated against the official WMM2025 test-value table.
 ## Linked native libraries
 
 ### FFTW (FFTW3, single precision)
-License: **GPL-2.0-or-later** (the version Nexus builds and links —
+License: **GPL-2.0-or-later** (the version SLOCTOP builds and links —
 `libfftw3f`). See the FFTW upstream project for terms. Used by `libtempo` for the
 FFT routines (`four2a` and related DSP). On the Linux/WSL2 cross build it is
 statically linked from a MinGW-built `libfftw3f.a`; on native MSYS2 builds it
@@ -365,7 +368,7 @@ compiled Boost library is linked.
 
 ## Rig-control protocol interoperability (no vendor code bundled)
 
-Nexus controls transceivers over their manufacturers' **published** control
+SLOCTOP controls transceivers over their manufacturers' **published** control
 protocols. Each implementation is **independent, original code** written from the
 public protocol documentation to interoperate with hardware the operator owns — a
 long-standing, widely-practiced form of interoperability (Hamlib, WSJT-X, N1MM, and
@@ -389,15 +392,15 @@ Transport standard** (VITA), and validated against synthetic frames. The FFT-pac
 field layout is cross-checked against the open-source **FlexLib** reference as a wire-
 format fact, not a code copy. **FlexRadio's proprietary FlexLib .NET library is NOT
 included or redistributed** — it is redistributable with third-party apps and requires
-a license only for *commercial* products, and Nexus neither bundles it nor is a
+a license only for *commercial* products, and SLOCTOP neither bundles it nor is a
 commercial product. FlexRadio publishes this API expressly for third-party developers,
 and an ecosystem of independent open-source clients exists (e.g. K3TZR's xLib6000,
 flexlib-go, and the GPLv3 AetherSDR).
 
 ### Trademarks
 **Icom** and IC-model names, and **FlexRadio**, **SmartSDR**, and FLEX-model names,
-are trademarks of Icom Inc. and FlexRadio Systems respectively. Nexus uses them only
-**nominatively** — to state which radios it is compatible with. Nexus is an
+are trademarks of Icom Inc. and FlexRadio Systems respectively. SLOCTOP uses them only
+**nominatively** — to state which radios it is compatible with. SLOCTOP is an
 independent project and is **not affiliated with, sponsored by, or endorsed by** Icom
 or FlexRadio.
 
@@ -405,7 +408,7 @@ or FlexRadio.
 
 ## Rust dependencies
 
-Nexus's Rust workspace — 17 crates under `crates/`: `deepcw`, `fst4`, `ft4`, `ft8`, `jt65`,
+SLOCTOP's Rust workspace — 17 crates under `crates/`: `deepcw`, `fst4`, `ft4`, `ft8`, `jt65`,
 `modes`, `msk144`, `propagation`, `q65`, `tempo-app`, `tempo-audio`, `tempo-core`,
 `tempo-fast`, `tempo-fast-sys`, `tempo-net`, `tempo-sstv`, `wspr` — and the standalone Tauri
 shell (`src-tauri/`, which is NOT a workspace member) depend on the crates below.
@@ -446,11 +449,11 @@ principal third-party components, not a substitute for that gate:
   RTTY demodulator, and DeepCW's front end) — MIT.
 - **thiserror** (error types in `crates/tempo-sstv`) — MIT OR Apache-2.0.
 - **windows-sys** (Windows only: the Win32 job-object / process calls that make a crashed or
-  killed Nexus take its child `rigctld` with it instead of orphaning the serial port) —
+  killed SLOCTOP take its child `rigctld` with it instead of orphaning the serial port) —
   MIT OR Apache-2.0.
 - **windows** (Windows only: COM and `IDispatch`, for driving VE3NEA's OmniRig rig-control
   server as a CAT backend — `crates/tempo-audio/src/omnirig/com.rs`) — MIT OR Apache-2.0.
-  OmniRig itself is a separate program the operator installs; Nexus only calls its published
+  OmniRig itself is a separate program the operator installs; SLOCTOP only calls its published
   COM interface and ships none of it.
 
 `crates/tempo-net` (the WSJT-X-compatible UDP API and PSK Reporter spotting) is otherwise
@@ -494,7 +497,7 @@ authoritative machine-checked set is the lockfile — `ui/package-lock.json` —
 
 ## Runtime data services (courtesy)
 
-When the relevant features are enabled, Nexus queries the external services
+When the relevant features are enabled, SLOCTOP queries the external services
 below at runtime. Except where a service is named below as redistributed,
 **none of their data is redistributed with the app**, and each is used under
 its own terms of service. These acknowledgments are given as a courtesy to the
@@ -573,7 +576,7 @@ attribution preserved.
 
 `scripts/gen-tles.mjs` runs in CI every six hours and publishes `tles.json` /
 `tles.txt` as a GitHub Release asset that <https://hamradiotools.io/nexus/> 302s
-to, and that every Nexus install refreshes from and caches to disk. Its content
+to, and that every SLOCTOP install refreshes from and caches to disk. Its content
 is derived from:
 
 - the **SatNOGS DB** (<https://db.satnogs.org>) — the satellite population,
@@ -653,7 +656,7 @@ same rule is applied to the two other redistributed SatNOGS artifacts; see
 *Redistributed SatNOGS material* above.)
 
 Observed by SatNOGS ground stations **1696, 4803, 5049 and 5062** — our thanks
-to their operators and to the SatNOGS community, whose recordings let Nexus's
+to their operators and to the SatNOGS community, whose recordings let SLOCTOP's
 Doppler prediction be checked against signals that actually arrived at an
 antenna rather than only against another implementation of the same theory.
 Regenerate with `crates/propagation/tests/fixtures/sat_doppler_real/generate.py`
@@ -665,16 +668,16 @@ project's own license files (for Hamlib, those ship under
 `resources/hamlib/`).
 
 ## DeepCW model (the AI CW decoder)
-Nexus's PRIMARY CW decoder is powered by the DeepCW neural-network model,
+SLOCTOP's PRIMARY CW decoder is powered by the DeepCW neural-network model,
 created by **e04** (https://github.com/e04/deepcw-engine), licensed
 **AGPL-3.0-only** — our thanks for an outstanding piece of weak-signal
 engineering. The model ships as an app resource (resources/deepcw/); its
 source form (the ONNX weights + metadata) is available from the upstream
-repository, and Nexus's modification (constant-folding the graph at the fixed
+repository, and SLOCTOP's modification (constant-folding the graph at the fixed
 15 s decode window) is documented in src-tauri/resources/deepcw/README.md.
 Per GPLv3 §13/AGPLv3 §13 the combination is conveyed under both licenses'
 terms; the classic decoder remains as the automatic fallback if the model is
-absent. The inference and stitching code around the model is original Nexus
+absent. The inference and stitching code around the model is original SLOCTOP
 code (GPL-3.0). The **full AGPL-3.0 license text ships with the model** at
 `resources/deepcw/LICENSE.AGPL-3.0.txt` (bundled in the installer), so the
 model's license travels with the binary as AGPLv3 §4 requires; the model's

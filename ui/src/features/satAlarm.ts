@@ -18,8 +18,8 @@ import { pushToast } from '../toast'
 import { t } from '../i18n'
 import type { SatPass } from '../types'
 
-const ALARMS_KEY = 'nexus.sats.alarms'
-const FIRED_KEY = 'nexus.sats.alarms.fired'
+const ALARMS_KEY = 'sloctop.sats.alarms'
+const FIRED_KEY = 'sloctop.sats.alarms.fired'
 const ALARM_BEEP_HZ = 990
 const LOOP_EVERY_MS = 1600
 const LOOP_FOR_MS = 60_000

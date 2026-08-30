@@ -11,7 +11,7 @@
 //! dev environment can't compile. Phase 1 only tells the operator a newer build exists and opens
 //! the download page; it never downloads or runs anything.
 
-/// Parse the latest version from the Nexus update endpoint's `version.json` (schema 1): a top-level
+/// Parse the latest version from the SLOCTOP update endpoint's `version.json` (schema 1): a top-level
 /// `"latest": "X.Y.Z"`. Tolerates a leading `v`. Returns `None` if the JSON is unparseable or
 /// `latest` isn't a recognizable version triple — the caller then falls back to the SF feed, never
 /// a phantom update.
@@ -23,8 +23,8 @@ pub fn parse_latest_from_endpoint(json_body: &str) -> Option<String> {
 
 /// Parse the latest Windows release version from a SourceForge `best_release.json` body.
 /// Reads `platform_releases.windows.filename`, falling back to `release.filename`, and pulls the
-/// `Nexus_X.Y.Z` version out of it (e.g. `/v0.4.1/Nexus_0.4.1_x64-setup.exe` → `"0.4.1"`).
-/// Returns `None` if the JSON is unparseable or carries no recognizable Nexus installer name —
+/// `SLOCTOP_X.Y.Z` version out of it (e.g. `/v0.4.1/SLOCTOP_0.4.1_x64-setup.exe` → `"0.4.1"`).
+/// Returns `None` if the JSON is unparseable or carries no recognizable SLOCTOP installer name —
 /// callers then treat it as "no update info", never a phantom update.
 pub fn parse_latest_version(json_body: &str) -> Option<String> {
     let v: serde_json::Value = serde_json::from_str(json_body).ok()?;
@@ -34,17 +34,17 @@ pub fn parse_latest_version(json_body: &str) -> Option<String> {
     version_from_filename(filename)
 }
 
-/// Extract `"0.3.0"` from a filename containing `Nexus_0.3.0_…`. `None` if absent/malformed.
+/// Extract `"0.3.0"` from a filename containing `SLOCTOP_0.3.0_…`. `None` if absent/malformed.
 fn version_from_filename(filename: &str) -> Option<String> {
-    // Try EVERY "Nexus_" occurrence (a parent dir could also carry the token) and take the first
+    // Try EVERY "SLOCTOP_" occurrence (a parent dir could also carry the token) and take the first
     // that yields a real version.
-    filename.split("Nexus_").skip(1).find_map(|after| {
+    filename.split("SLOCTOP_").skip(1).find_map(|after| {
         // Leading run of digits and dots (stops at the '_' before "x64", the '-' before "beta", …).
         let ver: String = after
             .chars()
             .take_while(|c| *c == '.' || c.is_ascii_digit())
             .collect();
-        // "Nexus_0.4.1.exe" (no "_x64" separator) leaves a trailing dot — trim before parsing.
+        // "SLOCTOP_0.4.1.exe" (no "_x64" separator) leaves a trailing dot — trim before parsing.
         let ver = ver.trim_matches('.');
         parse_triple(ver).map(|_| ver.to_string())
     })
@@ -109,9 +109,9 @@ mod tests {
 
     // Shape mirrors the live SF response: `release` + per-platform entries, mac/linux null.
     const SAMPLE: &str = r#"{
-        "release": {"filename": "/v0.3.0-beta/Nexus_0.3.0_x64-setup.exe"},
+        "release": {"filename": "/v0.3.0-beta/SLOCTOP_0.3.0_x64-setup.exe"},
         "platform_releases": {
-            "windows": {"filename": "/v0.4.1/Nexus_0.4.1_x64-setup.exe"},
+            "windows": {"filename": "/v0.4.1/SLOCTOP_0.4.1_x64-setup.exe"},
             "mac": null,
             "linux": null
         }
@@ -158,7 +158,7 @@ mod tests {
 
     #[test]
     fn falls_back_to_release_filename_when_windows_is_null() {
-        let j = r#"{"release":{"filename":"Nexus_0.3.0_x64-setup.exe"},
+        let j = r#"{"release":{"filename":"SLOCTOP_0.3.0_x64-setup.exe"},
                     "platform_releases":{"windows":null,"mac":null,"linux":null}}"#;
         assert_eq!(parse_latest_version(j), Some("0.3.0".to_string()));
     }
@@ -166,19 +166,19 @@ mod tests {
     #[test]
     fn version_from_filename_survives_odd_names() {
         assert_eq!(
-            version_from_filename("Nexus_0.4.1.exe"),
+            version_from_filename("SLOCTOP_0.4.1.exe"),
             Some("0.4.1".into())
         ); // trailing dot
         assert_eq!(
-            version_from_filename("/Nexus_Setup/Nexus_0.4.1_x64-setup.exe"),
-            Some("0.4.1".into()) // parent dir also has "Nexus_"
+            version_from_filename("/SLOCTOP_Setup/SLOCTOP_0.4.1_x64-setup.exe"),
+            Some("0.4.1".into()) // parent dir also has "SLOCTOP_"
         );
         assert_eq!(
-            version_from_filename("/v0.4.1-beta/Nexus_0.4.1_x64-setup.exe"),
+            version_from_filename("/v0.4.1-beta/SLOCTOP_0.4.1_x64-setup.exe"),
             Some("0.4.1".into())
         );
         assert_eq!(version_from_filename("readme.txt"), None);
-        assert_eq!(version_from_filename("Nexus_setup.exe"), None); // "Nexus_" but no version
+        assert_eq!(version_from_filename("SLOCTOP_setup.exe"), None); // "SLOCTOP_" but no version
     }
 
     #[test]

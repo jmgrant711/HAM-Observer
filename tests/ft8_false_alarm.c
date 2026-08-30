@@ -1,5 +1,5 @@
 /*
- * Nexus: native FT8 FALSE-ALARM test — decode noise, expect silence.
+ * SLOCTOP: native FT8 FALSE-ALARM test — decode noise, expect silence.
  *
  * The counterpart to ft8_acquire.c. That test proves the decoder still finds
  * signals that are there; this one proves it does not invent signals that are
@@ -7,7 +7,7 @@
  *
  * Why this is worth a gate of its own
  * -----------------------------------
- * A lost decode costs one QSO. A FALSE decode in Nexus reaches log_qso and then
+ * A lost decode costs one QSO. A FALSE decode in SLOCTOP reaches log_qso and then
  * the connector upload funnel — LoTW, QRZ, ClubLog, eQSL, PSK Reporter — so it
  * fabricates a contact in the operator's log and in someone else's award record.
  * That asymmetry is why any change touching syncmin, candidate selection, the

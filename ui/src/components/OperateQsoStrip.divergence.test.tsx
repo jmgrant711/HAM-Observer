@@ -50,14 +50,14 @@ function strip(radio: Partial<RadioStatus>) {
   )
 }
 
-describe('Operate says when the radio no longer matches what Nexus commanded', () => {
+describe('Operate says when the radio no longer matches what SLOCTOP commanded', () => {
   it('shows the rig mode when it disagrees', () => {
     strip({ rigMode: 'LSB', sideband: 'USB' })
     expect(screen.getByText(/rig: LSB/)).toBeTruthy()
   })
 
   it('says nothing when the rig agrees — including the DATA variant of the same sideband', () => {
-    // PKTUSB is USB with the rear jack live: the same emission, and what Nexus commands for
+    // PKTUSB is USB with the rear jack live: the same emission, and what SLOCTOP commands for
     // FT8. Flagging it would fire permanently on every correctly-configured digital station,
     // which is exactly how a warning stops being read.
     strip({ rigMode: 'PKTUSB', sideband: 'USB' })

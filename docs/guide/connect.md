@@ -1,6 +1,6 @@
 # Connect — map + propagation
 
-Connect is Nexus's situational-awareness surface: one screen that fuses live
+Connect is SLOCTOP's situational-awareness surface: one screen that fuses live
 spots (PSK Reporter and RBN/DX-cluster) with NOAA space weather, draws them on a
 map, and reasons about them with an honest opening detector and a native ITU-R
 P.533 propagation engine. It answers three questions all the time — *is the band

@@ -94,7 +94,7 @@ pub fn band_plan() -> Vec<BandChannel> {
 
 /// The **standard WSJT-X FT8 dial frequencies** — so that on the FT8 tier a band
 /// pick lands you on the canonical watering hole (14.074 etc.) where the FT8 world
-/// calls, not Nexus's native off-cluster channel. USB, suppressed-carrier dials.
+/// calls, not SLOCTOP's native off-cluster channel. USB, suppressed-carrier dials.
 pub fn ft8_band_plan() -> Vec<BandChannel> {
     let n = "standard FT8 calling frequency (WSJT-X default)";
     vec![
@@ -271,7 +271,7 @@ pub fn band_plan_for(tier: crate::dto::Tier) -> Vec<BandChannel> {
         Tier::Fst4w => fst4w_band_plan(),
         Tier::Jt65 => jt65_band_plan(),
         Tier::Wspr => wspr_band_plan(),
-        // TempoFast/TempoDeep use Nexus's native off-cluster plan — new narrow
+        // TempoFast/TempoDeep use SLOCTOP's native off-cluster plan — new narrow
         // modes that must avoid mutual QRM with the WSJT-X watering holes.
         Tier::TempoFast | Tier::TempoDeep => band_plan(),
     }
@@ -289,7 +289,7 @@ pub fn band_plan_for(tier: crate::dto::Tier) -> Vec<BandChannel> {
 /// The pattern is consistent and worth reading: FT2 sits a few kHz ABOVE the FT8
 /// watering hole on every HF band (20 m 14.084 against FT8's 14.074) and 3 kHz
 /// above it on VHF+ (2 m 144.177 against 144.174), i.e. in the shoulder past the
-/// FT8 cluster — the same "don't share a passband" placement Nexus's own native
+/// FT8 cluster — the same "don't share a passband" placement SLOCTOP's own native
 /// plan uses.
 pub fn ft2_band_plan() -> Vec<BandChannel> {
     let n = "Decodium FT2 calling frequency (from Decodium's default table, \
@@ -540,7 +540,7 @@ pub fn band_for_dial(dial_mhz: f64) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
-    /// 4 m is the one band Nexus ships that exists ALMOST EVERYWHERE EXCEPT THE US
+    /// 4 m is the one band SLOCTOP ships that exists ALMOST EVERYWHERE EXCEPT THE US
     /// (IARU Region 1 only; CEPT footnote ECA9), so it is the band where a
     /// US-table-shaped assumption shows up. Drive the resolution the operator
     /// actually performs — pick 4 m on a tier, get a dial — rather than restating
@@ -666,7 +666,7 @@ mod tests {
 
     use super::*;
 
-    /// Every channel Nexus can put an operator on: every TIER's plan, plus the
+    /// Every channel SLOCTOP can put an operator on: every TIER's plan, plus the
     /// two plans no tier dispatches to.
     ///
     /// ⚠️ THE TIER HALF IS CLOSED; THE OTHER TWO ARE NOT, AND THE DIFFERENCE IS
@@ -809,7 +809,7 @@ mod tests {
         assert_eq!(
             cm_seen,
             ["1.25cm", "13cm", "23cm", "33cm", "3cm", "6cm", "70cm", "9cm"],
-            "the centimetre channels Nexus ships"
+            "the centimetre channels SLOCTOP ships"
         );
     }
 

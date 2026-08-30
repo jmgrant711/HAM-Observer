@@ -1,4 +1,4 @@
-//! Propagation & opening intelligence for the Nexus nerve center.
+//! Propagation & opening intelligence for the SLOCTOP nerve center.
 //!
 //! Three pillars over a shared spot + space-weather substrate:
 //! - **Opening detection** ([`opening`]) — a rigorous, unit-tested detection core

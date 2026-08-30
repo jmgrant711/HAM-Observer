@@ -35,7 +35,7 @@ describe('persistence: one bare app-global key', () => {
 
   it('writes the BARE key — a pop-out reads the very same one', () => {
     saveCountryExclude(['dl'])
-    expect(localStorage.getItem('nexus.decodes.countryExclude')).toBe('["dl"]')
+    expect(localStorage.getItem('sloctop.decodes.countryExclude')).toBe('["dl"]')
     window.history.replaceState({}, '', '/?panel=operate')
     // Not surfaceGet: a standing statement about how this operator chases is not a
     // property of a window. Per-surface, a torn-off band map would inherit once and then
@@ -139,7 +139,7 @@ describe('arbitrary-entity picks beyond the curated 18 (F4MQS)', () => {
     expect(screen.getByTestId('ents').textContent).toBe('Fiji')
     expect(screen.getByTestId('ehidden').textContent).toBe('Fiji') // resolved into hidden
     // Stored under the SEPARATE key, leaving the curated-key store untouched.
-    expect(localStorage.getItem('nexus.decodes.countryExclude.entities')).toBe('["Fiji"]')
+    expect(localStorage.getItem('sloctop.decodes.countryExclude.entities')).toBe('["Fiji"]')
     expect(localStorage.getItem(COUNTRY_EXCLUDE_KEY)).toBeNull()
     fireEvent.click(screen.getByTestId('tog'))
     expect(screen.getByTestId('ehidden').textContent).toBe('none')

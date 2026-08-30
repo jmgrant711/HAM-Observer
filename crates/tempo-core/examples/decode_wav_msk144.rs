@@ -1,10 +1,10 @@
-//! Nexus-as-configured MSK144 decoder CLI — the MSK144 arm of the parity lab.
+//! SLOCTOP-as-configured MSK144 decoder CLI — the MSK144 arm of the parity lab.
 //! DEV-ONLY: an `example`, never shipped.
 //!
-//! Why this exists: Nexus ships MSK144 RECEIVE-ONLY, so there is no encode path in
+//! Why this exists: SLOCTOP ships MSK144 RECEIVE-ONLY, so there is no encode path in
 //! libtempo and no way to synthesise a meteor-scatter signal in-tree. Measuring
 //! anything needs stock `msk144sim` for signals and stock `jt9 -9` as the reference
-//! decoder, with this CLI as the Nexus side.
+//! decoder, with this CLI as the SLOCTOP side.
 //!
 //! MSK144 specifics that differ from the other CLIs:
 //!

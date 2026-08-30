@@ -91,12 +91,12 @@ pub use wsjtx::{Decode, Inbound, QsoLogged, Status};
 /// So the value arrives either as a `QsoRecord.band` or as `settings.band`
 /// itself, and on any of the four a 13 cm contact went out as `"13"` — thirteen
 /// metres — when the value the wire wants is `"0.13"`. No claim is made that
-/// this reached anyone's club log; what is on record is that Nexus could emit
+/// this reached anyone's club log; what is on record is that SLOCTOP could emit
 /// it.
 ///
 /// The three hand-written arms all encoded ONE rule (centimetres ÷ 100), so the
 /// rule stands in for them. This adds no band to any vocabulary — the labels
-/// Nexus emits are unchanged, and the three values that have always gone out are
+/// SLOCTOP emits are unchanged, and the three values that have always gone out are
 /// byte-identical — it only guarantees that a centimetre label keeps the band it
 /// was made on. Pinned here by `every_centimetre_band_converts_to_metres`,
 /// against the channels actually shipped by `tempo_app::bandplan`'s
@@ -144,7 +144,7 @@ mod tests {
         // Every label below is one `tempo_app::bandplan` ships today (that
         // census is asserted in bandplan.rs, which can see both crates). No
         // operator is claimed to have been affected — what is claimed, and
-        // pinned here, is that Nexus could emit it.
+        // pinned here, is that SLOCTOP could emit it.
         for (cm, wire) in [
             ("70cm", "0.7"),
             ("33cm", "0.33"),

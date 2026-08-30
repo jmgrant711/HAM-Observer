@@ -110,9 +110,9 @@ describe('persistence', () => {
 
   it('returns [] on missing or corrupt storage', () => {
     expect(loadWatchlist()).toEqual([])
-    localStorage.setItem('nexus.watchlist', 'not json')
+    localStorage.setItem('sloctop.watchlist', 'not json')
     expect(loadWatchlist()).toEqual([])
-    localStorage.setItem('nexus.watchlist', JSON.stringify([{ bogus: true }]))
+    localStorage.setItem('sloctop.watchlist', JSON.stringify([{ bogus: true }]))
     expect(loadWatchlist()).toEqual([])
   })
 })

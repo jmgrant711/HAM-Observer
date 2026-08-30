@@ -29,7 +29,7 @@ export interface WatchFilter {
   label?: string
 }
 
-const STORAGE_KEY = 'nexus.watchlist'
+const STORAGE_KEY = 'sloctop.watchlist'
 
 /** Escape a string for literal use inside a RegExp. */
 function escapeRegex(s: string): string {

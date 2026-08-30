@@ -1,4 +1,4 @@
-! Nexus: C ABI wrappers for native FT4 decode/encode, built on the vendored
+! SLOCTOP: C ABI wrappers for native FT4 decode/encode, built on the vendored
 ! WSJT-X GPL modem sources (lib/ft4 + ft4_decode.f90). Mirrors ft8_cabi.f90 /
 ! tempofast_cabi.f90. Unlike FT8, the WSJT-X FT4 decoder (ft4_decode::decode) is a
 ! clean, self-contained OO decoder with a callback (no nzhsym/a7/shmem), so we

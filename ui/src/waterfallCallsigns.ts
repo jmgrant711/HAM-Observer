@@ -4,7 +4,7 @@ import type { DecodeRow } from './types'
 /** Waterfall callsign overlay: hover a trace, always paint, or off. */
 export type WaterfallCallsigns = 'off' | 'hover' | 'always'
 
-const KEY = 'nexus.waterfall.callsigns'
+const KEY = 'sloctop.waterfall.callsigns'
 
 export function loadWaterfallCallsigns(): WaterfallCallsigns {
   try {
@@ -24,7 +24,7 @@ export function saveWaterfallCallsigns(mode: WaterfallCallsigns): void {
   }
 }
 
-const EVENT = 'nexus-waterfall-callsigns'
+const EVENT = 'sloctop-waterfall-callsigns'
 
 /** Appearance setting: live in Settings and on every waterfall in the same session. */
 export function useWaterfallCallsigns(): [WaterfallCallsigns, (m: WaterfallCallsigns) => void] {

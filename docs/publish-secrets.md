@@ -39,7 +39,7 @@ A `release:` trigger only fires from the default branch's copy of a workflow.
 ## 2. The four secrets — on the `production` ENVIRONMENT, not repo-wide
 
 Add each at **Settings -> Environments -> production -> Add secret**, on
-(or `gh secret set NAME --repo kd9taw/Nexus --env production`), on
+(or `gh secret set NAME --repo kd9taw/SLOCTOP --env production`), on
 `kd9taw/nexus`. Names are exact.
 
 | Secret | What it is |
@@ -129,7 +129,7 @@ is the path.
 ## 4. What is still manual after every release
 
 1. **SourceForge "Default Download."** Browser only; there is no API, a scripted POST
-   returns 401. Files -> `v<ver>/Nexus_<ver>_x64-setup.exe` -> (i) ->
+   returns 401. Files -> `v<ver>/SLOCTOP_<ver>_x64-setup.exe` -> (i) ->
    *Default Download For: Windows* -> Save. Until it is flipped, SF's `best_release.json` —
    the app's fallback update feed, used when the site is unreachable — keeps serving the
    previous version, and the daily *Release endpoints* check reports it stale.
@@ -139,7 +139,7 @@ is the path.
    release body and says in the run summary that it degraded. Write the prose before
    tagging to control that field.
 3. **The site's copy of the operator manual.** `scripts/sync-manual.mjs` syncs it from a
-   local Nexus checkout, which does not exist on a runner, so the site build there runs in
+   local SLOCTOP checkout, which does not exist on a runner, so the site build there runs in
    verify-only mode. A manual change still ships with a hand-run site build.
 
 ---

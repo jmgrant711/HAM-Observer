@@ -24,7 +24,7 @@ pub fn wpm_cmd(wpm: u32) -> [u8; 2] {
 /// The byte sequence for a safe shutdown of the keyer: **Clear Buffer** (`0A`) first to
 /// abort any CW still keying out of WK's send buffer, then **Host Close** (`00 03`) to
 /// return to standalone. Host Close alone hands back to standalone with the buffer
-/// intact, so a half-sent message keeps keying on the air after Nexus is gone.
+/// intact, so a half-sent message keeps keying on the air after SLOCTOP is gone.
 pub fn shutdown_seq() -> [u8; 3] {
     [CLEAR_BUFFER[0], HOST_CLOSE[0], HOST_CLOSE[1]]
 }
@@ -98,7 +98,7 @@ mod imp {
         ///
         /// Sends **Clear Buffer** before **Host Close** so a message still keying out of
         /// WK's buffer is stopped and flushed — never left to finish transmitting on the
-        /// air after Nexus quits. Call this on shutdown; drop falls back to it too.
+        /// air after SLOCTOP quits. Call this on shutdown; drop falls back to it too.
         pub fn close(&mut self) {
             let _ = self.port.write_all(&shutdown_seq());
             let _ = self.port.flush();

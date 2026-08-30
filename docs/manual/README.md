@@ -1,6 +1,6 @@
-# Nexus — Operator Manual
+# SLOCTOP — Operator Manual
 
-Nexus is a free, GPLv3, all-mode amateur radio operations center: FT8/FT4 digital cockpit at WSJT-X parity, CW keying station, SSB phone cockpit with voice keyer, propagation-aware "work this now" board, POTA/SOTA hunter, Field Day event mode, and a DXCC-first logbook with LoTW / QRZ / ClubLog / eQSL connectors — one app, one rig, one log.
+SLOCTOP is a free, GPLv3, all-mode amateur radio operations center: FT8/FT4 digital cockpit at WSJT-X parity, CW keying station, SSB phone cockpit with voice keyer, propagation-aware "work this now" board, POTA/SOTA hunter, Field Day event mode, and a DXCC-first logbook with LoTW / QRZ / ClubLog / eQSL connectors — one app, one rig, one log.
 
 > **New here? Start with [Getting Started](Getting-Started.md).**
 >
@@ -56,5 +56,5 @@ Nexus is a free, GPLv3, all-mode amateur radio operations center: FT8/FT4 digita
 
 ---
 
-*Nexus is GPL-3.0. Author: KD9TAW. Source: [sourceforge.net/projects/nexus-ham-radio](https://sourceforge.net/projects/nexus-ham-radio).*
+*SLOCTOP is GPL-3.0. Author: KD9TAW. Source: [sourceforge.net/projects/nexus-ham-radio](https://sourceforge.net/projects/nexus-ham-radio).*
 *The FT8/FT4 tier is the production core. TempoFast and TempoDeep have closed real links on the air, and their published thresholds are still bench numbers; on-air decode-rate reports are the remaining gate.*

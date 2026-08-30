@@ -108,7 +108,7 @@ not proven claims — confirming them on the air is what is still owed:
 
 If the path is stable and you want speed, use [TempoFast](tempofast.md). If the path is fading,
 flaky, or long-and-marginal and you are willing to slow to a 15-second cycle for
-reliability, that is TempoDeep. In Nexus the choice is a visible per-transmission toggle —
+reliability, that is TempoDeep. In SLOCTOP the choice is a visible per-transmission toggle —
 both tiers carry the identical message, just at different speed-versus-robustness
 points.
 

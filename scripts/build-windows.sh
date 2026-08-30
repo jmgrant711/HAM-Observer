@@ -127,8 +127,8 @@ bold "6/6  Building Tempo (release) --features $feats"
 cargo tauri build --features "$feats"
 
 bold "Done ✓"
-echo "  installer : $REPO/src-tauri/target/release/bundle/nsis/Tempo_*_x64-setup.exe (+ msi/)"
-echo "  app exe   : $REPO/src-tauri/target/release/tempo.exe"
+echo "  installer : $REPO/src-tauri/target/release/bundle/nsis/SLOCTOP_*_x64-setup.exe (+ msi/)"
+echo "  app exe   : $REPO/src-tauri/target/release/SLOCTOP.exe"
 [ "$RADIO" = 0 ] && warn "Built WITHOUT --features radio — the UI runs but the radio is not keyed."
 echo
 echo "The installer bundles the WebView2 runtime + Hamlib (rigctld), so it installs"

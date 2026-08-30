@@ -493,7 +493,7 @@ describe('Satellites — logging the contact you just made', () => {
     expect(note.textContent).toMatch(/not.*tagged as a satellite QSO/i)
     expect(note.textContent).toMatch(/PROP_MODE/)
     expect(note.textContent).toMatch(/SAT_NAME/)
-    // AND that the cost is not only an upload one. Nexus decides "satellite
+    // AND that the cost is not only an upload one. SLOCTOP decides "satellite
     // QSO?" locally from PROP_MODE (`qso_is_sat`), so the Satellite-VUCC totals
     // on the Awards screen and the satellite needs board miss it too. A note
     // that named only LoTW would leave an operator watching an in-app counter
@@ -501,7 +501,7 @@ describe('Satellites — logging the contact you just made', () => {
     expect(
       note.textContent,
       'the note frames this as an upload-only matter — it is not',
-    ).toMatch(/Ham Observer.s own satellite totals/i)
+    ).toMatch(/SLOCTOP.s own satellite totals/i)
     // AND the two things that make "add the fields yourself" actionable rather
     // than a shrug. Both are pinned in Rust at their real sites — TQSL's
     // pair validation (see `Engine::log_qso`) and the award fold

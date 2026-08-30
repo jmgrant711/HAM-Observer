@@ -134,7 +134,7 @@ afterEach(() => {
 
 describe('PIN (a): Next is clock order over ALL birds — a sooner non-★ pass outranks a later ★ pass', () => {
   it('puts the unstarred sooner pass first, with the pill, no ★, no earn — and the same ▶ Work chain', async () => {
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44']))
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         mkView(
@@ -180,7 +180,7 @@ describe('PIN (a): Next is clock order over ALL birds — a sooner non-★ pass 
 
 describe('PIN (b): Best is passScore order and never duplicates a Next row', () => {
   it('backfills Best past the pass already shown in Next', async () => {
-    localStorage.setItem('nexus.sats.chasing', '[]')
+    localStorage.setItem('sloctop.sats.chasing', '[]')
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         mkView(
@@ -225,7 +225,7 @@ describe('PIN (b): Best is passScore order and never duplicates a Next row', () 
 
 describe('PIN (c): what the discovery admission refuses never appears in either group', () => {
   it('excludes a positively-dead bird and a placeholder name, however good their geometry', async () => {
-    localStorage.setItem('nexus.sats.chasing', '[]')
+    localStorage.setItem('sloctop.sats.chasing', '[]')
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         mkView(
@@ -256,7 +256,7 @@ describe('PIN (c): what the discovery admission refuses never appears in either 
 
 describe('PIN (d): in-progress passes lead Next with the already-up honesty', () => {
   it('a clamped in-progress pass is Next #1, saying "already up" — never the window-edge clock time', async () => {
-    localStorage.setItem('nexus.sats.chasing', '[]')
+    localStorage.setItem('sloctop.sats.chasing', '[]')
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         mkView(

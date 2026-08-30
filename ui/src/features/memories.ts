@@ -6,7 +6,7 @@
 // back to. This supersedes features/memoryBank.ts (the v1 flat list that lived in
 // the Phone header): richer model (kind/groups/favorites/tone modes/odd-split),
 // one SHARED reactive store (the v1 bank went stale when Program wrote directly
-// to storage), and CHIRP CSV round-trip so channels flow Nexus ⇄ CHIRP ⇄ radios.
+// to storage), and CHIRP CSV round-trip so channels flow SLOCTOP ⇄ CHIRP ⇄ radios.
 //
 // Pure data + pure helpers (no JSX); React binds via useMemories() below. The
 // v1 → v2 migration is automatic and lossless on first load.
@@ -126,10 +126,10 @@ export interface MemoriesBank {
  * editable. Also read by MemoriesView to mark the ranks that are OFF the strip. */
 export const STRIP_FAVORITE_LIMIT = 10
 
-const STORAGE_KEY = 'nexus.memory.bank.v2'
+const STORAGE_KEY = 'sloctop.memory.bank.v2'
 /** The superseded v1 key (features/memoryBank.ts) — read once for migration,
  * then left in place untouched (rollback safety for a downgraded build). */
-const V1_STORAGE_KEY = 'nexus.memory.bank.v1'
+const V1_STORAGE_KEY = 'sloctop.memory.bank.v1'
 
 // Monotonic within a session; Date.now() disambiguates across reloads (the
 // memoryBank.ts id idiom — readable, no crypto/secure-context dependency).
@@ -647,7 +647,7 @@ export const CHIRP_HEADER =
   'Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE'
 
 /** The band-standard repeater offset (MHz) — used ONLY for CHIRP export when a
- * plus/minus repeater carries no explicit offset. Nexus stores 0/absent = "band
+ * plus/minus repeater carries no explicit offset. SLOCTOP stores 0/absent = "band
  * convention" (the backend's rig path honors that), but CHIRP has no such concept:
  * it takes Offset literally, so a 0 would export an unusable zero-shift channel. */
 export function standardOffsetMhz(rxMhz: number): number {

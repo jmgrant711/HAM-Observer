@@ -347,7 +347,7 @@ function packContentPatch(pm: PackMemory, existing: Memory): Partial<Memory> {
  * freq+mode+tone) in a group named after the pack, tagged source 'curated'.
  *
  * Idempotent, and a re-install RECONCILES — a channel already present is refreshed
- * from the pack, so a corrected net time or note in a later Nexus release actually
+ * from the pack, so a corrected net time or note in a later SLOCTOP release actually
  * reaches an operator who installed the pack earlier. Only rows the pack still owns
  * (`source: 'curated'`) are touched: editing a row in the Memories UI stamps it
  * `source: 'user'` and a pack never overwrites it again.

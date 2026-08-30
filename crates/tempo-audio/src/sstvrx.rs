@@ -102,7 +102,7 @@ struct InFlight {
 }
 
 /// Spawn the SSTV RX decode thread. `gallery_dir` is the operator-browsable
-/// image folder (`<local-appdata>/Nexus/sstv-gallery`).
+/// image folder (`<local-appdata>/SLOCTOP/sstv-gallery`).
 pub fn spawn_sstv_rx(engine: Arc<Mutex<Engine>>, gallery_dir: PathBuf) {
     std::thread::Builder::new()
         .name("sstv-rx".into())
@@ -249,7 +249,7 @@ fn finish_image(
     // Read the dial under the same lock the gallery entry below uses, so the two agree.
     let dial_mhz = engine_lock(engine).settings().dial_mhz;
     let meta = [
-        ("Software", format!("Nexus {}", env!("CARGO_PKG_VERSION"))),
+        ("Software", format!("SLOCTOP {}", env!("CARGO_PKG_VERSION"))),
         (
             "Title",
             format!(

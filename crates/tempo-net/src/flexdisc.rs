@@ -61,7 +61,7 @@ pub fn parse_discovery(datagram: &[u8]) -> Option<FlexRadio> {
 /// on this segment).
 ///
 /// The socket sets `SO_REUSEADDR` before binding: SmartSDR's own discovery
-/// listener (FlexLib) opts into sharing too, so a co-hosted SmartSDR and Nexus
+/// listener (FlexLib) opts into sharing too, so a co-hosted SmartSDR and SLOCTOP
 /// can both hear the broadcast — on Windows, sharing works only when BOTH
 /// sockets opt in. If the bind still fails because some non-sharing app holds
 /// 4992 exclusively, we return a distinctive AddrInUse error naming the likely

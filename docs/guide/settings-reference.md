@@ -38,7 +38,7 @@ Your operator identity, license privileges, and default frequency.
 - **License Class** — Technician / General / Amateur Extra (US), or **Open** for
   non-US operators. "Sets your transmit privileges + the licensed-segment band
   dropdown. Open = no limits (outside the US)." This is a software transmit guard
-  in every Nexus TX path, checked against the Part 97 sub-band table — Nexus
+  in every SLOCTOP TX path, checked against the Part 97 sub-band table — SLOCTOP
   refuses to key the rig outside your segment.
 - **Band & Frequency** — "Pick a band-plan channel, or type a dial frequency in
   MHz."
@@ -95,7 +95,7 @@ With two or more radios, three more controls appear:
 - **Test a band + mode** — pick a band and mode, click **Where would this go?**
   and the answer comes from the same resolver the radio loop uses. It does not
   QSY anything.
-- **Run both radios at the same time** — launch Nexus and it asks which radio
+- **Run both radios at the same time** — launch SLOCTOP and it asks which radio
   this window drives; open a second window for the other. Both share one logbook.
   Leave off if you only ever use one radio at a time — you can still switch
   between them from the top bar.
@@ -134,7 +134,7 @@ With two or more radios, three more controls appear:
   path is the SmartSDR CAT app on **this** PC: its default TCP port 5002 is
   directed at slice A, so `127.0.0.1:5002` with the FLEX-6xxx model works out of
   the box and audio rides DAX. Multi-slice ports are B=60001, C=60002, D=60003 —
-  Nexus drives one slice. (Direct-to-radio `:4992` needs Hamlib's experimental
+  SLOCTOP drives one slice. (Direct-to-radio `:4992` needs Hamlib's experimental
   native model and failed on real hardware.) A one-click **⚡ Pair DAX audio**
   button appears when SmartSDR's DAX devices are detected and neither audio side
   is already a DAX device — it bootstraps, it does not override a working
@@ -158,18 +158,18 @@ With two or more radios, three more controls appear:
 
 **Advanced** (a collapsed group) holds the rest:
 
-- **rigctld TCP Port** — "Port Nexus launches rigctld on" (default 4532).
+- **rigctld TCP Port** — "Port SLOCTOP launches rigctld on" (default 4532).
 - **Data modes use plain SSB** — **leave this off unless you know you need it.**
-  Nexus normally puts the radio in its DATA submode (DATA-U / USB-D / PKTUSB) for
+  SLOCTOP normally puts the radio in its DATA submode (DATA-U / USB-D / PKTUSB) for
   FT8, FT4, RTTY-AFSK and SSTV, because on most rigs that is the only mode where
   the USB codec reaches the transmitter. On a rig whose codec feeds only the data
   port, plain SSB takes audio from the mic and the radio transmits **no RF at
   all**. Only correct when your transmit audio goes in the microphone path (some
   RIGblaster models). Per radio. True FSK RTTY is unaffected.
 - **Native Icom CI-V (early access)** — appears on a serial IC-7300/7610/9700/
-  705/905. Nexus drives CI-V directly instead of launching rigctld, unlocking the
+  705/905. SLOCTOP drives CI-V directly instead of launching rigctld, unlocking the
   rig's real spectrum scope ("CI-V RF") and instant dial tracking. Needs 115200
-  baud set on **both** the radio and Nexus, plus "CI-V USB Port = Unlink from
+  baud set on **both** the radio and SLOCTOP, plus "CI-V USB Port = Unlink from
   [REMOTE]" on the rig; below that the rig refuses to stream the scope (CAT still
   works, the panadapter just stays off).
 - **Flex native panadapter (early access)** and **Flex native DAX audio (early
@@ -185,7 +185,7 @@ With two or more radios, three more controls appear:
 - **Flex radio IP (native panadapter)** — the FlexRadio's own LAN IP (SmartSDR
   API, port 4992). "This is the *radio's* address, not the SmartSDR-CAT port."
 
-**Test CAT** saves, launches the bundled `rigctld` (Hamlib ships with Nexus on
+**Test CAT** saves, launches the bundled `rigctld` (Hamlib ships with SLOCTOP on
 Windows — no separate install), and reads the rig's frequency to confirm the
 link.
 
@@ -221,7 +221,7 @@ With two or more radios, a banner names which radio these devices belong to.
 ### Satellite Doppler
 
 Corrects both legs of a pass — the downlink you listen on and the uplink you
-transmit on. Nexus tunes only while auto-track is following a pass and you have
+transmit on. SLOCTOP tunes only while auto-track is following a pass and you have
 picked a transponder in the Satellites section.
 
 - **Doppler correction** — on by default. "Retunes the radio through a pass so
@@ -261,7 +261,7 @@ and the source. A failed refresh adds a plain-language "Last refresh" line.
 The rotator itself, and its pointing manners. The manners apply to satellite
 auto-track.
 
-- **Rotator model** — pick yours and "Nexus runs the control daemon (rotctld)
+- **Rotator model** — pick yours and "SLOCTOP runs the control daemon (rotctld)
   for you, the same way it does CAT." Then use the Rotor pane in
   [Connect](connect.md), the ↗ on [Needed](needed-dx.md) rows, or the compass
   anywhere. **Dummy (testing — no hardware)** lets you try the whole path with no
@@ -309,11 +309,11 @@ the bottom of Rig & CAT.
   touch the power slider.
 - **Share this radio with other programs** — the CAT broker: "Run a
   rigctld-compatible server so WSJT-X / N1MM / loggers share this radio THROUGH
-  Nexus." Takes effect right away, no restart, and works even when Nexus is
+  SLOCTOP." Takes effect right away, no restart, and works even when SLOCTOP is
   sharing an external rigctld. When on, it prints the address other programs
   connect to, and:
   - **Other programs may key transmit** — "Let the connected app key transmit
-    when Nexus is idle. Off = other apps control the rig but never key it (Nexus
+    when SLOCTOP is idle. Off = other apps control the rig but never key it (SLOCTOP
     owns TX)." Default off.
   - **Sharing port** — the one control of this group that stays on **Rig & CAT**,
     beside the other port settings, and appears only once sharing is on. Hamlib
@@ -431,7 +431,7 @@ the radio.
   (TempoDeep uses 5). Never affects FT8/FT4."
 - **Tempo chat: a reply counts as received** — when the station you messaged
   sends a complete message back, stop re-sending and mark yours "confirmed"
-  (works even when the other side isn't Nexus). A real ACK still upgrades it to
+  (works even when the other side isn't SLOCTOP). A real ACK still upgrades it to
   "Delivered ✓".
 - **Auto-CQ: drop a silent caller after N overs** — abandon a station that
   answered then went quiet and return to CQ. "Blank = 3; 0 = never abandon (wait
@@ -484,7 +484,7 @@ All Decoder settings drive the *native* decoder. On a WSJT-X UDP source
 - **Journey — track a weekly streak** — off by default. "A gentle 'weeks on the
   air' counter on the Journey board — never a daily streak, never a penalty for a
   break."
-- **Beacon — announce presence (CQ)** — "Off = passive (hunt & pounce): Nexus
+- **Beacon — announce presence (CQ)** — "Off = passive (hunt & pounce): SLOCTOP
   listens and only transmits when you act. On = periodically calls CQ to announce
   you're on frequency."
 - **IR-HARQ — combine retransmissions** — on by default. "A weak frame that fails
@@ -530,7 +530,7 @@ choice.
 
 - **Transmit %** — "Fraction of intervals to transmit on. 0 = listen only. A
   beacon that transmits every interval hears nothing, so a minority is the
-  convention — 20–30% is typical." Below 40% Nexus also avoids back-to-back
+  convention — 20–30% is typical." Below 40% SLOCTOP also avoids back-to-back
   transmissions while still hitting the rate you asked for.
 - **Transmit power (dBm)** — **required, and it has to be real.** "WSPR reports
   are published to a public propagation database that other operators draw
@@ -558,7 +558,7 @@ keys a radio whose transmit you have not enabled.**
 tier selector. Both transmit; the difference is that only FST4 has an exchange to
 sequence, so FST4W keys on the schedule set under **Beacons** above. FST4W hashed
 callsigns show as `<...>`: the lookup table upstream fills from a file this build
-does not carry. (The fieldset's in-app note still says Nexus transmits neither;
+does not carry. (The fieldset's in-app note still says SLOCTOP transmits neither;
 that text is stale — both report `tx: true`.)
 
 ### Q65 — EME / VHF+ scatter
@@ -594,7 +594,7 @@ Comma-separated chip lists for the quick text you fire from each surface:
   rig's FSK input. Empty = the CAT serial port.
 - **FSK data line** (True FSK only) — DTR (the common wiring, leaving RTS free
   for PTT) or RTS. "PTT must ride its OWN path — CAT PTT or the separate PTT
-  line, never this one; Nexus refuses a send if they collide."
+  line, never this one; SLOCTOP refuses a send if they collide."
 
 **Signal**
 
@@ -641,7 +641,7 @@ receive-only in this release; transmit is on the keyboard-modes roadmap.
   NA calling-frequency convention — Martin 1 is the EU one), 2 m gets PD-120,
   which is what ARISS transmits. Pick one of the 15 modes to always start there.
 - **Transmit power** — the drive the SSTV screen starts on, and the level an
-  image is sent at. Leave it blank and Nexus never touches your power. SSTV is up
+  image is sent at. Leave it blank and SLOCTOP never touches your power. SSTV is up
   to 290 seconds of continuous key-down at full duty, so most operators run it
   well below their SSB drive. Your Phone power cap still applies on top of this.
 
@@ -711,7 +711,7 @@ stations run APRS on the radio alone.
 - **Receive-only iGate** — contribute packets **your own antenna hears** to
   APRS-IS, so stations in your area reach the global map through you. It
   publishes under your callsign, so it is a separate choice from watching the
-  feed, and it needs the APRS decoder running to have anything to send. **Nexus
+  feed, and it needs the APRS decoder running to have anything to send. **SLOCTOP
   never sends the other way**: gating the internet back onto the air means
   transmitting unattended.
 
@@ -759,14 +759,14 @@ wave on this line. Directory, Connect and PTT already work.
 
 ## Spots & Alerts
 
-What Nexus tells you about, and how loudly. Kept quiet by default so the app
+What SLOCTOP tells you about, and how loudly. Kept quiet by default so the app
 doesn't cry wolf.
 
 ### Pounce — new-one alert
 
 Interrupts you the **instant** a needed station appears on the cluster or RBN,
 rather than waiting for the spot board to refresh. A loud tone plays whether or
-not Nexus is the window you are looking at, and a banner offers one-click Work.
+not SLOCTOP is the window you are looking at, and a banner offers one-click Work.
 Each station alerts once per band and mode.
 
 - **Alert me for** — Off (default) / New DXCC entity only / New entity or CQ zone
@@ -822,7 +822,7 @@ A status grid of every connector, and a **Test** button on QRZ Logbook that
 round-trips the API without logging anything. Below it, a session **Connection
 log**: "every save, sync, push, and failure lands here."
 
-The dot reports the **last time Nexus actually talked to the service**, not
+The dot reports the **last time SLOCTOP actually talked to the service**, not
 whether a password is on file. That distinction is the point: a revoked ClubLog
 app-password or a rotated QRZ Logbook key leaves the secret sitting in your
 keychain, so a "credential stored" dot stays green while nothing is getting out.
@@ -869,7 +869,7 @@ way. Most awards count band slots, not band-and-mode slots, which is why off is 
 - **Ham Radio Deluxe logging** + **HRD UDP Address** — push each QSO to HRD
   Logbook over its QSO-Forwarding UDP port (default `127.0.0.1:2333`). HRD must
   be running, and don't also run JTAlert/QSO Relay into HRD or you'll double-log.
-- **Companion UDP address** — "Where Nexus listens for WSJT-X/JTDX in Companion
+- **Companion UDP address** — "Where SLOCTOP listens for WSJT-X/JTDX in Companion
   source mode."
 - **Write ALL.TXT decode log** — WSJT-X-format decode log for GridTracker /
   loggers to tail. "Written only while this is on, and it first appears after the
@@ -915,9 +915,9 @@ DXKeeper under *Configuration ▸ Defaults ▸ Network Service* first.
 
 - **DXKeeper host** — "Usually 127.0.0.1 — same PC. Leave blank to disable."
 - **DXLab Base Port** — the *Base Port* from DXKeeper's Network Service panel
-  (default 52000). DXKeeper itself listens on base + 1 and **Nexus adds the 1 for
+  (default 52000). DXKeeper itself listens on base + 1 and **SLOCTOP adds the 1 for
   you**, so the number you read off DXKeeper is the number that works.
-- **Let DXKeeper do the uploads** — "Off by default: Nexus already uploads to
+- **Let DXKeeper do the uploads** — "Off by default: SLOCTOP already uploads to
   LoTW / eQSL / ClubLog / QRZ, so turning this on would upload every QSO twice."
   DXKeeper ignores it for Club Log and QRZ if *Auto upload* is ticked on its own
   QSL Configuration tab — untick it there.
@@ -926,7 +926,7 @@ DXKeeper under *Configuration ▸ Defaults ▸ Network Service* first.
 
 "Each FD contact lands in the club's **N3FJP Field Day Contest Log** the moment
 you log it — so the whole club's score updates in real time." Run N3FJP on the
-master computer and point Nexus at its IP and port.
+master computer and point SLOCTOP at its IP and port.
 
 - **N3FJP host** — IP or hostname of the master log computer. Blank = off.
 - **N3FJP port** — N3FJP's API TCP port (default 1100).
@@ -987,9 +987,9 @@ master computer and point Nexus at its IP and port.
 - **LoTW Station Location** — for **uploading**. Signing is done by your
   installed **TQSL** against this named Station Location — set it up in TQSL
   first; the name must match exactly. **No certificate or password is stored by
-  Nexus.**
+  SLOCTOP.**
 - **Sign from ADIF location (travelers)** — turn on if you set TQSL to *"use the
-  location in the ADIF file"* rather than creating named Station Locations. Nexus
+  location in the ADIF file"* rather than creating named Station Locations. SLOCTOP
   then stamps your call and grid into the upload and omits `-l`. **The whole
   batch is signed from your current grid**, so if you operate from more than one
   location, upload *before* you move.
@@ -1065,7 +1065,7 @@ master computer and point Nexus at its IP and port.
 - **RepeaterBook API token** — optional. "Without a token the **Program** section
   uses the open hearham.com directory. Add a personal token (from your
   RepeaterBook account's **API Apps** page) to pull from RepeaterBook.com under
-  your own account instead." Shared RepeaterBook access for every Nexus user is
+  your own account instead." Shared RepeaterBook access for every SLOCTOP user is
   pending RepeaterBook's approval; if RepeaterBook is unreachable, Program falls
   back to hearham.com.
 
@@ -1098,7 +1098,7 @@ Always visible — capability, not configuration, gates the tabs.
   flips it as an event starts. "Your own settings for each of those are left
   alone and come back when you switch this off."
 - **Assistance record** — the timestamped journal: a row per flip and a row each
-  time Nexus starts, with which sources were active. Kept in `assistance_journal.json` beside your settings, so
+  time SLOCTOP starts, with which sources were active. Kept in `assistance_journal.json` beside your settings, so
   it survives restarts. Newest first.
 
 ### Field Day Setup
@@ -1135,7 +1135,7 @@ UI-only preferences (applied live, not via Save) and the section toggles.
 
 ### Workspace
 
-- **Theme** — Ham (black and red, the default), Light, or Dark. Applied live.
+- **Theme** — Ham (black and red, the default), Olive (green and orange, the logo), Light, or Dark. Applied live.
 - **Waterfall callsigns** — Hover (default) / Always / Off. Paint the decoded callsign
   on the waterfall above each trace.
 - **UI scale** — **Auto (fit)** scales the whole interface to the window so
@@ -1172,7 +1172,7 @@ Turn sections on and off, and pick a goal profile.
 ### Accessibility & eyes-free
 
 Speech and sound cues for operating by ear. The keyboard and screen-reader labels
-throughout Nexus are **always on** — these settings only control what comes out
+throughout SLOCTOP are **always on** — these settings only control what comes out
 of the speakers.
 
 - **Announce decodes (screen reader)** — Off / Needed only (calling you / new /

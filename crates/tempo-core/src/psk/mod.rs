@@ -2,7 +2,7 @@
 //!
 //! [`varicode`] is the pure character codec (the G3PLX table: self-framing
 //! variable-length codes separated by `00`, idle = continuous zeros). [`demod`]
-//! is the receive DSP, written from scratch for Nexus: NCO mix at the tuned
+//! is the receive DSP, written from scratch for SLOCTOP: NCO mix at the tuned
 //! audio frequency → ×24 decimation to 500 Hz (16 samples/symbol at 31.25 Bd)
 //! → one-symbol raised-cosine matched filter → 16-phase symbol sync →
 //! differential slicer → varicode decode, with a slew-limited AFC clamped to

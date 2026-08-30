@@ -3,7 +3,7 @@
 // Typed functions over the shared DTO contract. EVERY call goes through the Tauri
 // IPC bridge to the Rust core — there is NO in-browser mock/demo fallback. If the
 // bridge is somehow absent the call throws loudly (surfaced as an error toast)
-// rather than silently fabricating data. Nexus runs only inside the desktop app.
+// rather than silently fabricating data. SLOCTOP runs only inside the desktop app.
 
 import type {
   AppSnapshot,
@@ -81,7 +81,7 @@ function bridge(): InvokeFn {
   if (t?.core?.invoke) return t.core.invoke.bind(t.core)
   if (t?.invoke) return t.invoke.bind(t)
   throw new Error(
-    'Ham Observer: the Tauri IPC bridge is unavailable — the app must run inside the desktop shell.',
+    'SLOCTOP: the Tauri IPC bridge is unavailable — the app must run inside the desktop shell.',
   )
 }
 
@@ -110,7 +110,7 @@ export async function getConnectionLog(): Promise<import('./types').ConnEvent[]>
 }
 
 /** Per-connector status: whether a credential is stored, AND what happened the last time
- *  Nexus actually talked to the service (never the secrets). */
+ *  SLOCTOP actually talked to the service (never the secrets). */
 export async function getCredentialsStatus(): Promise<import('./types').CredStatus[]> {
   return invoke('get_credentials_status')
 }
@@ -548,6 +548,12 @@ export async function dvCatalog(kind: string): Promise<DvDestination[]> {
   return invoke<DvDestination[]>('dv_catalog', { kind })
 }
 
+/** Live headset TX/RX RMS (0–1) from the digital-voice audio loop. Rest is zeros. */
+export async function dvLevels(): Promise<{ tx: number; rx: number; udpRx: number }> {
+  const m = await invoke<{ tx: number; rx: number; udpRx?: number }>('dv_levels')
+  return { tx: m.tx, rx: m.rx, udpRx: m.udpRx ?? 0 }
+}
+
 /** Open (or focus) a standalone OS window for one panel — multi-monitor tear-off. */
 export async function openPanelWindow(panel: string): Promise<void> {
   await invoke('open_panel_window', { panel })
@@ -817,7 +823,7 @@ export async function getAllSpots(): Promise<import('./types').SpotRow[]> {
   return invoke<import('./types').SpotRow[]>('get_all_spots')
 }
 
-/** Check the release feed (hamradiotools.io, SourceForge as fallback) for a newer Nexus
+/** Check the release feed (hamradiotools.io, SourceForge as fallback) for a newer SLOCTOP
  * release (Phase 1 update check). Rejects offline / on a
  * fetch error — callers treat that as a silent no-op. */
 export async function checkForUpdate(): Promise<import('./types').UpdateInfo> {
@@ -850,13 +856,13 @@ export async function allTxtLocation(): Promise<string> {
   return invoke<string>('all_txt_location')
 }
 
-/** Where `nexus-diag.log` lives — the file we ask an operator to send when something goes
+/** Where `sloctop-diag.log` lives — the file we ask an operator to send when something goes
  * wrong. Always written, no toggle. */
 export async function diagLogLocation(): Promise<string> {
   return invoke<string>('diag_log_location')
 }
 
-/** Reveal `nexus-diag.log` in the file manager (falls back to opening its folder). */
+/** Reveal `sloctop-diag.log` in the file manager (falls back to opening its folder). */
 export async function revealDiagLog(): Promise<void> {
   return invoke<void>('reveal_diag_log')
 }
@@ -889,9 +895,9 @@ export async function prepareUpdateInstall(): Promise<void> {
   return invoke<void>('prepare_update_install')
 }
 
-/** Restart Nexus after a self-update install — through the backend's ordinary quit cleanup
+/** Restart SLOCTOP after a self-update install — through the backend's ordinary quit cleanup
  * (TX unkey, journal flushes, window geometry), never a hard kill. The updater plugin's
- * `install()` restarts nothing on macOS/Linux, so this call is what makes "Nexus will
+ * `install()` restarts nothing on macOS/Linux, so this call is what makes "SLOCTOP will
  * restart…" true there; on Windows the installer already exited the process before
  * `install()` resolves, so this is never reached. */
 export async function restartApp(): Promise<void> {

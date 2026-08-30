@@ -1,6 +1,6 @@
 # E2E smoke — launch the real app, prove the UI opens
 
-`smoke.mjs` drives the actual Nexus binary through [tauri-driver] (WebDriver)
+`smoke.mjs` drives the actual SLOCTOP binary through [tauri-driver] (WebDriver)
 and asserts the three things unit tests structurally cannot: the app starts,
 the first-run wizard renders on a fresh profile, and the Settings panel opens
 (the exact class of the public crash-on-Settings incident). Zero npm
@@ -25,7 +25,7 @@ xvfb-run -a dbus-run-session -- env \
   HOME="$FAKEHOME" XDG_CONFIG_HOME="$FAKEHOME/.config" \
   XDG_DATA_HOME="$FAKEHOME/.local/share" XDG_CACHE_HOME="$FAKEHOME/.cache" \
   WEBKIT_DISABLE_COMPOSITING_MODE=1 \
-  NEXUS_E2E_BINARY=src-tauri/target/debug/Nexus \
+  NEXUS_E2E_BINARY=src-tauri/target/debug/SLOCTOP \
   node e2e/smoke.mjs
 ```
 

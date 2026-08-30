@@ -112,7 +112,7 @@ type SortKey = 'priority' | 'call' | 'band' | 'entity' | 'mode' | 'zone'
 
 // Persisted filter state key. PER-SURFACE: what THIS board shows — an HF-DX board beside
 // a 2 m board wanting different filters is the whole point of a second window. (Note the
-// bare name: any cleanup written as a glob over `nexus.*` would miss it.)
+// bare name: any cleanup written as a glob over `sloctop.*` would miss it.)
 const FILTER_KEY = 'neededFilters'
 
 function loadFilters(): NeededFilters {
@@ -308,7 +308,7 @@ export function NeededPanel({
   // Persisted launch behavior for the detached window (read by App's auto-pop).
   const [autopop, setAutopop] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('nexus.needed.autopop') !== 'off'
+      return localStorage.getItem('sloctop.needed.autopop') !== 'off'
     } catch {
       return true
     }
@@ -483,7 +483,7 @@ export function NeededPanel({
             onChange={(e) => {
               setAutopop(e.target.checked)
               try {
-                localStorage.setItem('nexus.needed.autopop', e.target.checked ? 'on' : 'off')
+                localStorage.setItem('sloctop.needed.autopop', e.target.checked ? 'on' : 'off')
               } catch {
                 /* storage blocked — applies this session only */
               }

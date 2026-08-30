@@ -133,7 +133,7 @@ describe('one-time favorites seeding', () => {
     await waitFor(() => expect(starOn(container, 'SO-50')).toBe(true))
     expect(starOn(container, 'RS-44')).toBe(true)
     expect(starOn(container, 'AO-7')).toBe(true)
-    expect(JSON.parse(localStorage.getItem('nexus.sats.chasing') as string).sort()).toEqual([
+    expect(JSON.parse(localStorage.getItem('sloctop.sats.chasing') as string).sort()).toEqual([
       'AO-7',
       'RS-44',
       'SO-50',
@@ -168,7 +168,7 @@ describe('one-time favorites seeding', () => {
     const second = render(<SatellitesView />)
     await waitFor(() => expect(birdRow(second.container, 'SO-50')).toBeTruthy())
     expect(starOn(second.container, 'SO-50')).toBe(false)
-    expect(localStorage.getItem('nexus.sats.chasing')).toBe('[]')
+    expect(localStorage.getItem('sloctop.sats.chasing')).toBe('[]')
   })
 
   it('never seeds without a grid — and the deferred seed still fires once one is set', async () => {
@@ -180,7 +180,7 @@ describe('one-time favorites seeding', () => {
     const { container } = render(<SatellitesView />)
     await waitFor(() => expect(birdRow(container, 'SO-50')).toBeTruthy())
     expect(starOn(container, 'SO-50')).toBe(false)
-    expect(localStorage.getItem('nexus.sats.seeded')).toBeNull() // deferred, not spent
+    expect(localStorage.getItem('sloctop.sats.seeded')).toBeNull() // deferred, not spent
     // The operator sets a grid; the next launch seeds.
     cleanup()
     api.getSettings.mockImplementation(() => Promise.resolve(settings()))
@@ -190,7 +190,7 @@ describe('one-time favorites seeding', () => {
   })
 
   it('never seeds over an operator who already has ★ birds', async () => {
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['AO-7']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['AO-7']))
     const { container } = render(<SatellitesView />)
     await waitFor(() => expect(birdRow(container, 'SO-50')).toBeTruthy())
     expect(starOn(container, 'AO-7')).toBe(true)
@@ -253,7 +253,7 @@ describe('status honesty in the Birds list', () => {
     // The bird is in the amateur catalog and starred, but nothing carries
     // current elements — so it has no position, no passes, and used to have
     // no row anywhere in the app.
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['AO-85']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['AO-85']))
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         view({
@@ -280,7 +280,7 @@ describe('status honesty in the Birds list', () => {
     // only in `excluded` — carrying the catalog's status and its transmitter
     // answer. Both belong on the row: "no elements" alone would not say that
     // there is nothing left to work even if we had them.
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['IO-117', 'AO-85']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['IO-117', 'AO-85']))
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         view({
@@ -324,7 +324,7 @@ describe('status honesty in the Birds list', () => {
   })
 
   it('says which KIND of element gap it is — stale is not the same as missing', async () => {
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['OLD-1', 'DECAY-1']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['OLD-1', 'DECAY-1']))
     api.getSatellites.mockImplementation(() =>
       Promise.resolve(
         view({

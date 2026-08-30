@@ -345,7 +345,7 @@ test('a bird that leaves the population keeps a row that says what happened', ()
 })
 
 test('an object in GROUP=amateur that the derivation drops is named out loud', () => {
-  // The one way this list can be SHORTER than the one Nexus used to ship.
+  // The one way this list can be SHORTER than the one SLOCTOP used to ship.
   // Two of Celestrak's 97 have no amateur transmitter on record at SatNOGS;
   // dropping them may be right, dropping them silently is not.
   const sats = JSON.parse(read('satnogs-satellites.json')).filter((s) => s.norad_cat_id !== 40967)

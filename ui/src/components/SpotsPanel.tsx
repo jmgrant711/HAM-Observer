@@ -74,18 +74,18 @@ export function SpotsPanel({ spots, bandPlan, selectedCall, onSelect, onWork, on
   // ONE flat mode filter: the SPECIFIC modes present (CW/Phone/FT8/FT4/RTTY/Digital…), each a
   // show/hide toggle. Stores the HIDDEN set (empty = all shown) so a mode that first appears
   // mid-session shows by default instead of being silently hidden.
-  const [hiddenModes, setHiddenModes] = useSessionState<string[]>('nexus.spots.hiddenModes', [])
-  const [bands, setBands] = useSessionState<string[]>('nexus.spots.bands', []) // empty = all
-  const [sort, setSort] = useSessionState<{ key: SortKey; dir: 'asc' | 'desc' }>('nexus.spots.sort', { key: 'age', dir: 'asc' })
-  const [filtersOpen, setFiltersOpen] = useSessionState('nexus.spots.filtersOpen', false)
+  const [hiddenModes, setHiddenModes] = useSessionState<string[]>('sloctop.spots.hiddenModes', [])
+  const [bands, setBands] = useSessionState<string[]>('sloctop.spots.bands', []) // empty = all
+  const [sort, setSort] = useSessionState<{ key: SortKey; dir: 'asc' | 'desc' }>('sloctop.spots.sort', { key: 'age', dir: 'asc' })
+  const [filtersOpen, setFiltersOpen] = useSessionState('sloctop.spots.filtersOpen', false)
   // Freeform search over the firehose: space-separated terms AND together, each term
   // matching ANY field (call/entity/spotter/mode/band/frequency) — so "w1 20m cw"
   // narrows to W1-calls spotted on 20 m CW.
-  const [query, setQuery] = useSessionState('nexus.spots.query', '')
+  const [query, setQuery] = useSessionState('sloctop.spots.query', '')
   // Privilege filter (operator 2026-07-21): hide spots you may not transmit to. The
   // `licensed` flag is computed backend-side from the SAME tables as the TX lockout;
   // an Open-class (non-US) operator has every spot licensed, so the toggle is a no-op.
-  const [licensedOnly, setLicensedOnly] = useSessionState('nexus.spots.licensedOnly', false)
+  const [licensedOnly, setLicensedOnly] = useSessionState('sloctop.spots.licensedOnly', false)
   // "Heard near me" — keep only spots at least one voice on the operator's OWN CONTINENT
   // reported. The same question the Needed board asks; the panel had no locality test at all,
   // so a US operator saw JA stations only Europe and Asia had heard, which says nothing about a
@@ -93,9 +93,9 @@ export function SpotsPanel({ spots, bandPlan, selectedCall, onSelect, onWork, on
   //
   // DEFAULT ON, and the count of what it hides is printed beside it — a filter that removes
   // rows silently is how "my spots disappeared" becomes an unanswerable report.
-  const [localOnly, setLocalOnly] = useSessionState('nexus.spots.localOnly', true)
+  const [localOnly, setLocalOnly] = useSessionState('sloctop.spots.localOnly', true)
   // US-state (WAS) filter, from the roster-resolved state on each spot. Empty = all.
-  const [states, setStates] = useSessionState<string[]>('nexus.spots.states', [])
+  const [states, setStates] = useSessionState<string[]>('sloctop.spots.states', [])
 
   const knownBands = useMemo(() => new Set(bandPlan.map((b) => b.band)), [bandPlan])
 

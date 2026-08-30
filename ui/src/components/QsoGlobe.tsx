@@ -39,7 +39,7 @@ const BAND_ORDER = Object.keys(BAND_COLOR)
 /** Spin preference; '0' = off. Default ON — the slow rotation is the point of the band.
  *  PER-SURFACE: it is per-window animation (and per-window CPU) — stopping it on the board
  *  you are reading must not stop the showpiece globe on the other screen. */
-const SPIN_KEY = 'nexus.logbook.globespin'
+const SPIN_KEY = 'sloctop.logbook.globespin'
 
 /** Soft round dot sprite (bright core, quick falloff) so the GPU points render as the
  * 2-D map's round dots instead of PointsMaterial's default squares. Built once. */

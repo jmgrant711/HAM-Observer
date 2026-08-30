@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-title: "Nexus: an all-mode amateur radio operations center"
+title: "SLOCTOP: an all-mode amateur radio operations center"
 message: >-
-  If you use Nexus, or the TempoFast or TempoDeep waveforms, in published work,
+  If you use SLOCTOP, or the TempoFast or TempoDeep waveforms, in published work,
   please cite it using the metadata below. If your work concerns the protocols
   specifically rather than the application, prefer the protocol reference under
   preferred-citation.
@@ -12,7 +12,7 @@ authors:
   - name: KD9TAW
     email: kd9taw@protonmail.com
     website: "https://www.qrz.com/db/KD9TAW"
-repository-code: "https://github.com/kd9taw/Nexus"
+repository-code: "https://github.com/jmgrant711/SLOCTOP"
 url: "https://hamradiotools.io"
 version: 0.21.5
 license: GPL-3.0-only
@@ -31,7 +31,7 @@ keywords:
   - LDPC
   - propagation
 abstract: >-
-  Nexus is a free, open-source amateur radio operations center for Windows, Linux
+  SLOCTOP is a free, open-source amateur radio operations center for Windows, Linux
   and Raspberry Pi, written in Rust behind a Tauri shell. It provides an
   FT8/FT4 cockpit with operational parity to WSJT-X, transmit and receive for
   Q65, FST4, FST4W, MSK144, JT65 and WSPR, along with RTTY, SSTV, APRS, CW and
@@ -39,7 +39,7 @@ abstract: >-
   native port of the ITU-R P.533 propagation model, an operator-anchored band
   opening detector, and offline award computation with source-aware
   confirmation tracking. Its digital modem is derived from the WSJT-X DSP
-  sources. Nexus additionally implements two original weak-signal waveforms,
+  sources. SLOCTOP additionally implements two original weak-signal waveforms,
   TempoFast and TempoDeep, described in the preferred citation.
 preferred-citation:
   type: manual

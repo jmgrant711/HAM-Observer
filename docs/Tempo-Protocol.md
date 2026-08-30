@@ -1,8 +1,8 @@
 # The TempoFast Protocol — How It Works & What Makes It Different
 
-*A technical companion to the Nexus documentation.*
+*A technical companion to the SLOCTOP documentation.*
 
-> **TempoFast** is the native weak-signal text waveform of **Nexus** (its off-grid "Tempo" calling layer), by KD9TAW. Repository: [sourceforge.net/projects/nexus-ham-radio](https://sourceforge.net/projects/nexus-ham-radio) · Manual: see `docs/manual/` in the repo · License: GPL-3.0.
+> **TempoFast** is the native weak-signal text waveform of **SLOCTOP** (its off-grid "Tempo" calling layer), by KD9TAW. Repository: [sourceforge.net/projects/nexus-ham-radio](https://sourceforge.net/projects/nexus-ham-radio) · Manual: see `docs/manual/` in the repo · License: GPL-3.0.
 >
 > **Honesty banner, up front.** Two different things are true here and they are easy to conflate. **The waveforms work on the air:** the first over-the-air TempoFast decode was on 2026-07-21 and the first two-station Tempo QSO (KD9TAW and N9UM, 6 m) completed on 2026-07-26. **The numbers are not from the air:** every sensitivity figure in this document comes from AWGN and Rayleigh-fading sweeps in the project's test harnesses (`ft1_test_standalone`, `dx1_test`, re-validated in the Rust test suite). What is still owed is a proper characterisation of decode rate against signal level on real paths, and that is the open gate. Where the implementation does not yet expose a feature, that is stated plainly. Read accordingly.
 
@@ -206,7 +206,7 @@ confirmation is an **application-layer** contract layered above the protocol:
   message delivered. Tempo-to-Tempo only.
 - **Implicit confirmation ("confirmed"):** a *complete* directed message from the peer,
   arriving after ours transmitted, proves they hear us — the app stops resending but shows
-  only "confirmed" (works against any FT1 station, not just Nexus).
+  only "confirmed" (works against any FT1 station, not just SLOCTOP).
 - **Bounded resends:** each chat message transmits at most `chat_max_cycles` times (default 3)
   at RV0 — the chunk reassembler accumulates per-chunk successes across cycles, which is
   effective selective repeat. (Escalating RV per *cycle of a multi-frame burst* would defeat

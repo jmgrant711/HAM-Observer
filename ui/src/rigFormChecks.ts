@@ -111,14 +111,14 @@ export function blocks(checks: RigCheck[]): boolean {
 }
 
 /**
- * Hamlib model numbers whose radios Nexus can drive with its OWN CI-V engine.
+ * Hamlib model numbers whose radios SLOCTOP can drive with its OWN CI-V engine.
  *
  * ⚠️ MIRRORS `icom_scope_model` in crates/tempo-audio/src/rigmodels.rs, and
  * `rigFormChecks.test.ts` reads that file and fails if the two drift. It exists because the
  * screen used to ask a DIFFERENT question from the engine: the engine asked "is this model
  * 3078?", the screen asked "does the model NAME look like an IC-7610?" — and a radio stored as
  * `Icom 7610`, `IC-7610M`, or with an empty model name passed the first and failed the second,
- * so the option vanished for a radio Nexus fully supports. A user reported exactly that
+ * so the option vanished for a radio SLOCTOP fully supports. A user reported exactly that
  * (2026-08-19). One question, asked from one list.
  */
 export const NATIVE_CIV_MODELS: readonly number[] = [3073, 3078, 3081, 3085, 3090]

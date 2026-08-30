@@ -1,24 +1,24 @@
 # CW Cockpit
 
-Nexus ships a complete casual/ragchew CW operating surface: four keyer back-ends, eight F-key macros with live token expansion, a narrow AF scope for zero-beating, and privilege-gated transmit — all wired into the same CAT/PTT infrastructure the digital and phone modes share.
+SLOCTOP ships a complete casual/ragchew CW operating surface: four keyer back-ends, eight F-key macros with live token expansion, a narrow AF scope for zero-beating, and privilege-gated transmit — all wired into the same CAT/PTT infrastructure the digital and phone modes share.
 
 ---
 
 ## Choosing a Keyer Back-End
 
-Nexus offers four keyer back-ends. Pick one from the **Keyer** dropdown in the CW cockpit's header
+SLOCTOP offers four keyer back-ends. Pick one from the **Keyer** dropdown in the CW cockpit's header
 — as of 1.0.0 they are a single dropdown there, not four buttons and not a Settings tab. Each
 back-end's own port settings still live in Settings.
 
 ### CAT (default)
 
-The rig generates the actual Morse. Nexus sends the character string to Hamlib via `send_morse`; Hamlib drives the rig's internal keyer over CAT. Speed is synchronized to the rig via the Hamlib `KEYSPD` parameter and is pushed to the rig only when it changes.
+The rig generates the actual Morse. SLOCTOP sends the character string to Hamlib via `send_morse`; Hamlib drives the rig's internal keyer over CAT. Speed is synchronized to the rig via the Hamlib `KEYSPD` parameter and is pushed to the rig only when it changes.
 
 **When to use:** your rig has a stable internal keyer and you want its sidetone and QSK timing. This is the most reliable path on any Hamlib-supported rig.
 
 ### Serial keyline
 
-Nexus toggles **DTR or RTS** on a serial port into the rig's KEY jack; the rig is in CW and shapes
+SLOCTOP toggles **DTR or RTS** on a serial port into the rig's KEY jack; the rig is in CW and shapes
 the signal itself. This is the N1MM/fldigi method, and it is the clean answer for a rig that has no
 CAT CW keying. Set the keyline port and which line to use in **Settings ▸ CW**. The service holds
 the port open for the session (`crates/tempo-audio/src/service.rs:1515-1518`).
@@ -28,13 +28,13 @@ timing and QSK rather than software-generated audio.
 
 ### Soundcard
 
-Nexus generates PCM Morse audio at 12 kHz sample rate following PARIS timing (dit = 1.2/wpm s, dah = 3 dits, inter-character gap = 3 dits, word gap = 7 dits). A 5 ms raised-cosine attack and decay on every element eliminates key clicks. Audio is fed through the TX sound card path and PTT is keyed over the configured PTT method (CAT, RTS, DTR, or VOX).
+SLOCTOP generates PCM Morse audio at 12 kHz sample rate following PARIS timing (dit = 1.2/wpm s, dah = 3 dits, inter-character gap = 3 dits, word gap = 7 dits). A 5 ms raised-cosine attack and decay on every element eliminates key clicks. Audio is fed through the TX sound card path and PTT is keyed over the configured PTT method (CAT, RTS, DTR, or VOX).
 
 **When to use:** your rig does not support CAT keying, you are operating into a dummy load or audio interface, or you need provably click-free keying generated in software.
 
 ### K1EL WinKeyer
 
-A K1EL WinKeyer (WK1/WK2/WK3) generates the Morse timing in hardware and keys the rig directly. Nexus opens the keyer over serial (1200 baud 8N2, host mode) on the port set in `winkeyer_port` (e.g. `COM6`) and streams the character text to it; WPM changes are pushed to the keyer (clamped to the WK range 5–99).
+A K1EL WinKeyer (WK1/WK2/WK3) generates the Morse timing in hardware and keys the rig directly. SLOCTOP opens the keyer over serial (1200 baud 8N2, host mode) on the port set in `winkeyer_port` (e.g. `COM6`) and streams the character text to it; WPM changes are pushed to the keyer (clamped to the WK range 5–99).
 
 **When to use:** you already run a WinKeyer in the shack, or you want hardware-timed keying independent of CAT and soundcard latency.
 
@@ -67,7 +67,7 @@ A prominent **band picker** in the cockpit header shows and selects your band. I
 
 Speed changes apply to the next word keyed, on every back-end.
 
-On the **WinKeyer** back-end the new speed is also sent to the keyer the moment you move the slider — while it is idle between overs, and part-way through a message too, because a WinKeyer holds a speed of its own and would otherwise keep sending at whatever its front-panel pot or power-on default gave it. Nexus opens the keyer's port on the first word you send, and re-sends the speed whenever that port opens, so a keyer plugged in late or power-cycled mid-session comes back at your speed rather than its own.
+On the **WinKeyer** back-end the new speed is also sent to the keyer the moment you move the slider — while it is idle between overs, and part-way through a message too, because a WinKeyer holds a speed of its own and would otherwise keep sending at whatever its front-panel pot or power-on default gave it. SLOCTOP opens the keyer's port on the first word you send, and re-sends the speed whenever that port opens, so a keyer plugged in late or power-cycled mid-session comes back at your speed rather than its own.
 
 On the **CAT** back-end the new WPM reaches the rig via `KEYSPD` at the start of the next send, not while you are idle. That is deliberate: the CAT link also carries dial, mode and meter traffic, and one drag of the slider is dozens of values.
 
@@ -183,7 +183,7 @@ TX is blocked when the operating frequency falls outside your declared license c
 
 A locked frequency does not prevent you from changing the VFO; it only prevents transmitting until you move to a legal segment.
 
-**Technician privileges on 80/40/15 m:** Technician licensees are permitted CW only in those bands. Nexus allows CW TX in those segments and blocks Digital and Phone. Move to a Technician CW sub-band and the CW cockpit transmits normally.
+**Technician privileges on 80/40/15 m:** Technician licensees are permitted CW only in those bands. SLOCTOP allows CW TX in those segments and blocks Digital and Phone. Move to a Technician CW sub-band and the CW cockpit transmits normally.
 
 ---
 
@@ -211,7 +211,7 @@ Complete the callsign (or accept the prefill from a Needed click), adjust RST if
 
 ## Split TX Indicator
 
-If the rig has a split TX frequency set (`splitTxMhz` in the radio snapshot), a **SPLIT ▲** badge appears in the CW cockpit bar showing the TX dial frequency. Nexus does not command split for CW automatically; this badge reflects a split the operator or another app has set on the rig.
+If the rig has a split TX frequency set (`splitTxMhz` in the radio snapshot), a **SPLIT ▲** badge appears in the CW cockpit bar showing the TX dial frequency. SLOCTOP does not command split for CW automatically; this badge reflects a split the operator or another app has set on the rig.
 
 ---
 

@@ -1,4 +1,4 @@
-# Nexus downstream publish — the six manual steps that follow a GitHub Release.
+# SLOCTOP downstream publish — the six manual steps that follow a GitHub Release.
 #
 # release.yml ends the moment `gh release create` returns. Everything after that was a
 # human working from prose: mirror the source to SourceForge, upload the installers to
@@ -25,7 +25,7 @@
 #     used and this workflow says loudly that it degraded. Put the prose in the repo
 #     before tagging if you want to control that field.
 #   * Sync the site's copy of the operator manual. scripts/sync-manual.mjs pulls that from
-#     a local Nexus checkout, which does not exist on a runner, so the site build runs in
+#     a local SLOCTOP checkout, which does not exist on a runner, so the site build runs in
 #     verify-only mode. A manual change ships with the next hand-run site build.
 #   * Build anything. Every byte published here is downloaded from the GitHub Release, so
 #     SourceForge and the site can never disagree with what GitHub actually served.
@@ -270,12 +270,12 @@ jobs:
         run: |
           set -euo pipefail
           req=$(printf '%s\n' \
-            "Nexus_${VER}_x64-setup.exe" \
-            "Nexus_${VER}_aarch64.dmg" \
-            "Nexus_${VER}_amd64.AppImage" \
-            "Nexus_${VER}_pc_amd64.deb" \
-            "Nexus_${VER}_pi_arm64_bookworm.deb" \
-            "Nexus_${VER}_pi_arm64_trixie.deb" \
+            "SLOCTOP_${VER}_x64-setup.exe" \
+            "SLOCTOP_${VER}_aarch64.dmg" \
+            "SLOCTOP_${VER}_amd64.AppImage" \
+            "SLOCTOP_${VER}_pc_amd64.deb" \
+            "SLOCTOP_${VER}_pi_arm64_bookworm.deb" \
+            "SLOCTOP_${VER}_pi_arm64_trixie.deb" \
             "SHA256SUMS.txt")
           mkdir -p "$WORK/poll"
           deadline=$(( SECONDS + 1800 ))
@@ -330,7 +330,7 @@ jobs:
           # absent), which breaks in-app self-update for this version. release.yml
           # deliberately allows that, so this warns rather than fails — but it must never
           # pass unremarked.
-          for s in "Nexus_${VER}_x64-setup.exe.sig" "Nexus_${VER}_amd64.AppImage.sig" "Nexus_${VER}_aarch64.app.tar.gz.sig"; do
+          for s in "SLOCTOP_${VER}_x64-setup.exe.sig" "SLOCTOP_${VER}_amd64.AppImage.sig" "SLOCTOP_${VER}_aarch64.app.tar.gz.sig"; do
             [ -f "$s" ] || echo "::warning::$s is not in the release — this build is UNSIGNED and clients cannot self-update to it"
           done
 
@@ -536,10 +536,10 @@ jobs:
 
           notes = pathlib.Path(os.environ["NOTES"]).read_text(encoding="utf-8").strip()
           if os.environ["NOTES_SRC"] == "repo":
-              # Hand-written notes open with a "# Nexus <ver>" heading the feed does not want.
+              # Hand-written notes open with a "# SLOCTOP <ver>" heading the feed does not want.
               notes = re.sub(r"^#[^\n]*\n+", "", notes).strip()
           if not notes:
-              notes = f"Nexus {ver}. See the release notes."
+              notes = f"SLOCTOP {ver}. See the release notes."
 
           def digest(name):
               """sha256 of the bytes GitHub actually served. Already cross-checked against
@@ -555,12 +555,12 @@ jobs:
 
           base = f"https://github.com/kd9taw/Nexus/releases/download/{tag}"
           assets = {
-              "windows":       f"Nexus_{ver}_x64-setup.exe",
-              "macos":         f"Nexus_{ver}_aarch64.dmg",
-              "linuxAppimage": f"Nexus_{ver}_amd64.AppImage",
-              "linuxDeb":      f"Nexus_{ver}_pc_amd64.deb",
-              "piBookwormDeb": f"Nexus_{ver}_pi_arm64_bookworm.deb",
-              "piTrixieDeb":   f"Nexus_{ver}_pi_arm64_trixie.deb",
+              "windows":       f"SLOCTOP_{ver}_x64-setup.exe",
+              "macos":         f"SLOCTOP_{ver}_aarch64.dmg",
+              "linuxAppimage": f"SLOCTOP_{ver}_amd64.AppImage",
+              "linuxDeb":      f"SLOCTOP_{ver}_pc_amd64.deb",
+              "piBookwormDeb": f"SLOCTOP_{ver}_pi_arm64_bookworm.deb",
+              "piTrixieDeb":   f"SLOCTOP_{ver}_pi_arm64_trixie.deb",
           }
           # Key order matches the committed file so the diff is the change, not a reshuffle.
           doc = {
@@ -625,7 +625,7 @@ jobs:
           set -euo pipefail
           cd "$WORK/site"
           npm ci
-          # prebuild runs scripts/sync-manual.mjs, which finds no Nexus checkout here and so
+          # prebuild runs scripts/sync-manual.mjs, which finds no SLOCTOP checkout here and so
           # runs in verify-only mode: it still fails the build if a committed manual page has
           # drifted from its manifest hash, it just does not re-sync. See WHAT IT DOES NOT DO.
           npm run build
@@ -676,10 +676,10 @@ jobs:
           # version.json now advertises five URLs to every operator. A 404 here would be a
           # broken download button that nothing else in the pipeline can see.
           bad=0
-          for n in "Nexus_${VER}_x64-setup.exe" "Nexus_${VER}_aarch64.dmg" \
-                   "Nexus_${VER}_amd64.AppImage" \
-                   "Nexus_${VER}_pc_amd64.deb" "Nexus_${VER}_pi_arm64_bookworm.deb" \
-                   "Nexus_${VER}_pi_arm64_trixie.deb"; do
+          for n in "SLOCTOP_${VER}_x64-setup.exe" "SLOCTOP_${VER}_aarch64.dmg" \
+                   "SLOCTOP_${VER}_amd64.AppImage" \
+                   "SLOCTOP_${VER}_pc_amd64.deb" "SLOCTOP_${VER}_pi_arm64_bookworm.deb" \
+                   "SLOCTOP_${VER}_pi_arm64_trixie.deb"; do
             u="https://github.com/kd9taw/Nexus/releases/download/${TAG}/${n}"
             code=$(curl -sIL -o /dev/null -w '%{http_code}' --max-time 30 "$u" || echo 000)
             if [ "$code" = "200" ]; then echo "  200  $n"; else echo "  $code  $u"; bad=1; fi
@@ -690,7 +690,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "### Nexus ${VER} — downstream publish: ${{ job.status }}"
+            echo "### SLOCTOP ${VER} — downstream publish: ${{ job.status }}"
             echo
             echo "Steps run in order and stop at the first failure, so on a failed run"
             echo "everything below the failing step did **not** happen. The step list above"
@@ -698,7 +698,7 @@ jobs:
             echo
             echo "**Still yours — there is no API for any of these:**"
             echo
-            echo "1. SourceForge **Default Download**: Files -> \`${TAG}/Nexus_${VER}_x64-setup.exe\`"
+            echo "1. SourceForge **Default Download**: Files -> \`${TAG}/SLOCTOP_${VER}_x64-setup.exe\`"
             echo "   -> (i) -> *Default Download For: Windows* -> Save. Until then SF's"
             echo "   best_release.json — the app's fallback update feed — serves the previous"
             echo "   version, and the daily *Release endpoints* workflow will report it stale."

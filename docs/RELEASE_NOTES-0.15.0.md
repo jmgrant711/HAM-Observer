@@ -1,4 +1,4 @@
-# Nexus 0.15.0 — two ways QSOs were quietly going missing, panels you can delete, and DXKeeper
+# SLOCTOP 0.15.0 — two ways QSOs were quietly going missing, panels you can delete, and DXKeeper
 
 *2026-07-21*
 
@@ -12,13 +12,13 @@ and blamed on the other end.
 
 ### A QSO that LoTW rejected was marked "sent" and never tried again
 
-Nexus signs and uploads through TQSL. TQSL is run in a mode where a record it refuses is
-skipped **silently** — it doesn't say which one, it just processes the rest. Nexus was reading
+SLOCTOP signs and uploads through TQSL. TQSL is run in a mode where a record it refuses is
+skipped **silently** — it doesn't say which one, it just processes the rest. SLOCTOP was reading
 "some records were suppressed" as *success*, and stamping that result across the whole batch.
 
 So a rejected QSO was marked delivered, dropped off the "needs uploading" list permanently,
 and never retried — **while never having reached LoTW at all.** If you've ever found a contact
-missing from LoTW that Nexus insisted it had uploaded, this was probably why.
+missing from LoTW that SLOCTOP insisted it had uploaded, this was probably why.
 
 Now a suppressed record is treated as a rejection, so those QSOs stay in the queue and go out
 on the next attempt. Re-offering one LoTW already has costs nothing — it just deduplicates.
@@ -28,7 +28,7 @@ Losing one is permanent.
 
 ### Park references never reached HRDLog — or any other logger looking for them
 
-Nexus wrote POTA references using the older `SIG`/`SIG_INFO` fields. That convention is shared
+SLOCTOP wrote POTA references using the older `SIG`/`SIG_INFO` fields. That convention is shared
 with WWFF and special-event stations, which is exactly why ADIF later added dedicated
 `POTA_REF`/`MY_POTA_REF` fields — and loggers that read the dedicated ones saw no park at all.
 
@@ -63,10 +63,10 @@ Each logged QSO can now go straight into DXKeeper over its TCP Network Service.
 in DXKeeper first.
 
 One thing that trips everybody up: the box asks for the **Base Port** (default 52000), which is
-what DXKeeper's own panel shows you — but DXKeeper actually listens on **base + 1**. Nexus adds
+what DXKeeper's own panel shows you — but DXKeeper actually listens on **base + 1**. SLOCTOP adds
 the 1 for you, and the hint shows the real port so there's no guesswork.
 
-Leave *"Let DXKeeper do the uploads"* **off** unless you want two copies of everything: Nexus
+Leave *"Let DXKeeper do the uploads"* **off** unless you want two copies of everything: SLOCTOP
 already uploads to LoTW, eQSL, ClubLog and QRZ. (If you have *Auto upload* ticked for Club Log
 or QRZ inside DXKeeper, it will upload regardless — untick it there.)
 
@@ -74,7 +74,7 @@ or QRZ inside DXKeeper, it will upload regardless — untick it there.)
 
 ## 🏷️ FT1 is now TempoFast · DX1 is now TempoDeep
 
-The two native Nexus protocols have proper names. This is a rename only — **the on-air
+The two native SLOCTOP protocols have proper names. This is a rename only — **the on-air
 waveforms are unchanged**, so a station you worked before this release is unaffected, and the
 protocol names never appeared in a transmission in the first place.
 

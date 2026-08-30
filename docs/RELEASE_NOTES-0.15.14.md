@@ -1,4 +1,4 @@
-# Nexus 0.15.14 — run two radios at once, a New-State hint on every spot, and a much richer Memories section
+# SLOCTOP 0.15.14 — run two radios at once, a New-State hint on every spot, and a much richer Memories section
 
 *2026-07-23*
 
@@ -10,7 +10,7 @@ grid, and a big expansion of the **Memories** section. Nothing here changes how 
 
 ## 📻 Run two radios at the same time
 
-Nexus can now launch a **second full instance** pointed at a second rig — each with its own
+SLOCTOP can now launch a **second full instance** pointed at a second rig — each with its own
 settings — while both share **one logbook**. A launch picker lets you choose which radio a window
 drives; there are no shortcuts to wire up or command-line flags to remember.
 
@@ -21,7 +21,7 @@ you want the log somewhere specific (a NAS, a portable drive), point `NEXUS_DATA
 ## 🗺️ "New State" now lights up on cluster, CW, and SSB spots
 
 A DX-cluster, CW, or SSB spot carries a callsign but **no grid**, so a needed US state used to stay
-invisible on everything except FT8. Nexus now ships a compact **callsign→state index** built from
+invisible on everything except FT8. SLOCTOP now ships a compact **callsign→state index** built from
 the FCC license file: it resolves the operator's licensed state **precisely**, with none of the
 border-cell guessing a 4-character grid forces. It downloads on first launch and keeps itself
 current; Settings ▸ Confirmations has a manual **Update now** button if you want to refresh it by
@@ -51,6 +51,6 @@ digital Operate cockpits too.
   address), and the "couldn't identify the model" hint is no longer Yaesu-specific.
 - The **FT waterfall defaults to the familiar 0–3 kHz view** (the WSJT-X span); full-width is one
   click away.
-- The **app version** shows under the Nexus wordmark, top-left.
+- The **app version** shows under the SLOCTOP wordmark, top-left.
 - **ADIF import no longer silently drops QSOs** — it deduplicates on the exact time, not the UTC
   day, so a second contact with the same station on the same day is kept.

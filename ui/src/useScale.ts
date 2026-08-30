@@ -17,10 +17,10 @@ export type ScaleMode = 'auto' | Scale
 // existing user gets the new auto-fit default).
 // PER-SURFACE: 'auto' vs a pinned step is a statement about THIS window's size — a pin
 // that fits a 4K main window is wrong on a 1080p second monitor.
-const MODE_KEY = 'nexus-ui-scale-mode'
+const MODE_KEY = 'sloctop-ui-scale-mode'
 // SHARED (stays app-global): the cap is an eyesight preference set once in Settings
 // ("never shrink below this"), not a measurement of any one window.
-const CAP_KEY = 'nexus-ui-scale-cap'
+const CAP_KEY = 'sloctop-ui-scale-cap'
 
 /**
  * A surface's NATURAL FOOTPRINT: the smallest unzoomed CSS-px box in which that
@@ -39,7 +39,7 @@ export interface Natural {
 }
 
 /**
- * Nexus is data-dense: a cockpit stacks waterfall + decodes + roster + QSO + TX at
+ * SLOCTOP is data-dense: a cockpit stacks waterfall + decodes + roster + QSO + TX at
  * once. Rather than hide panes on small/short windows, we scale the whole UI DOWN so
  * everything stays visible (operator directive: "even if harder to read, scale it").
  *

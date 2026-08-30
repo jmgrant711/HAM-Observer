@@ -6,7 +6,7 @@
 import type { Settings } from './types'
 import { durableGet, durableSet } from './features/durableStore'
 
-const KEY = 'nexus.profiles'
+const KEY = 'sloctop.profiles'
 
 /** Bumped when the load/merge contract changes. v1 profiles (no stamp) predate
  * merge-loading; the merge itself makes them safe to load — an absent key keeps
@@ -45,7 +45,7 @@ const NEVER_IMPORT: readonly string[] = [
   'eqslLastSync',
   // The LoTW DOWNLOAD cursor — the third of the same family, and the one that was missing.
   // A cursor means "I already have everything up to here", which is true of the machine that
-  // saved the profile and not of this one. Import a NEWER stamp and Nexus skips every
+  // saved the profile and not of this one. Import a NEWER stamp and SLOCTOP skips every
   // confirmation between the two dates, permanently: the next sync asks only for records after
   // the borrowed date, so they never come back on their own. Silent, and it costs award credit
   // the operator already earned.

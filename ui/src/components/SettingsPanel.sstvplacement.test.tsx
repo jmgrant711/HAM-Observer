@@ -146,7 +146,7 @@ describe('the SSTV section', () => {
 
   it('the transmit defaults are "leave it alone": Automatic mode and a blank power', async () => {
     // A power default of 100 would take an operator whose rig sits at 20 W for a reason to full
-    // power on their first Send after upgrading. Blank means Nexus never issues the command.
+    // power on their first Send after upgrading. Blank means SLOCTOP never issues the command.
     renderPanel()
     await openTab('Digital')
     const mode = (await screen.findByText('Transmit mode'))

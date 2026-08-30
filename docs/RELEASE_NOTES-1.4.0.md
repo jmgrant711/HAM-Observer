@@ -1,16 +1,16 @@
-# Nexus 1.4.0 — A scope that shows you the signal
+# SLOCTOP 1.4.0 — A scope that shows you the signal
 
 *2026-08-15*
 
 The CW and Phone scope has been rebuilt around one complaint from an operator running an
-FTdx10 beside it: *"I see big vertical spikes where the voice is; on Nexus it seems like it's
+FTdx10 beside it: *"I see big vertical spikes where the voice is; on SLOCTOP it seems like it's
 all smoothed out without the aggressive peaks."* He was right, and it was not a limitation —
 it was four separate faults stacked on top of each other. Signals now rise and fall with how
 strong they actually are, carriers draw as lines instead of blocks, and CW keying is visible
 as keying.
 
 **Take this one if you use the CW or Phone scope, if your radio goes into DATA when you open
-POTA/SOTA, or if your rig transmits the moment Nexus starts.**
+POTA/SOTA, or if your rig transmits the moment SLOCTOP starts.**
 
 ---
 
@@ -28,7 +28,7 @@ in view, and on an audio scope those are the far side of your radio's own filter
 below the band noise. So the noise itself rendered at the top of the panel with nothing left to
 rise above it. That is the "whole spectrum is up" half of the report.
 
-**A carrier was a block, not a line.** Every scope in Nexus mapped analysed frequencies onto
+**A carrier was a block, not a line.** Every scope in SLOCTOP mapped analysed frequencies onto
 display columns in a way that let neighbouring columns claim the same data, so one carrier was
 painted into two or three columns at identical height. Carriers now land in one column with
 real shoulders either side.
@@ -54,10 +54,10 @@ Flex 6400 — opening the hunting board flipped the radio from SSB into DATA-USB
 since 1.0.0. A hunting board is not a mode: you work a park on whatever the activator is
 running. It no longer touches the radio at all. Clicking HUNT still moves you to the spot.
 
-**If your radio transmits the moment Nexus starts**, Settings ▸ Radio ▸ Rig & CAT now has
+**If your radio transmits the moment SLOCTOP starts**, Settings ▸ Radio ▸ Rig & CAT now has
 **Interface keys RTS on the CAT port**. Tick it. A one-cable interface — a Digirig and most
 like it — keys the radio from the same serial line CAT travels on, and that line has to be held
-down or the rig reads it as a mic key. Nexus cannot tell such a cable from a radio that needs
+down or the rig reads it as a mic key. SLOCTOP cannot tell such a cable from a radio that needs
 that line for its own handshake, because they report themselves to Windows identically, so this
 is the one thing it has to be told. Leave it off otherwise; the default is what you have today.
 
@@ -77,7 +77,7 @@ FT8 message the protocol wraps it in angle brackets, and those were reaching the
 contact read as a different station, and counted for nothing on the awards board, silently.
 
 **A station repeating their report gets answered.** If you send your final roger and the other
-operator does not copy it, they send their report again — and Nexus used to go quiet at exactly
+operator does not copy it, they send their report again — and SLOCTOP used to go quiet at exactly
 that moment and move on, which read as the contact being abandoned. It now answers, as WSJT-X
 does.
 

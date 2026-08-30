@@ -12,8 +12,8 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
-export const HIDE_CALLS_KEY = 'nexus.decodes.hideCalls'
-const HIDE_CALLS_EVENT = 'nexus:hide-calls'
+export const HIDE_CALLS_KEY = 'sloctop.decodes.hideCalls'
+const HIDE_CALLS_EVENT = 'sloctop:hide-calls'
 
 /** Parse the stored blob (a space/comma/newline-separated string) into normalized entries. */
 export function parseHideCalls(raw: string | null | undefined): string[] {

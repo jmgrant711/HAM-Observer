@@ -7,7 +7,7 @@
 //! COM99` prints `serial_open: serial port COM99 does not exist` / `IO error` and **exits**,
 //! where rigctld deliberately stays up ("the rig may be powered off"). So the two halves of the
 //! commonest rotator failure were both invisible: the daemon was gone ~27 ms after launch, and
-//! Nexus logged "rotctld launched".
+//! SLOCTOP logged "rotctld launched".
 //!
 //! This runs the real `spawn_rotctld` against a stand-in that behaves the way the real one
 //! does, and asks the handle both questions. Hamlib is deliberately not involved — the

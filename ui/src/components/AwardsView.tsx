@@ -637,10 +637,10 @@ export function AwardsView({
         })()}
 
         {/* Satellite VUCC — its own ARRL category, and the ONLY place a grid
-            worked through a bird is ALLOWED to count. Since 2026-08-10 Nexus
+            worked through a bird is ALLOWED to count. Since 2026-08-10 SLOCTOP
             tags these ITSELF: a contact logged on the held bird's downlink gets
             PROP_MODE=SAT + the LoTW designator stamped as a pair
-            (Engine::log_qso), so this card moves on Nexus-logged pass QSOs, not
+            (Engine::log_qso), so this card moves on SLOCTOP-logged pass QSOs, not
             only imports. Residual: birds with no derivable designator (ISS)
             stay untagged. */}
         <div className={`aw-card${aw.vucc.satConfirmed >= VUCC_GRIDS ? ' aw-card-elite' : ''}`}>

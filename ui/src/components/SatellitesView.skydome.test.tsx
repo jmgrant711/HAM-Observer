@@ -828,7 +828,7 @@ describe('the passline beyond the detail window', () => {
   }
 
   it('cites the 48 h schedule AOS instead of contradicting the row that opened it', async () => {
-    localStorage.setItem('nexus.sats.chasing', JSON.stringify(['RS-44']))
+    localStorage.setItem('sloctop.sats.chasing', JSON.stringify(['RS-44']))
     api.getSatPassNeeds.mockImplementation(() => Promise.resolve([beyondRow]))
     api.getSatDetail.mockImplementation(() =>
       Promise.resolve(detail({ pass: null, passTrack: [] })),

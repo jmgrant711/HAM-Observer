@@ -30,7 +30,7 @@
 pub const HAMQTH_XML_URL: &str = "https://www.hamqth.com/xml.php";
 
 /// The `prg=` program identifier HamQTH asks each client to send on lookups.
-pub const HAMQTH_PRG: &str = "Ham Observer";
+pub const HAMQTH_PRG: &str = "SLOCTOP";
 
 /// Login inputs (exchanged once for a session id). `Debug` redacts the password.
 #[derive(Clone)]

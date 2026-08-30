@@ -89,7 +89,7 @@ describe('persistence (shared, global key)', () => {
     saveNavOrder(['logbook', 'connect'])
     expect(loadNavOrder()).toEqual(['logbook', 'connect'])
     // Stored under a NON-surface-scoped key so every window shares one rail order.
-    expect(localStorage.getItem('nexus.navOrder')).toBe('["logbook","connect"]')
+    expect(localStorage.getItem('sloctop.navOrder')).toBe('["logbook","connect"]')
   })
 
   it('reset clears it', () => {
@@ -99,7 +99,7 @@ describe('persistence (shared, global key)', () => {
   })
 
   it('garbage in storage → empty, no throw', () => {
-    localStorage.setItem('nexus.navOrder', '{not json')
+    localStorage.setItem('sloctop.navOrder', '{not json')
     expect(loadNavOrder()).toEqual([])
   })
 })

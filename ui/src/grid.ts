@@ -35,7 +35,7 @@ export function gridToLatLon(grid: string): LatLon | null {
 /** STRICT Maidenhead check: exactly 4 or 6 chars, fields A–R, squares 0–9,
  * subsquares A–X. `gridToLatLon` deliberately stays permissive (it's a
  * distance-badge helper) — use THIS for the operator's OWN square (the setup
- * wizard, the programming workbench), which Nexus stores at 4/6 precision. */
+ * wizard, the programming workbench), which SLOCTOP stores at 4/6 precision. */
 export function isValidGrid(grid: string): boolean {
   return /^[A-Ra-r]{2}[0-9]{2}([A-Xa-x]{2})?$/.test(grid.trim())
 }
@@ -45,7 +45,7 @@ export function isValidGrid(grid: string): boolean {
  * is FOR — not two parsers, the extended pair is the one optional group added on
  * the end of the pattern above.
  *
- *  · `isValidGrid` gates the operator's own station square, which Nexus stores
+ *  · `isValidGrid` gates the operator's own station square, which SLOCTOP stores
  *    and prints at 4/6 and never at 8.
  *  · This one gates a square the operator was PASSED. ADIF's GRIDSQUARE carries
  *    4, 6 or 8 characters, so all three upload cleanly to LoTW/eQSL/ClubLog —
@@ -166,7 +166,7 @@ export interface Azimuth {
  * neither gets no azimuth at all. "No bearing" is a legible answer on a row; a
  * confident 0° pointing due north is not.
  *
- * Short path only, like every other bearing Nexus shows (`bearingDeg`,
+ * Short path only, like every other bearing SLOCTOP shows (`bearingDeg`,
  * `propagation::geo::bearing_deg`). The one long-path-aware routine in the tree
  * lives inside the P.533 engine and is not a display helper.
  */

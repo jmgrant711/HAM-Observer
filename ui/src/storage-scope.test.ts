@@ -24,40 +24,40 @@ import { panelStorageKey } from './features/panelState'
  *  below — the list and the code cannot drift apart. */
 export const PER_SURFACE = [
   'neededFilters',
-  'nexus-ui-scale-mode',
-  'nexus.awardsTab',
-  'nexus.connect.config',
-  'nexus.connect.insights.collapsed',
-  'nexus.connect.intent',
-  'nexus.connect.map3d',
-  'nexus.connect.projection',
-  'nexus.decodes.filter',
-  'nexus.decodes.hideB4',
-  'nexus.decodes.hideB4Band',
-  'nexus.decodes.hideB4Other',
-  'nexus.decodes.hideBlocked',
-  'nexus.decodes.hideConfirmed',
-  'nexus.logbook.globespin',
-  'nexus.operate.layout',
-  'nexus.operateLayout',
-  'nexus.ota.bandFilter',
-  'nexus.ota.modeFilter',
-  'nexus.ota.program',
-  'nexus.ota.sortAsc',
-  'nexus.ota.sortKey',
-  'nexus.phonescope.dss',
-  'nexus.phonescope.flow',
-  'nexus.phonescope.win',
-  'nexus.roster.filters',
-  'nexus.sats.favOnly',
-  'nexus.spotlegend',
-  'nexus.split.cw.scope',
-  'nexus.split.operate.waterfall',
-  'nexus.split.phone.scope',
-  'nexus.view',
-  'nexus.waterfall.dss',
-  'nexus.waterfall.flow',
-  'nexus.waterfall.zoom',
+  'sloctop-ui-scale-mode',
+  'sloctop.awardsTab',
+  'sloctop.connect.config',
+  'sloctop.connect.insights.collapsed',
+  'sloctop.connect.intent',
+  'sloctop.connect.map3d',
+  'sloctop.connect.projection',
+  'sloctop.decodes.filter',
+  'sloctop.decodes.hideB4',
+  'sloctop.decodes.hideB4Band',
+  'sloctop.decodes.hideB4Other',
+  'sloctop.decodes.hideBlocked',
+  'sloctop.decodes.hideConfirmed',
+  'sloctop.logbook.globespin',
+  'sloctop.operate.layout',
+  'sloctop.operateLayout',
+  'sloctop.ota.bandFilter',
+  'sloctop.ota.modeFilter',
+  'sloctop.ota.program',
+  'sloctop.ota.sortAsc',
+  'sloctop.ota.sortKey',
+  'sloctop.phonescope.dss',
+  'sloctop.phonescope.flow',
+  'sloctop.phonescope.win',
+  'sloctop.roster.filters',
+  'sloctop.sats.favOnly',
+  'sloctop.spotlegend',
+  'sloctop.split.cw.scope',
+  'sloctop.split.operate.waterfall',
+  'sloctop.split.phone.scope',
+  'sloctop.view',
+  'sloctop.waterfall.dss',
+  'sloctop.waterfall.flow',
+  'sloctop.waterfall.zoom',
   'tempo-left-rail-w',
   'tempo-right-rail-w',
 ]
@@ -66,64 +66,64 @@ export const PER_SURFACE = [
  *  than inferred so a failure names the key that leaked. */
 const SHARED = [
   // Display units: one preference the whole station shares, like the country exclude.
-  'nexus.units',
+  'sloctop.units',
   // Prose language: the same preference in every window, for the same reason units are. A
   // pop-out band map reading a different language than the window that spawned it would be
   // the shape of bug this list exists to prevent.
-  'nexus.locale',
+  'sloctop.locale',
   // Wildcard call-hide: a standing display preference across windows (features/hideCalls).
-  'nexus.decodes.hideCalls',
+  'sloctop.decodes.hideCalls',
   // Arbitrary-entity country excludes, stored beside the curated keys (F4MQS).
-  'nexus.decodes.countryExclude.entities',
-  'nexus.navOrder', // left-rail section order — a person/station preference, same in every window
-  'nexus-density',
+  'sloctop.decodes.countryExclude.entities',
+  'sloctop.navOrder', // left-rail section order — a person/station preference, same in every window
+  'sloctop-density',
   // Field mode: being outdoors is a fact about the STATION, not a window — a pop-out beside
   // the main window in the same sunlight must follow it (DetachedPanel mirrors the hook).
-  'nexus-field-mode',
-  'nexus-motion',
-  'nexus-ui-scale-cap',
-  'nexus.connect.chaseDefault.v1',
-  'nexus.connect.mode',
-  'nexus.cw.sensitivity',
+  'sloctop-field-mode',
+  'sloctop-motion',
+  'sloctop-ui-scale-cap',
+  'sloctop.connect.chaseDefault.v1',
+  'sloctop.connect.mode',
+  'sloctop.cw.sensitivity',
   // The FT country-exclusion list. SHARED, and the one key here where that is a RULING
   // rather than a classification: a standing statement about how this operator chases is
   // not a property of a window. Per-surface, a torn-off band map would inherit it once and
   // then diverge on its first toggle, so the pop-out would show the decodes the main
   // window hides — two surfaces disagreeing about what is on the band.
-  'nexus.decodes.countryExclude',
-  'nexus.decodes.countryExclude.paused',
-  'nexus.cw.tuneStep',
-  'nexus.cwAssist',
-  'nexus.dev.xray',
-  'nexus.dxped.alarms',
-  'nexus.dxped.chasing',
-  'nexus.features.v1',
-  'nexus.features.wizardSeen',
-  'nexus.memory.bank.v1',
-  'nexus.memory.bank.v2',
-  'nexus.needed.autopop',
-  'nexus.operate.tuneStep',
-  'nexus.panels.wfDetached.v1',
-  'nexus.phone.tuneStep',
-  'nexus.profiles',
-  'nexus.program.chirpHowtoSeen.v1',
-  'nexus.program.recents.v1',
-  'nexus.sats.alarms',
-  'nexus.sats.chasing',
-  'nexus.sats.chasingNorad',
+  'sloctop.decodes.countryExclude',
+  'sloctop.decodes.countryExclude.paused',
+  'sloctop.cw.tuneStep',
+  'sloctop.cwAssist',
+  'sloctop.dev.xray',
+  'sloctop.dxped.alarms',
+  'sloctop.dxped.chasing',
+  'sloctop.features.v1',
+  'sloctop.features.wizardSeen',
+  'sloctop.memory.bank.v1',
+  'sloctop.memory.bank.v2',
+  'sloctop.needed.autopop',
+  'sloctop.operate.tuneStep',
+  'sloctop.panels.wfDetached.v1',
+  'sloctop.phone.tuneStep',
+  'sloctop.profiles',
+  'sloctop.program.chirpHowtoSeen.v1',
+  'sloctop.program.recents.v1',
+  'sloctop.sats.alarms',
+  'sloctop.sats.chasing',
+  'sloctop.sats.chasingNorad',
   // The one-time seed marker. SHARED for the same reason the ★ set it seeded
   // is: per-surface, a second window would find "never seeded" and star ten
   // birds on top of whatever the operator had settled on.
-  'nexus.sats.seeded',
-  'nexus.waterfall.detached',
-  'nexus.waterfall.gain',
-  'nexus.waterfall.palette',
-  'nexus.waterfall.zero',
+  'sloctop.sats.seeded',
+  'sloctop.waterfall.detached',
+  'sloctop.waterfall.gain',
+  'sloctop.waterfall.palette',
+  'sloctop.waterfall.zero',
   // Appearance ▸ waterfall callsigns (hover / always / off) — a person preference,
   // same overlay mode on every waterfall in the station.
-  'nexus.waterfall.callsigns',
-  'nexus.watchlist',
-  'nexus.workspace',
+  'sloctop.waterfall.callsigns',
+  'sloctop.watchlist',
+  'sloctop.workspace',
   'tempo-onboarded',
   'tempo-theme',
 ]
@@ -131,14 +131,14 @@ const SHARED = [
 /** The subset of SHARED whose whole job is "this already happened". Per-surface here does
  *  not merely annoy — it re-fires the same alert once per open window, mid-pass. */
 const DEDUPE = [
-  'nexus-journey-seen',
-  'nexus.dxped.alarms.fired',
-  'nexus.sats.alarms.fired',
+  'sloctop-journey-seen',
+  'sloctop.dxped.alarms.fired',
+  'sloctop.sats.alarms.fired',
   // "The seed notice was read." Per-surface, the notice would reappear in
   // every pop-out and again after every window open — an announcement about a
   // one-time event, made repeatedly.
-  'nexus.sats.seedAck',
-  'nexus.update.dismissedVersion',
+  'sloctop.sats.seedAck',
+  'sloctop.update.dismissedVersion',
   'tempo-achievements-seen',
 ]
 
@@ -152,19 +152,19 @@ const DEDUPE = [
  * Listed AND scanned for (see `classifies every useSessionState key`), because the raw-storage
  * scan below structurally cannot see them: the helper takes the key as a PARAMETER, so no
  * literal ever appears at a `sessionStorage.*` call site. This list used to name a stale trio
- * — `nexus.spots.modes` (renamed to hiddenModes), `.bands`, `.sort` — while the four keys
+ * — `sloctop.spots.modes` (renamed to hiddenModes), `.bands`, `.sort` — while the four keys
  * added after it went unlisted entirely, so it recorded a verdict on one key that no longer
  * existed and none on four that did.
  */
 const SESSION_SCOPED = [
-  'nexus.spots.bands',
-  'nexus.spots.filtersOpen',
-  'nexus.spots.hiddenModes',
-  'nexus.spots.licensedOnly',
-  'nexus.spots.localOnly',
-  'nexus.spots.query',
-  'nexus.spots.sort',
-  'nexus.spots.states',
+  'sloctop.spots.bands',
+  'sloctop.spots.filtersOpen',
+  'sloctop.spots.hiddenModes',
+  'sloctop.spots.licensedOnly',
+  'sloctop.spots.localOnly',
+  'sloctop.spots.query',
+  'sloctop.spots.sort',
+  'sloctop.spots.states',
 ]
 
 describe('zero migration: the main window keeps the exact key strings already on disk', () => {
@@ -178,26 +178,26 @@ describe('zero migration: the main window keeps the exact key strings already on
   it('spells out the keys most expensive to lose', () => {
     expect(surfaceKey('tempo-right-rail-w', 'main')).toBe('tempo-right-rail-w')
     expect(surfaceKey('tempo-left-rail-w', 'main')).toBe('tempo-left-rail-w')
-    expect(surfaceKey('nexus-ui-scale-mode', 'main')).toBe('nexus-ui-scale-mode')
-    expect(surfaceKey('nexus.connect.config', 'main')).toBe('nexus.connect.config')
-    expect(surfaceKey('nexus.connect.projection', 'main')).toBe('nexus.connect.projection')
+    expect(surfaceKey('sloctop-ui-scale-mode', 'main')).toBe('sloctop-ui-scale-mode')
+    expect(surfaceKey('sloctop.connect.config', 'main')).toBe('sloctop.connect.config')
+    expect(surfaceKey('sloctop.connect.projection', 'main')).toBe('sloctop.connect.projection')
     expect(surfaceKey('neededFilters', 'main')).toBe('neededFilters')
-    expect(surfaceKey('nexus.split.operate.waterfall', 'main')).toBe('nexus.split.operate.waterfall')
+    expect(surfaceKey('sloctop.split.operate.waterfall', 'main')).toBe('sloctop.split.operate.waterfall')
   })
 
   it('leaves the panel record on its own (already-shipped, already-suffixed) spelling', () => {
-    // nexus.panels.* shipped in 0.15.0 ALREADY suffixed, so for that one key the
+    // sloctop.panels.* shipped in 0.15.0 ALREADY suffixed, so for that one key the
     // byte-identical string is the SUFFIXED one — the opposite of every other key. It
     // therefore builds its key itself, and this is what keeps the two rules apart.
-    expect(panelStorageKey('operate', 'main')).toBe('nexus.panels.operate.main')
-    expect(panelStorageKey('operate', 'w1')).toBe('nexus.panels.operate.w1')
-    expect(surfaceKey('nexus.panels.operate', 'main')).toBe('nexus.panels.operate')
+    expect(panelStorageKey('operate', 'main')).toBe('sloctop.panels.operate.main')
+    expect(panelStorageKey('operate', 'w1')).toBe('sloctop.panels.operate.w1')
+    expect(surfaceKey('sloctop.panels.operate', 'main')).toBe('sloctop.panels.operate')
   })
 
   it('suffixes only above main, and never for the global scope', () => {
-    expect(surfaceKey('nexus.view', 'w1')).toBe('nexus.view.w1')
-    expect(surfaceKey('nexus.view', 'w2')).toBe('nexus.view.w2')
-    expect(surfaceKey('nexus.view', 'r3')).toBe('nexus.view.r3')
+    expect(surfaceKey('sloctop.view', 'w1')).toBe('sloctop.view.w1')
+    expect(surfaceKey('sloctop.view', 'w2')).toBe('sloctop.view.w2')
+    expect(surfaceKey('sloctop.view', 'r3')).toBe('sloctop.view.r3')
     for (const inst of ['main', 'w2', 'r3']) {
       expect(scopedKey('tempo-theme', 'global', inst)).toBe('tempo-theme')
     }
@@ -208,7 +208,7 @@ describe('zero migration: the main window keeps the exact key strings already on
     // once r<id> windows are openable (an IC-9700 on 2 m does not want the HF rig's step
     // size or noise-floor contrast). This is what makes that promotion a no-op on disk
     // instead of a rename that resets them.
-    for (const base of ['nexus.phone.tuneStep', 'nexus.waterfall.gain']) {
+    for (const base of ['sloctop.phone.tuneStep', 'sloctop.waterfall.gain']) {
       expect(scopedKey(base, 'radio', 'main')).toBe(base)
       expect(scopedKey(base, 'radio', 'w1')).toBe(base)
       expect(scopedKey(base, 'radio', 'r2')).toBe(`${base}.r2`)
@@ -235,18 +235,18 @@ function sources(dir: string, out: string[] = []): string[] {
  *  lives at their callers. Declared explicitly, and each declaration is verified below. */
 const INDIRECT: Record<string, string[]> = {
   'usePaneWidths.ts:key': ['tempo-right-rail-w', 'tempo-left-rail-w'],
-  'components/ConnectView.tsx:key': ['nexus.connect.intent'],
+  'components/ConnectView.tsx:key': ['sloctop.connect.intent'],
   // Reserved generic pane-grid persistence. Carries NO key today: no `PaneLayoutSpec`
   // literal exists in the tree (Connect composes the pure helpers and persists through its
-  // own scoped `nexus.connect.config`). Routed through the scope helper anyway so the next
+  // own scoped `sloctop.connect.config`). Routed through the scope helper anyway so the next
   // view to adopt `usePaneLayout` inherits per-surface behaviour instead of landing an
   // unscoped layout key — which no test could catch, since its literal would not be in the
   // classification either.
   'features/paneLayout.ts:spec': [],
   'components/Splitter.tsx:storageKey': [
-    'nexus.split.operate.waterfall',
-    'nexus.split.cw.scope',
-    'nexus.split.phone.scope',
+    'sloctop.split.operate.waterfall',
+    'sloctop.split.cw.scope',
+    'sloctop.split.phone.scope',
   ],
 }
 
@@ -309,7 +309,7 @@ describe('call sites agree with the classification', () => {
    * key — a new one added next week gets a verdict from nobody, which is the drift this
    * file exists to prevent.
    *
-   * `nexus.__probe` is exempt: it is a write-then-delete probe for read-only storage, never
+   * `sloctop.__probe` is exempt: it is a write-then-delete probe for read-only storage, never
    * persisted, so it has no scope to get wrong.
    *
    * The sessionStorage keys are classified in SESSION_SCOPED and checked by their own scan —
@@ -318,7 +318,7 @@ describe('call sites agree with the classification', () => {
    */
   it('classifies every storage key in the tree', () => {
     const EXEMPT = new Set([
-      'nexus.__probe', // transient write/delete probe
+      'sloctop.__probe', // transient write/delete probe
     ])
     const classified = new Set([...PER_SURFACE, ...SHARED, ...DEDUPE, ...SESSION_SCOPED])
     const seen = new Set<string>()
@@ -396,27 +396,27 @@ describe('call sites agree with the classification', () => {
     expect(panes).toContain("const KEY_RIGHT = 'tempo-right-rail-w'")
     expect(panes).toContain("const KEY_LEFT = 'tempo-left-rail-w'")
     expect(readFileSync(join(SRC, 'components/ConnectView.tsx'), 'utf8')).toContain(
-      "persisted('nexus.connect.intent'",
+      "persisted('sloctop.connect.intent'",
     )
     for (const [file, key] of [
-      ['components/OperateCockpit.tsx', 'nexus.split.operate.waterfall'],
-      ['components/CwCockpit.tsx', 'nexus.split.cw.scope'],
-      ['components/PhoneCockpit.tsx', 'nexus.split.phone.scope'],
+      ['components/OperateCockpit.tsx', 'sloctop.split.operate.waterfall'],
+      ['components/CwCockpit.tsx', 'sloctop.split.cw.scope'],
+      ['components/PhoneCockpit.tsx', 'sloctop.split.phone.scope'],
     ]) {
       expect(readFileSync(join(SRC, file), 'utf8')).toContain(`storageKey="${key}"`)
     }
   })
 
   it('scopes BOTH writers of a key written from two components', () => {
-    // nexus.spotlegend is toggled independently by BandMap and BandStrip. Migrating one
+    // sloctop.spotlegend is toggled independently by BandMap and BandStrip. Migrating one
     // and not the other leaves a legend toggle that half-works across windows — the exact
     // shape of a partial migration, and invisible to a single-component test.
     for (const file of ['components/BandMap.tsx', 'components/BandStrip.tsx']) {
       const text = readFileSync(join(SRC, file), 'utf8')
-      expect(text, file).toContain("surfaceGet('nexus.spotlegend')")
-      expect(text, file).toContain("surfaceSet('nexus.spotlegend'")
-      expect(text, file).not.toContain("localStorage.getItem('nexus.spotlegend')")
-      expect(text, file).not.toContain("localStorage.setItem('nexus.spotlegend'")
+      expect(text, file).toContain("surfaceGet('sloctop.spotlegend')")
+      expect(text, file).toContain("surfaceSet('sloctop.spotlegend'")
+      expect(text, file).not.toContain("localStorage.getItem('sloctop.spotlegend')")
+      expect(text, file).not.toContain("localStorage.setItem('sloctop.spotlegend'")
     }
   })
 
