@@ -1,6 +1,6 @@
-# Ham Observer
+# SLOCTOP
 
-**Ham Observer** is a Windows amateur-radio app maintained by W9FST
+**SLOCTOP** is a Windows amateur-radio app maintained by W9FST
 ([@jmgrant711](https://github.com/jmgrant711)). It is a fork of
 [Nexus](https://github.com/kd9taw/Nexus) by KD9TAW and remains **GPLv3**
 (see `COPYING` and `NOTICE`).
